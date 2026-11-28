@@ -174,3 +174,7 @@ h2{font-size:19px;font-weight:700;letter-spacing:-.01em}
 .lrow{background:none;display:flex}
 .cov img{pointer-events:none;-webkit-user-drag:none;user-select:none;-webkit-touch-callout:none}
 .stackwrap,.stackwrap *{user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+
+.pad{position:relative}.diag{position:absolute;right:18px;top:2px;padding:6px 0}
+.failbox{flex:none;width:calc(100vw - 36px);padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.failbox span{font-size:13px;color:var(--mut)}.failact{display:flex;gap:8px;margin-top:8px}
