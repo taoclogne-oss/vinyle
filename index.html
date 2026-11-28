@@ -3,69 +3,38 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#0c0c0e">
+<meta name="theme-color" content="#0b0b0d">
+<title>Vinyles</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Vinyles">
-<title>Bibliothèque de vinyles</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body data-state="A">
-<canvas id="gl" aria-label="Bibliothèque de vinyles en 3D"></canvas>
-<div class="vignette"></div>
+<body>
+<div id="app">
+  <main id="views">
+    <section class="view on" id="v-home" aria-label="Accueil"></section>
+    <section class="view" id="v-explore" aria-label="Explorer"></section>
+    <section class="view" id="v-crate" aria-label="Bac"></section>
+    <section class="view" id="v-coll" aria-label="Collection"></section>
+  </main>
 
-<header class="bar on" id="bar">
-  <form id="sf" autocomplete="off">
-    <input id="q" type="search" placeholder="Un genre, une époque…" enterkeyhint="search" aria-label="Rechercher un rayon">
-    <button class="main" type="submit">Aller</button>
-    <button class="ghost" id="bacbtn" type="button" title="Feuilleter le rayon dans un bac (touche B)">Bac</button>
-    <button class="ghost" id="surbtn" type="button" title="Un disque au hasard">Surprise</button>
-    <button class="ghost" id="collbtn" type="button" title="Mes disques mis de côté">Collection <i id="collcount"></i></button>
-  </form>
-  <div class="chips" id="chips"></div>
-  <p class="msg" id="msg" aria-live="polite"></p>
-</header>
-<nav class="decades" id="decades" aria-label="Aller à une décennie"></nav>
+  <button id="mini" type="button" hidden aria-label="Ouvrir le lecteur"></button>
 
-<div class="tip" id="tip"></div>
-<button class="ghost exit" id="exit" type="button">← Quitter le bac</button>
-<p class="hint" id="hint"></p>
+  <nav id="tabs">
+    <button data-v="home" class="on"><svg viewBox="0 0 24 24"><path d="M3 11.5 12 4l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>Accueil</span></button>
+    <button data-v="explore"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg><span>Explorer</span></button>
+    <button data-v="crate"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r=".6"/></svg><span>Le bac</span></button>
+    <button data-v="coll"><svg viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.4 4.3 4.3 0 0 1 19.5 10C19.5 15.4 12 20 12 20z"/></svg><span>Collection</span></button>
+  </nav>
 
-<!-- État B : pochette sortie -->
-<aside class="card" id="card" aria-hidden="true">
-  <img id="cimg" alt="" referrerpolicy="no-referrer" hidden>
-  <div class="meta" id="cmeta"></div>
-  <h2 id="ctitle"></h2>
-  <p class="artist" id="cartist"></p>
-  <p class="note" id="cnote"></p>
-  <p class="liner" id="cliner"></p>
-  <a class="store wiki" id="cwiki" target="_blank" rel="noopener" hidden>Notice : Wikipédia</a>
-  <div class="acts">
-    <button class="main" id="cplay">Écouter</button>
-    <button class="ghost" id="cback">Reposer</button>
-    <button class="ghost" id="cbin" hidden>En bac</button>
-    <button class="ghost" id="cfav" type="button">♡ Mettre de côté</button>
-  </div>
-  <div class="nav2"><button class="ghost" id="cprev" aria-label="Pochette précédente">←</button><button class="ghost" id="cnext" aria-label="Pochette suivante">→</button></div>
-</aside>
-
-<!-- État C : poste d'écoute -->
-<div class="pill" id="pill" aria-hidden="true">
-  <div class="txt"><b id="ptitle"></b><span id="partist"></span><em id="pnote"></em></div>
-  <div class="prog"><i id="pbar"></i></div>
-  <div class="acts">
-    <button class="main" id="pplay">Pause</button>
-    <button class="ghost" id="pput">Reposer le disque</button>
-    <a class="store" id="pstore" target="_blank" rel="noopener" hidden>Apple Music</a>
-  </div>
+  <div id="sheet" class="overlay" aria-hidden="true"><div id="sheetin"></div></div>
+  <div id="player" class="overlay" aria-hidden="true"></div>
+  <div id="toast" role="status"></div>
 </div>
-
-<aside class="coll" id="coll" aria-hidden="true"><div class="ch"><b>MA COLLECTION</b><button class="ghost tiny" id="collx" type="button">Fermer</button></div><ul id="colllist"></ul></aside>
-<footer class="foot"><span id="status"></span><span class="fb"><button class="ghost tiny" id="sbtn" type="button"></button><button class="ghost tiny" id="qbtn" type="button"></button></span></footer>
-<div class="boot" id="boot"><span>BIBLIOTHÈQUE</span></div>
 <script src="app.js"></script>
 </body>
 </html>
