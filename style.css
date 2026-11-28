@@ -638,3 +638,47 @@ button:not(.gpill):not(.sleeve):not(.wtile):active{transform:scale(.965)}
 .cc,.fchip,.zctl button{background:rgba(14,20,34,.62)!important}
 @media (prefers-reduced-motion:reduce){.view,.gpage,.world{transition:none!important}.gp-body>*,.shelf2 .sleeve,.sh-body,.gp-title{animation:none}}
 .meng{right:64px;top:7px;color:rgba(255,255,255,.2)}.meng .phono.xs{font-size:6.5px}
+
+/* ===== v15 : logo vectoriel, platine redressée, spectre, viseur ===== */
+.phono{display:inline-block;line-height:0}
+.phono svg{display:block;height:1em;width:auto;overflow:visible}
+h1.brand{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:inherit;font-size:30px;margin-top:2px}
+h1.brand .phono{color:#e9ebef;filter:drop-shadow(0 0 10px rgba(229,169,60,.18))}
+.brandtag{margin-top:8px;color:#8f96a6!important;letter-spacing:.32em}
+.phono.sm{font-size:10px}.phono.xs{font-size:7px}
+.plate .phono{color:#e6e7ea}
+.meng{color:rgba(255,255,255,.22)}
+/* platine : pochette carrée, généreuse, légèrement présentée */
+.dk-stage{height:268px;perspective:none}
+.dk-sleeve{left:14px;top:22px;width:178px;height:178px;transform:rotate(-3deg);transform-style:flat;z-index:4}
+.dk-sleeve .cov{width:178px;height:178px;border-radius:3px;box-shadow:0 22px 40px rgba(0,0,0,.7),0 0 0 .5px rgba(255,255,255,.18)}
+.dk-plat{right:12px;top:14px;width:214px;height:214px}
+.dk-vinyl{width:186px;height:186px}
+.dk-arm{right:-4px;top:-14px;width:76px;height:226px}
+/* spectre de fréquences */
+.dk-spec{position:relative;margin:2px 20px 0;height:78px;border-radius:12px;background:linear-gradient(180deg,#121317,#0b0b0d);border:.5px solid var(--hl);overflow:hidden;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
+.dk-spec canvas{position:absolute;inset:0;width:100%;height:100%}
+.dk-spec::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 23px,rgba(255,255,255,.03) 23px 24px);pointer-events:none}
+.speclab{position:absolute;left:10px;top:7px;font-size:8px!important;color:#7d8292!important;z-index:1}
+.dk-vol{display:flex;align-items:center;gap:10px;margin:10px 20px 0}
+.dk-vol .mono{color:var(--mut)}
+.dk-vol input{flex:1;accent-color:#E5A93C;height:20px}
+/* mur : fond coloré instantané pendant le chargement */
+.cov.qph{background:linear-gradient(var(--d,135deg),color-mix(in srgb,var(--a) 55%,#15161a),#0e0e10)!important}
+.cov.qph em{color:rgba(255,255,255,.75)!important;text-shadow:none!important}
+.cov img{animation:imgin .5s var(--ease) both}
+@keyframes imgin{from{opacity:0;transform:scale(1.03)}to{opacity:1;transform:none}}
+.cov{background:linear-gradient(135deg,#1c1d22,#111114)}
+/* viseur central */
+.reticle{position:absolute;left:50%;top:47%;width:80px;height:80px;margin:-40px 0 0 -40px;color:rgba(233,220,190,.55);pointer-events:none;z-index:3;transition:color .4s var(--ease),transform .5s var(--ease),filter .4s}
+.reticle svg{width:100%;height:100%;display:block}
+.reticle.lock{color:#E5A93C;transform:scale(.9);filter:drop-shadow(0 0 8px rgba(229,169,60,.6))}
+.aimp{position:absolute;right:12px;top:calc(var(--st) + 128px);width:172px;padding:12px 13px 13px;border-radius:14px;z-index:4;background:rgba(14,20,34,.7);backdrop-filter:blur(22px) saturate(1.4);-webkit-backdrop-filter:blur(22px) saturate(1.4);border:.5px solid rgba(255,255,255,.18);box-shadow:0 16px 36px rgba(0,0,0,.55);opacity:0;transform:translateX(18px);pointer-events:none;transition:opacity .45s var(--ease),transform .55s var(--ease)}
+.aimp.on{opacity:1;transform:none;pointer-events:auto}
+.aimp::before{content:"";position:absolute;left:14px;right:14px;top:0;height:1px;background:var(--a,#E5A93C);box-shadow:0 0 10px var(--a,#E5A93C)}
+.aimp .mono{font-size:8.5px!important;color:#a7a294!important;display:block}
+.aimp b{display:block;font-family:var(--fd);font-weight:600;font-size:16px;line-height:1.15;margin-top:5px}
+.aimp p{font-size:12px;line-height:1.4;color:#cfcac0;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.aimstat{display:block;font-family:ui-monospace,Menlo,monospace;font-size:9px;color:var(--a,#E5A93C);margin-top:8px;min-height:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.aimp .amber{display:block;width:100%;margin-top:9px;padding:9px 12px;font-size:11px}
+.dk-sleeve{width:160px;height:160px;top:30px}.dk-sleeve .cov{width:160px;height:160px}.dk-plat{width:206px;height:206px}.dk-vinyl{width:178px;height:178px}
