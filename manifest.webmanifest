@@ -1,2 +1,2 @@
-{"name":"Vinyles","short_name":"Vinyles","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0c0c0e","theme_color":"#0c0c0e","lang":"fr",
+{"name":"PHØNO","short_name":"PHØNO","start_url":"./index.html","scope":"./","display":"standalone","orientation":"portrait","background_color":"#0B0B0D","theme_color":"#0B0B0D","lang":"fr",
  "icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
