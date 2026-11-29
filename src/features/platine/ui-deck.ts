@@ -5,7 +5,7 @@
    ===================================================================== */
 import "./platine.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime} from "../../core/dom";
-import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, type PlayerModel} from "./player";
+import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, ARM_SWING_MS, type PlayerModel} from "./player";
 import {SET, saveSet} from "../../core/store";
 import {keepBtn, crateSheet} from "../../shared/ui-common";
 import {dayCard} from "../bac/ui-day";
@@ -67,7 +67,7 @@ export function mountDeck(view: HTMLElement) {
   V = view;
   on("load", () => render()); on("state", () => updState()); on("track", () => { updTrack(); updState(); });
   on("time", () => updTime());
-  on("flip", () => { const d = V?.querySelector(".rg-disc"); if (d) { d.classList.remove("flipping"); void (d as HTMLElement).offsetWidth; d.classList.add("flipping"); } renderTracks(); });
+  on("flip", () => { const d = V?.querySelector<HTMLElement>(".rg-flip"); if (d) { d.classList.remove("flipping"); void d.offsetWidth; d.classList.add("flipping"); } renderTracks(); });
   on("error", (m: string) => toast(m));
   on("advance", (al: Album) => toast("Escale suivante : " + al.t));
   render();
@@ -161,11 +161,20 @@ function updTrack() {
   if (R.head) R.head.querySelector(".kick")!.textContent = "Face " + (s ? s.l : "A") + (P.queue.length ? " · " + P.queue.length + " escale" + (P.queue.length > 1 ? "s" : "") + " ensuite" : "");
   if (R.sides && s && !R.sides.querySelector(".on")?.textContent?.endsWith(s.l)) renderTracks();
 }
+/* lancement : bras levé pendant le pivot (ARM_SWING_MS), puis il se pose (CUE_DROP_MS), puis le son part (player.ts) */
+let cueT: ReturnType<typeof setTimeout> | undefined, cueFor: HTMLElement | null = null;
+function cue(deck: HTMLElement, s: string) {
+  if (s !== "starting") { clearTimeout(cueT); cueFor = null; deck.classList.remove("cue-up"); return; }
+  if (cueFor === deck) return;                      // déjà en cours pour ce lancement
+  cueFor = deck; deck.classList.add("cue-up");
+  clearTimeout(cueT); cueT = setTimeout(() => deck.classList.remove("cue-up"), ARM_SWING_MS);
+}
 function updState() {
   if (!V) return;
   const s = P.state, deck = R.deck;
   document.body.classList.toggle("playing", s === "playing");
   if (!deck || !R.flip || !R.flipT || !R.pp || !R.msg) return;
+  cue(deck, s);
   deck.classList.toggle("spin", s === "playing" || s === "starting"); deck.classList.toggle("armdown", s === "playing" || s === "paused" || s === "starting");
   R.flip.classList.toggle("on", s === "flip");
   if (s === "flip") R.flipT.textContent = flipText(P);

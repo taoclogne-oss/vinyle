@@ -27,15 +27,20 @@ export function turntable(al: Album | null, theme: TurntableTheme = "graphite") 
 <g transform="translate(26 250)"><circle class="tt-ring" r="7"/><circle class="rg-led" r="2.2"/></g>
 <text class="tt-speed" x="42" y="253">33 · 45</text>
 </svg>
-<div class="rg-disc"><div class="rg-grooves"></div><div class="rg-label"></div><i class="rg-spindle"></i></div>
+<div class="rg-flip"><div class="rg-disc"><div class="rg-grooves"></div><div class="rg-label"></div><i class="rg-spindle"></i></div></div>
 <div class="rg-sheen"></div>
 <svg class="rg-arm" viewBox="0 0 360 280" aria-hidden="true"><g class="rg-armg">
 <path class="tt-armshadow" d="M304 66 L304 232"/>
+<g class="rg-lift">
 <rect class="tt-weight" x="292" y="24" width="16" height="22" rx="4"/>
 <path class="tt-tube" d="M300 46 L300 226"/>
 <circle class="tt-pivot" cx="300" cy="62" r="4.5"/>
 <g transform="translate(300 232)"><rect class="tt-shell" x="-6" y="-8" width="12" height="17" rx="2"/><rect class="tt-cart" x="-4" y="-4" width="8" height="9" rx="1.5"/><path class="tt-lift" d="M-7 -3 h-7"/></g>
+</g>
 </g></svg>`;
+  /* « retourner le disque » : l'animation joue une fois puis s'efface, la rotation n'est jamais bloquée */
+  const flip = w.querySelector<HTMLElement>(".rg-flip")!;
+  flip.addEventListener("animationend", () => flip.classList.remove("flipping"));
   const lab = w.querySelector<HTMLElement>(".rg-label")!;
   if (al && al.cover) lab.style.backgroundImage = `url("${al.cover}")`; else if (al) lab.classList.add("blank");
   const plate = el("div", "plate"); plate.appendChild(phono("sm")); w.appendChild(plate);

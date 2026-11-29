@@ -12,7 +12,13 @@ import {sidesOf} from "./sides";
 import {createPreviewEngine, type Engine} from "./engine";
 
 export {sidesOf};
-export const ARM_DROP_MS = 900;
+/* Lancement en trois temps (durées alignées sur tokens.css : --arm-swing, --cue-drop) :
+   1) le plateau tourne et le bras pivote au-dessus du sillon ; 2) le diamant descend ; 3) la musique part. */
+export const ARM_SWING_MS = 1000;
+export const CUE_DROP_MS = 1000;
+export const ARM_DROP_MS = ARM_SWING_MS + CUE_DROP_MS;
+/** sauvegarde régulière de la position pendant la lecture */
+export const SAVE_EVERY_MS = 2000;
 
 /* ---------- état ---------- */
 export type PlayerState = "empty" | "loading" | "ready" | "starting" | "playing" | "paused" | "flip" | "end";
@@ -93,7 +99,7 @@ export function drop(auto?: boolean) {
 }
 function startTrack(i: number, at: number | null) {
   const tr = P.tracks[i]; if (!tr) return;
-  P.i = i; P.side = Math.max(0, sideOfTrack(i)); P.pendingSeek = at || null;
+  P.i = i; P.side = Math.max(0, sideOfTrack(i)); P.pendingSeek = at || null; confirmSeek = null;
   engine.load(tr); const p = engine.play(); if (p && p.catch) p.catch((err: {name?: string}) => { if (err && err.name === "NotAllowedError") { setState("paused", "Touche lecture pour lancer le son."); } });
   if (!P.started && P.al) { P.started = true; logPlay(P.al, {y: P.al.y0 || P.al.year, c: P.al.cc2 || null, sc: P.al.sc || null, g: P.al.genre || null}); markSeen(P.al); }
   setState("playing", ""); emit("track", tr); save();
@@ -140,16 +146,21 @@ export function flip() {
 export function goSide(s: number) { if (s === P.side && P.state === "playing") return; if (firstPlayable(s) < 0) return; P.side = s; unlock(); emit("flip", s); startTrack(firstPlayable(s), 0); }
 export function seekFrac(f: number) { engine.seek(f * engine.d); }
 export function skip(sec: number) { engine.seek(engine.t + sec); }
-export const time = () => ({t: engine.t, d: engine.d});
+/** position affichée : tant que la piste n'est pas rechargée (app rouverte, en pause), c'est la position mémorisée */
+export const time = () => (P.pendingSeek != null && !engine.isLoaded(current())) ? {t: P.pendingSeek, d: engine.d} : {t: engine.t, d: engine.d};
 
 /* ---------- événements du moteur ---------- */
-let errTries = 0, lastPos = 0;
+let errTries = 0, lastPos = 0, confirmSeek: number | null = null;
 const events = {
   ended() { if (P.state === "playing") next(); },
-  meta() { if (P.pendingSeek) { engine.seek(P.pendingSeek); P.pendingSeek = null; } },
+  meta() { if (P.pendingSeek) { engine.seek(P.pendingSeek); confirmSeek = P.pendingSeek; P.pendingSeek = null; } },
   paused() { if (P.state === "playing") { setState("paused"); save(); } },
   resumed() { if (P.state === "paused" || P.state === "ready") setState("playing"); },
-  playing() { errTries = 0; },
+  playing() {
+    errTries = 0;
+    /* iOS ignore parfois un déplacement demandé trop tôt : on vérifie au vrai départ du son */
+    if (confirmSeek != null) { if (engine.t < confirmSeek - 1.5) engine.seek(confirmSeek); confirmSeek = null; }
+  },
   async error() {
     if (!P.al) return; const tr = current(); if (!tr) return;
     if (errTries < 1) { errTries++; const u = await refreshTrack(tr); if (u) { tr.src = u; startTrack(P.i, 0); return; } forgetTracks(P.al); }
@@ -157,25 +168,25 @@ const events = {
   },
   time() {
     emit("time", time());
-    const now = Date.now(); if (now - lastPos > 4000) { lastPos = now; save(); position(); }
+    const now = Date.now(); if (now - lastPos >= SAVE_EVERY_MS) { lastPos = now; save(); position(); }
   }
 };
 engine.bind(events);
+/* fermeture / passage en arrière-plan : on mémorise la position exacte */
 if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
+if (typeof window !== "undefined") window.addEventListener("pagehide", () => save());
 
-/* ---------- reprise : là où tu t'étais arrêté (à quelques secondes près) ---------- */
-/** à la réouverture, on reprend 1 s avant l'endroit exact (on raccroche mieux le morceau) */
-export const RESUME_BACK_S = 1;
+/* ---------- reprise : exactement là où tu t'étais arrêté (au dixième de seconde), en pause ---------- */
 function save() {
   if (!P.al || P.i < 0) return;
   /* position pas encore rejointe (app rouverte sans relancer, ou extrait en cours de chargement) :
-     on garde la position mémorisée au lieu d'écrire 0:00 (défaut corrigé de la v18) */
-  const t = P.pendingSeek != null ? P.pendingSeek + RESUME_BACK_S : engine.t;
-  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.floor(t), side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
+     on garde la position mémorisée au lieu d'écrire 0:00 */
+  const t = P.pendingSeek != null ? P.pendingSeek : (confirmSeek != null && engine.t < confirmSeek - 1.5 ? confirmSeek : engine.t);
+  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.round(t * 10) / 10, side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
 }
 export async function restore() {
   const r = loadResume(); if (!r || !r.al) return false;
-  return load(r.al as Album, {at: {i: r.i, t: Math.max(0, (r.t || 0) - RESUME_BACK_S)}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
+  return load(r.al as Album, {at: {i: r.i, t: Math.max(0, r.t || 0)}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
 }
 
 /* ---------- écran verrouillé / Centre de contrôle ---------- */

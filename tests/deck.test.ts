@@ -78,6 +78,46 @@ describe("écran Platine", () => {
     expect(V.querySelector(".trk.cur b")!.textContent).toBe("Piste 1");
   });
 
+  it("le bras pivote levé (1 s), puis se pose (1 s), puis le son part ; le disque tourne dès le clic", async () => {
+    const {pl, eng, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const deck = V.querySelector(".rega")!;
+    (V.querySelector(".pp") as HTMLButtonElement).click();
+    expect(deck.classList.contains("spin")).toBe(true);           // le plateau tourne tout de suite
+    expect(deck.classList.contains("cue-up")).toBe(true);         // bras levé pendant le pivot
+    expect((deck as HTMLElement).style.getPropertyValue("--arm")).toBe("31deg");
+    vi.advanceTimersByTime(pl.ARM_SWING_MS);
+    expect(deck.classList.contains("cue-up")).toBe(false);        // le diamant descend…
+    expect(eng.loaded).toBeNull();                                // …toujours pas de son
+    vi.advanceTimersByTime(pl.CUE_DROP_MS);
+    expect(pl.P.state).toBe("playing");
+    expect(eng.loaded?.i).toBe(0);
+    expect(deck.classList.contains("spin")).toBe(true);
+  });
+
+  it("pause : le disque s'arrête (sans être remis à zéro) ; lecture : il repart", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU, {autoplay: true});
+    const deck = V.querySelector(".rega")!;
+    expect(deck.classList.contains("spin")).toBe(true);
+    pl.toggle(); expect(deck.classList.contains("spin")).toBe(false);
+    expect(V.querySelector(".rega")).toBe(deck);                  // même élément : pas de redessin, donc pas de saut
+    pl.toggle(); expect(deck.classList.contains("spin")).toBe(true);
+  });
+
+  it("retourner le disque n'arrête pas la rotation : l'animation est sur une autre couche et s'efface", async () => {
+    const {pl, eng, V} = await freshDeck();
+    await pl.load(FOR_YOU, {autoplay: true});
+    eng.fire("ended"); eng.fire("ended"); eng.fire("ended");
+    (V.querySelector(".flipcard button") as HTMLButtonElement).click();
+    const flip = V.querySelector(".rg-flip")!, disc = V.querySelector(".rg-disc")!;
+    expect(flip.classList.contains("flipping")).toBe(true);
+    expect(disc.classList.contains("flipping")).toBe(false);
+    flip.dispatchEvent(new Event("animationend"));
+    expect(flip.classList.contains("flipping")).toBe(false);
+    expect(V.querySelector(".rega")!.classList.contains("spin")).toBe(true);
+  });
+
   it("fin de face : la carte « Retourner le disque » apparaît et lance la face B", async () => {
     const {pl, eng, V} = await freshDeck();
     await pl.load(FOR_YOU, {autoplay: true});

@@ -34,7 +34,10 @@
   /* ---------- mouvement ---------- */
   --ease:cubic-bezier(.22,1,.36,1);
   --dur-fast:.2s;--dur:.28s;--dur-slow:.4s;
-  --arm-drop:.9s;             /* le bras se pose (doit rester aligné sur le lecteur : 900 ms) */
+  /* lancement de la platine (alignés sur player.ts : ARM_SWING_MS, CUE_DROP_MS — vérifié par les tests) */
+  --arm-swing:1s;             /* 1) le bras pivote au-dessus du sillon, le plateau tourne */
+  --cue-drop:1s;              /* 2) le diamant descend sur le vinyle ; 3) la musique part */
+  --spin-33:1.8s;             /* un tour de disque à l'écran (33 tours stylisé) */
 
   /* ---------- gabarit iPhone ---------- */
   --tab:58px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);

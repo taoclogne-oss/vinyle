@@ -44,16 +44,19 @@ beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); for (const k in TRA
 afterEach(() => { vi.useRealTimers(); });
 
 describe("lecteur : lancer un disque", () => {
-  it("le bras se pose (~0,9 s) AVANT que la musique parte", async () => {
+  it("lancement en 3 temps : bras 1 s, diamant 1 s, PUIS la musique", async () => {
     TRACKS["1"] = mkTracks(8);
     const {pl, eng} = await freshPlayer();
+    expect([pl.ARM_SWING_MS, pl.CUE_DROP_MS, pl.ARM_DROP_MS]).toEqual([1000, 1000, 2000]);
     await pl.load(album("1"));
     expect(pl.P.state).toBe("ready");
     pl.toggle();
     expect(pl.P.state).toBe("starting");
-    vi.advanceTimersByTime(pl.ARM_DROP_MS - 50);
+    vi.advanceTimersByTime(pl.ARM_SWING_MS);          // le bras est au-dessus du sillon…
+    expect(eng.loads).toEqual([]);                    // …mais le diamant n'est pas encore posé
+    vi.advanceTimersByTime(pl.CUE_DROP_MS - 50);
     expect(eng.loads).toEqual([]);
-    vi.advanceTimersByTime(60);
+    vi.advanceTimersByTime(60);                       // fin de la seconde de pose : le son part
     expect(pl.P.state).toBe("playing");
     expect(eng.loads).toEqual([0]);
   });
@@ -142,34 +145,57 @@ describe("lecteur : faces A/B, dans l'ordre, sans aléatoire", () => {
 });
 
 describe("reprise exacte après fermeture", () => {
-  it("rouvre l'app sur la même piste, quelques secondes avant, en pause", async () => {
+  it("rouvre l'app sur la même piste, au timecode exact, en pause", async () => {
     TRACKS["1"] = mkTracks(8);
     let s = await freshPlayer();
     await s.pl.load(album("1"), {autoplay: true});
     s.eng.fire("ended"); s.eng.fire("ended");   // piste 3 (i = 2)
-    s.eng.t = 73.6;
+    s.eng.t = 73.64;
     vi.setSystemTime(Date.now() + 5000); s.eng.fire("time");   // sauvegarde périodique
     const saved = JSON.parse(localStorage.getItem("ph17:resume")!);
-    expect(saved).toMatchObject({i: 2, t: 73, side: 0});
+    expect(saved).toMatchObject({i: 2, t: 73.6, side: 0});
 
     s = await freshPlayer();   // l'app est fermée puis rouverte
     expect(await s.pl.restore()).toBe(true);
     expect(s.pl.P.state).toBe("paused");
     expect(s.pl.P.i).toBe(2);
-    expect(s.pl.P.pendingSeek).toBe(72);
+    expect(s.pl.P.pendingSeek).toBe(73.6);
+    expect(s.pl.time().t).toBe(73.6);           // l'écran affiche 1:13, pas 0:00
     s.pl.toggle();
     expect(s.eng.loads).toEqual([2]);
     s.eng.fire("meta");
-    expect(s.eng.t).toBe(72);
+    expect(s.eng.t).toBe(73.6);
   });
 
-  it("rouvrir puis quitter sans relancer ne perd pas la position (défaut v18 corrigé)", async () => {
+  it("sauvegarde toutes les 2 s pendant la lecture, et à la pause", async () => {
+    TRACKS["1"] = mkTracks(8);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    eng.t = 15.2; vi.setSystemTime(Date.now() + pl.SAVE_EVERY_MS); eng.fire("time");
+    expect(JSON.parse(localStorage.getItem("ph17:resume")!).t).toBe(15.2);
+    eng.t = 16.1; pl.toggle();                  // pause
+    expect(JSON.parse(localStorage.getItem("ph17:resume")!).t).toBe(16.1);
+  });
+
+  it("iOS ignore le déplacement : on le refait au vrai départ du son", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 15, side: 0, ctx: null, queue: [], at: Date.now()}));
+    const {pl, eng} = await freshPlayer();
+    await pl.restore(); pl.toggle();
+    eng.seek = function () { /* iOS : demande ignorée */ };
+    eng.fire("meta"); expect(eng.t).toBe(0);
+    eng.seek = function (t: number) { this.t = t; };
+    eng.fire("playing");
+    expect(eng.t).toBe(15);
+  });
+
+  it("rouvrir puis quitter sans relancer ne perd pas la position", async () => {
     TRACKS["1"] = mkTracks(8);
     localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 3, t: 95, side: 1, ctx: null, queue: [], at: Date.now()}));
     for (let k = 0; k < 3; k++) {   // trois ouvertures / fermetures d'affilée : aucune dérive
       const {pl} = await freshPlayer();
       await pl.restore();
-      expect(pl.P.pendingSeek).toBe(94);
+      expect(pl.P.pendingSeek).toBe(95);
       Object.defineProperty(document, "hidden", {configurable: true, get: () => true});
       document.dispatchEvent(new Event("visibilitychange"));
       Object.defineProperty(document, "hidden", {configurable: true, get: () => false});

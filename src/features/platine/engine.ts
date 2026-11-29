@@ -40,11 +40,13 @@ export function createPreviewEngine(): Engine {
   const au = new Audio(); au.preload = "auto"; au.setAttribute("playsinline", ""); (au as HTMLAudioElement & {playsInline: boolean}).playsInline = true;
   const real = () => !!au.src && au.src !== SILENT;
   let ev: EngineEvents | null = null, unlocked = false;
+  /* le son muet de déverrouillage (iOS) ne doit RIEN déclencher : sinon son chargement « consommait »
+     la position de reprise et la lecture repartait à 0:00 */
   au.addEventListener("ended", () => { if (real()) ev?.ended(); });
-  au.addEventListener("loadedmetadata", () => ev?.meta());
+  au.addEventListener("loadedmetadata", () => { if (real()) ev?.meta(); });
   au.addEventListener("pause", () => { if (real() && !au.ended) ev?.paused(); });
   au.addEventListener("play", () => { if (real()) ev?.resumed(); });
-  au.addEventListener("playing", () => ev?.playing());
+  au.addEventListener("playing", () => { if (real()) ev?.playing(); });
   au.addEventListener("error", () => { if (real()) ev?.error(); });
   au.addEventListener("timeupdate", () => ev?.time());
   return {
