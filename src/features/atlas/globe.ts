@@ -14,7 +14,7 @@ import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
 import type {Scene} from "../discovery/types";
 import {EARTH_VS, EARTH_FS, SUN} from "./earth-shader";
 import {makeStars, drawStars, type StarLayer} from "./stars";
-import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, K_WORLD_LABELS, WORLD_LABELS_MAX} from "./globe-math";
+import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, worldDotR, K_WORLD_LABELS, WORLD_LABELS_MAX} from "./globe-math";
 import type {WorldGenre} from "../../data/mondial";
 
 interface Country { c: string; n: number; name: string; r: string; ll: [number, number]; k: number }
@@ -209,8 +209,12 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     if (wa > 0) for (const g of world) {
       const p = g._p; if (!p) continue;
       const dim = dimW(g), act = st.activeWorld === g.id;
-      c.globalAlpha = wa * (dim ? .2 : .95); c.fillStyle = g.acc;
-      c.beginPath(); c.arc(p[0], p[1], act ? 3.4 : 2.2, 0, TAU); c.fill();
+      /* bien distincts des lumières des villes : plus gros, halo coloré, anneau sombre */
+      const r = worldDotR(st.k, act);
+      const a = wa * (dim ? .2 : 1);
+      if (!dim) { c.globalAlpha = a * .22; c.fillStyle = g.acc; c.beginPath(); c.arc(p[0], p[1], r * 2.3, 0, TAU); c.fill(); }
+      c.globalAlpha = a * .9; c.fillStyle = "#06080d"; c.beginPath(); c.arc(p[0], p[1], r + 1.5, 0, TAU); c.fill();
+      c.globalAlpha = a; c.fillStyle = g.acc; c.beginPath(); c.arc(p[0], p[1], r, 0, TAU); c.fill();
       if (act) { const ph = (t * .7) % 1; c.globalAlpha = wa * (1 - ph); c.strokeStyle = g.acc; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], 4 + ph * 12, 0, TAU); c.stroke(); }
       if (!dim && g._lab) {
         const [lx, ly, sub] = g._lab;

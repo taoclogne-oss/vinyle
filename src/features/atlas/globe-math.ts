@@ -7,6 +7,8 @@ export const K_MIN = .8, K_MAX = 40;
 export const K_WORLD_IN = 1.35, K_WORLD_FULL = 1.9, K_WORLD_LABELS = 2.4, WORLD_LABELS_MAX = 24;
 /** opacité des points de genres mondiaux selon le zoom (0 en vue globale → 1) */
 export const worldAlpha = (k: number) => Math.max(0, Math.min(1, (k - K_WORLD_IN) / (K_WORLD_FULL - K_WORLD_IN)));
+/** rayon (px) d'un point de genre : nettement plus gros que les lumières des villes (≈1 px), grandit un peu avec le zoom */
+export const worldDotR = (k: number, active = false) => 2.9 + 0.7 * Math.max(0, Math.min(1, (k - K_WORLD_FULL) / 2.1)) + (active ? 1.3 : 0);
 /** zoom au-delà duquel on charge les contours détaillés (50m) */
 export const K_HI = 3.2;
 /** courbe d'animation de caméra (rapide puis douce) */

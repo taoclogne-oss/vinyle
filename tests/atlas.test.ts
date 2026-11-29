@@ -220,6 +220,12 @@ describe("globe : calculs de caméra et d'étiquettes", () => {
     expect(m.worldAlpha(1)).toBe(0); expect(m.worldAlpha(m.K_WORLD_FULL)).toBe(1);
     expect(m.worldAlpha(1.6)).toBeGreaterThan(0); expect(m.worldAlpha(1.6)).toBeLessThan(1);
   });
+  it("les points de genres restent nettement plus gros que les lumières des villes", async () => {
+    const m = await import("../src/features/atlas/globe-math");
+    expect(m.worldDotR(m.K_WORLD_FULL)).toBeGreaterThanOrEqual(2.9);
+    expect(m.worldDotR(8)).toBeCloseTo(3.6);
+    expect(m.worldDotR(3, true)).toBeGreaterThan(m.worldDotR(3) + 1);
+  });
   it("prend toujours le plus court chemin en longitude, borne le zoom et la latitude", async () => {
     const m = await import("../src/features/atlas/globe-math");
     expect(m.lonDelta(170, -170)).toBe(20); expect(m.lonDelta(-170, 170)).toBe(-20); expect(m.lonDelta(0, 90)).toBe(90);
