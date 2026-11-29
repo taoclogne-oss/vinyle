@@ -122,15 +122,48 @@ describe("feuilleter", () => {
     expect(V.querySelectorAll("#bin .rec").length).toBe(bac.bacState.pool.length);
   });
 
-  it("scène épuisée : le bac s'élargit (voisins, puis reste du monde) au lieu de s'arrêter — sans rien reproposer", async () => {
+  it("genre strict : en City Pop, 100 % City Pop jusqu'au bout — jamais d'autre style, même en mode aventure", async () => {
+    localStorage.setItem("ph17:set", JSON.stringify({adv: 1}));          // curseur à fond sur « aventure »
     const {bac, V} = await freshBac();
     for (let k = 0; k < 15; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
     const pool = bac.bacState.pool;
-    expect(pool.some(al => String(al.why).startsWith("Ailleurs"))).toBe(true);   // élargi au reste du monde
+    expect(pool.length).toBeGreaterThan(10);
+    pool.forEach(al => { expect(al.sc).toBe("citypop"); expect(String(al.why)).not.toMatch(/Ailleurs|Voisin/); });
     const keys = pool.map(al => al.a + "|" + al.t);
     expect(new Set(keys).size).toBe(keys.length);                                 // jamais deux fois le même
-    expect(text(V, ".bac-head .kick")).toMatch(/élargi/);
-    expect(text(document.body, "#toast")).not.toBe("");
+    /* au bout du genre : on le dit et on propose « Tous les genres » (choix explicite) */
+    expect(bac.bacState.done).toBe(true);
+    expect(text(V, "#bwhy")).toBe("Tout le City Pop disponible t'a été proposé.");
+    const choices = [...V.querySelectorAll<HTMLButtonElement>("#bend .lnk")].map(b => b.textContent);
+    expect(choices).toEqual(["Tous les genres", "Changer de scène", "Revoir les déjà proposés"]);
+  });
+
+  it("époque choisie épuisée : le bac continue sur les autres époques du MÊME genre", async () => {
+    const {bac, V} = await freshBac();
+    V.querySelector<HTMLButtonElement>(".bac-title")!.click();
+    const sheet = document.getElementById("sheet")!;
+    [...sheet.querySelectorAll<HTMLButtonElement>(".dchip")].find(b => b.textContent === "70s")!.click();
+    [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
+    for (let k = 0; k < 12; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    const decs = new Set(bac.bacState.pool.map(al => Math.floor(Number(al.year) / 10) * 10));
+    expect(decs.has(1970)).toBe(true); expect(decs.has(1980)).toBe(true);        // 70s d'abord, puis le reste
+    bac.bacState.pool.forEach(al => expect(al.sc).toBe("citypop"));
+    expect(text(V, ".bac-head .kick")).toMatch(/^Toutes époques/);
+  });
+
+  it("« Tous les genres » est un choix explicite : il mélange alors les scènes", async () => {
+    const {bac, V} = await freshBac();
+    V.querySelector<HTMLButtonElement>(".bac-title")!.click();
+    const sheet = document.getElementById("sheet")!;
+    const all = [...sheet.querySelectorAll<HTMLButtonElement>(".scbtn")].find(b => b.querySelector("b")!.textContent === "Tous les genres")!;
+    expect(all).toBeTruthy();
+    all.click();
+    [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
+    await vi.advanceTimersByTimeAsync(100);
+    for (let k = 0; k < 3; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    expect(text(V, ".bac-title h1")).toBe("Tous les genres");
+    expect(new Set(bac.bacState.pool.map(al => al.sc)).size).toBeGreaterThan(3);
+    expect(JSON.parse(localStorage.getItem("ph17:set")!).lastSc).toBe("all");
   });
 });
 

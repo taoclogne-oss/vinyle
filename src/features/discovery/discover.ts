@@ -43,12 +43,14 @@ function sceneArtists(sc: Scene): Artist[] {
 const withSc = (al: Album, sc: Scene, why: string): Album => ({...al, src: al.src || srcOf(al), sc: al.sc || sc.id, cc2: al.cc2 || sc.pays, why});
 
 /* ---------- flux de propositions pour une scène (+ décennie) ---------- */
-export interface StreamOpts { sc: string; dec?: number | null; adv?: number; seenOk?: boolean; exclude?: string[] }
+/** strict = rester EXCLUSIVEMENT dans le genre de la scène : Sélection + tous les albums des artistes de la scène,
+ *  jamais d'artistes « voisins » (genre non garanti) ni d'autres scènes. Utilisé par le Bac. */
+export interface StreamOpts { sc: string; dec?: number | null; adv?: number; seenOk?: boolean; exclude?: string[]; strict?: boolean }
 export interface Stream { sc: Scene; dec: number | null; adv: number; seenOk: boolean; done: boolean; next(n?: number): Promise<Album[]>; give(al: Album): void }
 interface Source { name: string; dead: boolean; pull(): Promise<Album | null> }
 
 export function makeStream(o: StreamOpts): Stream {
-  const sc = SC.get(o.sc)!, dec = o.dec || null, given = new Set(o.exclude || []);
+  const sc = SC.get(o.sc)!, dec = o.dec || null, given = new Set(o.exclude || []), strict = !!o.strict;
   const st = {sc, dec, adv: o.adv != null ? o.adv : SET.adv, seenOk: !!o.seenOk, done: false} as Stream;
   const okAl = (al: Album | null): al is Album => !!al && !!al.t && !given.has(akey(al)) && (st.seenOk || !isSeen(al)) && !COMP.test(al.t);
   const inDec = (al: Album) => !dec || !al.year || decOf(al.year) === dec || (!!al.y0 && decOf(al.y0) === dec);
@@ -68,7 +70,8 @@ export function makeStream(o: StreamOpts): Stream {
         if (ai >= arts.length) { this.dead = true; return null; }
         const a = arts[ai++]; let albums: Album[] = [];
         try { albums = await artistAlbums(a, -2); } catch (e) { albums = []; }
-        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al))).slice(0, 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
+        /* strict : tous les albums de l'artiste (le réservoir du genre est fini, on le prend en entier) ; sinon 2 */
+        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al))).slice(0, strict ? 99 : 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
       }
       return null;
     }};
@@ -105,6 +108,7 @@ export function makeStream(o: StreamOpts): Stream {
     if (s.dead) return 0;
     if (s === cur) return 1.2 - .7 * a;
     if (s === art) return a < .25 ? .08 : .35 + .2 * a;
+    if (strict) return 0;                                         // genre strict : ni voisins, ni reste du monde
     if (s === rel) return a < .55 ? 0 : .3 + (a - .55) / .45;
     return a < .8 ? 0 : .6 + 2 * (a - .8);
   };
@@ -121,6 +125,28 @@ export function makeStream(o: StreamOpts): Stream {
     return out;
   };
   st.give = al => { given.add(akey(al)); };
+  return st;
+}
+
+/* ---------- « Tous les genres » : un bac qui mélange TOUTES les scènes (choix explicite) ----------
+   Chaque scène garde son flux strict ; on les fait tourner dans un ordre mélangé. */
+export function makeMixStream(o: Omit<StreamOpts, "sc" | "strict">): Stream {
+  const scenes = shuffle(SCENES10.filter(s => !o.dec || itemsFor(s, o.dec).length));
+  const subs = scenes.map(s => makeStream({...o, sc: s.id, strict: true}));
+  let k = 0;
+  const st = {sc: scenes[0] || SCENES10[0], dec: o.dec || null, adv: o.adv != null ? o.adv : SET.adv, seenOk: !!o.seenOk, done: false} as Stream;
+  st.next = async (n = 6) => {
+    const out: Album[] = [];
+    for (let guard = 0; out.length < n && guard < n * 6; guard++) {
+      const live = subs.filter(s => !s.done); if (!live.length) { st.done = true; break; }
+      const s = live[k++ % live.length];
+      const got = await s.next(1);
+      got.forEach(al => { subs.forEach(x => x.give(al)); out.push(al); });
+    }
+    if (subs.every(s => s.done) && !out.length) st.done = true;
+    return out;
+  };
+  st.give = al => subs.forEach(s => s.give(al));
   return st;
 }
 

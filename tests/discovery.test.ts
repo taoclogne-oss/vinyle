@@ -70,6 +70,19 @@ describe("découverte anti-boucle", () => {
     expect(back.length).toBe(3);
   });
 
+  it("mode strict : uniquement la scène demandée, même curseur à fond sur « aventure »", async () => {
+    const {d} = await fresh();
+    const got = await drain((d as unknown as {makeStream(o: object): Stream}).makeStream({sc: "afrobeat", adv: 1, strict: true}));
+    expect(got.length).toBeGreaterThan(5);
+    got.forEach(al => { expect(al.sc).toBe("afrobeat"); expect(String(al.why)).not.toMatch(/Ailleurs|Voisin/); });
+  });
+
+  it("sans le mode strict (Atlas), l'aventure part bien ailleurs", async () => {
+    const {d} = await fresh();
+    const got = await drain(d.makeStream({sc: "afrobeat", adv: 1}));
+    expect(got.some(al => String(al.why).startsWith("Ailleurs"))).toBe(true);
+  });
+
   it("la décennie choisie filtre la Sélection", async () => {
     const {d} = await fresh();
     const got = await drain(d.makeStream({sc: "citypop", dec: 1980, adv: 0}));

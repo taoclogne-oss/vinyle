@@ -4,14 +4,15 @@
      pousser vers le haut = revenir. Élan et calage sur chaque disque.
    · Toucher la pochette du devant = la sortir (vers la Platine) ; toucher sa tranche = fiche album ;
      glisser à gauche = l'écarter.
-   · Infini vers le bas : quand la scène n'a plus d'inédit, le bac s'élargit tout seul (autres époques,
-     artistes voisins, reste du monde) — anti-boucle respecté, chaque disque dit pourquoi il est là.
+   · Genre strict : un bac de City Pop ne propose QUE de la City Pop (Sélection + tous les albums des artistes
+     de la scène). Rechargement anticipé ; si une époque est choisie et épuisée, on passe aux autres époques
+     du même genre ; au bout du genre, le bac le dit et propose « Tous les genres » (choix explicite).
    · Disque du jour : badge compact en haut à droite, il ne recouvre jamais le bac.
    ===================================================================== */
 import "./bac.css";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast} from "../../core/dom";
 import * as CUR from "../discovery/curation";
-import {makeStream, type Stream} from "../discovery/discover";
+import {makeStream, makeMixStream, type Stream} from "../discovery/discover";
 import {SET, saveSet, markSeen, akey} from "../../core/store";
 import {P} from "../platine/player";
 import {keepBtn, albumSheet} from "../../shared/ui-common";
@@ -35,24 +36,27 @@ export const SEEN_AFTER_MS = 1500;
 /** quand il reste moins de … disques derrière, on en sort d'autres */
 export const REFILL_LEFT = 5;
 export const advLabel = (a: number) => a < .25 ? "familier" : a < .55 ? "entre-deux" : a < .8 ? "curieux" : "aventure";
-/** paliers d'élargissement quand la scène est épuisée */
-export const WIDEN = [
-  {msg: "Plus rien d'inédit à cette époque · le bac s'ouvre aux autres époques"},
-  {msg: "Plus rien d'inédit dans la Sélection · place aux artistes voisins"},
-  {msg: "Scène épuisée · le bac part explorer le reste du monde"}
-];
+/** nom du bac global (toutes les scènes mélangées, sur choix explicite) */
+export const ALL_LABEL = "Tous les genres";
 
 /* ---------- état ---------- */
 interface BacState {
   sc: Scene | null; dec: number | null; st: Stream | null; pool: Album[];
+  /** true = bac « Tous les genres » (mélange explicite) ; false = genre strict de la scène `sc` */
+  all: boolean;
   /** position de lecture (0 = premier disque ; peut être fractionnaire pendant un geste) */
   pos: number; i: number; loading: boolean; done: boolean; tok: number;
-  seenT: ReturnType<typeof setTimeout> | undefined; adv?: number; gdec?: number | null; widen: number;
+  seenT: ReturnType<typeof setTimeout> | undefined; adv?: number; gdec?: number | null;
+  /** 1 = l'époque choisie est épuisée, on continue sur toutes les époques du même genre */
+  widen: number;
 }
-const B: BacState = {sc: null, dec: null, st: null, pool: [], pos: 0, i: 0, loading: false, done: false, tok: 0, seenT: undefined, widen: 0};
+const B: BacState = {sc: null, dec: null, st: null, pool: [], all: false, pos: 0, i: 0, loading: false, done: false, tok: 0, seenT: undefined, widen: 0};
 let V: HTMLElement | null = null, M: CrateMetrics = metrics(0, 0);
 const front = () => B.pool[B.i] || null;
 const scene = () => B.sc as Scene;
+const label = () => B.all ? ALL_LABEL : scene().nom;
+const allDecs = () => [...new Set(SCENES10.flatMap(s => s.decs))].sort();
+const hasDec = (dec: number | null) => !!dec && (B.all ? SCENES10.some(s => itemsFor(s, dec).length) : itemsFor(scene(), dec).length > 0);
 const last = () => Math.max(0, B.pool.length - 1);
 const $id = (id: string) => document.getElementById(id);
 
@@ -61,40 +65,41 @@ export function mountBac(view: HTMLElement) {
   if (typeof window !== "undefined") window.addEventListener("resize", () => { measure(); layout(); });
 }
 export function bacSet(scId: string, dec?: number | null) {
-  B.sc = SC.get(scId) || SCENES10[0]; B.dec = dec || null; restart();
+  B.all = false; B.sc = SC.get(scId) || SCENES10[0]; B.dec = dec || null; restart();
 }
 export function showBac() {
   if (!B.sc) {
-    B.sc = (P.al && P.al.sc && SC.get(P.al.sc)) || SC.get(String(SET.lastSc)) || SCENES10[0];
-    B.dec = SET.dec && itemsFor(B.sc, SET.dec).length ? SET.dec : null; restart();
+    B.all = SET.lastSc === "all";
+    B.sc = (!B.all && P.al && P.al.sc && SC.get(P.al.sc)) || SC.get(String(SET.lastSc)) || SCENES10[0];
+    B.dec = hasDec(SET.dec) ? SET.dec : null; restart();
   } else if (B.adv !== SET.adv || B.gdec !== SET.dec) {
-    if (B.gdec !== SET.dec) B.dec = SET.dec && itemsFor(B.sc, SET.dec).length ? SET.dec : B.dec;
+    if (B.gdec !== SET.dec) B.dec = hasDec(SET.dec) ? SET.dec : B.dec;
     restart();
   } else if (V && !V.firstChild) render();
   requestAnimationFrame(() => { measure(); layout(); });
 }
 function newStream() {
-  const w = B.widen, adv = w >= 3 ? 1 : w === 2 ? Math.max(SET.adv, .75) : SET.adv;
-  B.st = makeStream({sc: scene().id, dec: w >= 1 ? null : B.dec, adv, seenOk: !!SET.showSeen, exclude: B.pool.map(akey)});
+  const o = {dec: B.widen >= 1 ? null : B.dec, adv: SET.adv, seenOk: !!SET.showSeen, exclude: B.pool.map(akey)};
+  B.st = B.all ? makeMixStream(o) : makeStream({...o, sc: scene().id, strict: true});
 }
 function restart() {
   B.tok++; B.pool = []; B.pos = 0; B.i = 0; B.done = false; B.loading = false; B.adv = SET.adv; B.gdec = SET.dec; B.widen = 0;
   stopAnim();
-  SET.lastSc = scene().id; saveSet();
+  SET.lastSc = B.all ? "all" : scene().id; saveSet();
   newStream();
   render(); more();
 }
 
 /* ---------- écran ---------- */
 function kickText() {
-  return (B.dec && B.widen < 1 ? decLabel(B.dec) : "Toutes époques") + " · " + advLabel(SET.adv) + (B.widen >= 2 ? " · élargi" : "");
+  return (B.dec && B.widen < 1 ? decLabel(B.dec) : "Toutes époques") + " · " + advLabel(SET.adv);
 }
 function render() {
   if (!V) return; V.textContent = "";
   const h = el("header", "vhead bac-head"), t = el("div");
   /* le nom de la scène est le bouton « Changer » (scène + époque) */
-  const title = btn("bac-title", null, () => chooser()); title.setAttribute("aria-label", "Changer de scène ou d'époque · " + scene().nom);
-  title.append(el("h1", "", scene().nom), el("i", "", "▾"));
+  const title = btn("bac-title", null, () => chooser()); title.setAttribute("aria-label", "Changer de scène ou d'époque · " + label());
+  title.append(el("h1", "", label()), el("i", "", "▾"));
   t.append(el("div", "kick", kickText()), title);
   h.append(t, dayBadge(() => openSheet(dayCard("full"), {closeButton: true}))); V.appendChild(h);
   const box = el("div", "binbox"); const bin = el("div", "bin"); bin.id = "bin"; box.appendChild(bin); V.appendChild(box);
@@ -106,26 +111,32 @@ function render() {
   row.append(svgBtn("rb", ICON.x, "Écarter ce disque", () => dismiss(B.i)), go, keepBtn(() => front(), "rb")); V.appendChild(row);
   initBin(bin); drawBin(); measure(); layout(); updInfo();
 }
-const playCtx = () => ({ctx: {kind: "bac", label: "Bac " + scene().nom + (B.dec && B.widen < 1 ? " · " + decLabel(B.dec) : "")}});
+const playCtx = () => ({ctx: {kind: "bac", label: "Bac " + label() + (B.dec && B.widen < 1 ? " · " + decLabel(B.dec) : "")}});
 
-/* ---------- « Changer » : quelle scène, quelle époque ---------- */
+/* ---------- « Changer » : quelle scène (ou tous les genres), quelle époque ---------- */
 function chooser() {
   const root = el("div", "sh-pad");
-  root.append(el("div", "kick", "Remplir le bac"), el("h2", "sh-h", "Quelle scène, quelle époque ?"));
+  root.append(el("div", "kick", "Remplir le bac"), el("h2", "sh-h", "Quel genre, quelle époque ?"));
   const g = el("div", "scgrid"); root.appendChild(g);
-  let sc = scene(), dec = B.dec;
+  /* sc = null → « Tous les genres » */
+  let sc: Scene | null = B.all ? null : scene(), dec = B.dec;
+  const allBtn = el("div"); root.insertBefore(allBtn, g);
   const decs = el("div", "sc-decs"); root.appendChild(decs);
+  const decsOf = (s: Scene | null) => s ? s.decs : allDecs();
   const draw = () => {
+    allBtn.textContent = "";
+    const a = btn("scbtn wide" + (sc === null ? " on" : ""), null, () => { sc = null; draw(); });
+    a.append(el("b", "", ALL_LABEL), el("span", "", "Découverte libre · toutes les scènes mélangées")); allBtn.appendChild(a);
     g.textContent = "";
     SCENES10.forEach(s => {
-      const b = btn("scbtn" + (s === sc ? " on" : ""), null, () => { sc = s; if (dec && !itemsFor(sc, dec).length) dec = null; draw(); });
+      const b = btn("scbtn" + (s === sc ? " on" : ""), null, () => { sc = s; if (dec && !itemsFor(s, dec).length) dec = null; draw(); });
       b.style.setProperty("--a", s.acc); b.append(el("b", "", s.nom), el("span", "", s.lieu.split(" · ")[0] + " · " + s.annees.replace(/\s/g, ""))); g.appendChild(b);
     });
     decs.textContent = "";
-    [null, ...sc.decs].forEach(d => decs.appendChild(btn("dchip" + (dec === d ? " on" : ""), d ? decLabel(d) : "Toutes", () => { dec = d; draw(); })));
+    [null, ...decsOf(sc)].forEach(d => decs.appendChild(btn("dchip" + (dec === d ? " on" : ""), d ? decLabel(d) : "Toutes", () => { dec = d; draw(); })));
   };
   draw();
-  root.appendChild(btn("big cop", "Remplir le bac", () => { closeSheet(); B.sc = sc; B.dec = dec; restart(); }));
+  root.appendChild(btn("big cop", "Remplir le bac", () => { closeSheet(); B.all = sc === null; if (sc) B.sc = sc; B.dec = dec; restart(); }));
   openSheet(root, {tall: true, closeButton: true});
 }
 
@@ -135,14 +146,15 @@ async function more(): Promise<void> {
   const got = await B.st.next(6);
   if (tok !== B.tok) return; B.loading = false;
   if (!got.length) {
-    /* scène épuisée : palier suivant (on saute « autres époques » si aucune époque n'était choisie) */
-    if (B.widen === 0 && !B.dec) B.widen = 1;
-    if (B.widen < 3) {
-      toast(WIDEN[B.widen].msg); B.widen++; newStream();
+    /* époque choisie épuisée : on continue sur toutes les époques, MÊME genre */
+    if (B.widen === 0 && B.dec) {
+      toast("Plus rien d'inédit en " + decLabel(B.dec) + " · le bac continue sur toutes les époques (" + label() + ")");
+      B.widen = 1; newStream();
       const k = V?.querySelector(".bac-head .kick"); if (k) k.textContent = kickText();
       return more();
     }
-    B.done = true; updInfo(); return;
+    /* au bout du genre : on le dit, sans jamais mélanger d'autres styles */
+    B.done = true; toast(endText()); updInfo(); return;
   }
   const from = B.pool.length; B.pool.push(...got); appendBin(from); layout();
   if (!from) updInfo();
@@ -272,17 +284,23 @@ function takeOut(r?: HTMLElement | null) {
   if (r) { const rr = r; rr.classList.add("out"); setTimeout(() => rr.classList.remove("out"), 900); }
   setTimeout(() => NAV.play(al, playCtx()), r ? 420 : 0);
 }
+const endText = () => B.all ? "Tout le catalogue t'a été proposé." : "Tout le " + label() + " disponible t'a été proposé.";
+/** au bout : proposer « Tous les genres » (choix explicite), une autre scène, ou revoir */
+function endChoices(end: HTMLElement) {
+  if (!B.all) end.appendChild(btn("lnk", ALL_LABEL, () => { B.all = true; B.dec = null; restart(); }));
+  end.append(btn("lnk", "Changer de scène", () => chooser()), btn("lnk", "Revoir les déjà proposés", () => { SET.showSeen = true; saveSet(); restart(); }));
+}
 function updInfo() {
   const w = $id("bwhy"), end = $id("bend"); if (!w || !end) return;
   clearTimeout(B.seenT); end.textContent = "";
   const al = front();
   if (!al) {
-    w.textContent = B.done ? "Tout ce qui correspond t'a déjà été proposé." : "Je sors le bac…";
-    if (B.done) end.append(btn("lnk", "Changer de scène", () => chooser()), btn("lnk", "Revoir les déjà proposés", () => { SET.showSeen = true; saveSet(); restart(); }));
+    w.textContent = B.done ? endText() : "Je sors le bac…";
+    if (B.done) endChoices(end);
     return;
   }
   w.textContent = al.why ? "Pourquoi ce disque : " + al.why : "";
-  if (B.done && B.i >= last()) end.append(btn("lnk", "Changer de scène", () => chooser()), btn("lnk", "Revoir les déjà proposés", () => { SET.showSeen = true; saveSet(); restart(); }));
+  if (B.done && B.i >= last()) { w.textContent = endText(); endChoices(end); }
   /* resté devant assez longtemps = proposé (ne reviendra plus) */
   B.seenT = setTimeout(() => { if (front() === al) markSeen(al); }, SEEN_AFTER_MS);
 }
