@@ -53,6 +53,41 @@ button.ed-row:active{background:rgba(255,255,255,.04)}
 .attr{margin:12px 20px 0;font-size:11.5px;color:var(--mut)}
 .attr a{color:var(--cop2)}
 
+/* ---------- Scanner ---------- */
+.scan-cam{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 40px);margin:0 20px}
+.scan-cam svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.scan-form{display:flex;gap:8px;margin:12px 20px 0}
+.scan-in{flex:1;min-width:0;height:46px;padding:0 14px;border:0;border-radius:12px;background:var(--card);font-size:16px;letter-spacing:.06em;outline:none}
+.scan-form .pill{height:46px;padding:0 16px;border-radius:12px}
+.scanres{margin-top:14px}
+.scanres>.muted{margin:6px 20px}
+.scanres>.srcbtn{margin:10px 20px 0}
+.scancard{padding-bottom:6px}
+.scancard .edl{font:500 11.5px var(--mono);color:var(--mut);margin-top:6px}
+.scancard .warn{margin-top:8px;font-size:12px;color:#e8b07a}
+.scanst{margin:14px 20px 0;padding:10px 12px;border-radius:12px;background:var(--card);font-weight:600;font-size:14px}
+.scanst.own{background:rgba(201,138,91,.16);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.45);color:var(--ink)}
+.scanst.want{background:rgba(255,255,255,.07)}
+.scancard .edprice{margin:14px 20px 0}
+.rayon{display:grid;grid-template-columns:1fr 130px;gap:10px;align-items:center;margin:14px 20px 0}
+.rayon span{font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.rayv{margin:6px 20px 0;font-size:13px;color:var(--mut)}
+.rayv:empty{display:none}
+.rayv.lo{color:#9fd6a5}
+.rayv.hi{color:#e8b07a}
+.scancard .edacts{margin:16px 20px 0}
+.scancard .edacts .lnk{align-self:flex-start}
+.scancard>.srcbtn{margin:12px 20px 0}
+.scanothers{margin-top:8px}
+.scanothers .fine{margin-bottom:4px}
+/* feuille caméra */
+.camframe{position:relative;margin-top:12px;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:4/3}
+.camframe video{width:100%;height:100%;object-fit:cover;display:block}
+.camaim{position:absolute;left:5%;right:5%;top:27.5%;bottom:27.5%;border-radius:10px;box-shadow:0 0 0 2px rgba(255,196,107,.85),0 0 0 9999px rgba(0,0,0,.35);pointer-events:none}
+.camst{margin-top:12px;font-size:13.5px;color:var(--ink)}
+.camst.err{color:#e8b07a}
+.camsheet .fine{margin:8px 0 0}
+
 /* fiche d'une édition (feuille) */
 .ed-sub{margin-top:2px;color:var(--mut);font-size:13.5px}
 .edtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}

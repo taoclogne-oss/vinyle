@@ -10,10 +10,11 @@
    (Moteur Discogs : services/discogs.ts)
    ===================================================================== */
 import "./shop.css";
-import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet} from "../../core/dom";
+import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet} from "../../core/dom";
 import {searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
-import {versions, price, release, classify, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price} from "../../services/discogs";
+import {versions, price, release, classify, byBarcode, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
+import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet,
   ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, type VinylEdition} from "../../core/store";
 import {P} from "../platine/player";
@@ -28,7 +29,7 @@ export const SEARCH_DEBOUNCE_MS = 380;
 /** éditions affichées par catégorie ; prix demandés pour les premières de chaque catégorie */
 export const ROWS_PER_CAT = 8, PRICED_PER_CAT = 3, MAX_PRICED = 8;
 /** sous-onglets de l'accueil (mémorisés dans les réglages ph17:set) */
-export const TABS: [string, string][] = [["compare", "Comparer"], ["wish", "Wishlist"], ["coll", "Collection"]];
+export const TABS: [string, string][] = [["compare", "Comparer"], ["scan", "Scanner"], ["wish", "Wishlist"], ["coll", "Collection"]];
 const CAT_NAME = (c: Cat) => (CAT.find(x => x[0] === c) || ["", ""])[1];
 
 let V: HTMLElement | null = null, curAl: Album | null = null;
@@ -61,7 +62,7 @@ function renderShop() {
       b.append(name); if (counts[id]) b.appendChild(el("i", "", String(counts[id]))); bar.appendChild(b);
     });
     body.textContent = "";
-    if (cur === "wish") drawWish(body); else if (cur === "coll") drawColl(body); else drawCompare(body);
+    if (cur === "wish") drawWish(body); else if (cur === "coll") drawColl(body); else if (cur === "scan") drawScan(body); else drawCompare(body);
   };
   draw();
 }
@@ -90,6 +91,118 @@ function drawCompare(body: HTMLElement) {
     const r = btn("lrow big", null, () => showShop(al)); r.append(cover(al), row2(al.t, al.a + " · éditions et prix")); body.appendChild(r);
   }
 }
+/* icône code-barres (traits fins, comme les autres icônes) */
+const CAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
+/* ---------- Scanner : code-barres (caméra ou saisie) → l'édition exacte, « déjà à toi ? », prix, prix en rayon ---------- */
+function drawScan(body: HTMLElement) {
+  body.appendChild(el("p", "honest", "En magasin : scanne le code-barres au dos du disque (ou tape ses chiffres). PHØNO retrouve l'édition exacte sur Discogs, te dit si tu l'as déjà et compare avec le prix en rayon."));
+  const cam = btn("big cop scan-cam", null, () => openCamera(code => { inp.value = code; lookup(code, out); }));
+  cam.innerHTML = CAM_ICON + "<span>Scanner avec la caméra</span>"; body.appendChild(cam);
+  const form = el("form", "scan-form"); form.setAttribute("action", "#");
+  const inp = el("input", "scan-in"); inp.type = "text"; inp.inputMode = "numeric"; inp.autocomplete = "off"; inp.enterKeyHint = "search"; inp.placeholder = "Code-barres (EAN, 13 chiffres)"; inp.setAttribute("aria-label", "Code-barres");
+  const go = btn("pill", "Chercher"); go.type = "submit";
+  form.append(inp, go); body.appendChild(form);
+  const out = el("div", "scanres"); body.appendChild(out);
+  form.addEventListener("submit", e => { e.preventDefault(); inp.blur(); lookup(inp.value, out); });
+}
+/** feuille caméra : vise le code-barres ; se ferme toute seule quand un code est lu */
+function openCamera(onCode: (code: string) => void) {
+  const root = el("div", "sh-pad camsheet");
+  root.append(el("div", "kick", "Scanner"), el("h2", "sh-h", "Vise le code-barres"));
+  const frame = el("div", "camframe"), video = el("video") as HTMLVideoElement; video.setAttribute("playsinline", ""); video.muted = true;
+  frame.append(video, el("i", "camaim")); root.appendChild(frame);
+  const st = el("p", "camst", "J'ouvre la caméra…"); root.appendChild(st);
+  root.appendChild(el("p", "fine", "L'image reste sur ton téléphone : rien n'est envoyé. Le code est ensuite cherché sur Discogs."));
+  let scan: CameraScan | null = null, closed = false;
+  const msg: Record<CamError, string> = {
+    unsupported: "La caméra n'est pas disponible ici. Tape le code-barres à la place.",
+    denied: "Accès à la caméra refusé. Tu peux l'autoriser dans Réglages › Safari › Caméra, ou taper le code-barres.",
+    failed: "La caméra n'a pas pu démarrer. Tape le code-barres à la place."
+  };
+  openSheet(root, {tall: true, closeButton: true, onClose: () => { closed = true; scan?.stop(); }});
+  startCamera(video, code => { if (closed) return; closeSheet(); onCode(code); }, e => { st.textContent = msg[e]; st.classList.add("err"); })
+    .then(s => { scan = s; if (closed) s.stop(); else if (!st.classList.contains("err")) st.textContent = "Tiens le disque à 15–20 cm, code-barres à l'horizontale."; });
+}
+/** cherche un code-barres sur Discogs et affiche le résultat */
+async function lookup(raw: string, out: HTMLElement) {
+  const code = digits(raw); out.textContent = "";
+  if (!eanOk(code)) { out.appendChild(el("p", "muted", code ? "Ce code-barres ne semble pas valide (vérifie les chiffres)." : "Tape les chiffres sous le code-barres.")); return; }
+  out.appendChild(el("p", "muted", "Je cherche le " + code + " sur Discogs…"));
+  let hits: BarcodeHit[] = [];
+  try { hits = await byBarcode(code); }
+  catch (e) { out.textContent = ""; out.append(el("p", "muted", "Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute)."), link("srcbtn", "Chercher ce code sur Discogs ↗", "https://www.discogs.com/search/?q=" + code + "&type=release")); return; }
+  if (!out.isConnected) return;
+  out.textContent = "";
+  if (!hits.length) { out.append(el("p", "muted", "Aucun disque Discogs ne porte ce code-barres."), link("srcbtn", "Chercher sur Discogs ↗", "https://www.discogs.com/search/?q=" + code + "&type=release")); return; }
+  const card = el("div", "scancard"); out.appendChild(card);
+  const others = el("div", "scanothers"); out.appendChild(others);
+  drawHit(card, hits[0]);
+  if (hits.length > 1) {
+    others.appendChild(el("p", "fine", hits.length + " éditions portent ce code-barres :"));
+    hits.slice(0, 6).forEach(h => {
+      const r = btn("lrow", null, () => { drawHit(card, h); card.scrollIntoView({block: "start", behavior: "smooth"}); });
+      r.append(row2((h.y || "?") + " · " + (h.c || "?"), h.formats.join(", ") + (h.labels.length ? " · " + h.labels[0] : ""))); others.appendChild(r);
+    });
+  }
+}
+/** carte d'une édition scannée */
+function drawHit(card: HTMLElement, h: BarcodeHit) {
+  card.textContent = "";
+  const al: Album = {t: h.t, a: h.a, year: h.y, cover: h.thumb};
+  const ed: VinylEdition = {id: h.id, y: h.y, c: h.c, label: h.labels[0] || "", catno: h.catno, fmt: h.formats.join(", "), tags: []};
+  const top = el("div", "sh-album"); top.appendChild(cover(al, true));
+  const m = el("div"); m.append(el("h2", "", h.t || "Sans titre"), el("p", "", h.a), el("p", "edl", editionLine(ed)));
+  if (!h.vinyl) m.appendChild(el("p", "warn", "Attention : ce code correspond à un " + (h.formats[0] || "autre format") + ", pas à un vinyle."));
+  top.appendChild(m); card.appendChild(top);
+  /* déjà à toi ? */
+  const status = el("p", "scanst"); card.appendChild(status);
+  const drawStatus = () => {
+    const oe = editionOf(ownedEntry(al)), we = editionOf(wantedEntry(al));
+    status.className = "scanst";
+    if (isOwned(al)) { status.classList.add("own"); status.textContent = oe && oe.id === h.id ? "✓ Tu l'as déjà — cette édition exacte" : "✓ Tu as déjà ce disque" + (oe ? " (autre édition : " + editionLine(oe) + ")" : " (édition non précisée)"); }
+    else if (isWanted(al)) { status.classList.add("want"); status.textContent = "★ Dans ta wishlist" + (we ? (we.id === h.id ? " — c'est l'édition que tu cherches" : " (tu cherches : " + editionLine(we) + ")") : ""); }
+    else status.textContent = "Pas encore dans tes vinyles";
+  };
+  drawStatus();
+  /* prix Discogs et prix en rayon */
+  const pr = el("div", "edprice"); pr.appendChild(el("span", "kick", "Prix Discogs")); pr.appendChild(el("b", "", "…")); card.appendChild(pr);
+  const rayon = el("div", "rayon"), ri = el("input", "tgt"); ri.type = "number"; ri.inputMode = "decimal"; ri.step = "0.5"; ri.min = "0"; ri.placeholder = "Prix en rayon €"; ri.setAttribute("aria-label", "Prix en rayon");
+  const rv = el("p", "rayv"); rayon.append(el("span", "", "Prix en rayon"), ri); card.append(rayon, rv);
+  let low: number | null = null;
+  const compare = () => {
+    const x = parseFloat(ri.value); rv.textContent = ""; rv.className = "rayv";
+    if (!(x > 0)) return;
+    if (low == null) { rv.textContent = "Pas de prix Discogs pour comparer."; return; }
+    const d = Math.round((x - low) * 100) / 100;
+    rv.textContent = d === 0 ? "Même prix que le moins cher sur Discogs (hors port)." : eur(Math.abs(d)) + (d < 0 ? " de moins" : " de plus") + " que le moins cher sur Discogs (hors port).";
+    rv.classList.add(d <= 0 ? "lo" : "hi");
+  };
+  ri.addEventListener("input", compare);
+  price(h.id).then(p => {
+    if (!pr.isConnected) return;
+    const has = p.low != null && p.n > 0; low = has ? p.low : null;
+    pr.textContent = "";
+    pr.append(el("span", "kick", "Prix Discogs · cette édition"), el("b", "", has ? "dès " + eur(p.low!) : p.blocked ? "Vente bloquée" : "Aucune en vente"),
+      el("span", "", (has ? p.n + " en vente · + frais de port selon le vendeur · " : "") + "Data provided by Discogs"));
+    compare();
+  }, () => { pr.textContent = ""; pr.append(el("span", "kick", "Prix Discogs"), el("b", "", "Indisponible"), el("span", "", "Discogs ne répond pas pour l'instant")); });
+  /* actions */
+  const acts = el("div", "edacts"); card.appendChild(acts);
+  const listen = btn("big cop", null, async () => {
+    listen.disabled = true; listen.lastChild!.textContent = "Je cherche l'album…";
+    let found: Album | null = null;
+    try { const res = await searchAny(h.a + " " + h.t); found = res.find(x => akey(x) === akey(al)) || res.find(x => akey({a: x.a, t: ""}) === akey({a: h.a, t: ""})) || null; } catch (e) { found = null; }
+    listen.disabled = false; listen.lastChild!.textContent = "Écouter sur la platine";
+    if (!found) { toast("Pas trouvé en écoute pour l'instant"); return; }
+    NAV.play(found, {ctx: {kind: "shop", label: "Scanné en magasin"}});
+  });
+  listen.innerHTML = ICON.vinyl + "<span>Écouter sur la platine</span>";
+  const mine = btn("big ghost", "Je l'ai — cette édition", () => { setOwnedEdition(al, ed); toast("Ajouté à tes vinyles : " + editionLine(ed)); drawStatus(); });
+  const wish = btn("big ghost", "Wishlist — cette édition", () => { setWantedEdition(al, ed); toast("Ajouté à ta wishlist : " + editionLine(ed)); drawStatus(); });
+  acts.append(listen, mine, wish, btn("lnk", "Toutes les éditions et les enseignes ›", () => showShop(al)));
+  card.appendChild(link("srcbtn", "Voir cette édition sur Discogs ↗", "https://www.discogs.com/release/" + h.id));
+}
+
 function drawWish(body: HTMLElement) {
   const W = wanted();
   if (!W.length) { body.appendChild(el("p", "empty sm", "Vide. Sur la fiche vinyle d'un disque : « Wishlist vinyle »."));  return; }

@@ -13,6 +13,7 @@
     "check": "tsc --noEmit && vitest run && vite build"
   },
   "dependencies": {
+    "@zxing/library": "^0.23.0",
     "d3-geo": "^3.1.2",
     "topojson-client": "^3.1.0"
   },

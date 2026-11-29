@@ -110,6 +110,27 @@ export async function release(id: number): Promise<ReleaseInfo> {
   wr(k, v); return v;
 }
 
+/* ---------- recherche par code-barres (Scanner) ---------- */
+/** une édition trouvée par son code-barres */
+export interface BarcodeHit { id: number; a: string; t: string; y: number | null; c: string; labels: string[]; catno: string; formats: string[]; master: number | null; thumb: string | null; vinyl: boolean }
+/** « Daft Punk - Discovery » → artiste + titre (sans les « (2) » et « * » de Discogs) */
+export function splitTitle(s: string): {a: string; t: string} {
+  const clean = (x: string) => x.replace(/\s*\(\d+\)/g, "").replace(/\*+/g, "").trim();
+  const i = String(s || "").indexOf(" - ");
+  return i < 0 ? {a: "", t: clean(s)} : {a: clean(s.slice(0, i)), t: clean(s.slice(i + 3))};
+}
+/** éditions Discogs qui portent ce code-barres, vinyles d'abord (cache 7 jours) */
+export async function byBarcode(ean: string): Promise<BarcodeHit[]> {
+  const k = "ph17db:" + ean, c = rd<BarcodeHit[]>(k, VERSIONS_TTL_H); if (c) return c;
+  const d = await dGet(`database/search?barcode=${encodeURIComponent(ean)}&type=release&per_page=25`);
+  const v: BarcodeHit[] = ((d && d.results) || []).map((x: Json) => {
+    const {a, t} = splitTitle(x.title || ""), formats: string[] = x.format || [];
+    return {id: x.id, a, t, y: +String(x.year || "").slice(0, 4) || null, c: x.country || "", labels: [...new Set((x.label || []) as string[])].slice(0, 3), catno: x.catno || "",
+      formats, master: x.master_id || null, thumb: x.cover_image && !/spacer\.gif/.test(x.cover_image) ? x.cover_image : x.thumb || null, vinyl: formats.some(f => /vinyl|lp/i.test(f))};
+  }).sort((p: BarcodeHit, q: BarcodeHit) => Number(q.vinyl) - Number(p.vinyl));
+  wr(k, v); return v;
+}
+
 const COLL = /limited|numbered|colou?red|picture disc|deluxe|box set|splatter|marbled|clear|transparent|translucent|special edition|anniversary/i;
 const REIS = /reissue|repress|remaster|re-?release|unofficial/i;
 /** range les éditions : originaux (2 ans autour de la 1re sortie), rééditions, collector & couleur, live */

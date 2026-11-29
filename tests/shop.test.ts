@@ -13,6 +13,9 @@ vi.mock("../src/services/data", () => ({
       {id: 3, released: "2018", country: "Japan", label: "Warner", catno: "WPJL", format: "Vinyl, LP, Reissue, Remastered", major_formats: ["Vinyl"], title: "For You"},
       {id: 4, released: "2022", country: "Europe", label: "Warner", catno: "X", format: "Vinyl, LP, Limited Edition, Clear", major_formats: ["Vinyl"], title: "For You"},
       {id: 5, released: "1982", country: "Japan", label: "Moon", catno: "C", format: "Cassette", major_formats: ["Cassette"], title: "For You"}]}};
+    if (url.includes("/database/search")) return {meta: {status: 200}, data: {results: /barcode=4006381333931/.test(url) ? [
+      {id: 11, title: "Tatsuro Yamashita - For You", year: "1982", country: "Japan", format: ["CD", "Album"], label: ["Moon"], catno: "CD-1", master_id: 42, cover_image: "https://i.discogs.com/c.jpg"},
+      {id: 1, title: "Tatsuro Yamashita (2) - For You", year: "1982", country: "Japan", format: ["Vinyl", "LP", "Album"], label: ["Moon", "Moon"], catno: "MOON-28008", master_id: 42, cover_image: "https://i.discogs.com/v.jpg"}] : []}};
     if (url.includes("/releases/")) return {meta: {status: 200}, data: {title: "For You", released: "1982-01-21", country: "Japan", master_id: 42,
       labels: [{name: "Moon Records (2)", catno: "MOON-28008"}], identifiers: [{type: "Barcode", value: "4 988014 123456"}],
       formats: [{name: "Vinyl", qty: "1", descriptions: ["LP", "Album"], text: "Gatefold, 180 Gram"}], notes: "Comes with OBI strip.",
@@ -123,13 +126,73 @@ describe("moteur Discogs", () => {
   });
 });
 
+describe("Scanner : code-barres", () => {
+  it("contrôle du code : EAN-13, EAN-8, UPC-A valides ; une erreur de chiffre est repérée", async () => {
+    vi.resetModules();
+    const {eanOk} = await import("../src/features/shop/scanner");
+    expect(eanOk("4006381333931")).toBe(true); expect(eanOk("4006381333932")).toBe(false);
+    expect(eanOk("96385074")).toBe(true); expect(eanOk("036000291452")).toBe(true);
+    expect(eanOk("4 006381 333931")).toBe(true);                                   // espaces tolérés
+    expect(eanOk("12345")).toBe(false); expect(eanOk("")).toBe(false);
+  });
+
+  it("titre Discogs → artiste + album, sans « (2) » ni « * » ; vinyles d'abord", async () => {
+    vi.resetModules();
+    const d = await import("../src/services/discogs");
+    expect(d.splitTitle("Daft Punk - Discovery")).toEqual({a: "Daft Punk", t: "Discovery"});
+    expect(d.splitTitle("Anri (2) - Timely!!")).toEqual({a: "Anri", t: "Timely!!"});
+    expect(d.splitTitle("Prince And The Revolution* - Purple Rain")).toEqual({a: "Prince And The Revolution", t: "Purple Rain"});
+    const p = d.byBarcode("4006381333931"); await settle(5000); const hits = await p;
+    expect(hits.map(h => h.id)).toEqual([1, 11]);                                  // le vinyle avant le CD
+    expect(hits[0]).toMatchObject({a: "Tatsuro Yamashita", t: "For You", y: 1982, c: "Japan", labels: ["Moon"], vinyl: true});
+    expect(localStorage.getItem("ph17db:4006381333931")).not.toBeNull();
+  });
+
+  it("saisie d'un code : l'édition exacte, « pas encore à toi », prix Discogs, écart avec le prix en rayon, puis « Je l'ai »", async () => {
+    const {shop, st, V} = await freshShop();
+    shop.showShop(null);
+    [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent === "Scanner")!.click();
+    const inp = V.querySelector<HTMLInputElement>(".scan-in")!;
+    inp.value = "4006381333932"; V.querySelector("form")!.dispatchEvent(new Event("submit", {cancelable: true}));
+    expect(V.querySelector(".scanres")!.textContent).toMatch(/ne semble pas valide/);
+    inp.value = "4006381333931"; V.querySelector("form")!.dispatchEvent(new Event("submit", {cancelable: true}));
+    await settle(8000);
+    const card = V.querySelector(".scancard")!;
+    expect(card.querySelector("h2")!.textContent).toBe("For You");
+    expect(card.querySelector(".edl")!.textContent).toBe("1982 · Japan · Moon · MOON-28008");
+    expect(card.querySelector(".scanst")!.textContent).toBe("Pas encore dans tes vinyles");
+    expect(card.querySelector(".edprice b")!.textContent).toBe("dès 11,00 €");
+    expect(card.querySelector(".edprice")!.textContent).toMatch(/frais de port selon le vendeur · Data provided by Discogs/);
+    const ri = card.querySelector<HTMLInputElement>(".rayon input")!;
+    ri.value = "25"; ri.dispatchEvent(new Event("input"));
+    expect(card.querySelector(".rayv")!.textContent).toBe("14,00 € de plus que le moins cher sur Discogs (hors port).");
+    ri.value = "9"; ri.dispatchEvent(new Event("input"));
+    expect(card.querySelector(".rayv")!.textContent).toBe("2,00 € de moins que le moins cher sur Discogs (hors port).");
+    expect(V.querySelectorAll(".scanothers .lrow").length).toBe(2);               // 2 éditions portent ce code
+    [...card.querySelectorAll<HTMLButtonElement>(".edacts .big")].find(b => b.textContent === "Je l'ai — cette édition")!.click();
+    expect(card.querySelector(".scanst")!.textContent).toBe("✓ Tu l'as déjà — cette édition exacte");
+    expect(st.ownedEntry({t: "For You", a: "Tatsuro Yamashita"})!.ed).toMatchObject({id: 1, catno: "MOON-28008"});
+  });
+
+  it("caméra indisponible : on le dit clairement et la saisie reste possible", async () => {
+    const {shop, V} = await freshShop();
+    Object.defineProperty(navigator, "mediaDevices", {value: undefined, configurable: true});
+    shop.showShop(null);
+    [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent === "Scanner")!.click();
+    (V.querySelector(".scan-cam") as HTMLButtonElement).click();
+    await vi.advanceTimersByTimeAsync(50);
+    expect(document.querySelector("#sheet .camst")!.textContent).toMatch(/caméra n'est pas disponible.*Tape le code-barres/);
+    expect(V.querySelector(".scan-in")).not.toBeNull();
+  });
+});
+
 describe("écran Shop", () => {
   it("accueil en sous-onglets : Comparer (recherche) · Wishlist (prix visé mémorisé) · Collection ; l'onglet est mémorisé", async () => {
     let {shop, st, V} = await freshShop();
     st.toggleWanted(AL); st.toggleOwned({id: "b", t: "Timely!!", a: "Anri", year: 1983});
     shop.showShop(null);
     expect(V.querySelector("h1")!.textContent).toBe("Shop");
-    expect([...V.querySelectorAll(".shtab")].map(b => b.textContent)).toEqual(["Comparer", "Wishlist1", "Collection1"]);
+    expect([...V.querySelectorAll(".shtab")].map(b => b.textContent)).toEqual(["Comparer", "Scanner", "Wishlist1", "Collection1"]);
     const inp = V.querySelector<HTMLInputElement>(".search input")!;
     inp.value = "yamashita"; inp.dispatchEvent(new Event("input"));
     await vi.advanceTimersByTimeAsync(shop.SEARCH_DEBOUNCE_MS + 20);
