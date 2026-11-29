@@ -1,0 +1,37 @@
+# Dépendances et fichiers construits (recréés automatiquement)
+node_modules/
+dist/
+.vite/
+coverage/
+*.log
+npm-debug.log*
+
+# Secrets : ne jamais envoyer sur GitHub
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.mobileprovision
+secrets.*
+credentials.*
+
+# Fichiers système Windows / macOS
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store
+
+# Éditeurs
+.vscode/*
+!.vscode/extensions.json
+.idea/
+
+# Réglages locaux de Claude Code
+.claude/settings.local.json
+
+# Archives
+*.zip

@@ -1,0 +1,7 @@
+{
+  "name": "phono",
+  "version": "18.0.0",
+  "private": true,
+  "description": "PHØNO : atlas musical (PWA). Construire : sh build.sh → dossier dist/ à envoyer sur GitHub Pages.",
+  "dependencies": {"d3-geo": "^3.1.2", "esbuild": "^0.28.2", "topojson-client": "^3.1.0", "world-atlas": "^2.0.2"}
+}

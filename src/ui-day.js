@@ -1,0 +1,33 @@
+"use strict";
+/* Disque du jour : un album, trois lignes d'histoire. Le même pour tout le monde, chaque jour. */
+import {el, btn, ICON, cover} from "./dom.js";
+import {resolveItem} from "./data.js";
+import {historyText} from "./liner.js";
+import {dayPick} from "./discover.js";
+import {markSeen} from "./store.js";
+import {typoSleeve, keepBtn} from "./ui-common.js";
+import {NAV} from "./nav.js";
+
+let cache = null;
+export function dayCard(cls) {
+  const {sc, it, key} = dayPick();
+  const card = el("article", "daycard" + (cls ? " " + cls : "")); card.style.setProperty("--a", sc.acc);
+  const art = el("div", "dc-art"); art.appendChild(typoSleeve(it, sc)); card.appendChild(art);
+  const body = el("div", "dc-body");
+  const d = new Date();
+  body.append(el("div", "kick", "Disque du jour · " + d.toLocaleDateString("fr-FR", {day: "numeric", month: "long"})), el("h3", "", it.t), el("p", "dc-by", it.a + " · " + it.y + " · " + sc.lieu.split(" · ")[0]));
+  const txt = el("p", "dc-txt", sc.histoire[0]); body.appendChild(txt);
+  const row = el("div", "dc-row"); const play = btn("pill cop", null); play.innerHTML = ICON.vinyl + "<span>Sortir le disque</span>"; play.disabled = true;
+  row.appendChild(play); body.appendChild(row); card.appendChild(body);
+  const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolveItem(it, -5)}).p;
+  p.then(al => {
+    if (!card.isConnected && !card.parentNode) return;
+    if (!al) { play.textContent = "Introuvable en écoute"; return; }
+    const full = {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: "Disque du jour"};
+    art.textContent = ""; art.appendChild(cover(full, true)); play.disabled = false;
+    play.onclick = () => { markSeen(full); NAV.play(full, {ctx: {kind: "day", label: "Disque du jour"}}); };
+    row.appendChild(keepBtn(() => full, "rb"));
+    historyText(full, 260).then(h => { if (h && txt.isConnected) { txt.textContent = h.text; txt.classList.add("wk"); } }).catch(() => {});
+  });
+  return card;
+}
