@@ -18,7 +18,7 @@ const album = (id: string, t = "Disque " + id): Album => ({id, t, a: "Artiste " 
 function fakeEngine() {
   let ev: EngineEvents | null = null;
   const e = {
-    kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 30, playing: false, loads: [] as number[],
+    kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 240, playing: false, loads: [] as number[],
     loadAt: [] as number[], silent: false, retries: 0,
     load(tr: Track, at = 0) { this.loaded = tr; this.loads.push(tr.i); this.loadAt.push(at); this.t = at; },
     /* comme un vrai lecteur : le son démarre juste après (sauf si on simule un son bloqué) */
@@ -241,6 +241,19 @@ describe("reprise exacte après fermeture", () => {
       Object.defineProperty(document, "hidden", {configurable: true, get: () => false});
       expect(JSON.parse(localStorage.getItem("ph17:resume")!)).toMatchObject({i: 3, t: 95});
     }
+  });
+
+  it("arrêté à la toute fin d'une piste : reprend la piste au début (pas de fin immédiate)", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 2, t: 30, d: 30, side: 0, ctx: null, queue: [], at: Date.now()}));
+    let s = await freshPlayer();
+    await s.pl.restore();
+    expect(s.pl.P.i).toBe(2);
+    expect(s.pl.P.pendingSeek).toBe(0);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 2, t: 21, d: 30, side: 0, ctx: null, queue: [], at: Date.now()}));
+    s = await freshPlayer();
+    await s.pl.restore();
+    expect(s.pl.P.pendingSeek).toBe(21);          // en milieu de piste : position exacte
   });
 
   it("ignore un point de reprise de plus de 45 jours", async () => {

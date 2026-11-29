@@ -203,11 +203,14 @@ function save() {
   /* position pas encore rejointe (app rouverte sans relancer, ou extrait en cours de chargement) :
      on garde la position mémorisée au lieu d'écrire 0:00 */
   const t = P.pendingSeek != null ? P.pendingSeek : (confirmSeek != null && engine.t < confirmSeek - 1.5 ? confirmSeek : engine.t);
-  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.round(t * 10) / 10, side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
+  const d = P.pendingSeek == null && engine.isLoaded(current()) ? Math.round(engine.d * 10) / 10 : undefined;   // durée connue seulement si la piste est chargée
+  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.round(t * 10) / 10, d, side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
 }
 export async function restore() {
   const r = loadResume(); if (!r || !r.al) return false;
-  return load(r.al as Album, {at: {i: r.i, t: Math.max(0, r.t || 0)}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
+  /* arrêté à la toute fin d'une piste : on la reprend au début plutôt que de la voir finir aussitôt */
+  const t = r.d && (r.t || 0) >= r.d - 1 ? 0 : Math.max(0, r.t || 0);
+  return load(r.al as Album, {at: {i: r.i, t}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
 }
 
 /* ---------- écran verrouillé / Centre de contrôle ---------- */

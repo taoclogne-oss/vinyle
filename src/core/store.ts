@@ -135,7 +135,8 @@ export function weekStats(d = new Date()) {
 }
 
 /* ---------- reprise de lecture ---------- */
-export interface Resume { al: Slim & {dzId?: unknown; appleId?: unknown; cc?: unknown}; i: number; t: number; side: number; ctx: unknown; queue: Slim[]; at?: number }
+/** t = position (s) ; d = durée de la piste (s), absente dans les reprises écrites par la v18 */
+export interface Resume { al: Slim & {dzId?: unknown; appleId?: unknown; cc?: unknown}; i: number; t: number; d?: number; side: number; ctx: unknown; queue: Slim[]; at?: number }
 export const RESUME_DAYS = 45;
 export const loadResume = (): Resume | null => { const r = ld<Resume | null>("resume", null); return r && Date.now() - (r.at || 0) < RESUME_DAYS * 864e5 ? r : null; };
 export const saveResume = (r: Resume) => sv("resume", {...r, at: Date.now()});
