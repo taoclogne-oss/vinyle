@@ -5,7 +5,7 @@ Atlas musical : découvrir la musique du monde, lieu par lieu, époque par époq
 ## Branches
 
 - **main** : version compilée v18, publiée par GitHub Pages sur https://taoclogne-oss.github.io/vinyle/ — ne pas modifier à la main.
-- **sources** : le code source (Vite + TypeScript). Chaque envoi est vérifié automatiquement (onglet *Actions* sur GitHub).
+- **sources** : le code source (Vite + TypeScript). Chaque envoi est vérifié automatiquement (onglet *Actions* sur GitHub), puis, si tout est vert, publié comme **version de test** sur https://taoclogne-oss.github.io/vinyle/next/ (dossier `next/` de main ; la racine n'est jamais modifiée).
 - **site-v18** : copie de secours du site v18 tel qu'il était en ligne le 29/11/2026.
 
 ## Commandes (dans le dossier du projet)

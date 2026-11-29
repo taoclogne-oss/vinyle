@@ -1,5 +1,8 @@
-# Vérification automatique à chaque envoi sur GitHub : TypeScript, tests, construction.
-# Ne publie RIEN : le site en ligne (branche main) n'est pas touché.
+# À chaque envoi sur « sources » :
+#  1. vérifier : TypeScript, tests, construction ;
+#  2. si tout est vert, publier la VERSION DE TEST sur https://taoclogne-oss.github.io/vinyle/next/
+#     (dossier next/ de la branche main). La racine du site (v18) n'est JAMAIS modifiée :
+#     l'envoi est refusé si un seul fichier hors de next/ change.
 name: Vérifier
 
 on:
@@ -10,6 +13,10 @@ on:
 
 permissions:
   contents: read
+
+concurrency:
+  group: phono-${{ github.ref }}
+  cancel-in-progress: false
 
 jobs:
   verifier:
@@ -27,3 +34,38 @@ jobs:
           name: app-construite
           path: dist/
           retention-days: 7
+
+  publier-next:
+    needs: verifier
+    if: github.event_name == 'push' && github.ref == 'refs/heads/sources'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: app-construite
+          path: dist
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          path: site
+      - name: Copier la version de test dans next/
+        run: |
+          rm -rf site/next
+          mkdir -p site/next
+          cp -r dist/. site/next/
+          # nom distinct sur l'écran d'accueil, pour ne pas confondre avec l'app v18
+          sed -i 's/"short_name":"PHØNO"/"short_name":"PHØNO test"/; s/"name":"PHØNO"/"name":"PHØNO (test)"/' site/next/manifest.webmanifest
+          sed -i 's/content="PHØNO"/content="PHØNO test"/' site/next/index.html
+      - name: Garde-fou + envoi (seul next/ peut changer)
+        working-directory: site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Rien de nouveau à publier."; exit 0; fi
+          OUTSIDE=$(git diff --cached --name-only | grep -v '^next/' || true)
+          if [ -n "$OUTSIDE" ]; then echo "REFUS : fichiers hors de next/ modifiés :"; echo "$OUTSIDE"; exit 1; fi
+          git commit -m "Version de test /next/ (sources ${GITHUB_SHA::7})"
+          git push origin HEAD:main
