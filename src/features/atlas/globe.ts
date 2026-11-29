@@ -67,7 +67,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   const needHi = () => { if (geo.hi || loadingHi) return; loadingHi = true; fetch("geo/countries-50m.json").then(r => r.json()).then(t => { geo.hi = pack(t); dirty = true; }).catch(() => { loadingHi = false; }); };
 
   /* ---------- WebGL ---------- */
-  let gl: WebGLRenderingContext | null = null, have = 0;
+  let gl: WebGLRenderingContext | null = null, have = 0, nightW = 2048;
   const U: Record<string, WebGLUniformLocation | null> = {};
   let tex: Record<string, WebGLTexture> = {};
   function initGL(): boolean {
@@ -83,7 +83,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     g.useProgram(prog);
     const b = g.createBuffer(); g.bindBuffer(g.ARRAY_BUFFER, b); g.bufferData(g.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), g.STATIC_DRAW);
     const loc = g.getAttribLocation(prog, "a"); g.enableVertexAttribArray(loc); g.vertexAttribPointer(loc, 2, g.FLOAT, false, 0, 0);
-    ["uC", "uS", "uRot", "uSun", "uFade", "uHave", "uDay", "uNight", "uOcean"].forEach(n => { U[n] = g.getUniformLocation(prog, n); });
+    ["uC", "uS", "uRot", "uSun", "uFade", "uHave", "uTexW", "uDay", "uNight", "uOcean"].forEach(n => { U[n] = g.getUniformLocation(prog, n); });
     g.uniform1i(U.uDay, 0); g.uniform1i(U.uNight, 1); g.uniform1i(U.uOcean, 2);
     have = 0; tex = {};
     const load = (key: string, unit: number, url: string) => {
@@ -95,6 +95,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.REPEAT); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
         gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR);
         gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        if (key === "night") nightW = im.naturalWidth || 2048;
         tex[key] = t; if (tex.day && tex.night && tex.ocean) { have = 1; st.ready = true; host.classList.add("tex"); cb.onReady?.(); } dirty = true;
       };
       im.onerror = () => { console.warn("texture", url); };
@@ -128,7 +129,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     const g = st.gd;
     gl.uniform2f(U.uC, st.w / 2 * g, (st.h - cy()) * g); gl.uniform1f(U.uS, S() * g);
     gl.uniform2f(U.uRot, st.lon * Math.PI / 180, st.lat * Math.PI / 180);
-    gl.uniform3f(U.uSun, ...SUN); gl.uniform1f(U.uFade, vectorFade(st.k)); gl.uniform1f(U.uHave, have);
+    gl.uniform3f(U.uSun, ...SUN); gl.uniform1f(U.uFade, vectorFade(st.k)); gl.uniform1f(U.uHave, have); gl.uniform1f(U.uTexW, nightW);
     ["day", "night", "ocean"].forEach((k, i) => { gl!.activeTexture(gl!.TEXTURE0 + i); gl!.bindTexture(gl!.TEXTURE_2D, tex[k] || null); });
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }

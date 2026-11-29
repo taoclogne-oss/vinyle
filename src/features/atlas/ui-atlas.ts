@@ -46,7 +46,8 @@ export function mountAtlas(view: HTMLElement) {
   const top = el("header", "a-top"); const brand = el("div", "brand"); brand.append(phono(), el("div", "kick", "Atlas · " + SCENES10.length + " scènes · lieu × époque")); top.appendChild(brand);
   wrap.appendChild(top);
   const decs = el("div", "a-decs"); wrap.appendChild(decs); drawDecs(decs);
-  const ret = el("div", "reticle"); ret.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="none" stroke="currentColor" stroke-width="1"/><circle cx="40" cy="40" r="31" fill="none" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 5.2" opacity=".7"/><path d="M40 4v8M40 68v8M4 40h8M68 40h8" stroke="currentColor" stroke-width="1"/></svg>'; wrap.appendChild(ret);
+  /* viseur : un simple cercle fin (sans réticule ni croix) */
+  const ret = el("div", "reticle"); ret.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="none" stroke="currentColor" stroke-width="1"/></svg>'; wrap.appendChild(ret);
   const aim = el("aside", "aimp"); wrap.appendChild(aim);
   const zc = el("div", "zctl"); zc.append(btn("glass", "+", () => G && G.zoomBy(1.7)), btn("glass", "−", () => G && G.zoomBy(1 / 1.7))); wrap.appendChild(zc);
   const fchip = el("div", "fchip"); wrap.appendChild(fchip);
