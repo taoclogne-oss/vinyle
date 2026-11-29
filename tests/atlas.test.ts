@@ -9,8 +9,9 @@ vi.mock("../src/features/atlas/globe", () => ({
     mockGlobe.cb = cb; mockGlobe.calls = [];
     const rec = (name: string) => (...a: unknown[]) => { mockGlobe.calls.push([name, a]); };
     return {start: rec("start"), stop: rec("stop"), flyTo: rec("flyTo"), focusCountry: rec("focusCountry"), reset: rec("reset"), zoomBy: rec("zoomBy"), redraw: rec("redraw"),
-      setDim: rec("setDim"), setActive: rec("setActive"), hasGL: () => true, project: () => null, state: {lon: 0, lat: 0, k: 1, focus: null, active: null},
-      focusScene: (id: string, o: FocusOpts = {}) => { mockGlobe.calls.push(["focusScene", [id, o]]); o.done?.(); }};
+      setDim: rec("setDim"), setActive: rec("setActive"), setWorldFilter: rec("setWorldFilter"), hasGL: () => true, project: () => null, state: {lon: 0, lat: 0, k: 1, focus: null, active: null},
+      focusScene: (id: string, o: FocusOpts = {}) => { mockGlobe.calls.push(["focusScene", [id, o]]); o.done?.(); },
+      focusWorld: (id: string, o: FocusOpts = {}) => { mockGlobe.calls.push(["focusWorld", [id, o]]); o.done?.(); }};
   }
 }));
 vi.mock("../src/services/data", () => ({
@@ -47,7 +48,7 @@ describe("écran Atlas", () => {
   it("s'ouvre sur le globe, la marque, les puces de décennie et le dock", async () => {
     const {V} = await freshAtlas();
     expect(V.querySelector(".gholder")).not.toBeNull();
-    expect(text(V, ".brand .kick")).toBe("Atlas · 10 scènes · lieu × époque");
+    expect(text(V, ".brand .kick")).toBe("Atlas · 10 scènes · 394 genres");
     const chips = [...V.querySelectorAll<HTMLButtonElement>(".a-decs .dchip")].map(b => b.textContent);
     expect(chips[0]).toBe("Toutes"); expect(chips).toContain("70s"); expect(chips).toContain("80s");
     expect([...V.querySelectorAll(".dbtn span")].map(s => s.textContent)).toEqual(["Ailleurs", "Avion"]);
@@ -140,7 +141,85 @@ describe("écran Atlas", () => {
   });
 });
 
+describe("Atlas mondial : 394 genres à leur ville d'origine", () => {
+  it("données propres : pas de doublon avec les scènes signées, coordonnées et familles valides", async () => {
+    const {WORLD, FAMILIES} = await import("../src/data/mondial");
+    expect(WORLD.length).toBe(394);
+    const ids = WORLD.map(g => g.id); expect(new Set(ids).size).toBe(ids.length);
+    ["citypop", "afrobeat", "reggae", "usjazz"].forEach(id => expect(ids).not.toContain(id));
+    expect(WORLD.some(g => g.nom === "Scène locale")).toBe(false);              // plus d'entrées vides générées
+    const fams = new Set(FAMILIES.map(f => f[0]));
+    WORLD.forEach(g => { expect(fams.has(g.fam)).toBe(true); expect(Math.abs(g.ll[0])).toBeLessThanOrEqual(180); expect(Math.abs(g.ll[1])).toBeLessThanOrEqual(90); });
+  });
+
+  it("recherche : par nom, ville, pays ou artiste fondateur, sans accents ni majuscules", async () => {
+    const {atlas} = await freshAtlas();
+    expect(atlas.searchGenres("arabesk")[0].nom).toBe("Arabesk");
+    expect(atlas.searchGenres("CITY POP")[0]).toMatchObject({kind: "scene", id: "citypop"});
+    expect(atlas.searchGenres("barcelone").some(h => h.nom === "Rumba catalane")).toBe(true);
+    expect(atlas.searchGenres("orhan gencebay").some(h => h.nom === "Arabesk")).toBe(true);
+    expect(atlas.searchGenres("kizomba", "rock")).toEqual([]);                  // filtre de famille
+  });
+
+  it("la loupe ouvre la recherche ; choisir un genre fait voler le globe puis ouvre sa fiche", async () => {
+    const {V} = await freshAtlas();
+    (V.querySelector(".a-find") as HTMLButtonElement).click();
+    const s = sheet();
+    expect(s.querySelector(".gs-in")).not.toBeNull();
+    const inp = s.querySelector<HTMLInputElement>(".gs-in")!;
+    inp.value = "kizomba"; inp.dispatchEvent(new Event("input"));
+    const row = [...s.querySelectorAll<HTMLButtonElement>(".gs-row")].find(r => r.textContent!.startsWith("Kizomba"))!;
+    row.click();
+    expect(mockGlobe.calls.some(c => c[0] === "focusWorld" && c[1][0] === "kizomba")).toBe(true);
+    expect(text(sheet(), ".sc-ht h2")).toBe("Kizomba");
+    expect(text(sheet(), ".sc-ht .kick")).toMatch(/^Luanda · /);
+    expect(sheet().querySelectorAll(".wg-f").length).toBeGreaterThan(0);       // artistes fondateurs
+    expect(sheet().querySelector(".sheet-x")).not.toBeNull();
+  });
+
+  it("toucher un genre mondial sur le globe ouvre sa fiche ; « Écouter » un fondateur charge ses albums", async () => {
+    const {cb} = await freshAtlas();
+    const {worldById} = await import("../src/data/mondial");
+    cb.onPickWorld!(worldById.get("arabesk")!, 0, 0);
+    const s = sheet();
+    expect(text(s, ".sc-ht h2")).toBe("Arabesk");
+    expect([...s.querySelectorAll(".wg-adn")].length).toBeGreaterThan(0);
+    expect(text(s, ".wg-f b")).toBe("Orhan Gencebay");
+    (s.querySelector(".wg-f .pill") as HTMLButtonElement).click();
+    await vi.advanceTimersByTimeAsync(10);
+    expect(text(s, ".wg-f")).toMatch(/Pas trouvé en écoute|·/);               // (catalogue factice vide ici)
+  });
+
+  it("filtre de famille mémorisé (ph17:set) ; la décennie estompe les genres pas encore nés", async () => {
+    const {V} = await freshAtlas();
+    (V.querySelector(".a-find") as HTMLButtonElement).click();
+    [...sheet().querySelectorAll<HTMLButtonElement>(".gs-fams .dchip")].find(b => b.textContent === "Électronique")!.click();
+    expect(JSON.parse(localStorage.getItem("ph17:set")!).fam).toBe("electro");
+    const last = mockGlobe.calls.filter(c => c[0] === "setWorldFilter").at(-1)![1] as [(g: {fam: string}) => boolean, (g: {debut: number | null}) => boolean];
+    expect(last[0]({fam: "rock"})).toBe(true);                                 // autre famille : masquée
+    expect(last[0]({fam: "electro"})).toBe(false);
+    const {activeIn} = await import("../src/data/mondial");
+    expect(activeIn({debut: 1995} as never, 1970)).toBe(false);                // pas encore né dans les 70s
+    expect(activeIn({debut: 1965} as never, 1970)).toBe(true);
+  });
+
+  it("viseur sur un genre mondial : encart avec origine et « Ouvrir »", async () => {
+    const {V, cb} = await freshAtlas();
+    const {worldById} = await import("../src/data/mondial");
+    cb.onAimWorld!(worldById.get("rumbacat")!);
+    expect(V.querySelector(".aimp")!.classList.contains("on")).toBe(true);
+    expect(text(V, ".aimp b")).toBe("Rumba catalane");
+    (V.querySelector(".aimp .pill") as HTMLButtonElement).click();
+    expect(text(sheet(), ".sc-ht h2")).toBe("Rumba catalane");
+  });
+});
+
 describe("globe : calculs de caméra et d'étiquettes", () => {
+  it("niveaux de détail : genres mondiaux invisibles en vue globale, en fondu au zoom", async () => {
+    const m = await import("../src/features/atlas/globe-math");
+    expect(m.worldAlpha(1)).toBe(0); expect(m.worldAlpha(m.K_WORLD_FULL)).toBe(1);
+    expect(m.worldAlpha(1.6)).toBeGreaterThan(0); expect(m.worldAlpha(1.6)).toBeLessThan(1);
+  });
   it("prend toujours le plus court chemin en longitude, borne le zoom et la latitude", async () => {
     const m = await import("../src/features/atlas/globe-math");
     expect(m.lonDelta(170, -170)).toBe(20); expect(m.lonDelta(-170, 170)).toBe(-20); expect(m.lonDelta(0, 90)).toBe(90);

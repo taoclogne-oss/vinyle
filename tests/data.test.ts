@@ -34,6 +34,13 @@ describe("discographie complète d'un artiste", () => {
     expect(out.map(x => x.t)).toEqual(["Spacy", "Ride on Time EP", "For You"]);   // du plus ancien au plus récent
   });
 
+  it("reconnaît aussi les compilations en espagnol, portugais, français et italien", async () => {
+    const {cleanDiscography} = await data();
+    const out = cleanDiscography(["15 Grandes Éxitos de Carlos Gardel", "80 Años Sin Gardel", "The Great Carlos Gardel, Vol. 6", "O Melhor de Cartola",
+      "Le meilleur de Barbara", "Intégrale", "Il meglio di Mina", "Su Obra Integral, Vol. 1", "Le Créateur Du Tango Argentin - 20 Succès", "Inigualable"].map((t, i) => ({t, a: "X", year: 1950 + i, fmt: "album"})));
+    expect(out.map(x => x.t)).toEqual(["Inigualable"]);
+  });
+
   it("Apple : trouve l'artiste puis TOUTE sa discographie (et pas seulement 40 morceaux)", async () => {
     const calls: string[] = [];
     const albums = Array.from({length: 25}, (_, i) => ({wrapperType: "collection", collectionType: "Album", collectionId: 100 + i, collectionName: "Album " + (i + 1), artistName: "Tatsuro Yamashita", artworkUrl100: "https://is1-ssl.mzstatic.com/x/100x100bb.jpg", releaseDate: (1976 + i) + "-01-01", trackCount: 10}));

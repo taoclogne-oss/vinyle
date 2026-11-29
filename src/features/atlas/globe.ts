@@ -14,7 +14,8 @@ import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
 import type {Scene} from "../discovery/types";
 import {EARTH_VS, EARTH_FS, SUN} from "./earth-shader";
 import {makeStars, drawStars, type StarLayer} from "./stars";
-import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub} from "./globe-math";
+import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, K_WORLD_LABELS, WORLD_LABELS_MAX} from "./globe-math";
+import type {WorldGenre} from "../../data/mondial";
 
 interface Country { c: string; n: number; name: string; r: string; ll: [number, number]; k: number }
 const COUNTRIES = COUNTRIES_JS as unknown as Country[];
@@ -25,11 +26,15 @@ const SANS = '-apple-system,"SF Pro Text","Helvetica Neue",sans-serif';
 
 /** scène telle que le globe la manipule (position écran et étiquette, recalculées à chaque image) */
 type GScene = Scene & {_p?: [number, number] | null; _lab?: [number, number, string] | null};
+type GWorld = WorldGenre & {_p?: [number, number] | null; _lab?: [number, number, string] | null};
 export interface GlobeCallbacks {
   onPick(sc: Scene, x: number, y: number): void;
   onPickMany?(list: Scene[], x: number, y: number): void;
-  /** une scène entre dans le viseur central (ou en sort : null) */
-  onAim?(sc: Scene | null): void;
+  /** une scène (ou, au zoom, un genre mondial) entre dans le viseur central — ou en sort : null */
+  onAim?(target: Scene | null): void;
+  onAimWorld?(g: WorldGenre | null): void;
+  /** toucher un genre mondial (visible au zoom) */
+  onPickWorld?(g: WorldGenre, x: number, y: number): void;
   onTouch?(): void;
   onFocus?(code: string | null): void;
   onReady?(): void;
@@ -40,18 +45,22 @@ export interface Globe {
   flyTo(lon: number, lat: number, k: number, ms?: number, done?: () => void, arc?: number): void;
   focusScene(id: string, o?: FocusOpts): void; focusCountry(code: string): void; reset(): void; zoomBy(f: number): void;
   redraw(): void; setDim(fn: (sc: Scene) => boolean): void; setActive(id: string | null): void; hasGL(): boolean;
+  /** genres mondiaux masqués (filtre de famille) ou estompés (hors de la décennie choisie) */
+  setWorldFilter(hide: (g: WorldGenre) => boolean, dim: (g: WorldGenre) => boolean): void;
+  focusWorld(id: string, o?: FocusOpts): void;
   project(ll: [number, number]): [number, number] | null;
   state: {lon: number; lat: number; k: number; focus: string | null; active: string | null};
 }
 interface Geo { feats: GeoJSON.Feature[]; borders: GeoJSON.MultiLineString; coast: GeoJSON.MultiLineString }
 
-export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallbacks): Globe {
-  const scenes = scenesIn as GScene[];
+export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallbacks, worldIn: WorldGenre[] = []): Globe {
+  const scenes = scenesIn as GScene[], world = worldIn as GWorld[];
+  let hideW: (g: WorldGenre) => boolean = () => false, dimW: (g: WorldGenre) => boolean = () => false;
   const mk = (cls: string) => { const c = document.createElement("canvas"); c.className = cls; host.appendChild(c); return c; };
   const cs = mk("g-stars"), cg = mk("g-earth"), cv = mk("g-vec");
   const sx = cs.getContext("2d")!, vx = cv.getContext("2d")!;
   const st = {w: 0, h: 0, dpr: 1, gd: 1, lon: 20, lat: 18, k: 1, focus: null as string | null, run: false, spin: true, t0: performance.now(),
-    dim: (_sc: Scene) => false, active: null as string | null, hover: null as string | null, ready: false, aim: null as Scene | null};
+    dim: (_sc: Scene) => false, active: null as string | null, activeWorld: null as string | null, hover: null as string | null, ready: false, aim: null as Scene | WorldGenre | null};
   const proj = geoOrthographic().clipAngle(90).precision(.9), path = geoPath(proj, vx);
   const draw = (o: GeoPermissibleObjects) => path(o);
   let R = 150, raf = 0, last = 0, dirty = true, lastStars = 0;
@@ -163,6 +172,23 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
       const lab = placeLabel(p, Math.max(w1, w2), sub, {w, h}, placed);
       if (lab) { placed.push(lab.box); sc._lab = [lab.x, lab.y, lab.sub]; }
     }
+    /* genres mondiaux (au zoom) : seulement ceux de l'hémisphère visible ; noms placés du centre vers les bords */
+    const wa = worldAlpha(st.k);
+    for (const g of world) { g._p = null; g._lab = null; }
+    if (wa > 0) {
+      const vis: GWorld[] = [];
+      for (const g of world) { if (hideW(g) || !visible(g.ll)) continue; const p = proj(g.ll) as [number, number] | null; if (!p) continue; g._p = p; vis.push(g); }
+      if (st.k >= K_WORLD_LABELS) {
+        const dc = (g: GWorld) => Math.hypot(g._p![0] - cx, g._p![1] - cY);
+        c.font = `600 10.5px ${SANS}`; let n = 0;
+        for (const g of vis.filter(g => !dimW(g)).sort((a, b) => dc(a) - dc(b))) {
+          if (n >= WORLD_LABELS_MAX) break;
+          const sub = g.ville + " · " + g.annees, tw = Math.max(c.measureText(g.nom.toUpperCase()).width + g.nom.length * .5, sub.length * 5.6);
+          const lab = placeLabel(g._p!, tw, sub, {w, h}, placed, 24);
+          if (lab) { placed.push(lab.box); g._lab = [lab.x, lab.y, sub]; n++; }
+        }
+      }
+    }
     c.textAlign = "center"; c.textBaseline = "middle";
     if (st.k >= 2 || st.hover) {
       c.font = `500 ${Math.min(11, 8.5 + st.k * .2)}px ${SANS}`;
@@ -177,6 +203,24 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
         if (placed.length > 50) break;
       }
       c.globalAlpha = 1;
+    }
+    /* genres mondiaux : petits points à la couleur de leur famille (sous les scènes signées) */
+    let nearW: GWorld | null = null, ndW = 1e9;
+    if (wa > 0) for (const g of world) {
+      const p = g._p; if (!p) continue;
+      const dim = dimW(g), act = st.activeWorld === g.id;
+      c.globalAlpha = wa * (dim ? .2 : .95); c.fillStyle = g.acc;
+      c.beginPath(); c.arc(p[0], p[1], act ? 3.4 : 2.2, 0, TAU); c.fill();
+      if (act) { const ph = (t * .7) % 1; c.globalAlpha = wa * (1 - ph); c.strokeStyle = g.acc; c.lineWidth = 1; c.beginPath(); c.arc(p[0], p[1], 4 + ph * 12, 0, TAU); c.stroke(); }
+      if (!dim && g._lab) {
+        const [lx, ly, sub] = g._lab;
+        c.globalAlpha = wa * (act ? 1 : .88); c.textAlign = "left"; c.textBaseline = "top"; c.shadowColor = "rgba(0,0,0,.95)"; c.shadowBlur = 6;
+        c.font = `600 10.5px ${SANS}`; c.fillStyle = g.acc; ls(c, ".5px"); c.fillText(g.nom.toUpperCase(), lx, ly);
+        c.font = `400 9.5px ui-monospace,"SF Mono",Menlo,monospace`; c.fillStyle = "rgba(255,236,214,.7)"; c.fillText(sub, lx, ly + 13);
+        ls(c, "0px"); c.shadowBlur = 0; c.textAlign = "center"; c.textBaseline = "middle";
+      }
+      c.globalAlpha = 1;
+      const d = Math.hypot(p[0] - cx, p[1] - cY); if (!dim && wa > .6 && d < ndW) { ndW = d; nearW = g; }
     }
     /* scènes : points dorés, fondus dans les lumières des villes */
     let near: GScene | null = null, nd = 1e9; const RET = 28;
@@ -201,8 +245,11 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
       c.globalAlpha = 1;
       const dc = Math.hypot(p[0] - cx, p[1] - cY); if (!dim && dc < nd) { nd = dc; near = sc; }
     }
-    const aim = (!st.spin || st.k > 1.3) && near && nd < RET ? near : null;
-    if (aim !== st.aim) { st.aim = aim; cb.onAim?.(aim); }
+    /* viseur : une scène signée en priorité, sinon (au zoom) un genre mondial */
+    const can = !st.spin || st.k > 1.3;
+    const aimS = can && near && nd < RET ? near : null, aimW = !aimS && can && nearW && ndW < RET ? nearW : null;
+    const target = aimS || aimW;
+    if (target !== st.aim) { st.aim = target; if (aimW) { cb.onAim?.(null); cb.onAimWorld?.(aimW); } else { cb.onAimWorld?.(null); cb.onAim?.(aimS); } }
   }
 
   function frame(now: number) {
@@ -270,6 +317,9 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     const hits = scenes.filter(sc => sc._p && d(sc) < rr).sort((a, b) => d(a) - d(b));
     if (hits.length > 1 && cb.onPickMany && Math.hypot(hits[0]._p![0] - hits[1]._p![0], hits[0]._p![1] - hits[1]._p![1]) < 12) { cb.onPickMany(hits, X, Y); return; }
     if (hits.length) { cb.onPick(hits[0], X, Y); return; }
+    const dw = (g: GWorld) => Math.hypot(g._p![0] - x, g._p![1] - y);
+    const wh = worldAlpha(st.k) > .5 ? world.filter(g => g._p && !dimW(g) && dw(g) < rr).sort((a, b) => dw(a) - dw(b)) : [];
+    if (wh.length && cb.onPickWorld) { cb.onPickWorld(wh[0], X, Y); return; }
     const code = countryAt(x, y); if (code) focusCountry(code);
   }
 
@@ -283,13 +333,19 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     const k = o.k || 3.2, ms = o.ms || 1400;
     const far = geoDistance([st.lon, st.lat], sc.ll); flyTo(sc.ll[0], focusLat(sc.ll[1], o.dy, R * k), k, ms + far * 300, o.done, far > .9 ? Math.min(1.2, far * .55) : 0);
   }
-  function reset() { st.focus = null; st.active = null; flyTo(st.lon, 18, 1, 900); cb.onFocus?.(null); }
+  function focusWorld(id: string, o: FocusOpts = {}) {
+    const g = world.find(x => x.id === id); if (!g) return; st.focus = null; st.active = null; st.activeWorld = id;
+    const k = o.k || 3.6, ms = o.ms || 1400;
+    const far = geoDistance([st.lon, st.lat], g.ll); flyTo(g.ll[0], focusLat(g.ll[1], o.dy, R * k), k, ms + far * 300, o.done, far > .9 ? Math.min(1.2, far * .55) : 0);
+  }
+  function reset() { st.focus = null; st.active = null; st.activeWorld = null; flyTo(st.lon, 18, 1, 900); cb.onFocus?.(null); }
   function zoomBy(f: number) { flyTo(st.lon, st.lat, Math.max(K_MIN, Math.min(K_MAX, st.k * f)), 380); }
   function start() { if (st.run) return; st.run = true; last = 0; resize(); dirty = true; if (!raf) raf = requestAnimationFrame(frame); }
   function stop() { st.run = false; }
   new ResizeObserver(() => { if (host.clientWidth) resize(); }).observe(host);
   resize(); raf = requestAnimationFrame(frame);
   return {start, stop, flyTo, focusScene, focusCountry, reset, zoomBy, state: st, redraw: () => { dirty = true; },
-    setDim: fn => { st.dim = fn; }, setActive: id => { st.active = id; }, hasGL: () => !!gl,
+    setDim: fn => { st.dim = fn; }, setActive: id => { st.active = id; if (!id) st.activeWorld = null; }, hasGL: () => !!gl,
+    setWorldFilter: (hide, dim) => { hideW = hide; dimW = dim; dirty = true; }, focusWorld,
     project: ll => { setProj(); return visible(ll) ? proj(ll) as [number, number] | null : null; }};
 }

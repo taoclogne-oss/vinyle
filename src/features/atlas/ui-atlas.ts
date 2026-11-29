@@ -7,7 +7,10 @@ import "./atlas.css";
 import {el, btn, svgBtn, ICON, phono, cover, openSheet, closeSheet, sheetIsOpen, toast} from "../../core/dom";
 import * as CUR from "../discovery/curation";
 import {createGlobe, type Globe} from "./globe";
-import {resolveItem, albumTracks} from "../../services/data";
+import {resolveItem, albumTracks, loadArtist} from "../../services/data";
+import {WORLD, worldById, FAMILIES, familyOf, worldPhoto, activeIn, type WorldGenre} from "../../data/mondial";
+import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
+import {ukey} from "../../core/util";
 import {makeStream, farScene, flightRoute, flightLabel} from "../discovery/discover";
 import {SET, saveSet, isSeen, markSeen, seenCount} from "../../core/store";
 import {P, on as onPlayer} from "../platine/player";
@@ -24,6 +27,23 @@ const itemsFor = CUR.itemsFor as unknown as (sc: Scene, dec: number | null) => C
 const decLabel = CUR.decLabel as (d: number) => string;
 const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
 const tracksOf = albumTracks as unknown as (al: Album) => Promise<Track[]>;
+const artistAlbums = loadArtist as unknown as (a: {n: string; ja: string | null; dec: number[]; c: string; tier: number; m: string[]}, prio?: number) => Promise<Album[]>;
+const COUNTRY_NAME: Record<string, string> = Object.fromEntries((COUNTRIES_JS as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
+
+/* ---------- recherche (pure : testée) ---------- */
+export interface SearchHit { kind: "scene" | "world"; id: string; nom: string; sub: string; acc: string; fam: string | null }
+/** cherche un genre par son nom, sa ville, son pays, son ADN musical ou ses artistes fondateurs (sans accents ni majuscules) */
+export function searchGenres(q: string, fam: string | null = null, max = 40): SearchHit[] {
+  const k = ukey(q), hits: (SearchHit & {score: number})[] = [];
+  const score = (name: string, extra: string[]) => { const n = ukey(name); if (!k) return 1; if (n.startsWith(k)) return 3; if (n.includes(k)) return 2; return extra.some(x => ukey(x).includes(k)) ? 1 : 0; };
+  if (!fam) for (const sc of SCENES10) { const s = score(sc.nom, [sc.lieu, COUNTRY_NAME[sc.pays] || ""]); if (s) hits.push({kind: "scene", id: sc.id, nom: sc.nom, sub: "Scène signée · " + sc.lieu.split(" · ")[0] + " · " + sc.annees.replace(/\s/g, ""), acc: sc.acc, fam: null, score: s + 1}); }
+  for (const g of WORLD) {
+    if (fam && g.fam !== fam) continue;
+    const s = score(g.nom, [g.ville, COUNTRY_NAME[g.pays] || "", ...g.adn, ...g.fondateurs]);
+    if (s) hits.push({kind: "world", id: g.id, nom: g.nom, sub: g.ville + " · " + (COUNTRY_NAME[g.pays] || g.pays) + " · " + g.annees, acc: g.acc, fam: g.fam, score: s});
+  }
+  return hits.sort((a, b) => b.score - a.score || a.nom.localeCompare(b.nom, "fr")).slice(0, max).map(({score: _s, ...h}) => h);
+}
 
 /* ---------- textes (purs : testés) ---------- */
 /** légende du curseur familier ↔ aventure */
@@ -43,8 +63,10 @@ export function mountAtlas(view: HTMLElement) {
   view.textContent = "";
   const wrap = el("div", "atlas"); view.appendChild(wrap);
   const gh = el("div", "gholder"); wrap.appendChild(gh);
-  const top = el("header", "a-top"); const brand = el("div", "brand"); brand.append(phono(), el("div", "kick", "Atlas · " + SCENES10.length + " scènes · lieu × époque")); top.appendChild(brand);
+  const top = el("header", "a-top"); const brand = el("div", "brand"); brand.append(phono(), el("div", "kick", "Atlas · " + SCENES10.length + " scènes · " + WORLD.length + " genres")); top.appendChild(brand);
   wrap.appendChild(top);
+  /* recherche de genre (+ filtre par famille) */
+  const find = svgBtn("glass a-find", ICON.search, "Chercher un genre", () => searchSheet()); wrap.appendChild(find);
   const decs = el("div", "a-decs"); wrap.appendChild(decs); drawDecs(decs);
   /* viseur : un simple cercle fin (sans réticule ni croix) */
   const ret = el("div", "reticle"); ret.innerHTML = '<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="24" fill="none" stroke="currentColor" stroke-width="1"/></svg>'; wrap.appendChild(ret);
@@ -72,20 +94,26 @@ export function mountAtlas(view: HTMLElement) {
       openSheet(root, {closeButton: true});
     },
     onAim: sc => aimAt(sc, aim, ret),
+    onAimWorld: g => { if (g) aimAtWorld(g, aim, ret); },
+    onPickWorld: g => openWorld(g.id),
     onTouch: () => { stopPreview(); },
     onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, "Revenir au monde", () => G?.reset()); fchip.append(el("span", "", code), x); } }
-  });
+  }, WORLD);
   G.setDim(sc => !!SET.dec && !itemsFor(sc, SET.dec).length);
+  applyWorldFilter();
   onPlayer("advance", (al: Album) => { if (al && al.sc && NAV.view() === "atlas") G?.focusScene(al.sc, {k: 2.6, dy: 120}); });
   onPlayer("state", (s: string) => { if (s === "playing") stopPreview(); });
 }
 function drawDecs(box: HTMLElement) {
   box.textContent = "";
   [null, ...DECADES].forEach(d => {
-    const b = btn("dchip" + (SET.dec === d ? " on" : ""), d ? decLabel(d) : "Toutes", () => { SET.dec = d; saveSet(); drawDecs(box); G?.redraw(); });
+    const b = btn("dchip" + (SET.dec === d ? " on" : ""), d ? decLabel(d) : "Toutes", () => { SET.dec = d; saveSet(); drawDecs(box); applyWorldFilter(); G?.redraw(); });
     if (!scenesWith(d)) b.disabled = true; box.appendChild(b);
   });
 }
+/** famille choisie (mémorisée dans les réglages ph17:set) : masque les genres des autres familles ; la décennie les estompe */
+const famPick = () => (typeof SET.fam === "string" && familyOf(SET.fam) ? SET.fam : null) as string | null;
+function applyWorldFilter() { const f = famPick(); G?.setWorldFilter(g => !!f && g.fam !== f, g => !activeIn(g, SET.dec)); }
 export const startGlobe = () => G && G.start();
 export const stopGlobe = () => { if (G) G.stop(); stopPreview(); };
 
@@ -120,6 +148,113 @@ function aimAt(sc: Scene | null, box: HTMLElement, ret: HTMLElement) {
     audP.src = pv.src; audP.currentTime = 0; const p = audP.play(); st.textContent = "♪ " + pv.txt;
     if (p) p.catch(() => { st.textContent = "Touche la carte pour activer le son"; });
   }, AIM_PREVIEW_MS);
+}
+
+/* ---------- viseur sur un genre mondial (au zoom) : encart + extrait d'un artiste fondateur ---------- */
+/** albums d'un fondateur, à partir de l'année de naissance du genre (identité exacte de l'artiste) */
+async function founderAlbums(g: WorldGenre, name: string): Promise<Album[]> {
+  let list: Album[] = [];
+  try { list = await artistAlbums({n: name, ja: null, dec: [], c: g.pays, tier: 2, m: []}, -4); } catch (e) { list = []; }
+  return list.filter(al => !g.debut || !al.year || Number(al.year) >= g.debut);
+}
+function aimAtWorld(g: WorldGenre, box: HTMLElement, ret: HTMLElement) {
+  AIM.sc = null; stopPreview(); ret.classList.add("lock");
+  box.textContent = ""; box.style.setProperty("--a", g.acc);
+  box.append(el("span", "kick", g.ville + " · " + g.annees), el("b", "", g.nom), el("p", "", g.origine));
+  const st = el("span", "astat"); box.appendChild(st);
+  box.appendChild(btn("pill cop", "Ouvrir", () => openWorld(g.id))); box.classList.add("on");
+  if (P.state === "playing" || sheetIsOpen() || !g.fondateurs.length) return;
+  const tok = AIM.tok;
+  AIM.t = setTimeout(async () => {
+    st.textContent = "♪ Je cherche un extrait…";
+    let pv = prevMem.get("w:" + g.id);
+    if (!pv) {
+      for (const name of g.fondateurs.slice(0, 2)) {
+        const al = (await founderAlbums(g, name))[0]; if (!al) continue;
+        try { const tr = await tracksOf(al); const t = tr.find(x => x.src); if (t) { pv = {src: t.src!, txt: al.a + " — " + t.t}; break; } } catch (e) { /* suivant */ }
+      }
+      if (pv) prevMem.set("w:" + g.id, pv);
+    }
+    if (tok !== AIM.tok || P.state === "playing" || NAV.view() !== "atlas" || sheetIsOpen()) return;
+    if (!pv) { st.textContent = "Pas d'extrait pour l'instant"; return; }
+    audP.src = pv.src; audP.currentTime = 0; const p = audP.play(); st.textContent = "♪ " + pv.txt;
+    if (p) p.catch(() => { st.textContent = "Touche la carte pour activer le son"; });
+  }, AIM_PREVIEW_MS);
+}
+
+/* ---------- fiche d'un genre mondial : ville, époque, ADN musical, origine, artistes fondateurs ---------- */
+export function openWorld(id: string) {
+  const g = worldById.get(id); if (!g) return; stopPreview();
+  G?.focusWorld(id, {k: 3.6, dy: Math.round(innerHeight * .27)});
+  const fam = familyOf(g.fam);
+  const root = el("div", "scene wgenre"); root.style.setProperty("--a", g.acc);
+  const hero = el("div", "sc-hero"); const u = worldPhoto(g, 900);
+  if (u) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => hero.classList.add("ok"); im.onerror = () => im.remove(); im.src = u; hero.appendChild(im); }
+  hero.appendChild(el("i", "tint"));
+  const ht = el("div", "sc-ht"); ht.append(el("div", "kick", g.ville + " · " + (COUNTRY_NAME[g.pays] || g.pays) + " · " + g.annees), el("h2", "", g.nom)); hero.appendChild(ht); root.appendChild(hero);
+  const meta = el("div", "wg-meta");
+  if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); }
+  g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));
+  root.appendChild(meta);
+  const hist = el("div", "sc-hist"); hist.appendChild(el("p", "", g.origine)); root.appendChild(hist);
+  root.appendChild(el("p", "curator", "Atlas mondial PHØNO · artistes fondateurs"));
+  const list = el("div", "wg-founders"); root.appendChild(list);
+  g.fondateurs.forEach(name => {
+    const row = el("div", "wg-f"); const head = el("div", "wg-fh"); head.append(el("b", "", name));
+    const grid = el("div", "wg-albums");
+    const open = btn("pill", "Écouter", async () => {
+      open.disabled = true; open.textContent = "…"; grid.textContent = "";
+      const albums = (await founderAlbums(g, name)).slice(0, 6);
+      open.remove();
+      if (!albums.length) { grid.appendChild(el("p", "muted", "Pas trouvé en écoute pour l'instant.")); return; }
+      albums.forEach(al => {
+        const card = btn("acard", null); card.appendChild(cover(al));
+        const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a + (al.year ? " · " + al.year : ""))); card.appendChild(m);
+        card.addEventListener("click", () => albumSheet({...al, cc2: g.pays, why: "Fondateur · " + g.nom}, {ctx: {kind: "world", label: g.nom}}));
+        grid.appendChild(card);
+      });
+    });
+    head.appendChild(open); row.append(head, grid); list.appendChild(row);
+  });
+  if (!g.fondateurs.length) list.appendChild(el("p", "muted", "Artistes à documenter."));
+  root.appendChild(el("p", "fine", "Le bac de ce genre ouvrira quand ses artistes auront passé la vérification de qualité (même règle que les scènes signées)."));
+  openSheet(root, {half: true, closeButton: true, onClose: () => { G?.setActive(null); }});
+}
+
+/* ---------- recherche de genre + filtre par famille ---------- */
+function searchSheet() {
+  const root = el("div", "sh-pad gsearch");
+  root.append(el("div", "kick", "Atlas"), el("h2", "sh-h", "Chercher un genre"));
+  const inp = el("input", "gs-in"); inp.type = "search"; inp.placeholder = "Genre, ville, pays, artiste…"; inp.enterKeyHint = "search"; inp.autocapitalize = "none"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", "Chercher un genre");
+  root.appendChild(inp);
+  const fams = el("div", "sc-decs gs-fams"); root.appendChild(fams);
+  const res = el("div", "gs-res"); root.appendChild(res);
+  const drawFams = () => {
+    fams.textContent = "";
+    [null, ...FAMILIES.map(f => f[0])].forEach(id => {
+      const f = id ? familyOf(id) : null, b = btn("dchip" + (famPick() === id ? " on" : ""), f ? f[1] : "Toutes familles", () => { SET.fam = id; saveSet(); applyWorldFilter(); drawFams(); draw(); });
+      if (f) b.style.setProperty("--f", f[2]); fams.appendChild(b);
+    });
+  };
+  const draw = () => {
+    res.textContent = "";
+    const hits = searchGenres(inp.value, famPick());
+    if (!hits.length) { res.appendChild(el("p", "empty sm", "Aucun genre trouvé.")); return; }
+    hits.forEach(h => {
+      const r = btn("gs-row", null); r.style.setProperty("--a", h.acc);
+      r.append(el("i", h.kind === "scene" ? "gs-dot sig" : "gs-dot"), (() => { const d = el("div"); d.append(el("b", "", h.nom), el("span", "", h.sub)); return d; })());
+      r.addEventListener("click", () => {
+        closeSheet();
+        if (h.kind === "scene") setTimeout(() => openScene(h.id), 280);
+        else G?.focusWorld(h.id, {k: 3.6, dy: Math.round(innerHeight * .27), done: () => openWorld(h.id)});
+      });
+      res.appendChild(r);
+    });
+  };
+  inp.addEventListener("input", draw);
+  drawFams(); draw();
+  openSheet(root, {tall: true, closeButton: true});
+  setTimeout(() => inp.focus(), 350);
 }
 
 /* ---------- une scène : histoire, époques, disques ---------- */

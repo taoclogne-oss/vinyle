@@ -85,7 +85,8 @@ async function searchArtist(term, country, prio, tag) {
   return Array.isArray(data && data.results) ? data.results : [];
 }
 
-const COMPILATION = /best of|greatest|collection|essential|anthology|hits|ultimate|platinum|gold|\blive\b/i;
+/* compilations, best-of et live (anglais, espagnol, portugais, français, italien) : jamais proposés comme albums */
+export const COMPILATION = /best of|greatest|collection|essential|anthology|hits|ultimate|platinum|gold|\blive\b|the great |grandes [eé]xitos|[eé]xitos|lo mejor|sus mejores|o melhor|grandes sucessos|meilleur|succ[eè]s|int[eé]gral|antolog|colecci[oó]n|cole[cç][aã]o|i grandi successi|il meglio|a[nñ]os sin|tribute|karaoke/i;
 function albumsFrom(results, decade) {
   const map = new Map();
   for (const r of results) {
@@ -219,7 +220,7 @@ export const THIN_DISCO = 6;
 async function loadArtistNow(a, prio) {
   if (CONFIG.source === "mock") { await wait(150); return mockArtistAlbums(a); }
   /* 1) discographie complète (Apple, puis Deezer) */
-  const ak = "ph17ad2:" + a.n, ac = discoRead(ak); if (ac && ac.length) return ac;
+  const ak = "ph17ad2:" + a.n, ac = discoRead(ak); if (ac && ac.length) return cleanDiscography(ac);   // (re-filtré : le filtre peut avoir progressé)
   if (!itunesDown()) {
     try {
       let list = await appleDiscography(a, prio);
@@ -227,7 +228,7 @@ async function loadArtistNow(a, prio) {
       if (list.length) { discoWrite(ak, list); return list; }
     } catch (e) { markDown(); }
   }
-  const dk = "ph17dd2:" + a.n, dcc = discoRead(dk); if (dcc && dcc.length) return dcc;
+  const dk = "ph17dd2:" + a.n, dcc = discoRead(dk); if (dcc && dcc.length) return cleanDiscography(dcc);
   try {
     let list = await deezerDiscography(a);
     if (list.length < THIN_DISCO) { try { const tr = (await dzSearch('artist:"' + a.n + '"', 60)).filter(t => nameOk(t.artist && t.artist.name, a)); list = cleanDiscography(list.concat(dzAlbums(tr, 0).map(x => ({...x, preview: null})))); } catch (e) { /* on garde ce qu'on a */ } }

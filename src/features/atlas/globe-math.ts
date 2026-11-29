@@ -2,6 +2,11 @@
    GLOBE · calculs purs (testés) : caméra, zoom, placement des étiquettes de scènes.
    ===================================================================== */
 export const K_MIN = .8, K_MAX = 40;
+/* NIVEAUX DE DÉTAIL : vue globale = les scènes signées ; au zoom, les genres mondiaux apparaissent en fondu,
+   puis leurs noms (seulement dans la zone visible, sans chevauchement, au plus WORLD_LABELS_MAX). */
+export const K_WORLD_IN = 1.35, K_WORLD_FULL = 1.9, K_WORLD_LABELS = 2.4, WORLD_LABELS_MAX = 24;
+/** opacité des points de genres mondiaux selon le zoom (0 en vue globale → 1) */
+export const worldAlpha = (k: number) => Math.max(0, Math.min(1, (k - K_WORLD_IN) / (K_WORLD_FULL - K_WORLD_IN)));
 /** zoom au-delà duquel on charge les contours détaillés (50m) */
 export const K_HI = 3.2;
 /** courbe d'animation de caméra (rapide puis douce) */

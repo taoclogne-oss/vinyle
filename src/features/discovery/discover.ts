@@ -27,7 +27,7 @@ const related = dzRelated as unknown as (name: string) => Promise<string[]>;
 
 const shuffle = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
 /** compilations, best-of, karaoké… : jamais proposés */
-const COMP = /best of|greatest|collection|essential|anthology|hits|ultimate|platinum|gold|karaoke|tribute|remix(es)?\b/i;
+const COMP = /best of|greatest|collection|essential|anthology|hits|ultimate|platinum|gold|karaoke|tribute|remix(es)?\b|the great |grandes [eé]xitos|[eé]xitos|lo mejor|sus mejores|o melhor|grandes sucessos|meilleur|succ[eè]s|int[eé]gral|antolog|colecci[oó]n|cole[cç][aã]o|i grandi successi|il meglio|a[nñ]os sin/i;
 const rad = (d: number) => d * Math.PI / 180;
 /** distance angulaire (radians) entre deux points [lon, lat] */
 export const dist = (a: [number, number], b: [number, number]) => { const [l1, p1] = a.map(rad), [l2, p2] = b.map(rad); return Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(l1 - l2))); };
