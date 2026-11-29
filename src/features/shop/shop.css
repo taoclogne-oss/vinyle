@@ -107,13 +107,28 @@ button.ed-row:active{background:rgba(255,255,255,.04)}
 .edacts .big.on{opacity:.75}
 .edsheet .attr{margin:10px 0 0}
 
+/* édition choisie (les enseignes se calent dessus) */
+.ed-row.sel{background:rgba(201,138,91,.1);box-shadow:inset 3px 0 0 var(--cop);padding-left:8px;border-radius:6px}
+.ed-row.sel.mine{box-shadow:inset 3px 0 0 var(--cop2)}
+.cheapb{display:inline-block;margin-right:6px;padding:1px 7px;border-radius:999px;background:rgba(159,214,165,.16);box-shadow:inset 0 0 0 .5px rgba(159,214,165,.55);color:#cfeccf;font:600 10px var(--sans);font-style:normal;vertical-align:1px}
+.selp{display:none;align-items:center;gap:12px;margin:18px 20px 0;padding:12px 14px;border-radius:12px;background:var(--card);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35)}
+.selp.on{display:flex}
+.selp>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.selp b{font-size:14.5px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selp span:last-child{font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.selp .pill{flex:none}
+.rt.here{background:rgba(159,214,165,.07);box-shadow:inset 3px 0 0 #9fd6a5}
+.rt.here span{color:var(--ink)}
+.rt.none span{color:var(--mut2)}
+.rtbadge{margin-left:8px;padding:1px 7px;border-radius:999px;background:rgba(159,214,165,.18);color:#cfeccf;font:600 10px var(--sans);font-style:normal;vertical-align:2px}
+
 /* enseignes (recherche directe chez elles) */
 .retail{margin:0 20px;border-radius:14px;overflow:hidden;background:var(--card)}
-.rt{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;padding:13px 14px;border-bottom:.5px solid var(--line);text-decoration:none}
+.rt{display:grid;grid-template-columns:minmax(0,1fr) 18px;gap:2px 10px;align-items:center;padding:12px 14px;border-bottom:.5px solid var(--line);text-decoration:none}
 .rt:last-child{border-bottom:0}
-.rt b{font-size:14.5px;font-weight:600}
-.rt span{font-size:12px;color:var(--mut)}
-.rt i{font-style:normal;color:var(--cop2)}
+.rt b{grid-column:1;font-size:14.5px;font-weight:600}
+.rt span{grid-column:1;grid-row:2;font-size:12px;line-height:1.35;color:var(--mut)}
+.rt i{grid-column:2;grid-row:1 / span 2;font-style:normal;color:var(--cop2)}
 
 /* ---------- alertes de la wishlist ---------- */
 /* pastille sur l'onglet Shop de la barre du bas */

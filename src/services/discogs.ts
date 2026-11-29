@@ -6,6 +6,8 @@
    · Sans compte : 25 requêtes / minute → file d'attente, une requête toutes les 2,6 s.
    ===================================================================== */
 import {jsonp as jsonpJS} from "./data";
+import {ukey} from "../core/util";
+import {akey} from "../core/store";
 
 type Json = Record<string, unknown> & {[k: string]: any};   // eslint-disable-line @typescript-eslint/no-explicit-any
 const jsonp = jsonpJS as unknown as (url: string) => Promise<{meta?: {status?: number}; data?: Json} | null>;
@@ -130,6 +132,38 @@ export async function byBarcode(ean: string): Promise<BarcodeHit[]> {
   }).sort((p: BarcodeHit, q: BarcodeHit) => Number(q.vinyl) - Number(p.vinyl));
   wr(k, v); return v;
 }
+
+/* ---------- éditions d'un disque sans lien MusicBrainz → Discogs : recherche directe, contrôlée ---------- */
+const nArtist = (s: string) => ukey(s).replace(/^the(?=.)/, "");
+const nTitle = (s: string) => akey({a: "", t: s});
+/** même disque ? (artiste et titre identiques une fois normalisés : accents, ponctuation, « The », mentions de réédition) */
+export function sameAlbum(a: string, t: string, discogsTitle: string): boolean {
+  const s = splitTitle(discogsTitle); if (!s.a || !s.t) return false;
+  return nArtist(s.a) === nArtist(a) && nTitle(s.t) === nTitle(t);
+}
+/** éditions vinyle trouvées en cherchant l'artiste + le titre sur Discogs (master d'abord, puis pressages vinyle) ;
+ *  rien de « deviné » : seulement ce qui correspond exactement. Cache 7 jours. */
+export async function searchEditions(a: string, t: string): Promise<{master: number | null; list: Edition[]}> {
+  const k = "ph17ds:" + nArtist(a) + "|" + nTitle(t), c = rd<{master: number | null; list: Edition[]}>(k, VERSIONS_TTL_H); if (c) return c;
+  const e = encodeURIComponent;
+  let master: number | null = null, list: Edition[] = [];
+  for (const q of [`type=master&artist=${e(a)}&release_title=${e(t)}`, `type=master&q=${e(a + " " + t)}`]) {
+    const d = await dGet(`database/search?${q}&per_page=15`);
+    const hit = ((d && d.results) || []).find((x: Json) => sameAlbum(a, t, x.title || ""));
+    if (hit) { master = hit.id; break; }
+  }
+  if (master) list = await versions(master);
+  else {
+    const d = await dGet(`database/search?type=release&format=Vinyl&artist=${e(a)}&release_title=${e(t)}&per_page=50`);
+    const hits: Json[] = ((d && d.results) || []).filter((x: Json) => sameAlbum(a, t, x.title || ""));
+    const m = hits.find(x => x.master_id);
+    if (m) { master = m.master_id; list = await versions(m.master_id); }
+    else list = hits.map(x => ({id: x.id, y: +String(x.year || "").slice(0, 4) || null, c: x.country || "", label: (x.label || [])[0] || "", catno: x.catno || "", fmt: (x.format || []).join(", "), t: splitTitle(x.title || "").t}));
+  }
+  const v = {master, list}; wr(k, v); return v;
+}
+/** page des annonces Discogs d'une édition précise */
+export const sellUrl = (id: number) => "https://www.discogs.com/sell/release/" + id;
 
 const COLL = /limited|numbered|colou?red|picture disc|deluxe|box set|splatter|marbled|clear|transparent|translucent|special edition|anniversary/i;
 const REIS = /reissue|repress|remaster|re-?release|unofficial/i;

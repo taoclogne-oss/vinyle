@@ -13,6 +13,10 @@ vi.mock("../src/services/data", () => ({
       {id: 3, released: "2018", country: "Japan", label: "Warner", catno: "WPJL", format: "Vinyl, LP, Reissue, Remastered", major_formats: ["Vinyl"], title: "For You"},
       {id: 4, released: "2022", country: "Europe", label: "Warner", catno: "X", format: "Vinyl, LP, Limited Edition, Clear", major_formats: ["Vinyl"], title: "For You"},
       {id: 5, released: "1982", country: "Japan", label: "Moon", catno: "C", format: "Cassette", major_formats: ["Cassette"], title: "For You"}]}};
+    /* recherche par artiste + titre (secours quand MusicBrainz n'a pas de lien) : seul « Booba — Ouest Side » existe ici */
+    if (url.includes("/database/search") && /type=master/.test(url)) return {meta: {status: 200}, data: {results: /Booba/.test(decodeURIComponent(url)) ? [
+      {id: 9, title: "Booba - Panthéon"}, {id: 97137, title: "Booba (2) - Ouest Side"}] : []}};
+    if (url.includes("/database/search") && /format=Vinyl/.test(url)) return {meta: {status: 200}, data: {results: []}};
     if (url.includes("/database/search")) return {meta: {status: 200}, data: {results: /barcode=4006381333931/.test(url) ? [
       {id: 11, title: "Tatsuro Yamashita - For You", year: "1982", country: "Japan", format: ["CD", "Album"], label: ["Moon"], catno: "CD-1", master_id: 42, cover_image: "https://i.discogs.com/c.jpg"},
       {id: 1, title: "Tatsuro Yamashita (2) - For You", year: "1982", country: "Japan", format: ["Vinyl", "LP", "Album"], label: ["Moon", "Moon"], catno: "MOON-28008", master_id: 42, cover_image: "https://i.discogs.com/v.jpg"}] : []}};
@@ -273,7 +277,8 @@ describe("écran Shop", () => {
     st.toggleWanted(AL);
     shop.showShop(AL);
     await settle(40000);
-    (V.querySelector(".ed-sec button.ed-row") as HTMLButtonElement).click();
+    (V.querySelector(".ed-sec button.ed-row") as HTMLButtonElement).click();           // la choisir…
+    (V.querySelector(".selp .pill") as HTMLButtonElement).click();                    // …puis ouvrir sa fiche
     await settle(8000);
     const s = document.getElementById("sheet") || document.body;
     expect([...s.querySelectorAll(".edtag")].map(t => t.textContent)).toEqual(["180 g", "Gatefold", "Japon", "OBI"]);
@@ -285,7 +290,7 @@ describe("écran Shop", () => {
     expect(own.ed).toMatchObject({id: 1, y: 1982, c: "Japan", label: "Moon", catno: "MOON-28008", tags: ["180 g", "Gatefold", "Japon", "OBI"]});
     expect(st.isWanted(AL)).toBe(false);                                                // sorti de la wishlist
     expect(V.querySelector(".mine")!.textContent).toBe("Ton édition : 1982 · Japan · Moon · MOON-28008");
-    expect(V.querySelector(".ed-row.mine")!.getAttribute("aria-label")).toBe("Édition 1982 · Japan · Moon · MOON-28008");   // surlignée tout de suite
+    expect(V.querySelector(".ed-row.mine")!.getAttribute("aria-label")).toBe("Choisir l'édition 1982 · Japan · Moon · MOON-28008");   // surlignée tout de suite
   });
 
   it("enseignes filtrables Neuf / Occasion / Disquaire", async () => {
@@ -306,11 +311,11 @@ describe("écran Shop", () => {
     await settle(40000);
     expect([...V.querySelectorAll(".ed-h b")].map(b => b.textContent)).toEqual(["Originaux", "Rééditions", "Collector & couleur"]);
     const prices = [...V.querySelectorAll(".ed-row .pc")].map(p => p.textContent);
-    expect(prices).toContain("dès 11,00 € · 3 en vente");
-    expect(prices).toContain("aucune en vente");
+    expect(prices).toContain("dès 11,00 € · 3 en vente sur Discogs");                    // l'enseigne est toujours dite
+    expect(prices).toContain("aucune en vente sur Discogs");
     expect(V.querySelector(".pref")!.classList.contains("on")).toBe(true);
     expect(V.querySelector(".pref b")!.textContent).toBe("dès 11,00 €");                  // le moins cher
-    expect(V.querySelector(".pref .kick")!.textContent).toBe("Meilleur prix Discogs");
+    expect(V.querySelector(".pref .kick")!.textContent).toBe("Meilleur prix · sur Discogs");
     expect(V.querySelector(".pref")!.textContent).toMatch(/frais de port selon le vendeur/);
     expect(V.querySelector(".pref")!.textContent).toMatch(/Parmi \d+ éditions vérifiées/);
     expect(V.querySelector(".pref")!.textContent).toMatch(/Data provided by Discogs/);
@@ -319,16 +324,50 @@ describe("écran Shop", () => {
     expect(V.querySelectorAll(".retail .rt").length).toBe(8);
   });
 
-  it("disque sans lien Discogs, ou MusicBrainz muet : on le dit et on propose la recherche Discogs", async () => {
+  it("pas de lien MusicBrainz (ou MusicBrainz muet) : recherche Discogs directe ; si rien ne correspond, on le dit sans inventer", async () => {
     net.master = null;
     let {shop, V} = await freshShop();
-    shop.showShop(AL); await settle(2000);
-    expect(V.querySelector(".eds")!.textContent).toMatch(/Pas de fiche Discogs reliée/);
-    expect(V.querySelector(".eds .srcbtn")).not.toBeNull();
+    shop.showShop({id: "b1", t: "Ouest Side", a: "Booba", year: 2006}); await settle(40000);
+    expect([...V.querySelectorAll(".ed-h b")].map(b => b.textContent)).toEqual(["Originaux", "Rééditions", "Collector & couleur"]);
+    expect(net.calls.some(c => c.url.includes("/masters/97137/versions"))).toBe(true);   // le bon master (pas « Panthéon »)
     net.mbFail = true;
     ({shop, V} = await freshShop());
-    shop.showShop(AL); await settle(2000);
-    expect(V.querySelector(".eds")!.textContent).toMatch(/MusicBrainz ne répond pas/);
+    shop.showShop(AL); await settle(10000);
+    expect(V.querySelector(".eds")!.textContent).toMatch(/Aucune édition vinyle connue pour ce disque/);
+    expect(V.querySelector(".eds .srcbtn")).not.toBeNull();
+    expect(V.querySelectorAll(".ed-row").length).toBe(0);                               // rien d'inventé
+  });
+
+  it("une édition est choisie d'office ; les enseignes se calent dessus (Discogs : « Dispo ici », lien vers ses annonces)", async () => {
+    const {shop, V} = await freshShop();
+    shop.showShop(AL); await settle(40000);
+    expect(V.querySelector(".ed-row.sel")!.getAttribute("aria-label")).toBe("Choisir l'édition 1982 · Japan · Moon · MOON-28008");   // la moins chère
+    expect(V.querySelector(".ed-row.sel .cheapb")!.textContent).toBe("Moins cher trouvé");
+    expect(V.querySelector(".selp .kick")!.textContent).toBe("Édition choisie · automatiquement");
+    const dg = V.querySelector<HTMLAnchorElement>(".retail .rt")!;
+    expect(dg.classList.contains("here")).toBe(true);
+    expect(dg.querySelector(".rtbadge")!.textContent).toBe("Dispo ici");
+    expect(dg.querySelector("span")!.textContent).toBe("3 exemplaires dès 11,00 € (+ port) · édition 1982 · Japan · Moon · MOON-28008");
+    expect(dg.href).toBe("https://www.discogs.com/sell/release/1");
+    const fnac = [...V.querySelectorAll(".retail .rt")].find(r => r.querySelector("b")!.textContent === "Fnac")!;
+    expect(fnac.querySelector("span")!.textContent).toBe("prix et stock non communiqués · recherche chez eux");   // jamais « sans stock »
+    /* l'édition 2 (pas en vente) : Discogs le dit */
+    [...V.querySelectorAll<HTMLButtonElement>(".ed-row")].find(r => /AFL1/.test(r.getAttribute("aria-label")!))!.click();
+    await settle(3000);
+    expect(V.querySelector(".selp .kick")!.textContent).toBe("Édition choisie");
+    const dg2 = V.querySelector(".retail .rt")!;
+    expect(dg2.classList.contains("none")).toBe(true);
+    expect(dg2.querySelector("span")!.textContent).toMatch(/^Aucun exemplaire en vente pour l'édition 1983 · US · RCA · AFL1/);
+  });
+
+  it("même disque ? artiste et titre comparés sans accents, ponctuation, « The » ni mention de réédition", async () => {
+    vi.resetModules();
+    const {sameAlbum} = await import("../src/services/discogs");
+    expect(sameAlbum("Notorious B.I.G.", "Ready to Die", "The Notorious B.I.G. - Ready To Die (The Remaster)")).toBe(true);
+    expect(sameAlbum("Booba", "Ouest Side", "Booba (2) - Ouest Side")).toBe(true);
+    expect(sameAlbum("Booba", "Ouest Side", "Booba (2) - Panthéon")).toBe(false);
+    expect(sameAlbum("Anri", "Timely!!", "Anri (2) - Timely !!")).toBe(true);
+    expect(sameAlbum("Anri", "Timely!!", "Various - Timely!!")).toBe(false);
   });
 
   it("« Je l'ai en vinyle » retire le disque de la wishlist ; retour à l'accueil", async () => {

@@ -13,7 +13,7 @@ import "./shop.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet} from "../../core/dom";
 import {searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
-import {versions, price, release, classify, byBarcode, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
+import {versions, price, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet,
   ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, type VinylEdition, type Wanted} from "../../core/store";
@@ -302,70 +302,92 @@ async function renderAlbum(al: Album) {
 
   const best = el("button", "pref") as HTMLButtonElement; best.type = "button"; view.appendChild(best);
   const box = el("div", "eds"); box.appendChild(el("p", "muted", "Je cherche les éditions dans MusicBrainz puis Discogs…")); view.appendChild(box);
+  const selp = el("div", "selp"); view.appendChild(selp);
   view.appendChild(sec("", "Chez les enseignes"));
-  drawRetail(view, al.a + " " + al.t);
+  const retail = drawRetail(view, al.a + " " + al.t);
   view.appendChild(el("p", "fine", "Pas de « prix conseillé » calculé : seules les données Discogs sont accessibles librement. Une moyenne sur une seule source serait trompeuse."));
 
-  /* 1) MusicBrainz : le lien vers le master Discogs */
+  /* 1) les éditions : lien MusicBrainz → Discogs ; s'il manque (ou si MusicBrainz ne répond pas), recherche Discogs directe */
   const term = al.a + " " + al.t;
   let m0: Awaited<ReturnType<typeof mbAlbum>> | undefined = null;
   try { m0 = MOCK ? null : await mbAlbum(al); } catch (e) { m0 = undefined; }
   if (!box.isConnected) return;
-  box.textContent = "";
-  if (m0 === undefined) { box.appendChild(el("p", "muted", "MusicBrainz ne répond pas pour l'instant. Réessaie dans un moment.")); return; }
-  if (!m0 || !m0.discogsMaster) {
-    box.appendChild(el("p", "muted", "Pas de fiche Discogs reliée à ce disque dans MusicBrainz. Les annonces restent consultables sur Discogs."));
-    box.appendChild(link("srcbtn", "Chercher sur Discogs ↗", SHOPS[0][1](term))); return;
+  let master: number | null = m0 && m0.discogsMaster ? m0.discogsMaster : null, list: ClassedEdition[] = [], down = false;
+  if (master) { try { list = classify(await versions(master)); } catch (e) { down = true; } }
+  else {
+    box.textContent = ""; box.appendChild(el("p", "muted", "Je cherche « " + al.t + " » directement sur Discogs…"));
+    try { const r = await searchEditions(al.a, al.t); master = r.master; list = classify(r.list); } catch (e) { down = true; }
   }
-  /* 2) Discogs : les éditions vinyle, rangées par catégorie ; toucher une édition = sa fiche */
-  const masterUrl = "https://www.discogs.com/master/" + m0.discogsMaster;
-  let list: ClassedEdition[] = [];
-  try { list = classify(await versions(m0.discogsMaster)); }
-  catch (e) { box.appendChild(el("p", "muted", "Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute).")); box.appendChild(link("srcbtn", "Voir sur Discogs ↗", masterUrl)); return; }
   if (!box.isConnected) return;
-  if (!list.length) { box.appendChild(el("p", "muted", "Aucune édition vinyle répertoriée.")); return; }
+  box.textContent = "";
+  const searchUrl = SHOPS[0][1](term), masterUrl = master ? "https://www.discogs.com/master/" + master : searchUrl;
+  if (!list.length) {
+    box.append(el("p", "muted", down ? "Discogs ne répond pas pour l'instant (limite : 25 requêtes par minute). Réessaie dans un moment."
+      : "Aucune édition vinyle connue pour ce disque sur Discogs (certains titres n'ont jamais été pressés en vinyle)."), link("srcbtn", "Chercher sur Discogs ↗", searchUrl));
+    retail.set(null, null); return;
+  }
+  /* 2) éditions par catégorie ; toucher une ligne = la choisir (les enseignes se mettent à jour) */
   const by: Partial<Record<Cat, ClassedEdition[]>> = {}; list.forEach(v => (by[v.cat] = by[v.cat] || []).push(v));
-  const priced: {v: ClassedEdition; pc: HTMLElement}[] = [];
-  const known = new Map<number, Price>();
+  const known = new Map<number, Price>(), cells = new Map<number, HTMLElement>(), shown: ClassedEdition[] = [];
+  let sel: ClassedEdition | null = null, manual = false;
+  const priceText = (p: Price) => p.low != null && p.n > 0 ? "dès " + eur(p.low) + " · " + p.n + " en vente sur Discogs" : p.blocked ? "vente bloquée sur Discogs" : "aucune en vente sur Discogs";
+  const showPrice = (v: ClassedEdition, p: Price) => { const pc = cells.get(v.id); if (pc) { pc.textContent = priceText(p); pc.classList.toggle("ok", p.low != null && p.n > 0); } };
+  const select = (v: ClassedEdition, byUser: boolean) => {
+    sel = v; if (byUser) manual = true;
+    rowsById.forEach((r, id) => { r.classList.toggle("sel", id === v.id); r.setAttribute("aria-pressed", String(id === v.id)); });
+    selp.textContent = ""; selp.classList.add("on");
+    const d = el("div"); d.append(el("span", "kick", "Édition choisie" + (byUser ? "" : " · automatiquement")), el("b", "", editionLine(v)), el("span", "", CAT_NAME(v.cat) + " · " + (v.jp ? "Japon · " : "") + v.fmt.replace(/^Vinyl,?\s*/i, "").slice(0, 70)));
+    selp.append(d, btn("pill", "Fiche ›", () => openEdition(al, v, known.get(v.id) || null, refresh)));
+    const p = known.get(v.id);
+    retail.set(v, p || null);
+    if (!p) price(v.id).then(q => { known.set(v.id, q); showPrice(v, q); if (sel === v) retail.set(v, q); }, () => { if (sel === v) retail.set(v, null, true); });
+  };
   CAT.forEach(([id, name, sub]) => {
     const arr = by[id]; if (!arr) return;
     const s = el("section", "ed-sec"); const hh = el("div", "ed-h"); hh.append(el("b", "", name), el("span", "", sub + " · " + arr.length)); s.appendChild(hh);
-    const head = el("div", "ed-row th"); ["Année", "Pays · label", "Édition", "Prix Discogs"].forEach(x => head.appendChild(el("span", "", x))); s.appendChild(head);
+    const head = el("div", "ed-row th"); ["Année", "Pays · label", "Édition", "Prix (Discogs)"].forEach(x => head.appendChild(el("span", "", x))); s.appendChild(head);
     arr.slice(0, ROWS_PER_CAT).forEach((v, k) => {
-      const r = btn("ed-row", null, () => openEdition(al, v, known.get(v.id) || null, refresh));
-      r.setAttribute("aria-label", "Édition " + editionLine(v)); rowsById.set(v.id, r);
-      const pc = el("span", "pc", k < PRICED_PER_CAT ? "…" : "détails ›");
-      r.append(el("span", "y", v.y ? String(v.y) : "?"), el("span", "lb", [v.c, v.label, v.catno].filter(Boolean).join(" · ")), el("span", "fm", (v.jp ? "Japon · " : "") + v.fmt.replace(/^Vinyl,?\s*/i, "").slice(0, 60)), pc);
-      s.appendChild(r); if (k < PRICED_PER_CAT) priced.push({v, pc});
+      const r = btn("ed-row", null, () => select(v, true));
+      r.setAttribute("aria-label", "Choisir l'édition " + editionLine(v)); rowsById.set(v.id, r);
+      const pc = el("span", "pc", k < PRICED_PER_CAT ? "…" : "toucher pour le prix"); cells.set(v.id, pc);
+      r.append(el("span", "y", v.y ? String(v.y) : "?"), el("span", "lb", [v.c, v.label, String(v.catno || "").split(",")[0].trim()].filter(Boolean).join(" · ")), el("span", "fm", (v.jp ? "Japon · " : "") + v.fmt.replace(/^Vinyl,?\s*/i, "").slice(0, 60)), pc);
+      s.appendChild(r); if (k < PRICED_PER_CAT) shown.push(v);
     });
     if (arr.length > ROWS_PER_CAT) s.appendChild(link("lnk", "Les " + arr.length + " éditions sur Discogs ↗", masterUrl));
     box.appendChild(s);
   });
   const attr = el("p", "attr"); attr.append(document.createTextNode("Data provided by "), link("", "Discogs", masterUrl), document.createTextNode(" · données fournies par Discogs.")); box.appendChild(attr);
   refresh();   // surligne l'édition possédée / recherchée
-  /* 3) prix, un par un (file d'attente Discogs) ; le moins cher devient le « meilleur prix » en haut de la fiche */
-  let low: number | null = null, checked = 0;
-  for (const {v, pc} of priced.slice(0, MAX_PRICED)) {
-    if (!pc.isConnected) return;
+  /* édition choisie d'office tout de suite (la tienne, sinon un original), puis la moins chère disponible quand les prix arrivent */
+  const mineE = editionOf(ownedEntry(al)) || editionOf(wantedEntry(al));
+  const start = (mineE && list.find(v => v.id === mineE.id)) || (by.orig && by.orig[0]) || list[0];
+  select(start, false); if (mineE && start.id === mineE.id) manual = true;   // ton édition reste choisie
+  /* 3) prix, un par un (file d'attente Discogs) ; le moins cher : encart en haut + badge « Moins cher trouvé » */
+  let low: number | null = null, lowV: ClassedEdition | null = null, checked = 0;
+  for (const v of shown.slice(0, MAX_PRICED)) {
+    if (!box.isConnected) return;
     try {
-      const p = await price(v.id); known.set(v.id, p); checked++;
-      const has = p.low != null && p.n > 0;
-      pc.textContent = has ? "dès " + eur(p.low!) + " · " + p.n + " en vente" : (p.blocked ? "vente bloquée" : "aucune en vente"); pc.classList.toggle("ok", has);
-      if (has && (low == null || p.low! < low)) { low = p.low!; drawBest(best, al, v, p, refresh); }
-      best.dataset.n = String(checked);
+      const p = known.get(v.id) || await price(v.id); known.set(v.id, p); checked++;
+      showPrice(v, p); if (sel === v) retail.set(v, p);
+      if (p.low != null && p.n > 0 && (low == null || p.low < low)) {
+        low = p.low; lowV = v; drawBest(best, v, p, () => { select(v, true); });
+        rowsById.forEach((r, id) => { r.querySelector(".cheapb")?.remove(); if (id === v.id) r.querySelector(".fm")?.prepend(el("i", "cheapb", "Moins cher trouvé")); });
+      }
       const n = best.querySelector(".pn"); if (n) n.textContent = "Parmi " + checked + " édition" + (checked > 1 ? "s" : "") + " vérifiée" + (checked > 1 ? "s" : "");
-    } catch (e) { pc.textContent = "indisponible"; }
+    } catch (e) { const pc = cells.get(v.id); if (pc) pc.textContent = "indisponible"; }
   }
-  for (const {pc} of priced.slice(MAX_PRICED)) pc.textContent = "détails ›";
+  if (!box.isConnected) return;
+  shown.slice(MAX_PRICED).forEach(v => { const pc = cells.get(v.id); if (pc && pc.textContent === "…") pc.textContent = "toucher pour le prix"; });
+  if (lowV && !manual) select(lowV, false);
   if (low == null && checked) { best.textContent = ""; best.append(el("span", "kick", "Meilleur prix Discogs"), el("b", "", "Aucune en vente"), el("span", "", "Parmi " + checked + " éditions vérifiées · Data provided by Discogs")); best.classList.add("on", "none"); }
 }
-/** encart « Meilleur prix Discogs » (toucher = fiche de cette édition) */
-function drawBest(box: HTMLButtonElement, al: Album, v: ClassedEdition, p: Price, refresh: () => void) {
+/** encart « Meilleur prix Discogs » (toucher = choisir cette édition) */
+function drawBest(box: HTMLButtonElement, v: ClassedEdition, p: Price, choose: () => void) {
   box.textContent = ""; box.classList.add("on"); box.classList.remove("none");
-  box.append(el("span", "kick", "Meilleur prix Discogs"), el("b", "", "dès " + eur(p.low!)),
-    el("span", "", CAT_NAME(v.cat) + " · " + editionLine(v) + " · " + p.n + " en vente"),
+  box.append(el("span", "kick", "Meilleur prix · sur Discogs"), el("b", "", "dès " + eur(p.low!)),
+    el("span", "", CAT_NAME(v.cat) + " · " + editionLine(v) + " · " + p.n + " en vente sur Discogs"),
     el("span", "pn", ""), el("span", "ship", "+ frais de port selon le vendeur · Data provided by Discogs"));
-  box.onclick = () => openEdition(al, v, p, refresh);
+  box.onclick = () => { choose(); box.closest(".view")?.querySelector(".selp")?.scrollIntoView({block: "center", behavior: "smooth"}); };
 }
 
 /* ---------- fiche d'une édition : pressage, communauté Discogs, prix, « Je l'ai » / « Wishlist » pour CETTE édition ---------- */
@@ -417,17 +439,30 @@ async function openEdition(al: Album, v: ClassedEdition, p0: Price | null, after
 
 /* ---------- enseignes, filtrables Neuf / Occasion / Disquaire ---------- */
 const KINDS: [ShopKind | null, string][] = [[null, "Toutes"], ["neuf", "Neuf"], ["occasion", "Occasion"], ["local", "Disquaire"]];
-function drawRetail(view: HTMLElement, term: string) {
+/** liste des enseignes ; set(édition, prix) la synchronise avec l'édition choisie :
+ *  Discogs (seule enseigne dont on connaît prix et stock) passe en tête avec « Dispo ici » et ouvre les annonces de CETTE édition ;
+ *  les autres disent honnêtement que leur prix et leur stock ne sont pas communiqués (on ne les marque pas « sans stock »). */
+export interface RetailSync { set(v: Pick<ClassedEdition, "id" | "y" | "c" | "label" | "catno"> | null, p: Price | null, failed?: boolean): void }
+function drawRetail(view: HTMLElement, term: string): RetailSync {
   const chips = el("div", "sc-decs rt-kinds"), tbl = el("div", "retail"); view.append(chips, tbl);
-  let kind: ShopKind | null = null;
+  let kind: ShopKind | null = null, ed: Pick<ClassedEdition, "id" | "y" | "c" | "label" | "catno"> | null = null, pr: Price | null = null, failed = false;
   const draw = () => {
     chips.textContent = "";
     KINDS.forEach(([k, name]) => chips.appendChild(btn("dchip" + (kind === k ? " on" : ""), name, () => { kind = k; draw(); })));
     tbl.textContent = "";
     SHOPS.filter(([n]) => !kind || SHOP_KIND[n] === kind).forEach(([n, f]) => {
-      const r = link("rt", "", f(term)); r.textContent = "";
-      r.append(el("b", "", n), el("span", "", SHOP_SUB[n] || "neuf · prix sur leur site"), el("i", "", "↗")); tbl.appendChild(r);
+      let href = f(term), sub = SHOP_SUB[n] || "neuf · prix sur leur site", cls = "rt", badge = "";
+      if (n === "Discogs" && ed) {
+        const has = !!pr && pr.low != null && pr.n > 0;
+        if (has) { href = sellUrl(ed.id); cls += " here"; badge = "Dispo ici"; sub = pr!.n + " exemplaire" + (pr!.n > 1 ? "s" : "") + " dès " + eur(pr!.low!) + " (+ port) · édition " + editionLine(ed); }
+        else if (pr) { href = "https://www.discogs.com/release/" + ed.id; cls += " none"; sub = "Aucun exemplaire en vente pour l'édition " + editionLine(ed); }
+        else sub = failed ? "prix indisponible pour l'instant · édition " + editionLine(ed) : "je regarde les annonces de l'édition " + editionLine(ed) + "…";
+      } else if (ed && n !== "Discogs") sub = SHOP_KIND[n] === "local" ? "carte autour de toi · stock non communiqué" : "prix et stock non communiqués · recherche chez eux";
+      const r = link(cls, "", href); r.textContent = "";
+      const nm = el("b", "", n); if (badge) nm.appendChild(el("em", "rtbadge", badge));
+      r.append(nm, el("span", "", sub), el("i", "", "↗")); tbl.appendChild(r);
     });
   };
   draw();
+  return {set(v, p, f = false) { ed = v; pr = p; failed = f; draw(); }};
 }
