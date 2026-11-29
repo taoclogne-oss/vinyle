@@ -1,0 +1,24 @@
+# Candidats Reggae & dub — Nom | décennies | pays | rareté | ambiances
+The Congos|7|JM|2|n
+Junior Murvin|7|JM|1|n
+Horace Andy|78|JM|2|n
+Johnny Clarke|7|JM|1|n
+The Abyssinians|7|JM|2|m
+Ken Boothe|67|JM|1|n
+Alton Ellis|67|JM|2|n
+John Holt|67|JM|1|n
+The Mighty Diamonds|7|JM|1|n
+Prince Far I|7|JM|1|m
+U-Roy|7|JM|2|g
+Big Youth|7|JM|1|g
+I-Roy|7|JM|1|g
+Scientist|8|JM|2|ni
+Mad Professor|8|UK|1|ni
+Keith Hudson|7|JM|1|m
+Yabby You|7|JM|1|m
+Freddie McGregor|8|JM|1|n
+Marcia Griffiths|7|JM|1|n
+The Gladiators|7|JM|1|n
+Twinkle Brothers|7|JM|1|n
+Ijahman Levi|7|JM|1|n
+Don Carlos|8|JM|1|n

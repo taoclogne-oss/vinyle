@@ -1,0 +1,21 @@
+# Candidats Bossa nova & MPB — Nom | décennies | pays | rareté | ambiances
+Marcos Valle|67|BR|2|gn
+Jorge Ben|67|BR|3|g
+Sérgio Mendes|67|BR|3|g
+Wanda Sá|6|BR|1|n
+Os Cariocas|6|BR|1|n
+Walter Wanderley|6|BR|1|gi
+João Donato|67|BR|2|gi
+Quarteto em Cy|6|BR|1|n
+Sylvia Telles|5|BR|1|n
+Leny Andrade|6|BR|1|n
+Dorival Caymmi|5|BR|2|n
+Rosinha de Valença|6|BR|1|i
+Eumir Deodato|7|BR|2|gi
+Lô Borges|7|BR|2|n
+Johnny Alf|5|BR|1|n
+Agostinho dos Santos|5|BR|1|n
+Moacir Santos|6|BR|1|i
+Paulinho Nogueira|6|BR|1|i
+Bebel Gilberto|0|BR|2|n
+Marisa Monte|90|BR|2|n

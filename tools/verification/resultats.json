@@ -1,0 +1,6502 @@
+{
+ "afrobeat": [
+  {
+   "line": "Gyedu-Blay Ambolley|7|GH|1|g",
+   "n": "Gyedu-Blay Ambolley",
+   "dec": "7",
+   "c": "GH",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Gyedu-Blay Ambolley",
+    "albums": 13,
+    "fans": 1756,
+    "exemples": [
+     "Wake Up Afrika (2025)",
+     "Gyedu-Blay Ambolley and Hi-Life Jazz (2022)",
+     "11th Street, Sekondi (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Gyedu-Blay Ambolley",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "Ketan (2017)",
+     "11th Street, Sekondi (2019)",
+     "Zone 6, Agege (feat. Franz Von & Gyedu-Blay Ambolley) (2022)"
+    ]
+   }
+  },
+  {
+   "line": "K. Frimpong|7|GH|1|g",
+   "n": "K. Frimpong",
+   "dec": "7",
+   "c": "GH",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "K. frimpong",
+    "albums": 7,
+    "fans": 261,
+    "exemples": [
+     "Odo Akwantuo (2026)",
+     "The Black Album (2025)",
+     "The Blue Album (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "K. Frimpong",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "The Blue Album (2025)",
+     "The Black Album (2025)"
+    ]
+   }
+  },
+  {
+   "line": "The Funkees|7|NG|1|g",
+   "n": "The Funkees",
+   "dec": "7",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Funkees",
+    "albums": 0,
+    "fans": 1791,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "The Funkees",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Ebenezer Obey|78|NG|2|g",
+   "n": "Ebenezer Obey",
+   "dec": "78",
+   "c": "NG",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ebenezer Obey",
+    "albums": 45,
+    "fans": 5157,
+    "exemples": [
+     "51 Lex Presents Mo Lo Mo Won Lowo (2014)",
+     "51 Lex Presents Tribute to the Late Obafemi Awolowo (2014)",
+     "51 Lex Presents Adam & Eve (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ebenezer Obey",
+    "cc": "FR",
+    "albums": 42,
+    "exemples": [
+     "Evergreen Songs Original 1 (2010)",
+     "51 Lex Presents: Osika Gbagbe Ola (2006)",
+     "Evergreen Songs Origina 20 (2010)"
+    ]
+   }
+  },
+  {
+   "line": "Sir Shina Peters|8|NG|1|g",
+   "n": "Sir Shina Peters",
+   "dec": "8",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Sir Shina Peters",
+    "albums": 8,
+    "fans": 876,
+    "exemples": [
+     "Kilode ? (2025)",
+     "Experience (2012)",
+     "Shinamania (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Sir Shina Peters",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "Pay Back Time (2006)",
+     "Sewele (2019)"
+    ]
+   }
+  },
+  {
+   "line": "Victor Olaiya|6|NG|1|g",
+   "n": "Victor Olaiya",
+   "dec": "6",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Victor Olaiya",
+    "albums": 19,
+    "fans": 178,
+    "exemples": [
+     "Highlife Re-Incarnation (2018)",
+     "Dr Victor Olaiya (2017)",
+     "51 Lex Presents Okwudili (2011)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Victor Olaiya",
+    "cc": "FR",
+    "albums": 5,
+    "exemples": [
+     "Dr Victor Olaiya (2017)",
+     "In the 60s (1982)",
+     "The Evil Genius Of Highlife, Vol. 2 (2018)"
+    ]
+   }
+  },
+  {
+   "line": "Rex Lawson|6|NG|1|g",
+   "n": "Rex Lawson",
+   "dec": "6",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Rex Lawson",
+    "albums": 5,
+    "fans": 33,
+    "exemples": [
+     "Milhaud: La bien-Aimée - Stravinsky: l'Oiseau de feu (2018)",
+     "Milhaud: La bien-Aimée - Stravinsky: l'Oiseau de feu (Bonus Track Version) (2018)",
+     "The Aeolian Company: Original Compositions & Arrangements for Pianola (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Rex Lawson",
+    "cc": "FR",
+    "albums": 5,
+    "exemples": [
+     "Milhaud: La bien-Aimée - Stravinsky: l'Oiseau de feu (Bonus Track Version) (2018)",
+     "Milhaud: La bien-aimée - Stravinsky: L'Oiseau de feu (2018)",
+     "The Aeolian Company: Original Compositions & Arrangements for Pianola (2008)"
+    ]
+   }
+  },
+  {
+   "line": "Osibisa|7|GH|2|g",
+   "n": "Osibisa",
+   "dec": "7",
+   "c": "GH",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Osibisa",
+    "albums": 33,
+    "fans": 4973,
+    "exemples": [
+     "New Dawn (2021)",
+     "Sunshine Day : The Boyhood Sessions (50th Anniversary Edition) (2020)",
+     "Osibisa's Equal Woman (2011)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Osibisa",
+    "cc": "FR",
+    "albums": 30,
+    "exemples": [
+     "Happy Children (1973)",
+     "Osee Yee (2009)",
+     "Osibirock (1974)"
+    ]
+   }
+  },
+  {
+   "line": "Geraldo Pino|7|SL|1|g",
+   "n": "Geraldo Pino",
+   "dec": "7",
+   "c": "SL",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Geraldo Pino",
+    "albums": 2,
+    "fans": 257,
+    "exemples": [
+     "Heavy Heavy Heavy (2005)",
+     "Let's Have A Party (1974)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Geraldo Pino",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Bembeya Jazz National|7|GN|2|g",
+   "n": "Bembeya Jazz National",
+   "dec": "7",
+   "c": "GN",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bembeya Jazz National",
+    "albums": 19,
+    "fans": 3597,
+    "exemples": [
+     "Music For A Revolution Vol1 : Guinea's Syliphone Recording Label (1967-1973) (2025)",
+     "Les années 80, Vol. 2 (2012)",
+     "Regard sur le passé / Authenticité 73 / Super Tentemba, Vol. 1 (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bembeya Jazz National",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "10 ans de succès (1998)",
+     "Hommage à Demba Camara (1996)",
+     "Yekeke (1986)"
+    ]
+   }
+  },
+  {
+   "line": "Monomono|7|NG|1|g",
+   "n": "Monomono",
+   "dec": "7",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Monomono",
+    "albums": 8,
+    "fans": 289,
+    "exemples": [
+     "Daughter Of Data (Album) (2026)",
+     "Icon (2024)",
+     "Dawn Of Awarness (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "MonoMono",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "Dawn of Awarness (1974)",
+     "Give the Beggar a Chance (1971)"
+    ]
+   }
+  },
+  {
+   "line": "Ofege|7|NG|1|g",
+   "n": "Ofege",
+   "dec": "7",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ofege",
+    "albums": 6,
+    "fans": 727,
+    "exemples": [
+     "The Last of the Origins (2022)",
+     "51 Lex Presents: Lead Me On (Special Edition) (2006)",
+     "How Do You Feel (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ofege",
+    "cc": "FR",
+    "albums": 10,
+    "exemples": [
+     "51 Lex Presents: Lead Me On (Special Edition) (2006)",
+     "Try And Love (1973)",
+     "Try and Love (1973)"
+    ]
+   }
+  },
+  {
+   "line": "Segun Bucknor|7|NG|1|g",
+   "n": "Segun Bucknor",
+   "dec": "7",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Segun Bucknor",
+    "albums": 2,
+    "fans": 80,
+    "exemples": [
+     "You Killing Me (2015)",
+     "Who Say I Tire (2010)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Segun Bucknor",
+    "cc": "FR",
+    "albums": 3,
+    "exemples": [
+     "Who Say I Tire (2010)",
+     "You Killing Me (2015)",
+     "Segun Bucknor (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Gasper Lawal|8|NG|1|g",
+   "n": "Gasper Lawal",
+   "dec": "8",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Gasper Lawal",
+    "albums": 1,
+    "fans": 132,
+    "exemples": [
+     "Ajomasé (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Gasper Lawal",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Ajomasé (2025)"
+    ]
+   }
+  },
+  {
+   "line": "Vis-A-Vis|7|GH|1|g",
+   "n": "Vis-A-Vis",
+   "dec": "7",
+   "c": "GH",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Vis-A-Vis",
+    "albums": 9,
+    "fans": 218,
+    "exemples": [
+     "Don't Say No (2025)",
+     "Just Walk Away - West Hollywood Demos (2025)",
+     "Sieben (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Vis A Vis",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "Phonograph - EP (2019)",
+     "Rewind Series: Vis a Vis - Delectable Mixes (2021)",
+     "Rewind Series: Vis a Vis - Mind Blowing Mixes (2020)"
+    ]
+   }
+  },
+  {
+   "line": "Antibalas|0|US|2|g",
+   "n": "Antibalas",
+   "dec": "0",
+   "c": "US",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Antibalas",
+    "albums": 9,
+    "fans": 9344,
+    "exemples": [
+     "Hourglass (2025)",
+     "Fu Chronicles (2020)",
+     "Where the Gods Are in Peace (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Antibalas",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "Liberation Afro Beat, Vol. 1 (2001)",
+     "Government Magic (2005)",
+     "Fu Chronicles (2020)"
+    ]
+   }
+  },
+  {
+   "line": "Oneness of Juju|7|US|1|g",
+   "n": "Oneness of Juju",
+   "dec": "7",
+   "c": "US",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Oneness of Juju",
+    "albums": 17,
+    "fans": 747,
+    "exemples": [
+     "Made Through Ritual (2025)",
+     "Bush Brothers and Space Rangers (2022)",
+     "A Message From Mozambique (1973)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Oneness of Juju",
+    "cc": "FR",
+    "albums": 7,
+    "exemples": [
+     "African Rhythms 1970-1982 (2020)",
+     "Bush Brothers and Space Rangers (1977)",
+     "Made Through Ritual (2025)"
+    ]
+   }
+  },
+  {
+   "line": "Fela Ransome-Kuti|6|NG|1|g",
+   "n": "Fela Ransome-Kuti",
+   "dec": "6",
+   "c": "NG",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": false,
+    "albums": 0,
+    "fans": 0,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  }
+ ],
+ "anatolia": [
+  {
+   "line": "Mustafa Özkent|7|TR|1|gi",
+   "n": "Mustafa Özkent",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Mustafa Ozkent",
+    "albums": 12,
+    "fans": 470,
+    "exemples": [
+     "Psychedelic Sampling (2021)",
+     "Funk Anatolian (2017)",
+     "Mustafa Özkent Ve Orkestrası Gençlik İle El Ele (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Mustafa Ozkent",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "Mustafa Özkent Ve Orkestrası Gençlik İle El Ele (2007)",
+     "Turkish Folk Guitar, Vol.7 (1999)",
+     "Psychedelic Sampling (2021)"
+    ]
+   }
+  },
+  {
+   "line": "Fikret Kızılok|7|TR|1|m",
+   "n": "Fikret Kızılok",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Fikret Kızılok",
+    "albums": 7,
+    "fans": 5937,
+    "exemples": [
+     "Büyükler İçin Çocuk Şarkıları (2007)",
+     "Gün Ola Devran Döne (1999)",
+     "Not Defterimden (1993)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Fikret Kızılok",
+    "cc": "FR",
+    "albums": 11,
+    "exemples": [
+     "Yana Yana (1993)",
+     "Pencere Önü Çiçeği (1986)",
+     "Fikret Kızılok & Edip Akbayram (1987)"
+    ]
+   }
+  },
+  {
+   "line": "Edip Akbayram|7|TR|1|m",
+   "n": "Edip Akbayram",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Edip Akbayram",
+    "albums": 28,
+    "fans": 33894,
+    "exemples": [
+     "Analara Kıymayın Efendiler (2024)",
+     "Kara Yazı (2023)",
+     "Efsaneler (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Edip Akbayram",
+    "cc": "FR",
+    "albums": 30,
+    "exemples": [
+     "Fikret Kızılok & Edip Akbayram (1987)",
+     "Dün Ve Bugün (1998)",
+     "1985 (1987)"
+    ]
+   }
+  },
+  {
+   "line": "3 Hürel|7|TR|1|g",
+   "n": "3 Hürel",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "3 Hürel",
+    "albums": 3,
+    "fans": 1525,
+    "exemples": [
+     "3 Hürel (Türk Pop Tarihi) (1999)",
+     "1953 Hürel (1999)",
+     "Efsane Yeniden (1996)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "3 Hürel",
+    "cc": "FR",
+    "albums": 3,
+    "exemples": [
+     "3 Hürel (Türk Pop Tarihi) (1999)",
+     "Efsane Yeniden (1996)",
+     "1953 Hürel (1999)"
+    ]
+   }
+  },
+  {
+   "line": "Mazhar-Fuat-Özkan|8|TR|1|g",
+   "n": "Mazhar-Fuat-Özkan",
+   "dec": "8",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": false,
+    "albums": 0,
+    "fans": 0,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Ersen|7|TR|1|g",
+   "n": "Ersen",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ersen",
+    "albums": 5,
+    "fans": 66,
+    "exemples": [
+     "Kuru Fasulye (2017)",
+     "Mucize (2017)",
+     "Bu Da Bizlerden (1979)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ersen",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Bu Da Bizlerden (1979)"
+    ]
+   }
+  },
+  {
+   "line": "Bülent Ortaçgil|7|TR|1|n",
+   "n": "Bülent Ortaçgil",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bülent Ortaçgil",
+    "albums": 13,
+    "fans": 32732,
+    "exemples": [
+     "Elli Buçuk (2022)",
+     "Senfonik Ortaçgil, Vol. 1 (2017)",
+     "Senfonik Ortaçgil, Vol. 2 (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bülent Ortaçgil",
+    "cc": "FR",
+    "albums": 14,
+    "exemples": [
+     "Benimle Oynar Mısın (1974)",
+     "Pencere Önü Çiçeği (1986)",
+     "İkinci Perde (1990)"
+    ]
+   }
+  },
+  {
+   "line": "Ali Rıza Binboğa|7|TR|1|m",
+   "n": "Ali Rıza Binboğa",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ali Rıza Binboğa",
+    "albums": 4,
+    "fans": 62,
+    "exemples": [
+     "Biz Aşkı Bahçelerde Toplamadık (2022)",
+     "Ali Rıza Binboğa - Türk Pop Tarihi (2000)",
+     "Paylaşmak Ne Güzel (1987)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ali Rıza Binboğa",
+    "cc": "FR",
+    "albums": 4,
+    "exemples": [
+     "Ali Rıza Binboğa - Türk Pop Tarihi (2000)",
+     "Biz Aşkı Bahçelerde Toplamadık (2022)",
+     "Paylaşmak Ne Güzel (1987)"
+    ]
+   }
+  },
+  {
+   "line": "Esin Afşar|7|TR|1|m",
+   "n": "Esin Afşar",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Esin Afşar",
+    "albums": 9,
+    "fans": 325,
+    "exemples": [
+     "Songs On Yunus Emre and Mevlana (2014)",
+     "Odeon Yılları (2010)",
+     "Nazım Hikmet (2010)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Esin Afşar",
+    "cc": "FR",
+    "albums": 9,
+    "exemples": [
+     "Ruhi Su'ya Türkü (1987)",
+     "Yunus Emre Ve Mevlana Şarkıları (1995)",
+     "Esin Alaturka (1995)"
+    ]
+   }
+  },
+  {
+   "line": "Nükhet Duru|7|TR|1|n",
+   "n": "Nükhet Duru",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Nukhet Duru",
+    "albums": 22,
+    "fans": 2965,
+    "exemples": [
+     "Hikayesi Var (2020)",
+     "Aşkın N Hali (2015)",
+     "Tam Zamanında (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Nükhet Duru",
+    "cc": "FR",
+    "albums": 25,
+    "exemples": [
+     "Tam Zamanında (2012)",
+     "Kaldığımız Yerden (feat. Ferhat Göçer, Nükhet Duru, Soner Olgun, Candan Erçetin, Nezih Ünen, Ayşen, Ragıp Savaş, Zeynep Talu, Elcil Gürel Göçtü & Jale) (2016)",
+     "Cahide (Bu Bir Efsane) (1998)"
+    ]
+   }
+  },
+  {
+   "line": "Kurtalan Ekspres|7|TR|1|g",
+   "n": "Kurtalan Ekspres",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kurtalan Ekspres",
+    "albums": 5,
+    "fans": 33495,
+    "exemples": [
+     "Aşıklar (Bir Dede Korkut Masalı) (2020)",
+     "Sessiz Çığlık (2019)",
+     "Göğe Selam, Vol. 2 (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kurtalan Ekspres",
+    "cc": "FR",
+    "albums": 5,
+    "exemples": [
+     "Göğe Selam, Vol. 2 (2014)",
+     "Sessiz Çığlık (2019)",
+     "3552 (2003)"
+    ]
+   }
+  },
+  {
+   "line": "Özdemir Erdoğan|7|TR|1|n",
+   "n": "Özdemir Erdoğan",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Özdemir Erdoğan",
+    "albums": 19,
+    "fans": 5875,
+    "exemples": [
+     "Tekne Kazıntıları (2026 Remastered) (2026)",
+     "Tekne Kazıntıları (2024)",
+     "Resital (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Özdemir Erdoğan",
+    "cc": "FR",
+    "albums": 19,
+    "exemples": [
+     "Yorumcu (1993)",
+     "Türk Halk Müziği Yorumları (Remastered) (2013)",
+     "Gitarıma Türkü Öğrettim O Söyledi Ben Dinledim (Enstrümantal) (2004)"
+    ]
+   }
+  },
+  {
+   "line": "Okay Temiz|7|TR|1|gi",
+   "n": "Okay Temiz",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Okay Temiz",
+    "albums": 30,
+    "fans": 1392,
+    "exemples": [
+     "İstanbul Groove (2026)",
+     "OKAY TEMİZ - LIVE AT MONTREUX JAZZ FESTIVAL 1982 (2022)",
+     "Okay Temiz – Pohjantahti & Oriental Wind (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Okay Temiz",
+    "cc": "FR",
+    "albums": 30,
+    "exemples": [
+     "Istanbul' da Eylül (2003)",
+     "Drummer of Two Worlds (1975)",
+     "Fis Fis Tziganes (2003)"
+    ]
+   }
+  },
+  {
+   "line": "Aşık Veysel|5|TR|2|m",
+   "n": "Aşık Veysel",
+   "dec": "5",
+   "c": "TR",
+   "tier": "2",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Aşık Veysel",
+    "albums": 28,
+    "fans": 15223,
+    "exemples": [
+     "Aşık Veysel (2026)",
+     "Akıl Defteri (2023)",
+     "Dostlar Seni Unutmadı (Aşık Veysel'i Anma Yılı Özel Albümü) (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Aşık Veysel",
+    "cc": "FR",
+    "albums": 26,
+    "exemples": [
+     "Uzun İnce Bir Yoldayım - EP (2013)",
+     "Aşık Veysel Arşiv 1 (2001)",
+     "Bana da Banaz'da Pir Sultan Derler (2019)"
+    ]
+   }
+  },
+  {
+   "line": "Kardeş Türküler|9|TR|1|g",
+   "n": "Kardeş Türküler",
+   "dec": "9",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kardes Türküler",
+    "albums": 8,
+    "fans": 55791,
+    "exemples": [
+     "Yol (2017)",
+     "Çocuk Haklı (2011)",
+     "Bahar (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kardeş Türküler",
+    "cc": "FR",
+    "albums": 8,
+    "exemples": [
+     "Doğu (1999)",
+     "Bahar (2006)",
+     "Çocuk Haklı (2011)"
+    ]
+   }
+  },
+  {
+   "line": "Ersen ve Dadaşlar|7|TR|1|g",
+   "n": "Ersen ve Dadaşlar",
+   "dec": "7",
+   "c": "TR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ersen ve Dadaşlar",
+    "albums": 9,
+    "fans": 362,
+    "exemples": [
+     "Anadolu Sevdamız (2008)",
+     "Dönemem (Enstrümantal) (2003)",
+     "Dönemem (2003)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ersen ve Dadaşlar",
+    "cc": "FR",
+    "albums": 5,
+    "exemples": [
+     "Ömür Biter Yollar Bitmez (1978)",
+     "Anadolu Sevdamız (2018)",
+     "Dönemem (Enstrümantal) (2019)"
+    ]
+   }
+  }
+ ],
+ "bossa": [
+  {
+   "line": "Marcos Valle|67|BR|2|gn",
+   "n": "Marcos Valle",
+   "dec": "67",
+   "c": "BR",
+   "tier": "2",
+   "m": "gn",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "tropicalia"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Marcos Valle",
+    "albums": 42,
+    "fans": 22522,
+    "exemples": [
+     "Túnel Acústico (2024)",
+     "Marcos Valle JID003 (2020)",
+     "Fly Cruzeiro (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Marcos Valle",
+    "cc": "FR",
+    "albums": 50,
+    "exemples": [
+     "Marcos Valle & Stacey Kent Live at Bridland New York City (From Tokyo to New York) (2016)",
+     "Marcos Valle (1983)",
+     "Marcos Valle & Stacey Kent: Ao Vivo Comemorando os 50 Anos de Marcos Valle (feat. Jim Tomlinson) (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Jorge Ben|67|BR|3|g",
+   "n": "Jorge Ben",
+   "dec": "67",
+   "c": "BR",
+   "tier": "3",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Jorge Ben",
+    "albums": 0,
+    "fans": 8478,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Sérgio Mendes|67|BR|3|g",
+   "n": "Sérgio Mendes",
+   "dec": "67",
+   "c": "BR",
+   "tier": "3",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "tropicalia"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Sergio Mendes",
+    "albums": 37,
+    "fans": 39512,
+    "exemples": [
+     "Mendes in Caribe de Oro. Latin Music Legends (2026)",
+     "Music Legends Sergio Mendes: The Brazilian Groove Master (2026)",
+     "Love for Sale (Remastered) (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Sérgio Mendes",
+    "cc": "FR",
+    "albums": 56,
+    "exemples": [
+     "Timeless (2007)",
+     "The Swinger from Rio - Favourites (2004)",
+     "Herb Alpert Presents: Sergio Mendes & Brazil '66 (1966)"
+    ]
+   }
+  },
+  {
+   "line": "Wanda Sá|6|BR|1|n",
+   "n": "Wanda Sá",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Wanda Sá",
+    "albums": 18,
+    "fans": 1005,
+    "exemples": [
+     "80 Anos (2025)",
+     "Bossa Sempre Nova (2022)",
+     "Uma Mistura Fina (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Wanda Sà",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Os Cariocas|6|BR|1|n",
+   "n": "Os Cariocas",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Os Cariocas",
+    "albums": 35,
+    "fans": 3288,
+    "exemples": [
+     "Espresso Moods, Vol. 13 - Easy Listening Grooves for Coffee Escapes (2026)",
+     "Bossa Barista (2026)",
+     "Os Cariocas (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Os Cariocas",
+    "cc": "FR",
+    "albums": 35,
+    "exemples": [
+     "A Bossa Brasileira (2002)",
+     "Reconquistar (1991)",
+     "Bossa Nova 50 Aniversário: Os Cariocas (Live) (2011)"
+    ]
+   }
+  },
+  {
+   "line": "Walter Wanderley|6|BR|1|gi",
+   "n": "Walter Wanderley",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Walter Wanderley",
+    "albums": 22,
+    "fans": 6166,
+    "exemples": [
+     "Hammond Bossa From Brazil (2007)",
+     "Pure Bossa Nova (2006)",
+     "Samba no Esquema de Walter Wanderley (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Walter Wanderley",
+    "cc": "FR",
+    "albums": 66,
+    "exemples": [
+     "Rain Forest (1966)",
+     "Batucada (1967)",
+     "Samba É Samba Com Walter Wanderley (Original Album Digitally Remastered) (1962)"
+    ]
+   }
+  },
+  {
+   "line": "João Donato|67|BR|2|gi",
+   "n": "João Donato",
+   "dec": "67",
+   "c": "BR",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "tropicalia"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "João Donato",
+    "albums": 25,
+    "fans": 22841,
+    "exemples": [
+     "Viva Donato (2026)",
+     "Elas Cantam Donato (2025)",
+     "Sessões Selo Sesc #7: João Donato + Projeto Coisa Fina (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "João Donato",
+    "cc": "FR",
+    "albums": 53,
+    "exemples": [
+     "Quem É Quem (1973)",
+     "A Blue Donato (1970)",
+     "Aquarius (2010)"
+    ]
+   }
+  },
+  {
+   "line": "Quarteto em Cy|6|BR|1|n",
+   "n": "Quarteto em Cy",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Quarteto Em Cy",
+    "albums": 13,
+    "fans": 49466,
+    "exemples": [
+     "MPB4 & Quarteto Em Cy Sem Limite (2017)",
+     "20 Grandes Sucessos De Quarteto Em Cy & Mpb-4 (2006)",
+     "Bate Boca - As Músicas De Tom Jobim & Chico Buarque (2018)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Quarteto Em Cy",
+    "cc": "FR",
+    "albums": 38,
+    "exemples": [
+     "Quarteto Em Cy (1972)",
+     "Pardon My English (The Girls From Bahia) (1967)",
+     "Curitiba (1981) (1981)"
+    ]
+   }
+  },
+  {
+   "line": "Sylvia Telles|5|BR|1|n",
+   "n": "Sylvia Telles",
+   "dec": "5",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Sylvia Telles",
+    "albums": 43,
+    "fans": 1630,
+    "exemples": [
+     "Só Em Teus Braços - Cozy Bossa Nova For Sweater Weather (2024)",
+     "Sylvia canta Tom (2023)",
+     "Fotografia - Sylvia Telles (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Sylvia Telles",
+    "cc": "FR",
+    "albums": 31,
+    "exemples": [
+     "Amor de Gente Moca (1959)",
+     "Dindi (2011)",
+     "Fotografia - EP (2015)"
+    ]
+   }
+  },
+  {
+   "line": "Leny Andrade|6|BR|1|n",
+   "n": "Leny Andrade",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Leny Andrade",
+    "albums": 37,
+    "fans": 3307,
+    "exemples": [
+     "Choro Do Linuto (2023)",
+     "Redentor - Leny Andrade (2023)",
+     "A Filosofia Do Samba (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Leny Andrade",
+    "cc": "FR",
+    "albums": 34,
+    "exemples": [
+     "Nós (1993)",
+     "Embraceable You (2000)",
+     "Leny Andrade (1985)"
+    ]
+   }
+  },
+  {
+   "line": "Dorival Caymmi|5|BR|2|n",
+   "n": "Dorival Caymmi",
+   "dec": "5",
+   "c": "BR",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Dorival Caymmi",
+    "albums": 13,
+    "fans": 50986,
+    "exemples": [
+     "O Que É Que o Baiano Tem (2012)",
+     "Eu Sou O Samba - Dorival Caymmi (2006)",
+     "Retratos (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Dorival Caymmi",
+    "cc": "FR",
+    "albums": 58,
+    "exemples": [
+     "Caymmi e Seu Violão (Remastered) (1959)",
+     "Para Caymmi, de Nana, Dori e Danilo (2004)",
+     "Canções Praieiras (Full Album Plus Bonus Tracks 1954) (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Rosinha de Valença|6|BR|1|i",
+   "n": "Rosinha de Valença",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Rosinha De Valenca",
+    "albums": 12,
+    "fans": 2801,
+    "exemples": [
+     "Flavio Faria - Omonimo (2005)",
+     "Rosinha de Valença & Flavio Faria (2010)",
+     "Sivuca e Rosinha De Valença (2011)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Rosinha De Valença",
+    "cc": "FR",
+    "albums": 4,
+    "exemples": [
+     "Um Violão em Primeiro Plano (2004)",
+     "Rosinha de Valença Apresenta O Ipanema Beat (1975)",
+     "Ao Vivo (1967)"
+    ]
+   }
+  },
+  {
+   "line": "Eumir Deodato|7|BR|2|gi",
+   "n": "Eumir Deodato",
+   "dec": "7",
+   "c": "BR",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "tropicalia"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Eumir Deodato",
+    "albums": 16,
+    "fans": 3342,
+    "exemples": [
+     "Eumir Deodato (The Crossing) (2024)",
+     "Eumir Deodato (2015)",
+     "The Crossing (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Eumir Deodato",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Live from Rio (2009)",
+     "Lift Me Up (2006)",
+     "Os Catedráticos 73 (2008)"
+    ]
+   }
+  },
+  {
+   "line": "Lô Borges|7|BR|2|n",
+   "n": "Lô Borges",
+   "dec": "7",
+   "c": "BR",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "tropicalia"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Lô Borges",
+    "albums": 24,
+    "fans": 84417,
+    "exemples": [
+     "A Estrada (2026)",
+     "Céu de Giz - Lô Borges Convida Zeca Baleiro (2025)",
+     "Tobogã (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Lô Borges",
+    "cc": "FR",
+    "albums": 30,
+    "exemples": [
+     "Clube da Esquina (1972)",
+     "Lô Borges (1972)",
+     "Flávio Henrique & Marina Machado (2004)"
+    ]
+   }
+  },
+  {
+   "line": "Johnny Alf|5|BR|1|n",
+   "n": "Johnny Alf",
+   "dec": "5",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Johnny Alf",
+    "albums": 30,
+    "fans": 2091,
+    "exemples": [
+     "Bossa Nova Beginnings (2025)",
+     "O Pianista Cósmico da Bossa Nova (2025)",
+     "Tudo Distante De Mim (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Johnny Alf",
+    "cc": "FR",
+    "albums": 19,
+    "exemples": [
+     "Nós (1974)",
+     "Direitos Humanos No Banquete Dos Mendigos - EP (1973)",
+     "Rapaz De Bem (Original Bossa Nova Album 1961) (2013)"
+    ]
+   }
+  },
+  {
+   "line": "Agostinho dos Santos|5|BR|1|n",
+   "n": "Agostinho dos Santos",
+   "dec": "5",
+   "c": "BR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Agostinho Dos Santos",
+    "albums": 40,
+    "fans": 713,
+    "exemples": [
+     "Carnival Nights: The Sound of Black Orpheus (2025)",
+     "Precursor Da Bossa Nova (2024)",
+     "OS MAIS LINDOS BOLEROS - 1978 (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Agostinho dos Santos",
+    "cc": "FR",
+    "albums": 22,
+    "exemples": [
+     "Samba de Uma Nota So (Music For Dancing, For Listening - For Your Pleasure) (2014)",
+     "Canção do Mar (1956 - 1959) (2018)",
+     "Vintage Brasil Nº1 - EPs Collectors (1958)"
+    ]
+   }
+  },
+  {
+   "line": "Moacir Santos|6|BR|1|i",
+   "n": "Moacir Santos",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Moacir Santos",
+    "albums": 6,
+    "fans": 4053,
+    "exemples": [
+     "Opus 3 No.1 (2022)",
+     "Choros & Allegria (2005)",
+     "Carnival Of The Spirits (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Moacir Santos",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "Choros & Allegria (2005)",
+     "Saudade (1974)",
+     "Opus 3 No.1 (1979)"
+    ]
+   }
+  },
+  {
+   "line": "Paulinho Nogueira|6|BR|1|i",
+   "n": "Paulinho Nogueira",
+   "dec": "6",
+   "c": "BR",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Paulinho Nogueira",
+    "albums": 30,
+    "fans": 3108,
+    "exemples": [
+     "Coleção 20 Super Sucessos: Paulinho Nogueira (2022)",
+     "1972 - ao Vivo (2019)",
+     "A Nova Bossa É Violao (2016)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Paulinho Nogueira",
+    "cc": "FR",
+    "albums": 27,
+    "exemples": [
+     "Late Night Guitar: The Brazilian Sound of Paulinho Nogueira (1992)",
+     "Guitar Samba (2013)",
+     "Brasil, Violão e Sambalanço! (1960)"
+    ]
+   }
+  },
+  {
+   "line": "Bebel Gilberto|0|BR|2|n",
+   "n": "Bebel Gilberto",
+   "dec": "0",
+   "c": "BR",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bebel Gilberto",
+    "albums": 13,
+    "fans": 43365,
+    "exemples": [
+     "João (2023)",
+     "Agora (2020)",
+     "Tudo (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bebel Gilberto",
+    "cc": "FR",
+    "albums": 17,
+    "exemples": [
+     "Bebel Gilberto Remixed (2005)",
+     "Live Session (iTunes Exclusive) - EP (2008)",
+     "Tudo (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Marisa Monte|90|BR|2|n",
+   "n": "Marisa Monte",
+   "dec": "90",
+   "c": "BR",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Marisa Monte",
+    "albums": 17,
+    "fans": 1588875,
+    "exemples": [
+     "Portas (Ao Vivo) (2023)",
+     "Portas (2022)",
+     "Hotel Tapes (1996) (Ao Vivo) (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Marisa Monte",
+    "cc": "FR",
+    "albums": 20,
+    "exemples": [
+     "Barulhinho Bom (Box Set) (1996)",
+     "Verde Anil Amarelo Cor de Rosa e Carvão (1994)",
+     "O Que Você Quer Saber de Verdade (2011)"
+    ]
+   }
+  }
+ ],
+ "citypop": [
+  {
+   "line": "Hitomi Tohyama|8|JP|1|n|当山ひとみ",
+   "n": "Hitomi Tohyama",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "当山ひとみ",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hitomi Tohyama",
+    "albums": 14,
+    "fans": 481,
+    "exemples": [
+     "Tokyo Funk Diva (2025)",
+     "Pretty Penny: Hitomi Tohyama the Best & Rare (2024)",
+     "Lovers in New York (2023 Remaster) (1993)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hitomi Tohyama",
+    "cc": "JP",
+    "albums": 24,
+    "exemples": [
+     "SEXY ROBOT (1983)",
+     "NEXT DOOR (1988)",
+     "Light Mellow 当山ひとみ (2015)"
+    ]
+   }
+  },
+  {
+   "line": "Makoto Matsushita|8|JP|1|n|松下誠",
+   "n": "Makoto Matsushita",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "松下誠",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Makoto Matsushita",
+    "albums": 5,
+    "fans": 3969,
+    "exemples": [
+     "Komorebi Sessions (2026)",
+     "Visions (2019)",
+     "Quiet Skies (2019 Remastered) (1991)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Makoto Matsushita",
+    "cc": "JP",
+    "albums": 5,
+    "exemples": [
+     "First Light (1981)",
+     "First Light (+1) [2018 Remaster] (1981)",
+     "The Pressures and the Pleasures (2018 Remaster) (1982)"
+    ]
+   }
+  },
+  {
+   "line": "Yurie Kokubu|8|JP|1|ng|国分友里恵",
+   "n": "Yurie Kokubu",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "ng",
+   "ja": "国分友里恵",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Yurie Kokubu",
+    "albums": 4,
+    "fans": 1639,
+    "exemples": [
+     "Whisper Whisper (1996)",
+     "Silent Moon +1 (2014)",
+     "STEPS +2 (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Yurie Kokubu",
+    "cc": "JP",
+    "albums": 5,
+    "exemples": [
+     "Relief 72 hours (2013)",
+     "Silent Moon +1 (2014)",
+     "STEPS +2 (2014)"
+    ]
+   }
+  },
+  {
+   "line": "EPO|8|JP|2|g",
+   "n": "EPO",
+   "dec": "8",
+   "c": "JP",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "E.P.O",
+    "albums": 6,
+    "fans": 970,
+    "exemples": [
+     "Sound Archives Vol. 2 (2024)",
+     "Sound Archives, Vol. 2 (2024)",
+     "Sound Archives Vol.1 (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "EPO",
+    "cc": "FR",
+    "albums": 18,
+    "exemples": [
+     "Vitamin Epo (1983)",
+     "JOEPO〜1981KHz (1981)",
+     "GO GO EPO (2026)"
+    ]
+   }
+  },
+  {
+   "line": "Piper|8|JP|1|gi|パイパー",
+   "n": "Piper",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "gi",
+   "ja": "パイパー",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Piper",
+    "albums": 31,
+    "fans": 773,
+    "exemples": [
+     "Piper's Little Christmas, Vol.2 (2026)",
+     "Piper's Little Stories (2026)",
+     "Piper's Instrumental Lullabies (2026)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Piper",
+    "cc": "JP",
+    "albums": 4,
+    "exemples": [
+     "PIPER Cool Selection (2023)",
+     "Lovers Logic (Remastered) (1985)",
+     "Rockstar - EP (feat. Marvin Priest) (2010)"
+    ]
+   }
+  },
+  {
+   "line": "Takao Kisugi|8|JP|1|n|来生たかお",
+   "n": "Takao Kisugi",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "来生たかお",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Takao Kisugi",
+    "albums": 12,
+    "fans": 158,
+    "exemples": [
+     "夢のあとさき vol.2 (2016)",
+     "夢のあとさき vol.1 (2016)",
+     "Something Else (2011)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Takao Kisugi",
+    "cc": "JP",
+    "albums": 25,
+    "exemples": [
+     "夢のあとさき vol.1 (2016)",
+     "Visitor (2011)",
+     "ひたすらに (2011)"
+    ]
+   }
+  },
+  {
+   "line": "Kimiko Kasai|7|JP|1|n|笠井紀美子",
+   "n": "Kimiko Kasai",
+   "dec": "7",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "笠井紀美子",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kimiko Kasai",
+    "albums": 13,
+    "fans": 720,
+    "exemples": [
+     "My One And Only Love (1986)",
+     "Watching You (1985)",
+     "New Pastel (1984)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kimiko Kasai",
+    "cc": "JP",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Yasuha|8|JP|1|ng|泰葉",
+   "n": "Yasuha",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "ng",
+   "ja": "泰葉",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Yasuha",
+    "albums": 6,
+    "fans": 3147,
+    "exemples": [
+     "White Key (2022)",
+     "Reserved (2022)",
+     "Vivid (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Yasuha",
+    "cc": "JP",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Naoko Gushima|9|JP|1|n|具島直子",
+   "n": "Naoko Gushima",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "具島直子",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Naoko Gushima",
+    "albums": 4,
+    "fans": 487,
+    "exemples": [
+     "MYSTIC SPICE (2008)",
+     "Mellow Medicine (2009)",
+     "miss. G (2004)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Naoko Gushima",
+    "cc": "JP",
+    "albums": 5,
+    "exemples": [
+     "miss.G (1996)",
+     "Mystic Spice (2007)",
+     "Quiet Emotion (1997)"
+    ]
+   }
+  },
+  {
+   "line": "Masaki Ueda|8|JP|1|n|上田正樹",
+   "n": "Masaki Ueda",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "上田正樹",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Masaki Ueda",
+    "albums": 19,
+    "fans": 180,
+    "exemples": [
+     "Soul To Soul (2019)",
+     "Husky (2017)",
+     "Jealous Night (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "上田正樹",
+    "cc": "JP",
+    "albums": 28,
+    "exemples": [
+     "ぼちぼちいこか+6tracks (2007)",
+     "ぼちぼちいこか'08 フューチャリングくいだおれ太郎 - EP (2008)",
+     "OSAKA (2007)"
+    ]
+   }
+  },
+  {
+   "line": "Yutaka Yokokura|7|JP|1|ni|横倉裕",
+   "n": "Yutaka Yokokura",
+   "dec": "7",
+   "c": "JP",
+   "tier": "1",
+   "m": "ni",
+   "ja": "横倉裕",
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Yutaka Yokokura",
+    "albums": 1,
+    "fans": 126,
+    "exemples": [
+     "Yutaka (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Yutaka Yokokura",
+    "cc": "JP",
+    "albums": 1,
+    "exemples": [
+     "Yutaka (1988)"
+    ]
+   }
+  },
+  {
+   "line": "Ami Ozaki|78|JP|1|n|尾崎亜美",
+   "n": "Ami Ozaki",
+   "dec": "78",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "尾崎亜美",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ami Ozaki",
+    "albums": 27,
+    "fans": 241,
+    "exemples": [
+     "TWIN SONGs Ami Ozaki Works (Self-Cover Edition) (2025)",
+     "Meridian-Melon (2019)",
+     "Topaz (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "尾崎亜美",
+    "cc": "JP",
+    "albums": 48,
+    "exemples": [
+     "Twin Best Ami Ozaki (1996)",
+     "ゴールデン☆ベスト 尾崎亜美 (2002)",
+     "HOT BABY (2013)"
+    ]
+   }
+  },
+  {
+   "line": "Rajie|7|JP|1|n|ラジ",
+   "n": "Rajie",
+   "dec": "7",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "ラジ",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Rajie",
+    "albums": 3,
+    "fans": 183,
+    "exemples": [
+     "Het staat één-nul. (2026)",
+     "Love Heart (2025)",
+     "Heart To Heart (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "ラジ",
+    "cc": "JP",
+    "albums": 2,
+    "exemples": [
+     "Love Heart (1978)",
+     "Heart To Heart (1977)"
+    ]
+   }
+  },
+  {
+   "line": "Shigeru Suzuki|7|JP|1|g|鈴木茂",
+   "n": "Shigeru Suzuki",
+   "dec": "7",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": "鈴木茂",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Shigeru Suzuki",
+    "albums": 17,
+    "fans": 828,
+    "exemples": [
+     "LAGOON-50th Anniversary-2026 (2026)",
+     "Sei Do Ya (2021)",
+     "COSMOS'51 2021 SPECIAL EDITION (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Shigeru Suzuki",
+    "cc": "JP",
+    "albums": 16,
+    "exemples": [
+     "PACIFIC (1978)",
+     "BAND WAGON (リマスター2017) (1975)",
+     "LAGOON (リマスター2017) (1976)"
+    ]
+   }
+  },
+  {
+   "line": "Kenji Omura|8|JP|1|i|大村憲司",
+   "n": "Kenji Omura",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "i",
+   "ja": "大村憲司",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kenji Omura",
+    "albums": 1,
+    "fans": 31,
+    "exemples": [
+     "大村憲司 ～ ヴェリィ・ベスト・ライヴ・トラックス (2018)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kenji Omura",
+    "cc": "JP",
+    "albums": 6,
+    "exemples": [
+     "First Step (1978)",
+     "Kenji Omura - Very Best Live Tracks (2018)",
+     "Spring is Nearly Here (1981)"
+    ]
+   }
+  },
+  {
+   "line": "Mariko Takahashi|8|JP|2|n|高橋真梨子",
+   "n": "Mariko Takahashi",
+   "dec": "8",
+   "c": "JP",
+   "tier": "2",
+   "m": "n",
+   "ja": "高橋真梨子",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Mariko Takahashi",
+    "albums": 17,
+    "fans": 123,
+    "exemples": [
+     "Takahashi Senshuraku (2020)",
+     "Katharsis (2018)",
+     "ClaChic (2015)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Mariko Takahashi",
+    "cc": "JP",
+    "albums": 67,
+    "exemples": [
+     "The Best -New Edition- (2004)",
+     "Stories All Songs Requests vol.1 (2007)",
+     "Takahashi 40 Nen (2013)"
+    ]
+   }
+  },
+  {
+   "line": "Kaoru Akimoto|8|JP|1|n|秋元薫",
+   "n": "Kaoru Akimoto",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "秋元薫",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kaoru Akimoto",
+    "albums": 3,
+    "fans": 1908,
+    "exemples": [
+     "Cologne+1 (2021 Remaster) (2021)",
+     "Cologne (2016)",
+     "Dress Down EP (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kaoru Akimoto",
+    "cc": "JP",
+    "albums": 2,
+    "exemples": [
+     "Cologne (2016)",
+     "Cologne+1 (2021 Remaster) (2021)"
+    ]
+   }
+  },
+  {
+   "line": "Miharu Koshi|8|JP|1|n|越美晴",
+   "n": "Miharu Koshi",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "越美晴",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Miharu Koshi",
+    "albums": 9,
+    "fans": 450,
+    "exemples": [
+     "Voyage Secret (2021)",
+     "Madame Crooner (2013)",
+     "Epoque de Techno (2009)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Miharu Koshi",
+    "cc": "JP",
+    "albums": 13,
+    "exemples": [
+     "NHKスペシャル マネー資本主義 テーマ音楽「Each Smile」 - EP (2009)",
+     "Madame Crooner (2013)",
+     "心臓の上 (1990)"
+    ]
+   }
+  },
+  {
+   "line": "Eri Ohno|7|JP|1|n|大野えり",
+   "n": "Eri Ohno",
+   "dec": "7",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "大野えり",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Eri Ohno",
+    "albums": 6,
+    "fans": 46,
+    "exemples": [
+     "GOOD QUESTION (2017)",
+     "TALK OF THE TOWN (2017)",
+     "eri (2016)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Eri Ohno",
+    "cc": "JP",
+    "albums": 7,
+    "exemples": [
+     "eri (1980)",
+     "イージー・トゥ・ラヴ ~コール・ポーターを歌う~ (with The Great Jazz Trio) (1984)",
+     "GOOD QUESTION (1981)"
+    ]
+   }
+  },
+  {
+   "line": "Takako Mamiya|8|JP|1|n|間宮貴子",
+   "n": "Takako Mamiya",
+   "dec": "8",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "間宮貴子",
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Takako Mamiya",
+    "albums": 1,
+    "fans": 1532,
+    "exemples": [
+     "LOVE TRIP (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Takako Mamiya",
+    "cc": "JP",
+    "albums": 1,
+    "exemples": [
+     "LOVE TRIP (1982)"
+    ]
+   }
+  },
+  {
+   "line": "Sugar Babe|7|JP|2|g|シュガー・ベイブ",
+   "n": "Sugar Babe",
+   "dec": "7",
+   "c": "JP",
+   "tier": "2",
+   "m": "g",
+   "ja": "シュガー・ベイブ",
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "SUGAR BABE",
+    "albums": 0,
+    "fans": 68,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Sugar Babe",
+    "cc": "JP",
+    "albums": 1,
+    "exemples": [
+     "SONGS (2005)"
+    ]
+   }
+  },
+  {
+   "line": "Ryusenkei|0|JP|1|n|流線形",
+   "n": "Ryusenkei",
+   "dec": "0",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "流線形",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "RYUSENKEI",
+    "albums": 3,
+    "fans": 464,
+    "exemples": [
+     "ILLUSIONS (2024)",
+     "インコンプリート (2022)",
+     "サン・キスド・レディー (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "RYUSENKEI",
+    "cc": "JP",
+    "albums": 8,
+    "exemples": [
+     "Tokyo Sniper (2006)",
+     "シティミュージック (2004)",
+     "ナチュラル・ウーマン (2009)"
+    ]
+   }
+  }
+ ],
+ "ethiopiques": [
+  {
+   "line": "Emahoy Tsegué-Maryam Guèbrou|6|ET|2|im",
+   "n": "Emahoy Tsegué-Maryam Guèbrou",
+   "dec": "6",
+   "c": "ET",
+   "tier": "2",
+   "m": "im",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": false,
+    "albums": 0,
+    "fans": 0,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Bezunesh Bekele|7|ET|1|m",
+   "n": "Bezunesh Bekele",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bezunesh Bekele",
+    "albums": 0,
+    "fans": 49,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Bezunesh Bekele",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Muluken Melesse|7|ET|1|m",
+   "n": "Muluken Melesse",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Muluken Melesse",
+    "albums": 5,
+    "fans": 157,
+    "exemples": [
+     "Ethiopiques 31 (2025)",
+     "Tezeta (2025)",
+     "Muluken Melesse, Vol. 1 (1998)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Muluken Melesse",
+    "cc": "FR",
+    "albums": 4,
+    "exemples": [
+     "Nanu Nanu Neyi (1985)",
+     "Ethiopiques 31 (2025)",
+     "Yeregem (1980)"
+    ]
+   }
+  },
+  {
+   "line": "Hirut Bekele|7|ET|1|m",
+   "n": "Hirut Bekele",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hirut Bekele",
+    "albums": 4,
+    "fans": 36,
+    "exemples": [
+     "Na Yene Gela (2025)",
+     "Hasab Tikaze (2023)",
+     "Gelawa (1978)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hirut Bekele",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Ayalew Mesfin|7|ET|1|g",
+   "n": "Ayalew Mesfin",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ayalew Mesfin",
+    "albums": 7,
+    "fans": 172,
+    "exemples": [
+     "Tewedije Limut (Let Me Die Loved) (2020)",
+     "Mot Aykerim (You Can’t Cheat Death) (2020)",
+     "Good Adergechegn (Blindsided By Love) (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ayalew Mesfin",
+    "cc": "FR",
+    "albums": 9,
+    "exemples": [
+     "Mot Aykerim (You Can’t Cheat Death) (2020)",
+     "Good Adergechegn (Blindsided By Love) (2020)",
+     "Wegene (My Countryman) (2020)"
+    ]
+   }
+  },
+  {
+   "line": "Walias Band|7|ET|1|gi",
+   "n": "Walias Band",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": false,
+    "albums": 0,
+    "fans": 0,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Roha Band|8|ET|1|g",
+   "n": "Roha Band",
+   "dec": "8",
+   "c": "ET",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Roha Band",
+    "albums": 1,
+    "fans": 114,
+    "exemples": [
+     "The Reunion (2015)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Roha Band",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "The Reunion (2015)"
+    ]
+   }
+  },
+  {
+   "line": "Ali Birra|7|ET|1|g",
+   "n": "Ali Birra",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ali Birra",
+    "albums": 0,
+    "fans": 121,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Ali Birra",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Seyfu Yohannes|7|ET|1|m",
+   "n": "Seyfu Yohannes",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Sèyfu Yohannès",
+    "albums": 0,
+    "fans": 105,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Seyfu Yohannes",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Getatchew Kassa|7|ET|1|g",
+   "n": "Getatchew Kassa",
+   "dec": "7",
+   "c": "ET",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Gétatchèw Kassa",
+    "albums": 0,
+    "fans": 52,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Getatchew Kassa",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Kassa Tessema|6|ET|1|m",
+   "n": "Kassa Tessema",
+   "dec": "6",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kassa Tessema",
+    "albums": 2,
+    "fans": 78,
+    "exemples": [
+     "Éthiopiques, Vol. 29: Mastawesha (2014)",
+     "Fano (Ethiopian Contemporary Oldies Music (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kassa Tésséma",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "Éthiopiques 29 (Mastawesha) (1972)",
+     "Fano (Ethiopian Contemporary Oldies Music) (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Asnaketch Worku|6|ET|1|m",
+   "n": "Asnaketch Worku",
+   "dec": "6",
+   "c": "ET",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Asnaketch Worku",
+    "albums": 1,
+    "fans": 0,
+    "exemples": [
+     "Ethiopian Music (1972)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Asnaketch Worku",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Ethiopian Music (feat. Ketema Mekonen) (1972)"
+    ]
+   }
+  },
+  {
+   "line": "The Heliocentrics|0|UK|1|gi",
+   "n": "The Heliocentrics",
+   "dec": "0",
+   "c": "UK",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Heliocentrics",
+    "albums": 11,
+    "fans": 2073,
+    "exemples": [
+     "Legna (2023)",
+     "Telemetric Sounds (2020)",
+     "Infinity Of Now (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "The Heliocentrics",
+    "cc": "FR",
+    "albums": 19,
+    "exemples": [
+     "Inspiration Information 3 (2009)",
+     "13 Degrees of Reality (2013)",
+     "Jaiyede Afro (with the Heliocentrics) (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Krar Collective|0|UK|1|g",
+   "n": "Krar Collective",
+   "dec": "0",
+   "c": "UK",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Krar Collective",
+    "albums": 1,
+    "fans": 498,
+    "exemples": [
+     "Ethiopia Super Krar (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Krar Collective",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Ethiopia Super Krar (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Either/Orchestra|9|US|1|gi",
+   "n": "Either/Orchestra",
+   "dec": "9",
+   "c": "US",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Either/orchestra",
+    "albums": 10,
+    "fans": 56,
+    "exemples": [
+     "Mood Music for Time Travellers (2010)",
+     "Neo-Modernism (2003)",
+     "Afro-Cubism (2002)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Either/Orchestra",
+    "cc": "FR",
+    "albums": 13,
+    "exemples": [
+     "Éthiopiques, Vol. 20: Live In Addis (2005)",
+     "Afro-Cubism - EP (2003)",
+     "Dial \"E\" for Either/Orchestra (1987 LP) (1987)"
+    ]
+   }
+  },
+  {
+   "line": "Dub Colossus|0|UK|1|n",
+   "n": "Dub Colossus",
+   "dec": "0",
+   "c": "UK",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Dub Colossus",
+    "albums": 8,
+    "fans": 2081,
+    "exemples": [
+     "Dub Will Keep Us Together (2026)",
+     "A Spy In the House of Dub (2018)",
+     "Addis to Omega (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Dub Colossus",
+    "cc": "FR",
+    "albums": 10,
+    "exemples": [
+     "Dr Stangedub (Or How I Learned To Stop Worrying and Dub the Bomb) (2019)",
+     "Addis Through the Looking Glass (2011)",
+     "Dub Me Tender (2012)"
+    ]
+   }
+  }
+ ],
+ "frenchtouch": [
+  {
+   "line": "Alan Braxe|90|FR|1|g",
+   "n": "Alan Braxe",
+   "dec": "90",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Alan Braxe",
+    "albums": 7,
+    "fans": 14818,
+    "exemples": [
+     "Moments in Time (The Remixes) (2013)",
+     "The Upper Cuts (2023 Edition) (2023)",
+     "Elevation (Paul Woolford Remix) (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Alan Braxe",
+    "cc": "FR",
+    "albums": 7,
+    "exemples": [
+     "The Upper Cuts (2023 Edition) (2023)",
+     "Nightwatcher - EP (2008)",
+     "Step by Step - EP (2022)"
+    ]
+   }
+  },
+  {
+   "line": "Fred Falke|0|FR|1|g",
+   "n": "Fred Falke",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Fred Falke",
+    "albums": 11,
+    "fans": 10651,
+    "exemples": [
+     "Generations (2025)",
+     "Flippin Misfits (Original Game Soundtrack) (2022)",
+     "It's A Memory (Remixes EP) (2016)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Fred Falke",
+    "cc": "FR",
+    "albums": 9,
+    "exemples": [
+     "Kitsuné: Geronimo - EP (2012)",
+     "The Upper Cuts (2023 Edition) (2023)",
+     "Part IV (2011)"
+    ]
+   }
+  },
+  {
+   "line": "Laurent Garnier|90|FR|2|g",
+   "n": "Laurent Garnier",
+   "dec": "90",
+   "c": "FR",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Laurent Garnier",
+    "albums": 35,
+    "fans": 108621,
+    "exemples": [
+     "fabric presents Laurent Garnier: House Odyssey (Mixed) (2025)",
+     "Miss Suave Remix EP (2025)",
+     "fabric presents Laurent Garnier: Rhythmic Resonance (Mixed) (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Laurent Garnier",
+    "cc": "FR",
+    "albums": 43,
+    "exemples": [
+     "Retrospective 94-06 (2006)",
+     "Unreasonable Behaviour (2000)",
+     "La HOME Box (2015)"
+    ]
+   }
+  },
+  {
+   "line": "St Germain|90|FR|2|ng",
+   "n": "St Germain",
+   "dec": "90",
+   "c": "FR",
+   "tier": "2",
+   "m": "ng",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "St Germain",
+    "albums": 11,
+    "fans": 71585,
+    "exemples": [
+     "Extra Cabin Baggage (2021)",
+     "Tourist (Tourist 20th Anniversary Travel Versions) (2021)",
+     "How Dare You (Remixes) (2016)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "St Germain",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "St Germain (2015)",
+     "Tourist (Remastered) [Deluxe Version] (2012)",
+     "Boulevard - The Complete Series (1995)"
+    ]
+   }
+  },
+  {
+   "line": "Motorbass|9|FR|1|g",
+   "n": "Motorbass",
+   "dec": "9",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Motorbass",
+    "albums": 1,
+    "fans": 660,
+    "exemples": [
+     "Pansoul (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Motorbass",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Pansoul (1996)"
+    ]
+   }
+  },
+  {
+   "line": "Stardust|9|FR|2|g",
+   "n": "Stardust",
+   "dec": "9",
+   "c": "FR",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Stardust",
+    "albums": 0,
+    "fans": 22651,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Stardust",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Face the Music - The Satril Years (1976)"
+    ]
+   }
+  },
+  {
+   "line": "Thomas Bangalter|9|FR|1|g",
+   "n": "Thomas Bangalter",
+   "dec": "9",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Thomas Bangalter",
+    "albums": 4,
+    "fans": 26378,
+    "exemples": [
+     "Mirage - Ballet for 16 Dancers (2026)",
+     "CHIROPTERA MATIERE PREMIERE (2024)",
+     "Thomas Bangalter: Mythologies (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Thomas Bangalter",
+    "cc": "FR",
+    "albums": 3,
+    "exemples": [
+     "Thomas Bangalter: Mythologies (2023)",
+     "Thomas Bangalter: Mirage - Ballet for 16 Dancers (2026)",
+     "Alexandra Palace, London, Feb 27, 2026 (DJ Mix) (2026)"
+    ]
+   }
+  },
+  {
+   "line": "DJ Falcon|0|FR|1|g",
+   "n": "DJ Falcon",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "DJ Falcon",
+    "albums": 0,
+    "fans": 6691,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "DJ Falcon",
+    "cc": "FR",
+    "albums": 3,
+    "exemples": [
+     "Step by Step - EP (2022)",
+     "Elevation [Paul Woolford Remix] - EP (2023)",
+     "Étienne de Crécy b3b DJ Falcon b3b Boombass at CRSSD Fall '23: The Palms (DJ Mix) (2023)"
+    ]
+   }
+  },
+  {
+   "line": "Superfunk|9|FR|1|g",
+   "n": "Superfunk",
+   "dec": "9",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Superfunk",
+    "albums": 17,
+    "fans": 7942,
+    "exemples": [
+     "Unbreakable (2026)",
+     "Hold Up Remixed (2025)",
+     "Progressive House Time (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Superfunk",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Unbreakable (2026)",
+     "Hold Up (2000)",
+     "Lucky Star 20th Anniversary Remixes EP (feat. Ron Carroll) (2020)"
+    ]
+   }
+  },
+  {
+   "line": "Pépé Bradock|9|FR|1|g",
+   "n": "Pépé Bradock",
+   "dec": "9",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "faible",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Pepe Bradock",
+    "albums": 1,
+    "fans": 2467,
+    "exemples": [
+     "Acid Test 07 (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Pepe Bradock",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Remixed (feat. Pepe Bradock, Isolée, Ian Pooley, Jimpster, King Britt, Steve Bug & John Daly) (2015)"
+    ]
+   }
+  },
+  {
+   "line": "Kid Loco|9|FR|1|n",
+   "n": "Kid Loco",
+   "dec": "9",
+   "c": "FR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kid Loco",
+    "albums": 30,
+    "fans": 16526,
+    "exemples": [
+     "Terrible Blues (The Lost Album from 1996) (2026)",
+     "Kraft Dub Werk (Full Length Album CD Version) (2024)",
+     "Concrete Islands, Lies & Vanités (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kid Loco",
+    "cc": "FR",
+    "albums": 29,
+    "exemples": [
+     "Trip-Hop Classics (2010)",
+     "A Grand Love Story (1997)",
+     "Trip Hop Classics By Kid Loco, Vol. 2 (2013)"
+    ]
+   }
+  },
+  {
+   "line": "Mirwais|0|FR|1|g",
+   "n": "Mirwais",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Mirwais",
+    "albums": 3,
+    "fans": 8281,
+    "exemples": [
+     "Production (Deluxe Version) (2000)",
+     "Production (2000)",
+     "Mirwais (2023 - Remaster Version) (1990)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Mirwais",
+    "cc": "FR",
+    "albums": 4,
+    "exemples": [
+     "Production (2000)",
+     "Production (Deluxe Version) (2000)",
+     "Pandora - EP (2011)"
+    ]
+   }
+  },
+  {
+   "line": "DJ Mehdi|0|FR|1|g",
+   "n": "DJ Mehdi",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "DJ Mehdi",
+    "albums": 11,
+    "fans": 81718,
+    "exemples": [
+     "Red Black & Blue (2009)",
+     "Lucky Boy At Night (2007)",
+     "Lucky Boy (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "DJ Mehdi",
+    "cc": "FR",
+    "albums": 9,
+    "exemples": [
+     "Lucky Girl - EP (2007)",
+     "Pocket Piano - EP (2008)",
+     "I Am Somebody (2006)"
+    ]
+   }
+  },
+  {
+   "line": "SebastiAn|0|FR|1|g",
+   "n": "SebastiAn",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "SebastiAn",
+    "albums": 8,
+    "fans": 77950,
+    "exemples": [
+     "SAINT LAURENT SHOWS (2026)",
+     "TROPIC (2023)",
+     "Thirst (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "SebastiAn",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "Total (2011)",
+     "Notre jour viendra (Our Day Will Come) [Original Soundtrack] (2010)",
+     "Thirst (2019)"
+    ]
+   }
+  },
+  {
+   "line": "Busy P|0|FR|1|g",
+   "n": "Busy P",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Busy P",
+    "albums": 7,
+    "fans": 67467,
+    "exemples": [
+     "Domino (Remixes) (2022)",
+     "Track of Time (2021)",
+     "Genie (feat. Mayer Hawthorne) (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Busy P",
+    "cc": "FR",
+    "albums": 8,
+    "exemples": [
+     "Pedrophilia - EP (2008)",
+     "Still Busy - EP (2013)",
+     "Reworking Is Not a Crime - EP (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Lifelike|0|FR|1|g",
+   "n": "Lifelike",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Lifelike",
+    "albums": 8,
+    "fans": 8964,
+    "exemples": [
+     "Discopolis 2.0 (2015)",
+     "Love Emulator (Remixed) (2010)",
+     "Discopolis (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Lifelike",
+    "cc": "FR",
+    "albums": 8,
+    "exemples": [
+     "Discopolis 2.0 (Remixes) (2006)",
+     "Nightwalk (2017)",
+     "Miami Nice - EP (2018)"
+    ]
+   }
+  },
+  {
+   "line": "Le Knight Club|0|FR|1|g",
+   "n": "Le Knight Club",
+   "dec": "0",
+   "c": "FR",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Le Knight Club",
+    "albums": 0,
+    "fans": 1636,
+    "exemples": []
+   },
+   "apple": {
+    "found": false,
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Bertrand Burgalat|90|FR|1|n",
+   "n": "Bertrand Burgalat",
+   "dec": "90",
+   "c": "FR",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bertrand Burgalat",
+    "albums": 37,
+    "fans": 5804,
+    "exemples": [
+     "Ni vue, ni connue (Original Soundtrack) (2026)",
+     "Thea & Fritz (Bande originale du film) (2026)",
+     "Ça, c'est Paris ! (Bande originale de la série) (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bertrand Burgalat",
+    "cc": "FR",
+    "albums": 40,
+    "exemples": [
+     "De Gaulle bâtisseur (Bande originale du documentaire) (2020)",
+     "Bertrand Burgalat Meets A.S Dragon (2003)",
+     "Du haut du 33e étage - EP (2017)"
+    ]
+   }
+  }
+ ],
+ "krautrock": [
+  {
+   "line": "Can|7|DE|3|i",
+   "n": "Can",
+   "dec": "7",
+   "c": "DE",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "rock"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "CAN",
+    "albums": 28,
+    "fans": 32289,
+    "exemples": [
+     "LIVE IN ARLES 1975 (2026)",
+     "LIVE IN ASTON 1977 (2024)",
+     "LIVE IN KEELE 1977 (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Can",
+    "cc": "FR",
+    "albums": 27,
+    "exemples": [
+     "Ege Bamyasi (Remastered) (1972)",
+     "The Singles (2017)",
+     "Future Days (Remastered) (1973)"
+    ]
+   }
+  },
+  {
+   "line": "Neu!|7|DE|3|i",
+   "n": "Neu!",
+   "dec": "7",
+   "c": "DE",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "rock"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Neu!",
+    "albums": 6,
+    "fans": 14581,
+    "exemples": [
+     "Tribute (2022)",
+     "NEU! '86 (2010)",
+     "NEU! (2010)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Neu!",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "NEU! (1972)",
+     "NEU! 75 (1975)",
+     "NEU! 2 (1973)"
+    ]
+   }
+  },
+  {
+   "line": "Cluster|7|DE|2|ni",
+   "n": "Cluster",
+   "dec": "7",
+   "c": "DE",
+   "tier": "2",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "electro"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Cluster",
+    "albums": 16,
+    "fans": 5666,
+    "exemples": [
+     "Japan (2015)",
+     "USA (2015)",
+     "Apropos Cluster (1990)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Cluster",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "Cluster & Eno (1977)",
+     "Qua (2009)",
+     "Zuckerzeit (1974)"
+    ]
+   }
+  },
+  {
+   "line": "Harmonia|7|DE|2|ni",
+   "n": "Harmonia",
+   "dec": "7",
+   "c": "DE",
+   "tier": "2",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "electro"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Harmonia",
+    "albums": 38,
+    "fans": 1804,
+    "exemples": [
+     "Presence (2026)",
+     "Harmonia Earth (2026)",
+     "Vénus (2026)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Harmonia",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "Musik von Harmonia (1974)",
+     "Documents 1975 (2016)",
+     "Deluxe (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Kraftwerk|7|DE|3|i",
+   "n": "Kraftwerk",
+   "dec": "7",
+   "c": "DE",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "electro"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Kraftwerk",
+    "albums": 18,
+    "fans": 275041,
+    "exemples": [
+     "Remixes (2020)",
+     "3-D The Catalogue (2017)",
+     "3-D Der Katalog (German Version) (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kraftwerk",
+    "cc": "FR",
+    "albums": 19,
+    "exemples": [
+     "The Man-Machine (Remastered) (1978)",
+     "Minimum-Maximum (Live) (2005)",
+     "Autobahn (Remastered) (1974)"
+    ]
+   }
+  },
+  {
+   "line": "Tangerine Dream|7|DE|3|ni",
+   "n": "Tangerine Dream",
+   "dec": "7",
+   "c": "DE",
+   "tier": "3",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "electro"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Tangerine Dream",
+    "albums": 89,
+    "fans": 58900,
+    "exemples": [
+     "From Virgin To Quantum Years - Coventry Cathedral 22 (2026)",
+     "Live In Reims Cinema Opera (Live) (2022)",
+     "Strange Behavior: Original Soundtrack (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Tangerine Dream",
+    "cc": "FR",
+    "albums": 82,
+    "exemples": [
+     "Stratosfear (Remastered) (1976)",
+     "The Virgin Years 1974-1978 (Remastered) (2011)",
+     "Booster (2008)"
+    ]
+   }
+  },
+  {
+   "line": "Manuel Göttsching|78|DE|1|ni",
+   "n": "Manuel Göttsching",
+   "dec": "78",
+   "c": "DE",
+   "tier": "1",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Manuel Göttsching",
+    "albums": 15,
+    "fans": 899,
+    "exemples": [
+     "Ash Ra Tempel Experience (Live in Melbourne) (Mixed Tracks) (2017)",
+     "Live at Mt. Fuji (Mixed Tracks) (2007)",
+     "Concert for Murnau (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Manuel Göttsching",
+    "cc": "FR",
+    "albums": 18,
+    "exemples": [
+     "Starring Rosi (1973)",
+     "Early Water (1995)",
+     "Live at Mt. Fuji (Mixed Tracks) (2007)"
+    ]
+   }
+  },
+  {
+   "line": "Guru Guru|7|DE|1|i",
+   "n": "Guru Guru",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Guru Guru",
+    "albums": 31,
+    "fans": 1799,
+    "exemples": [
+     "Made in Switzerland (Official Bootleg) (Live) (2026)",
+     "Guru Guru - Live in Concert (2026)",
+     "Moshi Moshi (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Guru Guru",
+    "cc": "FR",
+    "albums": 31,
+    "exemples": [
+     "Acid Guru Pond (feat. Acid Mothers Temple & Guru Guru) (2016)",
+     "Live in China (2020)",
+     "Rotate! (2018)"
+    ]
+   }
+  },
+  {
+   "line": "Agitation Free|7|DE|1|i",
+   "n": "Agitation Free",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Agitation Free",
+    "albums": 10,
+    "fans": 1794,
+    "exemples": [
+     "Live in Berlin (2026)",
+     "Momentum (2023)",
+     "Live At Kesselhaus (Live @ Kesselhaus, Berlin, April 3, 2013) (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Agitation Free",
+    "cc": "FR",
+    "albums": 10,
+    "exemples": [
+     "Shibuya Nights (Live in Tokyo 2007) (2014)",
+     "Malesch (1972)",
+     "Fragments (Live, 1974) (1995)"
+    ]
+   }
+  },
+  {
+   "line": "Embryo|7|DE|1|i",
+   "n": "Embryo",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Embryo",
+    "albums": 41,
+    "fans": 2037,
+    "exemples": [
+     "Embryo (2026)",
+     "Embryo (2026)",
+     "Auf Auf (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Embryo",
+    "cc": "FR",
+    "albums": 34,
+    "exemples": [
+     "Rache (Remastered) (1971)",
+     "Embryo's Reise (1979)",
+     "Father Son And Holy Ghosts (1972)"
+    ]
+   }
+  },
+  {
+   "line": "Grobschnitt|7|DE|1|i",
+   "n": "Grobschnitt",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Grobschnitt",
+    "albums": 32,
+    "fans": 2338,
+    "exemples": [
+     "A Grobschnitt Christmas (Deluxe Edition) (2024)",
+     "Acoustic Album (2022)",
+     "Solar Music - Rockpalast & Berlin 1978 (2016)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Grobschnitt",
+    "cc": "FR",
+    "albums": 32,
+    "exemples": [
+     "Grobschnitt 2008 (Live) (1978)",
+     "Grobschnitt (1972)",
+     "Solar Music (Live) (1978)"
+    ]
+   }
+  },
+  {
+   "line": "Kraan|7|DE|1|gi",
+   "n": "Kraan",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kraan",
+    "albums": 27,
+    "fans": 1804,
+    "exemples": [
+     "All In (2026)",
+     "Aladin Tapes (Live) (2025)",
+     "Zoup (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kraan",
+    "cc": "FR",
+    "albums": 26,
+    "exemples": [
+     "Live (1975)",
+     "Kraan (1972)",
+     "Andy Nogger (1974)"
+    ]
+   }
+  },
+  {
+   "line": "Brainticket|7|CH|1|i",
+   "n": "Brainticket",
+   "dec": "7",
+   "c": "CH",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Brainticket",
+    "albums": 11,
+    "fans": 1490,
+    "exemples": [
+     "Zürich / Lausanne (Live) (2018)",
+     "Past, Present & Future (2015)",
+     "Remix 88 (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Brainticket",
+    "cc": "FR",
+    "albums": 11,
+    "exemples": [
+     "Cottonwoodhill (1970)",
+     "Celestial Ocean (1974)",
+     "Psychonaut (1972)"
+    ]
+   }
+  },
+  {
+   "line": "Holger Czukay|78|DE|1|i",
+   "n": "Holger Czukay",
+   "dec": "78",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Holger Czukay",
+    "albums": 18,
+    "fans": 2903,
+    "exemples": [
+     "Gvoon - Version 2-11 (2026)",
+     "Gvoon - Brennung 1 (2025)",
+     "The Claremont 56 Versions (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Holger Czukay",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Plight & Premonition Flux & Mutability (2018)",
+     "Plight & Premonition Flux & Mutability (2018)",
+     "Movie (1980)"
+    ]
+   }
+  },
+  {
+   "line": "Hans-Joachim Roedelius|78|DE|1|ni",
+   "n": "Hans-Joachim Roedelius",
+   "dec": "78",
+   "c": "DE",
+   "tier": "1",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hans-Joachim Roedelius",
+    "albums": 9,
+    "fans": 725,
+    "exemples": [
+     "Ubi Bene (2023)",
+     "Fibre (2014)",
+     "Selected Studies, Vol. 1 (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hans-Joachim Roedelius",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "After the Heat (1978)",
+     "The Roedelius Cells (2016)",
+     "Sustanza Di Cose Sperata (2009)"
+    ]
+   }
+  },
+  {
+   "line": "Gila|7|DE|1|i",
+   "n": "Gila",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Gila",
+    "albums": 6,
+    "fans": 266,
+    "exemples": [
+     "Domain Expansion (2024)",
+     "Energy Demonstration (2020)",
+     "Three Riders (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Gila",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "Gila (2025)",
+     "Night Works (Live) (2025)"
+    ]
+   }
+  },
+  {
+   "line": "Hoelderlin|7|DE|1|m",
+   "n": "Hoelderlin",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hoelderlin",
+    "albums": 8,
+    "fans": 210,
+    "exemples": [
+     "Live at Rockpalast (Live, Bonn, 2005) (2021)",
+     "Clowns And Clouds (2007)",
+     "8 (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hoelderlin",
+    "cc": "FR",
+    "albums": 8,
+    "exemples": [
+     "Fata Morgana (2007)",
+     "8 (2007)",
+     "Hoelderlin (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Novalis|7|DE|1|m",
+   "n": "Novalis",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Novalis",
+    "albums": 19,
+    "fans": 910,
+    "exemples": [
+     "Novalis: Wenn nicht mehr Zahlen und Figuren (Gedichte und Aphorismen) (2026)",
+     "Hymnen an die Nacht (2022)",
+     "Liebe Liebe, ... (Eine Auseinandersetzung mit der Liebe) (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Novalis",
+    "cc": "FR",
+    "albums": 14,
+    "exemples": [
+     "Neumond (Remastered 2016) (1982)",
+     "Banished Bridge (Remastered 2016) (1973)",
+     "Novalis (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Conrad Schnitzler|7|DE|1|i",
+   "n": "Conrad Schnitzler",
+   "dec": "7",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Conrad Schnitzler",
+    "albums": 36,
+    "fans": 1022,
+    "exemples": [
+     "Consequenz III (2025)",
+     "CAS-CON II - Konzert in der Erlöserkirche, Ost-Berlin, 3.9.1986 (2023)",
+     "Con-Struct (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Conrad Schnitzler",
+    "cc": "FR",
+    "albums": 38,
+    "exemples": [
+     "Rare Tracks 1979 - 1982 Re-edited (2008)",
+     "Con-Struct (2011)",
+     "00/346+00/380 : Mixes 1 (2008)"
+    ]
+   }
+  },
+  {
+   "line": "Dieter Moebius|8|DE|1|i",
+   "n": "Dieter Moebius",
+   "dec": "8",
+   "c": "DE",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Dieter Moebius",
+    "albums": 4,
+    "fans": 456,
+    "exemples": [
+     "Moebius Strips (2021)",
+     "Objective Objects (2019)",
+     "Radium Girls (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Dieter Moebius",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "After the Heat (1978)",
+     "Zero Set II (1983)",
+     "Objective Objects (2019)"
+    ]
+   }
+  }
+ ],
+ "reggae": [
+  {
+   "line": "The Congos|7|JM|2|n",
+   "n": "The Congos",
+   "dec": "7",
+   "c": "JM",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Congos",
+    "albums": 12,
+    "fans": 48739,
+    "exemples": [
+     "Back In The Black Ark (2010)",
+     "Swinging Bridge (2006)",
+     "Give Them The Rights (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "The Congos",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Heart of the Congos (1977)",
+     "Give Them the Rights (2005)",
+     "Congo Ashanti (1994)"
+    ]
+   }
+  },
+  {
+   "line": "Junior Murvin|7|JM|1|n",
+   "n": "Junior Murvin",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Junior Murvin",
+    "albums": 11,
+    "fans": 20222,
+    "exemples": [
+     "Cool Down The Heat (2025)",
+     "Original Soul (2024)",
+     "Axx Records Production (2018)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Junior Murvin",
+    "cc": "FR",
+    "albums": 11,
+    "exemples": [
+     "Badman Possee (1982)",
+     "Police & Thieves (1977)",
+     "Apartheid (1986)"
+    ]
+   }
+  },
+  {
+   "line": "Horace Andy|78|JM|2|n",
+   "n": "Horace Andy",
+   "dec": "78",
+   "c": "JM",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Horace Andy",
+    "albums": 74,
+    "fans": 150278,
+    "exemples": [
+     "A Serious Thing (2026)",
+     "The Voice In Sound (2026)",
+     "At His Very Best (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Horace Andy",
+    "cc": "FR",
+    "albums": 72,
+    "exemples": [
+     "Livin' It Up + Dub: Limited Edition (2006)",
+     "Dance Hall Style - EP (1983)",
+     "Broken Beats (Bonus Track Version) (2013)"
+    ]
+   }
+  },
+  {
+   "line": "Johnny Clarke|7|JM|1|n",
+   "n": "Johnny Clarke",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Johnny Clarke",
+    "albums": 76,
+    "fans": 78676,
+    "exemples": [
+     "70's Vocals & Versions (2026)",
+     "African Roots (2025)",
+     "Love Up (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Johnny Clarke",
+    "cc": "FR",
+    "albums": 55,
+    "exemples": [
+     "Give Thanks (1985)",
+     "Originally Mr. Clarke (1980)",
+     "Yard Style (1983)"
+    ]
+   }
+  },
+  {
+   "line": "The Abyssinians|7|JM|2|m",
+   "n": "The Abyssinians",
+   "dec": "7",
+   "c": "JM",
+   "tier": "2",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Abyssinians",
+    "albums": 10,
+    "fans": 26538,
+    "exemples": [
+     "Keep On (2015)",
+     "Satta Dub: The Abyssinians In Dub (2015)",
+     "Live (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "The Abyssinians",
+    "cc": "FR",
+    "albums": 14,
+    "exemples": [
+     "Satta Massagana (1976)",
+     "Satta Dub (1969)",
+     "Super Best (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Ken Boothe|67|JM|1|n",
+   "n": "Ken Boothe",
+   "dec": "67",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ken Boothe",
+    "albums": 11,
+    "fans": 131220,
+    "exemples": [
+     "Old Fashioned Ways (2025)",
+     "Reggae Originals: Gregory Isaacs, Ken Boothe & The Heptones (2022)",
+     "Reggae Greats: Ken Boothe, Pat Kelly & Delroy Wilson (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ken Boothe",
+    "cc": "FR",
+    "albums": 47,
+    "exemples": [
+     "Inna de Yard (2017)",
+     "Kingston Nouméa (feat. Ken Boothe, Winston Mcanuff, Big Youth & Matthew Mcanuff) (2012)",
+     "Ken Boothe Live In Paris (2005)"
+    ]
+   }
+  },
+  {
+   "line": "Alton Ellis|67|JM|2|n",
+   "n": "Alton Ellis",
+   "dec": "67",
+   "c": "JM",
+   "tier": "2",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Alton Ellis",
+    "albums": 27,
+    "fans": 47070,
+    "exemples": [
+     "Treasure Isle SKA (2026)",
+     "The Posthumous Album (2026)",
+     "Lucky Day - Jimmy Cliff & Alton Ellis (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Alton Ellis",
+    "cc": "FR",
+    "albums": 36,
+    "exemples": [
+     "Live - Workin' On a Groovy Thing (2003)",
+     "Gone But Not Forgotten (2008)",
+     "Two of a Kind (1983)"
+    ]
+   }
+  },
+  {
+   "line": "John Holt|67|JM|1|n",
+   "n": "John Holt",
+   "dec": "67",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "John Holt",
+    "albums": 75,
+    "fans": 65449,
+    "exemples": [
+     "Penthouse Flashback Series : John Holt (2026)",
+     "Acoustic Sunrise (2025)",
+     "1000 Volts (Live) (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "John Holt",
+    "cc": "FR",
+    "albums": 62,
+    "exemples": [
+     "Police In Helicopter (1983)",
+     "Wild Fire (2009 Reissue) (1985)",
+     "Two of a Kind (1983)"
+    ]
+   }
+  },
+  {
+   "line": "The Mighty Diamonds|7|JM|1|n",
+   "n": "The Mighty Diamonds",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Mighty Diamonds",
+    "albums": 14,
+    "fans": 28261,
+    "exemples": [
+     "RIGHT TIME IN DUBS (2026)",
+     "Keep On Moving (Remastered) (2022)",
+     "Better Days (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "The Mighty Diamonds",
+    "cc": "FR",
+    "albums": 1,
+    "exemples": [
+     "Right Time Come (2001)"
+    ]
+   }
+  },
+  {
+   "line": "Prince Far I|7|JM|1|m",
+   "n": "Prince Far I",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Prince Far I",
+    "albums": 19,
+    "fans": 3645,
+    "exemples": [
+     "Cry Tuff Chants On U (2021)",
+     "The Aggrovators Present Prince Far I (2017)",
+     "Umkhonto We Sizwe (Spear of the Nation) (2008)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Prince Far I",
+    "cc": "FR",
+    "albums": 27,
+    "exemples": [
+     "Megabit 25, 1922-Dub (2007)",
+     "Cry Tuff Dub Encounter Chapter 3 (1980)",
+     "Cry Freedom Dub (1994)"
+    ]
+   }
+  },
+  {
+   "line": "U-Roy|7|JM|2|g",
+   "n": "U-Roy",
+   "dec": "7",
+   "c": "JM",
+   "tier": "2",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "U-Roy",
+    "albums": 20,
+    "fans": 66928,
+    "exemples": [
+     "Reggae Greats: U-Roy, I-Roy and Dennis Alcapone (2021)",
+     "U-Roy Meets Mighty Diamonds at Channel 1 with Sly & Robbie & The Revolutionaries (2017)",
+     "Version Galore (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "U-Roy",
+    "cc": "FR",
+    "albums": 63,
+    "exemples": [
+     "Dread in a Babylon (1975)",
+     "30 Massive Shots from Treasure Isle (2009)",
+     "Rebel In Styylle (2003)"
+    ]
+   }
+  },
+  {
+   "line": "Big Youth|7|JM|1|g",
+   "n": "Big Youth",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Big Youth",
+    "albums": 23,
+    "fans": 19304,
+    "exemples": [
+     "Beyond the Blue (2021)",
+     "Lov3 (2014)",
+     "Big Youth Special (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Big Youth",
+    "cc": "FR",
+    "albums": 27,
+    "exemples": [
+     "Kingston Nouméa (feat. Ken Boothe, Winston Mcanuff, Big Youth & Matthew Mcanuff) (2012)",
+     "Screaming Target (1972)",
+     "Natty Universal Dread (Hotter Fire - 1975-1979) (1990)"
+    ]
+   }
+  },
+  {
+   "line": "I-Roy|7|JM|1|g",
+   "n": "I-Roy",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "I-Roy",
+    "albums": 26,
+    "fans": 2671,
+    "exemples": [
+     "Legends Never Die (2026)",
+     "Gussie Clarke's Original Deejays (2025)",
+     "Gussie Clarke's: The Outstanding (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "I-Roy",
+    "cc": "FR",
+    "albums": 57,
+    "exemples": [
+     "I-Roy (1974)",
+     "The Observer Book of I-Roy (2012)",
+     "Don't Check Me With No Lightweight Stuff (1972-75) (1992)"
+    ]
+   }
+  },
+  {
+   "line": "Scientist|8|JM|2|ni",
+   "n": "Scientist",
+   "dec": "8",
+   "c": "JM",
+   "tier": "2",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Scientist",
+    "albums": 43,
+    "fans": 4504,
+    "exemples": [
+     "The Scorcher (2026)",
+     "Too Far Gone (2026)",
+     "Scientist Dubs KONG to Free the Yellow King and Save the Swamp (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Scientist",
+    "cc": "FR",
+    "albums": 77,
+    "exemples": [
+     "Scientific Dub (1981)",
+     "In a Revival Dub (2009)",
+     "At King Tubby's With the Roots Radics (1979)"
+    ]
+   }
+  },
+  {
+   "line": "Mad Professor|8|UK|1|ni",
+   "n": "Mad Professor",
+   "dec": "8",
+   "c": "UK",
+   "tier": "1",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Mad Professor",
+    "albums": 68,
+    "fans": 23657,
+    "exemples": [
+     "Melodies International presents Ariwa Sounds (2026)",
+     "Armageddon (2025)",
+     "Oide Oide (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Mad Professor",
+    "cc": "FR",
+    "albums": 102,
+    "exemples": [
+     "Techno Dub (2000)",
+     "Early Dubs (2005)",
+     "Black Ark Experryments (1995)"
+    ]
+   }
+  },
+  {
+   "line": "Keith Hudson|7|JM|1|m",
+   "n": "Keith Hudson",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Keith Hudson",
+    "albums": 13,
+    "fans": 1104,
+    "exemples": [
+     "Hit After Hit (2026)",
+     "Tuff Gong Encounter (2015)",
+     "Torch of Freedom (2026)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Keith Hudson",
+    "cc": "FR",
+    "albums": 11,
+    "exemples": [
+     "Pick a Dub (Deluxe Edition) (1974)",
+     "Rasta Communication (Deluxe Edition) (1978)",
+     "Flesh Of My Skin Blood Of My Blood (1974)"
+    ]
+   }
+  },
+  {
+   "line": "Yabby You|7|JM|1|m",
+   "n": "Yabby You",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "m",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Yabby You",
+    "albums": 11,
+    "fans": 5300,
+    "exemples": [
+     "Living in Mount Zion (2022)",
+     "The Yabby You Sound - Dubs & Versions (2022)",
+     "King Tubby's Prophecies of Dub (2020)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Yabby You",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Yabby You Meets Mad Professor & Black Steel In Ariwa Studio (1993)",
+     "Beware Dub (An Expanded Version of the Classic Album) (1992)",
+     "Conquering Lion (Expanded Edition) (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Freddie McGregor|8|JM|1|n",
+   "n": "Freddie McGregor",
+   "dec": "8",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Freddie Mcgregor",
+    "albums": 50,
+    "fans": 43580,
+    "exemples": [
+     "Room In My Father's House (2025)",
+     "Hard To Get (Remastered Edition) (2025)",
+     "Rumours (Remastered Edition) (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Freddie McGregor",
+    "cc": "FR",
+    "albums": 61,
+    "exemples": [
+     "Atomic Subsonic (2006)",
+     "Mr. McGregor (2009)",
+     "Big Ship (1982)"
+    ]
+   }
+  },
+  {
+   "line": "Marcia Griffiths|7|JM|1|n",
+   "n": "Marcia Griffiths",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Marcia Griffiths",
+    "albums": 21,
+    "fans": 23500,
+    "exemples": [
+     "Masterpiece (2024)",
+     "Duets (2024)",
+     "Reggae Rewind (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Marcia Griffiths",
+    "cc": "FR",
+    "albums": 30,
+    "exemples": [
+     "Naturally (1978)",
+     "Marcia Griffiths and Friends (Deluxe Edition) (2012)",
+     "Timeless (2019)"
+    ]
+   }
+  },
+  {
+   "line": "The Gladiators|7|JM|1|n",
+   "n": "The Gladiators",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "The Gladiators",
+    "albums": 13,
+    "fans": 291487,
+    "exemples": [
+     "Back On Tracks (2014)",
+     "Continuation (2010)",
+     "Once Upon a Time in Jamaica (2002)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "The Gladiators",
+    "cc": "FR",
+    "albums": 21,
+    "exemples": [
+     "Back to Roots (2000)",
+     "Dreadlocks the Time Is Now (1983)",
+     "Live In Paris (2003)"
+    ]
+   }
+  },
+  {
+   "line": "Twinkle Brothers|7|JM|1|n",
+   "n": "Twinkle Brothers",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Twinkle Brothers",
+    "albums": 3,
+    "fans": 6766,
+    "exemples": [
+     "Rasta Pon Ton (2017)",
+     "Twinkle Brothers Meet Jah Shaka - Rasta Surface (1991)",
+     "Rasta Pon Top (1992)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Twinkle Brothers",
+    "cc": "FR",
+    "albums": 5,
+    "exemples": [
+     "Live at Maritime Hall SF (2b1 Maritime Hall) (2001)",
+     "Twinkle Brothers Meet Jah Shaka - Rasta Surface (feat. Jah Shaka) (1991)",
+     "Rasta Pon Top (1984)"
+    ]
+   }
+  },
+  {
+   "line": "Ijahman Levi|7|JM|1|n",
+   "n": "Ijahman Levi",
+   "dec": "7",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Ijahman Levi",
+    "albums": 27,
+    "fans": 27259,
+    "exemples": [
+     "Ijahman Levi & Bob Marley In Dub (2024)",
+     "Ijahman Levi Live in Nostang (2012)",
+     "Soul Warrior - I Am Levi (2010)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ijahman Levi",
+    "cc": "FR",
+    "albums": 28,
+    "exemples": [
+     "Ijahman Levi Live in Nostang (2012)",
+     "Versatile Life (2006)",
+     "Beauty and the Lion (2008)"
+    ]
+   }
+  },
+  {
+   "line": "Don Carlos|8|JM|1|n",
+   "n": "Don Carlos",
+   "dec": "8",
+   "c": "JM",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Don Carlos",
+    "albums": 41,
+    "fans": 153143,
+    "exemples": [
+     "Pass Me The Lazer Beam (2024)",
+     "Legend (2022)",
+     "Don Carlos Showcase (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Don Carlos",
+    "cc": "FR",
+    "albums": 59,
+    "exemples": [
+     "Prophecy (2002)",
+     "Changes (2010)",
+     "Day To Day Living (1982)"
+    ]
+   }
+  }
+ ],
+ "shibuya": [
+  {
+   "line": "Kenji Ozawa|9|JP|2|g|小沢健二",
+   "n": "Kenji Ozawa",
+   "dec": "9",
+   "c": "JP",
+   "tier": "2",
+   "m": "g",
+   "ja": "小沢健二",
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kenji Ozawa",
+    "albums": 0,
+    "fans": 113,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "小沢健二",
+    "cc": "JP",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Yoshinori Sunahara|9|JP|1|n|砂原良徳",
+   "n": "Yoshinori Sunahara",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "砂原良徳",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Yoshinori Sunahara",
+    "albums": 7,
+    "fans": 675,
+    "exemples": [
+     "LOVEBEAT 2021 Optimized Re-Master (2021)",
+     "liminal (2011)",
+     "No Boys, No Cry (Original Soundtrack) Produced by Yoshinori Sunahara (2009)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Yoshinori Sunahara",
+    "cc": "JP",
+    "albums": 10,
+    "exemples": [
+     "LOVEBEAT 2021 Optimized Re-Master (2021)",
+     "TAKE OFF AND LANDING (1998)",
+     "LOVEBEAT (1999)"
+    ]
+   }
+  },
+  {
+   "line": "Hideki Kaji|9|JP|1|g|カジヒデキ",
+   "n": "Hideki Kaji",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": "カジヒデキ",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hideki Kaji",
+    "albums": 27,
+    "fans": 126,
+    "exemples": [
+     "BEING PURE AT HEART〜ありのままでいいんじゃない (2024)",
+     "WINTER SONGS FOR YOU! (2023)",
+     "GOTH ROMANCE (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "HIDEKI KAJI",
+    "cc": "JP",
+    "albums": 33,
+    "exemples": [
+     "STRAWBERRIES AND CREAM (2009)",
+     "BLUE HEART (2012)",
+     "ICE CREAM MAN (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Venus Peter|9|JP|1|g",
+   "n": "Venus Peter",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "VENUS PETER",
+    "albums": 5,
+    "fans": 29,
+    "exemples": [
+     "Nowhere EP (2014)",
+     "Crystalized (2006)",
+     "Lovemarine+Obsession e.p. (2003)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Venus Peter",
+    "cc": "FR",
+    "albums": 6,
+    "exemples": [
+     "Space Driver (1992)",
+     "Big Sad Table (1993)",
+     "Nowhere (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Love Tambourines|9|JP|1|g",
+   "n": "Love Tambourines",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": false,
+    "albums": 0,
+    "fans": 0,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Love Tambourines",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Bridge|9|JP|1|g",
+   "n": "Bridge",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bridge",
+    "albums": 26,
+    "fans": 1070,
+    "exemples": [
+     "Fed Up (2025)",
+     "Piece Of Paradise (2024)",
+     "023% (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "BRIDGE",
+    "cc": "FR",
+    "albums": 14,
+    "exemples": [
+     "Wreck (2017)",
+     "Something About You EP (2022)",
+     "Something About You (EP) (2022)"
+    ]
+   }
+  },
+  {
+   "line": "Port of Notes|9|JP|1|n",
+   "n": "Port of Notes",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Port of Notes",
+    "albums": 2,
+    "fans": 29,
+    "exemples": [
+     "TWO (2021)",
+     "Suimitsutou (2018)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Port of Notes",
+    "cc": "FR",
+    "albums": 4,
+    "exemples": [
+     "Evening Glow (2004)",
+     "Joint Adventure (2002)",
+     "Complain Too Much (1999)"
+    ]
+   }
+  },
+  {
+   "line": "Kyoto Jazz Massive|9|JP|2|gi",
+   "n": "Kyoto Jazz Massive",
+   "dec": "9",
+   "c": "JP",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kyoto Jazz Massive",
+    "albums": 9,
+    "fans": 4141,
+    "exemples": [
+     "KJM COVERS Kyoto Jazz Massive 30th Anniversary Compilation (2024)",
+     "KJM EOANDO - Kyoto Jazz Massive 30th Anniversary Edition (2024)",
+     "Message From A New Dawn (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kyoto Jazz Massive",
+    "cc": "FR",
+    "albums": 12,
+    "exemples": [
+     "Spirit of the Sun (2002)",
+     "10th Anniversary (2006)",
+     "Message From A New Dawn (2021)"
+    ]
+   }
+  },
+  {
+   "line": "Yukari Fresh|9|JP|1|g",
+   "n": "Yukari Fresh",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "introuvable",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "YUKARI FRESH",
+    "albums": 0,
+    "fans": 79,
+    "exemples": []
+   },
+   "apple": {
+    "found": true,
+    "name": "Yukari Fresh",
+    "cc": "FR",
+    "albums": 0,
+    "exemples": []
+   }
+  },
+  {
+   "line": "Spiral Life|9|JP|1|g",
+   "n": "Spiral Life",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Spiral Life",
+    "albums": 9,
+    "fans": 632,
+    "exemples": [
+     "FURTHER ALONG -20th anniversary mix- (2013)",
+     "Freaks Of Go Go Spectators 2 -Sell Out- (1996)",
+     "Flourish (Remastered 2024) (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Spiral Life",
+    "cc": "FR",
+    "albums": 9,
+    "exemples": [
+     "Further Along (Remastered 2024) (1993)",
+     "Flourish (Remastered 2024) (1995)",
+     "FLOURISH (1995)"
+    ]
+   }
+  },
+  {
+   "line": "Plus-Tech Squeeze Box|0|JP|1|g",
+   "n": "Plus-Tech Squeeze Box",
+   "dec": "0",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Plus-Tech Squeeze Box",
+    "albums": 2,
+    "fans": 263,
+    "exemples": [
+     "cartooom! (2006)",
+     "FAKEVOX (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Plus-Tech Squeeze Box",
+    "cc": "FR",
+    "albums": 2,
+    "exemples": [
+     "FAKEVOX (2001)",
+     "cartooom! (2004)"
+    ]
+   }
+  },
+  {
+   "line": "Round Table|0|JP|1|g",
+   "n": "Round Table",
+   "dec": "0",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Round Table",
+    "albums": 15,
+    "fans": 321,
+    "exemples": [
+     "SINGLES BEST 2002-2012 MEMORIES (2012)",
+     "Distance (2008)",
+     "Nino (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "ROUND TABLE",
+    "cc": "FR",
+    "albums": 15,
+    "exemples": [
+     "Friday I'm In Love (2009)",
+     "Feelin' Groovy (1998)",
+     "Big Wave 2000 (2000)"
+    ]
+   }
+  },
+  {
+   "line": "Nona Reeves|9|JP|1|g",
+   "n": "Nona Reeves",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "NONA REEVES",
+    "albums": 18,
+    "fans": 290,
+    "exemples": [
+     "Discography (2022)",
+     "Mirai (International Version) (2019)",
+     "MISSION (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "NONA REEVES",
+    "cc": "FR",
+    "albums": 23,
+    "exemples": [
+     "\"Choice\" By Nona Reeves (2011)",
+     "DESTINY (2000)",
+     "FOREVER FOREVER (2014)"
+    ]
+   }
+  },
+  {
+   "line": "Tokyo No.1 Soul Set|9|JP|1|g",
+   "n": "Tokyo No.1 Soul Set",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "TOKYO No.1 SOUL SET",
+    "albums": 2,
+    "fans": 48,
+    "exemples": [
+     "SOUND aLIVE (2021)",
+     "OUTSET (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "TOKYO No.1 SOUL SET",
+    "cc": "FR",
+    "albums": 8,
+    "exemples": [
+     "全て光 (2011)",
+     "try∴angle (2013)",
+     "BEST SET (2010)"
+    ]
+   }
+  },
+  {
+   "line": "Chocolat|9|JP|1|g|ショコラ",
+   "n": "Chocolat",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "g",
+   "ja": "ショコラ",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Chocolat",
+    "albums": 12,
+    "fans": 2952,
+    "exemples": [
+     "Jazz engagé (2019)",
+     "Tss Tss (2014)",
+     "Chocolat (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Chocolat",
+    "cc": "JP",
+    "albums": 7,
+    "exemples": [
+     "Henry (2001)",
+     "ショコラ ア ラ モード - EP (1997)",
+     "ハムスター (1999)"
+    ]
+   }
+  },
+  {
+   "line": "Hiroshi Takano|9|JP|1|n|高野寛",
+   "n": "Hiroshi Takano",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "高野寛",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Hiroshi Takano",
+    "albums": 15,
+    "fans": 92,
+    "exemples": [
+     "Modern Vintage Future (2024)",
+     "Kameleon Pop (2011)",
+     "Rainbow Magic (2009)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hiroshi Takano",
+    "cc": "JP",
+    "albums": 26,
+    "exemples": [
+     "TRIO (2014)",
+     "EXTRA EDITION (1997)",
+     "太陽と月、ひとつになるとき  - EP (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Kirinji|90|JP|2|n|キリンジ",
+   "n": "Kirinji",
+   "dec": "90",
+   "c": "JP",
+   "tier": "2",
+   "m": "n",
+   "ja": "キリンジ",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kirinji",
+    "albums": 41,
+    "fans": 3047,
+    "exemples": [
+     "TOWN BEAT (2026)",
+     "KIRINJI 25th ANNIVERSARY (LIVE at LINE CUBE SHIBUYA - Select Edition) (2025)",
+     "Steppin' Out (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "KIRINJI",
+    "cc": "JP",
+    "albums": 54,
+    "exemples": [
+     "3 (2000)",
+     "SINGLES BEST -Archives- (Deluxe Edition) (2004)",
+     "Aiwo Arudake, Subete (2018)"
+    ]
+   }
+  },
+  {
+   "line": "Miki Nakatani|9|JP|1|n|中谷美紀",
+   "n": "Miki Nakatani",
+   "dec": "9",
+   "c": "JP",
+   "tier": "1",
+   "m": "n",
+   "ja": "中谷美紀",
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "MIKI NAKATANI",
+    "albums": 9,
+    "fans": 79,
+    "exemples": [
+     "Shokumotsu Rensa (2007)",
+     "Miki Nakatani Pure Best (2001)",
+     "Shiseikatsu (1999)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Miki Nakatani",
+    "cc": "JP",
+    "albums": 10,
+    "exemples": [
+     "Miki (2001)",
+     "中谷美紀 Pure Best (1997)",
+     "ABSOLUTE VALUE (1998)"
+    ]
+   }
+  }
+ ],
+ "usjazz": [
+  {
+   "line": "Miles Davis|56|US|3|nm",
+   "n": "Miles Davis",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "nm",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Miles Davis",
+    "albums": 90,
+    "fans": 1120832,
+    "exemples": [
+     "Copenhagen Live 1969 (2026)",
+     "Miles '56 (Remastered 2026) (2026)",
+     "Miles '55 (Remastered 2025) (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Miles Davis",
+    "cc": "FR",
+    "albums": 187,
+    "exemples": [
+     "Kind of Blue (1959)",
+     "Tutu (Deluxe) [Remastered] (1986)",
+     "Kind of Blue (Legacy Edition) (1959)"
+    ]
+   }
+  },
+  {
+   "line": "John Coltrane|56|US|3|mi",
+   "n": "John Coltrane",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "mi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "John Coltrane",
+    "albums": 90,
+    "fans": 605597,
+    "exemples": [
+     "The Savoy Recordings (Remastered 2026) (2026)",
+     "The Tiberi Tapes (Live) (2026)",
+     "INTEGRAL John Coltrane 1955 - 1957 (2026)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "John Coltrane",
+    "cc": "FR",
+    "albums": 152,
+    "exemples": [
+     "Kind of Blue (1959)",
+     "Both Directions at Once: The Lost Album (Deluxe Version) (2018)",
+     "Blue Train (Expanded Edition) (1958)"
+    ]
+   }
+  },
+  {
+   "line": "Sonny Rollins|56|US|3|i",
+   "n": "Sonny Rollins",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Sonny Rollins",
+    "albums": 90,
+    "fans": 124027,
+    "exemples": [
+     "Go West!: The Contemporary Records Albums (2023)",
+     "Holding the Stage (Road Shows, Vol. 4) (2016)",
+     "Road Shows, Vol. 3 (2014)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Sonny Rollins",
+    "cc": "FR",
+    "albums": 143,
+    "exemples": [
+     "The Modern Jazz Quartet at Music Inn with Sonny Rollins, Vol. 2 (1959)",
+     "The Bridge (1962)",
+     "Saxophone Colossus (Rudy Van Gelder Remaster 2005) (1956)"
+    ]
+   }
+  },
+  {
+   "line": "Thelonious Monk|56|US|3|i",
+   "n": "Thelonious Monk",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Thelonious Monk",
+    "albums": 60,
+    "fans": 254383,
+    "exemples": [
+     "Piano Solo (2017)",
+     "Finest In Jazz (2007)",
+     "Riverside Profiles: Thelonious Monk (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Thelonious Monk",
+    "cc": "FR",
+    "albums": 97,
+    "exemples": [
+     "Art Blakey's Jazz Messengers With Thelonious Monk (1958)",
+     "Solo Monk (Expanded Edition) (1965)",
+     "Monk's Blues (1968)"
+    ]
+   }
+  },
+  {
+   "line": "Charles Mingus|56|US|3|i",
+   "n": "Charles Mingus",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Charles Mingus",
+    "albums": 56,
+    "fans": 141633,
+    "exemples": [
+     "Changes: The Complete 1970s Atlantic Studio Recordings (2023)",
+     "Mingus At Carnegie Hall (Deluxe Edition) [2021 Remaster] (Live) (1974)",
+     "Ah Um (2011)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Charles Mingus",
+    "cc": "FR",
+    "albums": 90,
+    "exemples": [
+     "Mingus Ah Um (Bonus Track Version) (1959)",
+     "Blues & Roots (Bonus Track Version) (1960)",
+     "The Clown (1957)"
+    ]
+   }
+  },
+  {
+   "line": "Art Blakey|56|US|3|gi",
+   "n": "Art Blakey",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Art Blakey",
+    "albums": 60,
+    "fans": 84975,
+    "exemples": [
+     "First Flight To Tokyo: The Lost 1961 Recordings (2021)",
+     "Just Coolin' (2020)",
+     "Jazz Inspiration (2012)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Art Blakey",
+    "cc": "FR",
+    "albums": 80,
+    "exemples": [
+     "Art Blakey's Jazz Messengers With Thelonious Monk (1958)",
+     "Jazz Inspiration (2012)",
+     "The Jazz Messengers (1991)"
+    ]
+   }
+  },
+  {
+   "line": "Horace Silver|56|US|2|gi",
+   "n": "Horace Silver",
+   "dec": "56",
+   "c": "US",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Horace Silver",
+    "albums": 30,
+    "fans": 41958,
+    "exemples": [
+     "Silver in Seattle: Live at the Penthouse (2025)",
+     "Jazz Inspiration (2012)",
+     "You Gotta Take A Little Love (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Horace Silver",
+    "cc": "FR",
+    "albums": 62,
+    "exemples": [
+     "Song for My Father (The Rudy Van Gelder Edition Remastered) (1964)",
+     "Bags' Groove [Rudy Van Gelder Remaster] [RVG Remastered 2008] [feat. Sonny Rollins, Milt Jackson, Thelonious Monk, Horace Silver, Percy Heath & Kenny Clarke] (1957)",
+     "Jazz Inspiration (Rudy Van Gelder Edition) [Remastered] (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Lee Morgan|6|US|2|gi",
+   "n": "Lee Morgan",
+   "dec": "6",
+   "c": "US",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Lee Morgan",
+    "albums": 46,
+    "fans": 25551,
+    "exemples": [
+     "The Complete Live At The Lighthouse (2021)",
+     "Blue Note TSF (2010)",
+     "Finest In Jazz (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Lee Morgan",
+    "cc": "FR",
+    "albums": 69,
+    "exemples": [
+     "The Sidewinder (The Rudy Van Gelder Edition Remastered) (1963)",
+     "Cornbread (1965)",
+     "Tom Cat (1964)"
+    ]
+   }
+  },
+  {
+   "line": "Hank Mobley|56|US|2|i",
+   "n": "Hank Mobley",
+   "dec": "56",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Hank Mobley",
+    "albums": 30,
+    "fans": 16246,
+    "exemples": [
+     "Music For Lovers (2005)",
+     "Hi Voltage (Remastered) (2005)",
+     "The Birth Of Hard Bop (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Hank Mobley",
+    "cc": "FR",
+    "albums": 126,
+    "exemples": [
+     "Soul Station (1960)",
+     "Soul Station (1960)",
+     "No Room for Squares (The Rudy Van Gelder Edition Remastered) (1963)"
+    ]
+   }
+  },
+  {
+   "line": "Freddie Hubbard|67|US|2|gi",
+   "n": "Freddie Hubbard",
+   "dec": "67",
+   "c": "US",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Freddie Hubbard",
+    "albums": 58,
+    "fans": 22513,
+    "exemples": [
+     "Without A Song (2009)",
+     "The Artist Selects (2005)",
+     "Jazz Moods - Hot (2004)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Freddie Hubbard",
+    "cc": "FR",
+    "albums": 171,
+    "exemples": [
+     "Backlash (1967)",
+     "California Concert: The Hollywood Palladium (40th Anniversary Edition) (2010)",
+     "First Light (1971)"
+    ]
+   }
+  },
+  {
+   "line": "McCoy Tyner|67|US|2|i",
+   "n": "McCoy Tyner",
+   "dec": "67",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "McCoy Tyner",
+    "albums": 43,
+    "fans": 20474,
+    "exemples": [
+     "Forces of Nature: Live at Slugs' (2024)",
+     "Milestone Profiles (2006)",
+     "The Impulse Story (2006)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "McCoy Tyner",
+    "cc": "FR",
+    "albums": 87,
+    "exemples": [
+     "The Real McCoy (1967)",
+     "Quartet (2007)",
+     "Blue Bossa (1991)"
+    ]
+   }
+  },
+  {
+   "line": "Wayne Shorter|6|US|2|i",
+   "n": "Wayne Shorter",
+   "dec": "6",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Wayne Shorter",
+    "albums": 33,
+    "fans": 62998,
+    "exemples": [
+     "Celebration, Volume 1 (Live) (2024)",
+     "On Vee-Jay: Wayne Shorter (2023)",
+     "Wayne Shorter - Vintage Sounds (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Wayne Shorter",
+    "cc": "FR",
+    "albums": 95,
+    "exemples": [
+     "Speak No Evil (Rudy Van Gelder Edition) (1966)",
+     "Native Dancer (1975)",
+     "Adam's Apple (Rudy Van Gelder Edition) (1966)"
+    ]
+   }
+  },
+  {
+   "line": "Herbie Hancock|67|US|3|i",
+   "n": "Herbie Hancock",
+   "dec": "67",
+   "c": "US",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Herbie Hancock",
+    "albums": 59,
+    "fans": 430305,
+    "exemples": [
+     "Sleeping Giant (2018)",
+     "The Warner Bros. Years [1969-1972] (2014)",
+     "The Imagine Project (2010)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Herbie Hancock",
+    "cc": "FR",
+    "albums": 79,
+    "exemples": [
+     "The Imagine Project (2010)",
+     "Head Hunters (1973)",
+     "Man-Child (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Eric Dolphy|6|US|2|i",
+   "n": "Eric Dolphy",
+   "dec": "6",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Eric Dolphy",
+    "albums": 20,
+    "fans": 10993,
+    "exemples": [
+     "Cornell 1964 (2007)",
+     "Prestige Profiles: Eric Dolphy (2006)",
+     "Prestige Profiles (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Eric Dolphy",
+    "cc": "FR",
+    "albums": 126,
+    "exemples": [
+     "Evenings At The Village Gate: John Coltrane (with Eric Dolphy) [Live] (2023)",
+     "Musical Prophet: The Expanded New York Studio Sessions (1962-1963) (2019)",
+     "Out There (1960)"
+    ]
+   }
+  },
+  {
+   "line": "Ornette Coleman|56|US|2|i",
+   "n": "Ornette Coleman",
+   "dec": "56",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Ornette Coleman",
+    "albums": 24,
+    "fans": 21196,
+    "exemples": [
+     "The Atlantic Years (Remastered) (2018)",
+     "This Is Our Music (2015)",
+     "Free Jazz (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Ornette Coleman",
+    "cc": "FR",
+    "albums": 55,
+    "exemples": [
+     "The Shape of Jazz to Come (2005 Remaster) (1959)",
+     "Change of the Century (1960)",
+     "This Is Our Music (1961)"
+    ]
+   }
+  },
+  {
+   "line": "Bill Evans|56|US|3|ni",
+   "n": "Bill Evans",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Bill Evans",
+    "albums": 82,
+    "fans": 273331,
+    "exemples": [
+     "The Complete Riverside Recordings Featuring Scott LaFaro And Paul Motian (2026)",
+     "Haunted Heart: The Legendary Riverside Studio Recordings (Remastered 2025) (2025)",
+     "Love Someday (Live London '65) (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bill Evans",
+    "cc": "FR",
+    "albums": 178,
+    "exemples": [
+     "Some Other Time: The Lost Session from the Black Forest (2016)",
+     "The Bill Evans Album (1971)",
+     "Undercurrent (1962)"
+    ]
+   }
+  },
+  {
+   "line": "Cannonball Adderley|56|US|2|gi",
+   "n": "Cannonball Adderley",
+   "dec": "56",
+   "c": "US",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Cannonball Adderley",
+    "albums": 43,
+    "fans": 126001,
+    "exemples": [
+     "Bohemia After Dark (2009)",
+     "A Little Taste (2009)",
+     "A Little Taste (2009)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Cannonball Adderley",
+    "cc": "FR",
+    "albums": 181,
+    "exemples": [
+     "Somethin' Else (The Rudy Van Gelder Edition Remastered) (1958)",
+     "\"Somethin' Else - Julian \"\"Cannonball\"\" Adderley\" (2009)",
+     "Nancy Wilson & Cannonball Adderley (1962)"
+    ]
+   }
+  },
+  {
+   "line": "Dexter Gordon|6|US|2|i",
+   "n": "Dexter Gordon",
+   "dec": "6",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Dexter Gordon",
+    "albums": 48,
+    "fans": 37333,
+    "exemples": [
+     "Manhattan Symphonie (2006)",
+     "Manhattan Symphonie (2005)",
+     "Manhattan Symphonie (2005)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Dexter Gordon",
+    "cc": "FR",
+    "albums": 181,
+    "exemples": [
+     "'Round Midnight (Original Motion Picture Soundtrack) (1992)",
+     "Ballads (1991)",
+     "Biting the Apple (1977)"
+    ]
+   }
+  },
+  {
+   "line": "Joe Henderson|67|US|2|i",
+   "n": "Joe Henderson",
+   "dec": "67",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Joe Henderson",
+    "albums": 66,
+    "fans": 18604,
+    "exemples": [
+     "New York Reunion (1991)",
+     "Consonance: Live at the Jazz Showcase (2026)",
+     "The Classic 1960s Albums (2026)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Joe Henderson",
+    "cc": "FR",
+    "albums": 61,
+    "exemples": [
+     "The Standard Joe (1991)",
+     "An Evening With Joe Henderson, Al Foster, Charlie Haden (Live) (1987)",
+     "Page One (1963)"
+    ]
+   }
+  },
+  {
+   "line": "Andrew Hill|6|US|1|i",
+   "n": "Andrew Hill",
+   "dec": "6",
+   "c": "US",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Andrew Hill",
+    "albums": 31,
+    "fans": 2025,
+    "exemples": [
+     "Trio's Finest (2021)",
+     "Solos: The Jazz Sessions (Andrew Hill) (2013)",
+     "Change (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Andrew Hill",
+    "cc": "FR",
+    "albums": 37,
+    "exemples": [
+     "Point of Departure (The Rudy Van Gelder Edition Remastered) (1965)",
+     "Judgment (The Rudy Van Gelder Edition) [Remastered] (1964)",
+     "Grass Roots (1968)"
+    ]
+   }
+  },
+  {
+   "line": "Bobby Hutcherson|6|US|1|i",
+   "n": "Bobby Hutcherson",
+   "dec": "6",
+   "c": "US",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Bobby Hutcherson",
+    "albums": 44,
+    "fans": 4286,
+    "exemples": [
+     "Latin! on Blue Note (2021)",
+     "Step Lightly (2019)",
+     "Step Lightly (2019)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Bobby Hutcherson",
+    "cc": "FR",
+    "albums": 50,
+    "exemples": [
+     "San Francisco (1971)",
+     "Four Seasons (1983)",
+     "Happenings (1966)"
+    ]
+   }
+  },
+  {
+   "line": "Grant Green|6|US|2|gi",
+   "n": "Grant Green",
+   "dec": "6",
+   "c": "US",
+   "tier": "2",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Grant Green",
+    "albums": 92,
+    "fans": 27349,
+    "exemples": [
+     "Grant Green: Blue Moods & Grooves (1962) (2025)",
+     "clair de lune (Live Paris '69) (2024)",
+     "Grant Green Icon Of Jazz Series (2023)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Grant Green",
+    "cc": "FR",
+    "albums": 56,
+    "exemples": [
+     "Idle Moments (The Rudy Van Gelder Edition) (1965)",
+     "Alive! (Live) (1970)",
+     "The Complete Quartets with Sonny Clark (1997)"
+    ]
+   }
+  },
+  {
+   "line": "Kenny Burrell|56|US|1|ni",
+   "n": "Kenny Burrell",
+   "dec": "56",
+   "c": "US",
+   "tier": "1",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Kenny Burrell",
+    "albums": 70,
+    "fans": 44818,
+    "exemples": [
+     "An Evening of Christmas Jazz (2026)",
+     "Laguna Beach - Friends of Jazz Festival 1979 (2021)",
+     "Into The Light (Live Laguna Beach '79) (2024)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Kenny Burrell",
+    "cc": "FR",
+    "albums": 179,
+    "exemples": [
+     "Midnight Blue (The Rudy Van Gelder Edition Remastered) (1963)",
+     "Kenny Burrell & John Coltrane (Remastered) (1963)",
+     "Kenny Burrell & Friends (feat. Herbie Mann, Charlie Rouse, Mal Wadron, Donald Byrd & Tommy Flanagan) (2012)"
+    ]
+   }
+  },
+  {
+   "line": "Donald Byrd|67|US|1|gi",
+   "n": "Donald Byrd",
+   "dec": "67",
+   "c": "US",
+   "tier": "1",
+   "m": "gi",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Donald Byrd",
+    "albums": 45,
+    "fans": 66311,
+    "exemples": [
+     "Atlantic Jazz Legends (2026)",
+     "Love Has Come Around - Finest Moments (2019)",
+     "Live: Cookin' with Blue Note at Montreux (2022)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Donald Byrd",
+    "cc": "FR",
+    "albums": 175,
+    "exemples": [
+     "Love Byrd (1981)",
+     "Thank You...For F.U.M.L. (Funking Up My Life) (1978)",
+     "Places & Spaces (1975)"
+    ]
+   }
+  },
+  {
+   "line": "Jackie McLean|56|US|1|i",
+   "n": "Jackie McLean",
+   "dec": "56",
+   "c": "US",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Jackie McLean",
+    "albums": 49,
+    "fans": 3124,
+    "exemples": [
+     "Jackie McLean: Blues Infused Rhythms (2022)",
+     "Milestones of Jazz Legends: Herbie Hancock and Friends, Vol. 10 (Live) (2022)",
+     "New And Old Gospel (2007 Reissue) (2007)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Jackie McLean",
+    "cc": "FR",
+    "albums": 123,
+    "exemples": [
+     "Four Classic Albums (Fat Jazz / Jackie’s Bag / New Soil / Swing, Swang, Swingin) (Digitally Remastered) (2011)",
+     "Alto Madness (1957)",
+     "Jacknife (feat. Charles Tolliver, Larry Ridley, Larry Willis & Lee Morgan) (2002)"
+    ]
+   }
+  },
+  {
+   "line": "Max Roach|56|US|2|i",
+   "n": "Max Roach",
+   "dec": "56",
+   "c": "US",
+   "tier": "2",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Max Roach",
+    "albums": 89,
+    "fans": 23296,
+    "exemples": [
+     "Jazz at Massey Hall - Toronto, 15-05-1953 (L'enregistrement historique) (2026)",
+     "The Max Roach 4 Plays Charlie Parker (2026)",
+     "Oldies Mix: Brownie (2025)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Max Roach",
+    "cc": "FR",
+    "albums": 176,
+    "exemples": [
+     "Drums Unlimited (1966)",
+     "Jordu (2005)",
+     "Clifford Brown And Max Roach (1954)"
+    ]
+   }
+  },
+  {
+   "line": "Archie Shepp|67|US|1|i",
+   "n": "Archie Shepp",
+   "dec": "67",
+   "c": "US",
+   "tier": "1",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [],
+   "deezer": {
+    "found": true,
+    "name": "Archie Shepp",
+    "albums": 75,
+    "fans": 10099,
+    "exemples": [
+     "Maiden's Prayer (Live Ljubljana '73) (2024)",
+     "Ginseng (Quartet) (2022)",
+     "Beautiful Young Generation (2021)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Archie Shepp",
+    "cc": "FR",
+    "albums": 88,
+    "exemples": [
+     "Blasé (1969)",
+     "Goin' Home (1977)",
+     "Mama Rose (Live in Concert) (1985)"
+    ]
+   }
+  },
+  {
+   "line": "Pharoah Sanders|67|US|2|ni",
+   "n": "Pharoah Sanders",
+   "dec": "67",
+   "c": "US",
+   "tier": "2",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Pharoah Sanders",
+    "albums": 36,
+    "fans": 15639,
+    "exemples": [
+     "Live... (1982)",
+     "Crescent With Love (1994)",
+     "Cool Jazz - The Cocktail Hour (2004)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Pharoah Sanders",
+    "cc": "FR",
+    "albums": 51,
+    "exemples": [
+     "Promises (2021)",
+     "Journey to the One (1980)",
+     "Africa (1987)"
+    ]
+   }
+  },
+  {
+   "line": "Alice Coltrane|7|US|2|ni",
+   "n": "Alice Coltrane",
+   "dec": "7",
+   "c": "US",
+   "tier": "2",
+   "m": "ni",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Alice Coltrane",
+    "albums": 23,
+    "fans": 14983,
+    "exemples": [
+     "The Carnegie Hall Concert (Live) (2024)",
+     "Kirtan: Turiya Sings (2021)",
+     "World Spirituality Classics 1:The Ecstatic Music of Alice Coltrane Turiyasangitananda (2017)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Alice Coltrane",
+    "cc": "FR",
+    "albums": 20,
+    "exemples": [
+     "World Spirituality Classics 1: The Ecstatic Music of Alice Coltrane Turiyasangitananda (2017)",
+     "Illuminations (1974)",
+     "Ptah the El Daoud (1970)"
+    ]
+   }
+  },
+  {
+   "line": "Dave Brubeck|56|US|3|i",
+   "n": "Dave Brubeck",
+   "dec": "56",
+   "c": "US",
+   "tier": "3",
+   "m": "i",
+   "ja": null,
+   "verdict": "ok",
+   "ailleurs": [
+    "jazz"
+   ],
+   "deezer": {
+    "found": true,
+    "name": "Dave Brubeck",
+    "albums": 86,
+    "fans": 208063,
+    "exemples": [
+     "Is it True 'Bout the Man Dave Brubeck? (2020)",
+     "Take Five and Live (2011)",
+     "100% Dave Brubeck, Vol. 8 (2013)"
+    ]
+   },
+   "apple": {
+    "found": true,
+    "name": "Dave Brubeck",
+    "cc": "FR",
+    "albums": 161,
+    "exemples": [
+     "Legacy of a Legend (2010)",
+     "Dave Brubeck: Original Album Classics (2010)",
+     "Les indispensables de Dave Brubeck (1996)"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,21 @@
+# Candidats Krautrock — Nom | décennies | pays | rareté | ambiances
+Can|7|DE|3|i
+Neu!|7|DE|3|i
+Cluster|7|DE|2|ni
+Harmonia|7|DE|2|ni
+Kraftwerk|7|DE|3|i
+Tangerine Dream|7|DE|3|ni
+Manuel Göttsching|78|DE|1|ni
+Guru Guru|7|DE|1|i
+Agitation Free|7|DE|1|i
+Embryo|7|DE|1|i
+Grobschnitt|7|DE|1|i
+Kraan|7|DE|1|gi
+Brainticket|7|CH|1|i
+Holger Czukay|78|DE|1|i
+Hans-Joachim Roedelius|78|DE|1|ni
+Gila|7|DE|1|i
+Hoelderlin|7|DE|1|m
+Novalis|7|DE|1|m
+Conrad Schnitzler|7|DE|1|i
+Dieter Moebius|8|DE|1|i

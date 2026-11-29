@@ -1,0 +1,121 @@
+<title>Relecture du catalogue PHØNO</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Inter:wght@400;600;700&display=swap">
+<style>
+/* Mise en page : une colonne de « fiches de bac » par genre, onglets de genre collants en haut. Charbon et cuivre, comme l'app. */
+:root{
+  --bg:#f4f1ec;--panel:#ffffff;--ink:#1b1712;--mut:#6f675d;--line:#e2dcd2;--cop:#a5643a;--ok:#2f7a4b;--warn:#a26b00;--ko:#a33a2c;
+  --sans:"Inter",-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--bg:#141517;--panel:#1e1f22;--ink:#ede7dd;--mut:#9a958c;--line:#303136;--cop:#e0a877;--ok:#7cc79a;--warn:#e7b65a;--ko:#ef8f80;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141517;--panel:#1e1f22;--ink:#ede7dd;--mut:#9a958c;--line:#303136;--cop:#e0a877;--ok:#7cc79a;--warn:#e7b65a;--ko:#ef8f80;color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 var(--sans)}
+.wrap{max-width:860px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 60px}
+h1{font:700 26px/1.15 var(--sans);letter-spacing:-.01em;text-wrap:balance;margin:0}
+.lead{color:var(--mut);margin:6px 0 0;max-width:62ch}
+.kick{font:600 11px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--cop)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);display:flex;gap:6px;overflow-x:auto;padding-block:12px;margin-top:14px;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:7px 12px;font:600 13px var(--sans);cursor:pointer;display:flex;gap:6px;align-items:center}
+.tab b{font:600 11px var(--mono);color:var(--mut)}
+.tab[aria-selected="true"]{border-color:var(--cop);box-shadow:inset 0 0 0 1px var(--cop)}
+.tab:focus-visible,.row input:focus-visible,.btn:focus-visible{outline:2px solid var(--cop);outline-offset:2px}
+.bar{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin:16px 0 8px}
+.bar .count{font:600 13px var(--mono);color:var(--mut)}
+.btns{display:flex;gap:8px;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 11px;font:600 12.5px var(--sans);cursor:pointer}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.row.off{opacity:.55}
+.row input{width:22px;height:22px;margin-top:2px;accent-color:var(--cop)}
+.who{min-width:0}
+.who b{font-weight:700}
+.who .ja{color:var(--mut);margin-left:6px}
+.meta{font:400 12px var(--mono);color:var(--mut);margin-top:2px}
+.ex{font-size:12.5px;color:var(--mut);margin-top:4px;overflow-wrap:anywhere}
+.nums{display:flex;flex-direction:column;align-items:flex-end;gap:4px;font:600 12px var(--mono);white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill{padding:2px 8px;border-radius:999px;border:1px solid currentColor;font:600 11px var(--mono)}
+.v-ok{color:var(--ok)}.v-faible{color:var(--warn)}.v-introuvable{color:var(--ko)}
+.also{font-size:12px;color:var(--warn);margin-top:3px}
+.save{position:fixed;left:0;right:0;bottom:0;padding:10px max(16px,env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:var(--panel);border-top:1px solid var(--line);font:600 13px var(--sans);text-align:center;color:var(--mut)}
+.save.ok{color:var(--ok)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;font-size:12.5px;color:var(--mut)}
+@media (max-width:520px){.row{grid-template-columns:auto 1fr}.nums{grid-column:2;flex-direction:row;align-items:center;justify-content:flex-start}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <div class="kick">PHØNO · catalogue des genres</div>
+  <h1>Relecture des nouveaux artistes</h1>
+  <p class="lead">Chaque ligne est un artiste proposé pour une scène. Les chiffres disent combien d'albums écoutables on a trouvés chez Deezer et chez Apple. Décoche ceux qui ne collent pas au genre : tes choix sont enregistrés tout seuls, puis dis à Claude « c'est validé ».</p>
+  <div class="legend"><span><span class="pill v-ok">ok</span> au moins 2 albums</span><span><span class="pill v-faible">faible</span> 1 album</span><span><span class="pill v-introuvable">introuvable</span> absent des catalogues (décoché)</span></div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Genres"></nav>
+  <div class="bar"><span class="count" id="count"></span><div class="btns"><button class="btn" id="all" type="button">Tout cocher</button><button class="btn" id="none" type="button">Tout décocher</button></div></div>
+  <div class="list" id="list"></div>
+</div>
+<div class="save" id="save" role="status" aria-live="polite">Tes choix s'enregistrent automatiquement.</div>
+
+<script type="application/json" id="data">/*DATA*/</script>
+<script>
+const DATA = JSON.parse(document.getElementById("data").textContent);
+const NAMES = /*NAMES*/;
+const DEC = {5: "50s", 6: "60s", 7: "70s", 8: "80s", 9: "90s", 0: "2000s"};
+const TIER = {1: "pépite", 2: "culte", 3: "incontournable"};
+const genres = Object.keys(DATA);
+/* choix : {genre: {nom: true|false}} — par défaut, cochés si trouvés dans un catalogue */
+let choix = {};
+genres.forEach(g => { choix[g] = {}; DATA[g].forEach(c => { if (c.verdict !== "déjà là") choix[g][c.n] = c.verdict !== "introuvable"; }); });
+let cur = genres[0], db = null, saveT = 0;
+const el = (t, cls, txt) => { const e = document.createElement(t); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
+
+function counts(g) { const v = Object.values(choix[g]); return [v.filter(Boolean).length, v.length]; }
+function drawTabs() {
+  const t = document.getElementById("tabs"); t.textContent = "";
+  genres.forEach(g => {
+    const b = el("button", "tab"); b.type = "button"; b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(g === cur));
+    const [k, n] = counts(g); b.append(el("span", "", NAMES[g] || g), el("b", "", k + "/" + n));
+    b.onclick = () => { cur = g; draw(); window.scrollTo({top: 0}); }; t.appendChild(b);
+  });
+}
+function draw() {
+  drawTabs();
+  const list = document.getElementById("list"); list.textContent = "";
+  const items = DATA[cur].filter(c => c.verdict !== "déjà là");
+  const [k, n] = counts(cur); document.getElementById("count").textContent = k + " retenus sur " + n + " · " + (NAMES[cur] || cur);
+  items.forEach(c => {
+    const on = !!choix[cur][c.n], row = el("label", "row" + (on ? "" : " off"));
+    const box = el("input"); box.type = "checkbox"; box.checked = on; box.id = "c-" + cur + "-" + c.n.replace(/\W+/g, "_");
+    box.onchange = () => { choix[cur][c.n] = box.checked; row.classList.toggle("off", !box.checked); drawTabs(); document.getElementById("count").textContent = counts(cur)[0] + " retenus sur " + counts(cur)[1] + " · " + (NAMES[cur] || cur); persist(); };
+    const who = el("div", "who"); const nm = el("div"); nm.append(el("b", "", c.n)); if (c.ja) nm.append(el("span", "ja", c.ja)); who.append(nm);
+    who.append(el("div", "meta", [String(c.dec || "").split("").map(d => DEC[d] || d).join(" · "), c.c, TIER[c.tier] || ""].filter(Boolean).join(" · ")));
+    const ex = [...(c.deezer?.exemples || []), ...(c.apple?.exemples || [])].slice(0, 3); if (ex.length) who.append(el("div", "ex", ex.join(" — ")));
+    if (c.ailleurs && c.ailleurs.length) who.append(el("div", "also", "Déjà dans : " + c.ailleurs.map(x => NAMES[x] || x).join(", ")));
+    const nums = el("div", "nums"); nums.append(el("span", "pill v-" + c.verdict, c.verdict), el("span", "", "Deezer " + (c.deezer ? c.deezer.albums : "–")), el("span", "", "Apple " + (c.apple ? c.apple.albums : "–")));
+    row.append(box, who, nums); list.appendChild(row);
+  });
+}
+function setAll(v) { DATA[cur].forEach(c => { if (c.verdict !== "déjà là") choix[cur][c.n] = v; }); draw(); persist(); }
+document.getElementById("all").onclick = () => setAll(true);
+document.getElementById("none").onclick = () => setAll(false);
+function persist() {
+  const s = document.getElementById("save");
+  if (!db) { s.textContent = "Enregistrement indisponible ici : connecte-toi à claude.ai pour que tes choix soient gardés."; s.className = "save"; return; }
+  clearTimeout(saveT); s.textContent = "Enregistrement…"; s.className = "save";
+  saveT = setTimeout(async () => {
+    try { await db.doc("relecture/choix").set({choix, at: Date.now()}); s.textContent = "Enregistré · dis à Claude « c'est validé » quand tu as fini."; s.className = "save ok"; }
+    catch (e) { s.textContent = "Pas enregistré (" + (e && e.code || "erreur") + "). Réessaie en cochant à nouveau."; s.className = "save"; }
+  }, 600);
+}
+draw();
+(async () => {
+  try {
+    db = window.claude ? await window.claude.use("db") : null;
+    if (!db) return;
+    const snap = await db.doc("relecture/choix").get();
+    const saved = snap && (snap.data ? snap.data() : snap);
+    if (saved && saved.choix) { genres.forEach(g => Object.assign(choix[g], saved.choix[g] || {})); draw(); document.getElementById("save").textContent = "Tes choix précédents sont rechargés."; }
+  } catch (e) { /* page utilisable sans enregistrement */ }
+})();
+</script>

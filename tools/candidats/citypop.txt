@@ -1,0 +1,23 @@
+# Candidats City Pop — Nom | décennies (5…9, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n g i m) | nom japonais
+Hitomi Tohyama|8|JP|1|n|当山ひとみ
+Makoto Matsushita|8|JP|1|n|松下誠
+Yurie Kokubu|8|JP|1|ng|国分友里恵
+EPO|8|JP|2|g
+Piper|8|JP|1|gi|パイパー
+Takao Kisugi|8|JP|1|n|来生たかお
+Kimiko Kasai|7|JP|1|n|笠井紀美子
+Yasuha|8|JP|1|ng|泰葉
+Naoko Gushima|9|JP|1|n|具島直子
+Masaki Ueda|8|JP|1|n|上田正樹
+Yutaka Yokokura|7|JP|1|ni|横倉裕
+Ami Ozaki|78|JP|1|n|尾崎亜美
+Rajie|7|JP|1|n|ラジ
+Shigeru Suzuki|7|JP|1|g|鈴木茂
+Kenji Omura|8|JP|1|i|大村憲司
+Mariko Takahashi|8|JP|2|n|高橋真梨子
+Kaoru Akimoto|8|JP|1|n|秋元薫
+Miharu Koshi|8|JP|1|n|越美晴
+Eri Ohno|7|JP|1|n|大野えり
+Takako Mamiya|8|JP|1|n|間宮貴子
+Sugar Babe|7|JP|2|g|シュガー・ベイブ
+Ryusenkei|0|JP|1|n|流線形

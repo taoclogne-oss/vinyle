@@ -1,0 +1,19 @@
+# Candidats French Touch — Nom | décennies | pays | rareté | ambiances
+Alan Braxe|90|FR|1|g
+Fred Falke|0|FR|1|g
+Laurent Garnier|90|FR|2|g
+St Germain|90|FR|2|ng
+Motorbass|9|FR|1|g
+Stardust|9|FR|2|g
+Thomas Bangalter|9|FR|1|g
+DJ Falcon|0|FR|1|g
+Superfunk|9|FR|1|g
+Pépé Bradock|9|FR|1|g
+Kid Loco|9|FR|1|n
+Mirwais|0|FR|1|g
+DJ Mehdi|0|FR|1|g
+SebastiAn|0|FR|1|g
+Busy P|0|FR|1|g
+Lifelike|0|FR|1|g
+Le Knight Club|0|FR|1|g
+Bertrand Burgalat|90|FR|1|n

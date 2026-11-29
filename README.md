@@ -36,6 +36,18 @@ tests/         tests automatiques
 
 Migration en cours : les fichiers `.ts` sont migrés, les `.js` sont encore le code v18 (identique), migré écran par écran.
 
+## Catalogue des genres
+
+Chaque genre a sa **fiche** : `src/data/genres/<genre>.ts` (nom, scène de l'Atlas avec histoire et Sélection PHØNO, artistes).
+Une ligne par artiste : `Nom | décennies (5…9, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n g i m) | nom japonais`.
+Le Bac prend, pour chaque artiste du genre, **toute sa discographie** (Apple, Deezer en secours).
+
+Ajouter des artistes (chaîne de fabrication) :
+1. candidats dans `tools/candidats/<genre>.txt` (même format) ;
+2. `node tools/verifier-artistes.mjs` : vérifie chacun chez Deezer et Apple → `tools/verification/resultats.json` ;
+3. `node tools/relecture/construire.mjs` : page de relecture (cocher / décocher) ;
+4. choix enregistrés → `tools/verification/choix.json`, puis `node tools/appliquer-choix.mjs` les ajoute aux fiches.
+
 ## Règles à ne pas contourner
 
 - Clés localStorage « ph17: » : ne jamais les renommer (les données doivent survivre).
