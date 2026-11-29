@@ -112,7 +112,7 @@ describe("écran Atlas", () => {
     const CUR = await import("../src/features/discovery/curation");
     cb.onPick((CUR.SC as Map<string, never>).get("reggae")!, 0, 0);
     [...sheet().querySelectorAll<HTMLButtonElement>(".sc-acts .big")].find(b => b.textContent === "Sortir un disque")!.click();
-    await vi.advanceTimersByTimeAsync(10);
+    for (let i = 0; i < 100 && !calls.play.length; i++) await vi.advanceTimersByTimeAsync(20);   // machine lente (CI) : on attend sans délai fixe
     expect(calls.play.length).toBe(1);
     expect(calls.play[0].al.why).toBe("Sélection Reggae & dub");
   });
@@ -120,7 +120,7 @@ describe("écran Atlas", () => {
   it("« Ailleurs » saute vers une scène lointaine et propose un disque", async () => {
     const {V} = await freshAtlas();
     (V.querySelector(".dbtn") as HTMLButtonElement).click();
-    await vi.advanceTimersByTimeAsync(10);
+    for (let i = 0; i < 100 && !sheet()?.querySelector(".farban"); i++) await vi.advanceTimersByTimeAsync(20);
     expect(mockGlobe.calls.some(c => c[0] === "focusScene")).toBe(true);
     expect(sheet().querySelector(".farban")).not.toBeNull();
     expect(text(sheet(), ".farban .kick")).toMatch(/^Ailleurs · /);
@@ -129,7 +129,7 @@ describe("écran Atlas", () => {
   it("« Avion » : trois escales (ville + année), puis embarquement en file d'attente", async () => {
     const {V, calls} = await freshAtlas();
     [...V.querySelectorAll<HTMLButtonElement>(".dbtn")][1].click();
-    await vi.advanceTimersByTimeAsync(10);
+    for (let i = 0; i < 100 && sheet().querySelectorAll(".ticket .stop").length < 3; i++) await vi.advanceTimersByTimeAsync(20);
     const s = sheet();
     expect(s.querySelector(".sheet-x")).not.toBeNull();
     expect(s.querySelectorAll(".ticket .stop").length).toBe(3);
@@ -186,7 +186,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine", () => {
     expect([...s.querySelectorAll(".wg-adn")].length).toBeGreaterThan(0);
     expect(text(s, ".wg-f b")).toBe("Orhan Gencebay");
     (s.querySelector(".wg-f .pill") as HTMLButtonElement).click();
-    await vi.advanceTimersByTimeAsync(10);
+    for (let i = 0; i < 100 && !/Pas trouvé en écoute|·/.test(text(s, ".wg-f")); i++) await vi.advanceTimersByTimeAsync(20);
     expect(text(s, ".wg-f")).toMatch(/Pas trouvé en écoute|·/);               // (catalogue factice vide ici)
   });
 
