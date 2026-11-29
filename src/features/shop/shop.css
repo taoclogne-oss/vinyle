@@ -3,17 +3,33 @@
    ===================================================================== */
 .shopres{margin-bottom:6px}
 
+/* ---------- sous-onglets de l'accueil ---------- */
+.shtabs{display:flex;gap:4px;margin:0 20px 14px;padding:4px;border-radius:14px;background:var(--card)}
+.shtab{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;border-radius:10px;font:600 13.5px var(--sans);color:var(--mut);touch-action:manipulation;user-select:none;-webkit-user-select:none;transition:background-color 160ms ease,color 160ms ease}
+.shtab i{font:600 10.5px var(--mono);font-style:normal;padding:1px 6px;border-radius:999px;background:rgba(255,255,255,.08)}
+.shtab.on{background:rgba(201,138,91,.16);color:var(--ink);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.4)}
+.shtab:active{transform:scale(.97)}
+.fine.top{margin:0 20px 8px}
+.olist{margin-top:2px}
+.rt-kinds{margin:0 20px 10px;padding:0}
+
 /* ---------- fiche vinyle d'un disque ---------- */
 .sh-album{display:flex;gap:16px;margin:4px 20px 0;align-items:flex-start}
 .sh-album>.cov{width:116px;flex:none}
 .sh-album>div{flex:1;min-width:0}
 .sh-album h2{font:700 20px/1.2 var(--disp)}
 .sh-album p{color:var(--mut);font-size:13.5px;margin-top:2px}
-/* repère : le moins cher trouvé (Discogs) */
-.pref{display:none;margin:16px 20px 0;padding:12px 14px;border-radius:12px;background:rgba(201,138,91,.09);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35);flex-direction:column;gap:2px}
+.mine{margin-top:8px;font:500 11.5px var(--mono);color:var(--cop2)}
+.mine:empty{display:none}
+/* meilleur prix Discogs (toucher = fiche de l'édition) */
+.pref{display:none;width:calc(100% - 40px);margin:16px 20px 0;padding:12px 14px;border-radius:12px;background:rgba(201,138,91,.09);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35);flex-direction:column;align-items:flex-start;gap:2px;text-align:left;touch-action:manipulation}
 .pref.on{display:flex}
+.pref:active{transform:scale(.99)}
 .pref b{font:700 22px var(--disp);color:var(--cop2)}
-.pref span:last-child{font-size:11.5px;color:var(--mut)}
+.pref.none b{color:var(--ink);font-size:18px}
+.pref span{font-size:12px;color:var(--ink)}
+.pref .pn,.pref .ship{font-size:11px;color:var(--mut)}
+.pref .pn:empty{display:none}
 
 /* éditions, par catégorie */
 .eds{margin-top:8px}
@@ -22,7 +38,10 @@
 .ed-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
 .ed-h b{font:650 16px var(--disp)}
 .ed-h span{font:500 10px var(--mono);color:var(--mut);text-align:right}
-.ed-row{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"y lb pc" "y fm pc";gap:1px 10px;align-items:center;padding:9px 0;border-bottom:.5px solid var(--line);text-decoration:none}
+.ed-row{display:grid;width:100%;grid-template-columns:44px minmax(0,1fr) auto;grid-template-areas:"y lb pc" "y fm pc";gap:1px 10px;align-items:center;padding:9px 0;border-bottom:.5px solid var(--line);text-decoration:none;text-align:left;touch-action:manipulation}
+button.ed-row:active{background:rgba(255,255,255,.04)}
+.ed-row.mine{box-shadow:inset 3px 0 0 var(--cop2);padding-left:8px}
+.ed-row.wanted{box-shadow:inset 3px 0 0 rgba(255,255,255,.35);padding-left:8px}
 .ed-row .y{grid-area:y;font:600 13px var(--mono);color:var(--ink)}
 .ed-row .lb{grid-area:lb;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ed-row .fm{grid-area:fm;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -33,6 +52,25 @@
 .ed-row.th span:nth-child(1){grid-area:y}.ed-row.th span:nth-child(2){grid-area:lb}.ed-row.th span:nth-child(3){grid-area:fm}.ed-row.th span:nth-child(4){grid-area:pc;text-align:right}
 .attr{margin:12px 20px 0;font-size:11.5px;color:var(--mut)}
 .attr a{color:var(--cop2)}
+
+/* fiche d'une édition (feuille) */
+.ed-sub{margin-top:2px;color:var(--mut);font-size:13.5px}
+.edtags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.edtag{padding:4px 10px;border-radius:999px;background:rgba(201,138,91,.14);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.45);font:600 11.5px var(--sans);color:var(--ink)}
+.edfacts{margin-top:14px;border-radius:12px;background:var(--card);overflow:hidden}
+.edfacts>.muted{margin:12px 14px}
+.edfact{display:grid;grid-template-columns:96px minmax(0,1fr);gap:10px;padding:10px 14px;border-bottom:.5px solid var(--line)}
+.edfact:last-child{border-bottom:0}
+.edfact span{font:500 10.5px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-top:2px}
+.edfact b{font-size:13.5px;font-weight:600;line-height:1.35;overflow-wrap:anywhere}
+.edprice{display:flex;flex-direction:column;gap:2px;margin-top:14px}
+.edprice:empty{display:none}
+.edprice b{font:700 22px var(--disp);color:var(--cop2)}
+.edprice span:last-child{font-size:12px;color:var(--mut)}
+.edacts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.edacts .big{margin:0;width:100%}
+.edacts .big.on{opacity:.75}
+.edsheet .attr{margin:10px 0 0}
 
 /* enseignes (recherche directe chez elles) */
 .retail{margin:0 20px;border-radius:14px;overflow:hidden;background:var(--card)}
@@ -49,6 +87,3 @@
 .wrow span{font-size:12px;color:var(--mut)}
 /* 16 px minimum : en dessous, iPhone zoome la page quand on tape dedans */
 .tgt{height:36px;width:100%;padding:0 10px;border:0;border-radius:10px;background:var(--card);font-size:16px;outline:none}
-.shelf{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 6px;scrollbar-width:none}
-.shelf::-webkit-scrollbar{display:none}
-.own{flex:none;width:96px}

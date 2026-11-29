@@ -17,11 +17,20 @@ export const VERSIONS_TTL_H = 168, PRICE_TTL_H = 6;
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 let dLast = 0, dChain: Promise<unknown> = Promise.resolve();
-/** une requête Discogs, dans la file d'attente (jamais deux à moins de 2,6 s) */
+/** une requête Discogs, dans la file d'attente (jamais deux à moins de 2,6 s).
+ *  Requête directe (Discogs l'autorise depuis une page web) ; l'ancienne méthode JSONP reste en secours
+ *  (elle ne marche pas pour la fiche d'une édition, d'où le changement). */
 export function dGet(path: string): Promise<Json> {
   const run = async () => {
     const w = Math.max(0, dLast + DISCOGS_GAP_MS - Date.now()); if (w) await sleep(w); dLast = Date.now();
-    const r = await jsonp("https://api.discogs.com/" + path);
+    const url = "https://api.discogs.com/" + path;
+    let res: Response | null = null;
+    try { res = await fetch(url); } catch (e) { res = null; }   // réseau ou blocage : on tente le secours
+    if (res) {
+      if (!res.ok) throw new Error("discogs " + res.status);
+      return await res.json() as Json;
+    }
+    const r = await jsonp(url);
     if (!r || !r.meta || (r.meta.status || 0) >= 400) throw new Error("discogs " + (r && r.meta && r.meta.status));
     return r.data as Json;
   };
@@ -54,6 +63,53 @@ export async function price(id: number): Promise<Price> {
   wr(k, v); return v;
 }
 
+/* ---------- fiche d'une édition (pressage) ---------- */
+/** ce qu'on garde d'une édition Discogs (données de catalogue, CC0 → cache 7 jours ; jamais le prix, voir price()) */
+export interface ReleaseInfo {
+  id: number; title: string; y: number | null; country: string; labels: string[]; catnos: string[];
+  /** formats tels que Discogs les décrit (« Vinyl · LP, Album, Reissue · Gatefold ») */
+  formats: string[]; tags: string[];
+  /** communauté Discogs : combien l'ont, combien la veulent, note moyenne /5 et nombre de votes */
+  have: number; want: number; rating: number | null; votes: number;
+  barcodes: string[]; master: number | null;
+}
+/** étiquettes de pressage, d'après ce que Discogs écrit sur l'édition (rien d'inventé) */
+export function pressTags(r: {formats?: Json[]; notes?: string; country?: string}): string[] {
+  const fmt = (r.formats || []).map(f => [f.name, ...(f.descriptions || []), f.text || ""].join(" ")).join(" ");
+  const notes = String(r.notes || ""), all = fmt + " " + notes, out: string[] = [];
+  const add = (cond: boolean, t: string) => { if (cond && !out.includes(t)) out.push(t); };
+  const g = /\b(1[4-9]0|2[0-2]0)\s*(?:g\b|gr\b|gram)/i.exec(fmt); add(!!g, g ? g[1] + " g" : "");
+  add(/gatefold/i.test(fmt), "Gatefold");
+  add(/picture disc/i.test(fmt), "Picture disc");
+  add(/\b(red|blue|green|yellow|white|clear|transparent|translucent|marbled|splatter|colou?red|orange|purple|pink|gold|silver|smoke|swirl)\b/i.test(fmt) && !/picture disc/i.test(fmt), "Couleur");
+  add(/japan/i.test(r.country || ""), "Japon");
+  add(/\bobi\b/i.test(all), "OBI");
+  add(/half[- ]speed/i.test(all), "Half-speed");
+  add(/\bmono\b/i.test(fmt), "Mono");
+  add(/remaster/i.test(fmt), "Remasterisé");
+  add(/limited/i.test(fmt), "Édition limitée");
+  add(/numbered/i.test(fmt), "Numérotée");
+  add(/unofficial/i.test(fmt), "Non officielle");
+  return out.filter(Boolean);
+}
+/** fiche d'une édition (cache 7 jours) */
+export async function release(id: number): Promise<ReleaseInfo> {
+  const k = "ph17dr:" + id, c = rd<ReleaseInfo>(k, VERSIONS_TTL_H); if (c) return c;
+  const d = await dGet(`releases/${id}`);
+  const cm = (d && d.community) || {};
+  const v: ReleaseInfo = {
+    id, title: d.title || "", y: +String(d.released || d.year || "").slice(0, 4) || null, country: d.country || "",
+    labels: [...new Set(((d.labels || []) as Json[]).map(l => String(l.name || "").replace(/\s*\(\d+\)$/, "")).filter(Boolean))] as string[],
+    catnos: [...new Set(((d.labels || []) as Json[]).map(l => String(l.catno || "")).filter(x => x && x !== "none"))] as string[],
+    formats: ((d.formats || []) as Json[]).map(f => [f.qty && +f.qty > 1 ? f.qty + " × " + f.name : f.name, (f.descriptions || []).join(", "), f.text || ""].filter(Boolean).join(" · ")),
+    tags: pressTags(d),
+    have: +cm.have || 0, want: +cm.want || 0, rating: cm.rating && cm.rating.count ? Math.round(+cm.rating.average * 100) / 100 : null, votes: (cm.rating && +cm.rating.count) || 0,
+    barcodes: [...new Set(((d.identifiers || []) as Json[]).filter(i => /barcode/i.test(i.type || "")).map(i => String(i.value || "").replace(/\D/g, "")).filter(Boolean))] as string[],
+    master: d.master_id || null
+  };
+  wr(k, v); return v;
+}
+
 const COLL = /limited|numbered|colou?red|picture disc|deluxe|box set|splatter|marbled|clear|transparent|translucent|special edition|anniversary/i;
 const REIS = /reissue|repress|remaster|re-?release|unofficial/i;
 /** range les éditions : originaux (2 ans autour de la 1re sortie), rééditions, collector & couleur, live */
@@ -80,3 +136,7 @@ export const SHOPS: [string, (t: string) => string][] = [
   ["iMusic", t => `https://www.google.com/search?q=${q8("site:imusic.fr " + t + " vinyle")}`],
   ["Disquaires proches", () => `https://www.google.com/maps/search/${q8("disquaire vinyle")}`]
 ];
+/** type d'enseigne, pour le filtre Neuf / Occasion / Disquaire */
+export type ShopKind = "neuf" | "occasion" | "local";
+export const SHOP_KIND: Record<string, ShopKind> = {"Discogs": "occasion", "Fnac": "neuf", "Cultura": "neuf", "E.Leclerc": "neuf", "leboncoin": "occasion", "Vinted": "occasion", "iMusic": "neuf", "Disquaires proches": "local"};
+export const SHOP_SUB: Record<string, string> = {"Discogs": "neuf & occasion · toutes les annonces", "leboncoin": "occasion · annonces", "Vinted": "occasion · annonces", "Disquaires proches": "carte autour de toi"};

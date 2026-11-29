@@ -89,8 +89,12 @@ export function readCrateLink(hash: string | null | undefined): SharedCrate | nu
 }
 
 /* ---------- vinyles : possédés + wishlist physique ---------- */
-type Owned = Slim & {ed?: unknown; at?: number};
-type Wanted = Slim & {target: number | null; at?: number};
+/** édition précise d'un vinyle (pressage Discogs) */
+export interface VinylEdition { id: number; y: number | null; c: string; label: string; catno: string; fmt: string; tags?: string[] }
+export type Owned = Slim & {ed?: VinylEdition | null; at?: number};
+export type Wanted = Slim & {target: number | null; ed?: VinylEdition | null; at?: number};
+/** édition enregistrée (les anciennes versions pouvaient stocker autre chose : on ne garde que les éditions valides) */
+export const editionOf = (it?: {ed?: unknown} | null): VinylEdition | null => { const e = it && it.ed as VinylEdition | null; return e && typeof e === "object" && typeof e.id === "number" ? e : null; };
 let OWN: Owned[] | null = ld<Owned[] | null>("own", null), WANT: Wanted[] | null = ld<Wanted[] | null>("want", null);
 if (!OWN) { try { OWN = (raw<Album[]>("vb8:own", []) || []).map(x => slim(x)); } catch (e) { OWN = []; } sv("own", OWN); }
 if (!WANT) { try { WANT = (raw<(Album & {target?: number})[]>("vb8:pw", []) || []).map(x => ({...slim(x), target: x.target || null})); } catch (e) { WANT = []; } sv("want", WANT); }
@@ -99,7 +103,7 @@ export const owned = () => OW;
 export const wanted = () => WA;
 export const isOwned = (al?: Album | null) => !!al && OW.some(x => akey(x) === akey(al));
 export const isWanted = (al?: Album | null) => !!al && WA.some(x => akey(x) === akey(al));
-export function toggleOwned(al: Album, edition?: unknown) {
+export function toggleOwned(al: Album, edition?: VinylEdition | null) {
   const k = akey(al), i = OW.findIndex(x => akey(x) === k);
   if (i >= 0) OW.splice(i, 1); else { OW.unshift({...slim(al), ed: edition || null, at: Date.now()}); const j = WA.findIndex(x => akey(x) === k); if (j >= 0) WA.splice(j, 1); }
   sv("own", OW); sv("want", WA); emit("vinyl"); return i < 0;
@@ -108,6 +112,21 @@ export function toggleWanted(al: Album) {
   const k = akey(al), i = WA.findIndex(x => akey(x) === k);
   if (i >= 0) WA.splice(i, 1); else WA.unshift({...slim(al), target: null, at: Date.now()});
   sv("want", WA); emit("vinyl"); return i < 0;
+}
+export const ownedEntry = (al?: Album | null) => al ? OW.find(x => akey(x) === akey(al)) || null : null;
+export const wantedEntry = (al?: Album | null) => al ? WA.find(x => akey(x) === akey(al)) || null : null;
+/** « Je l'ai — cette édition » : ajoute le disque (et le sort de la wishlist) ou change son édition */
+export function setOwnedEdition(al: Album, ed: VinylEdition) {
+  const it = ownedEntry(al);
+  if (it) it.ed = ed;
+  else { OW.unshift({...slim(al), ed, at: Date.now()}); const j = WA.findIndex(x => akey(x) === akey(al)); if (j >= 0) WA.splice(j, 1); }
+  sv("own", OW); sv("want", WA); emit("vinyl");
+}
+/** « Wishlist — cette édition » : ajoute le disque à la wishlist ou change l'édition recherchée */
+export function setWantedEdition(al: Album, ed: VinylEdition) {
+  const it = wantedEntry(al);
+  if (it) it.ed = ed; else WA.unshift({...slim(al), target: null, ed, at: Date.now()});
+  sv("want", WA); emit("vinyl");
 }
 export function setTarget(al: Album, v: number) { const it = WA.find(x => akey(x) === akey(al)); if (it) { it.target = v > 0 ? v : null; sv("want", WA); emit("vinyl"); } }
 
