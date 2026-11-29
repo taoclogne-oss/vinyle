@@ -42,7 +42,7 @@ export const seenCount = () => Object.keys(SEEN).length;
 export function clearSeen() { Object.keys(SEEN).forEach(k => delete SEEN[k]); sv("seen", SEEN); }
 
 /* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
-type What = "side" | "crates" | "vinyl" | "log";
+type What = "side" | "crates" | "vinyl" | "log" | "heart";
 const subs = new Set<(what: What) => void>();
 export const onChange = (fn: (what: What) => void) => { subs.add(fn); return () => subs.delete(fn); };
 const emit = (what: What) => subs.forEach(fn => { try { fn(what); } catch (e) { /* un écran en erreur ne bloque pas les autres */ } });
@@ -62,6 +62,21 @@ export function toggleSide(al: Album) {
 }
 /** pochette mise en cache par le service worker pour la consultation hors ligne */
 export function warmCover(u?: string | null) { if (u && /^https:/.test(u)) { try { fetch(u, {mode: "no-cors"}).catch(() => {}); } catch (e) { /* hors ligne */ } } }
+
+/* ---------- coups de cœur (un morceau précis d'un album, depuis la platine) ---------- */
+/** morceau aimé : son numéro dans l'album (pour le relancer) et son titre */
+export interface HeartTrack { i: number; t: string }
+export type Heart = Slim & {tr: HeartTrack | null; at: number};
+const HEARTS: Heart[] = ld<Heart[]>("heart", []);
+const hkey = (al: Pick<Album, "a" | "t">, tr?: HeartTrack | null) => akey(al) + "#" + (tr ? ukey(tr.t) : "");
+export const hearts = () => HEARTS;
+export const isHeart = (al?: Album | null, tr?: HeartTrack | null) => !!al && HEARTS.some(x => hkey(x, x.tr) === hkey(al, tr));
+/** ajoute / retire un coup de cœur ; renvoie true s'il vient d'être ajouté */
+export function toggleHeart(al: Album, tr: HeartTrack | null) {
+  const k = hkey(al, tr), i = HEARTS.findIndex(x => hkey(x, x.tr) === k);
+  if (i >= 0) HEARTS.splice(i, 1); else { HEARTS.unshift({...slim(al), tr: tr ? {i: tr.i, t: tr.t} : null, at: Date.now()}); warmCover(al.cover); }
+  sv("heart", HEARTS.slice(0, 1000)); emit("heart"); return i < 0;
+}
 
 /* ---------- bacs ---------- */
 export interface Crate { id: string; name: string; by: string; items: Slim[] }

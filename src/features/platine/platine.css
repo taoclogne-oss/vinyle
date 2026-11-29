@@ -79,13 +79,19 @@
 .dk-prog .tr i{position:absolute;left:0;top:8px;height:3px;width:0;border-radius:3px;background:var(--cop2)}
 .dk-prog .tm{display:flex;justify-content:space-between;gap:10px;font:500 11px var(--mono);color:var(--mut)}
 .dk-prog .tt{flex:1;text-align:center;color:#cfc6b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dk-ctl{display:flex;align-items:center;justify-content:center;gap:26px;margin-top:8px}
+.dk-ctl{display:flex;align-items:center;justify-content:center;gap:clamp(10px,4.2vw,22px);margin-top:8px}
 .pp{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:var(--ink);color:var(--bg);box-shadow:0 10px 28px rgba(0,0,0,.4);transition:transform .2s var(--ease)}
 .pp:active{transform:scale(.94)}
 .pp svg{width:28px;height:28px;fill:currentColor}
 .pp.resume{background:var(--cop)}
 .dk-ctl .rb{border:0;background:transparent}
 .dk-ctl .rb svg{width:26px;height:26px;fill:var(--ink);stroke:var(--ink);stroke-width:1.2}
+/* coup de cœur et « mettre de côté » : contour au repos, plein quand c'est fait */
+.dk-ctl .heart svg,.dk-ctl .keep svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linejoin:round;transition:fill .18s ease,stroke .18s ease}
+.dk-ctl .heart.on svg{fill:#e2685f;stroke:#e2685f}
+.dk-ctl .keep.on svg{fill:var(--cop);stroke:var(--cop)}
+.dk-ctl .heart.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+@media (prefers-reduced-motion:reduce){.dk-ctl .heart.pop svg{animation:none}}
 .dk-msg{margin:10px 20px 0;text-align:center;color:var(--mut);font-size:13px;min-height:18px}
 .sides{margin:16px 20px 6px}
 .tracks{list-style:none;margin:0 20px}

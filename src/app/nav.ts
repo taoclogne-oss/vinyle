@@ -1,8 +1,9 @@
 /* Aiguillage entre écrans (rempli par app.js) : évite les dépendances circulaires. */
 import type {Album} from "../core/types";
 
-export type View = "atlas" | "bac" | "deck" | "shop" | "coll";
-export interface PlayOpts { queue?: Album[]; ctx?: unknown; autoplay?: boolean }
+export type View = "atlas" | "bac" | "deck" | "heart" | "shop" | "coll";
+/** at = commencer à ce morceau (numéro dans l'album) */
+export interface PlayOpts { queue?: Album[]; ctx?: unknown; autoplay?: boolean; at?: {i: number; t?: number} }
 
 export const NAV = {
   back: "atlas" as string,

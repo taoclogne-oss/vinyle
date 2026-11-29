@@ -65,6 +65,29 @@ describe("écran Platine", () => {
     expect(V.querySelector(".rega")!.getAttribute("data-theme")).toBe("graphite");
   });
 
+  it("commandes sous le pouce : ❤ · ⏮ · ⏯ · ⏭ · 🔖 ; « Mettre de côté » n'est plus à côté du titre", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    expect([...V.querySelectorAll(".dk-ctl > button")].map(b => b.getAttribute("aria-label"))).toEqual(["Coup de cœur", "Piste précédente", "Lecture / pause", "Piste suivante", "Mettre de côté"]);
+    expect(V.querySelector(".dk-now .keep")).toBeNull();                               // plus de doublon près du titre
+  });
+
+  it("coup de cœur : le morceau en cours est gardé (ph17:heart), le cœur s'allume, et s'éteint au morceau suivant", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const heart = V.querySelector<HTMLButtonElement>(".dk-ctl .heart")!;
+    heart.click();
+    expect(heart.classList.contains("on")).toBe(true);
+    expect(JSON.parse(localStorage.getItem("ph17:heart")!)[0]).toMatchObject({t: "For You", a: "Tatsuro Yamashita", tr: {i: 0, t: "Piste 1"}});
+    expect(text(document.body, "#toast")).toBe("Coup de cœur · Piste 1");
+    pl.playTrack(1); await vi.advanceTimersByTimeAsync(3000);
+    expect(heart.classList.contains("on")).toBe(false);                                // autre morceau : pas (encore) aimé
+    pl.playTrack(0); await vi.advanceTimersByTimeAsync(3000);
+    expect(heart.classList.contains("on")).toBe(true);
+    heart.click();                                                                      // retiré
+    expect(JSON.parse(localStorage.getItem("ph17:heart")!)).toEqual([]);
+  });
+
   it("aucun bouton « poser le diamant » : la touche lecture fait tout", async () => {
     const {pl, V} = await freshDeck();
     await pl.load(FOR_YOU);

@@ -6,7 +6,7 @@
 import "./platine.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime} from "../../core/dom";
 import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, ARM_SWING_MS, type PlayerModel} from "./player";
-import {SET, saveSet} from "../../core/store";
+import {SET, saveSet, isHeart, toggleHeart, onChange} from "../../core/store";
 import {keepBtn, crateSheet} from "../../shared/ui-common";
 import {dayCard} from "../bac/ui-day";
 import {SC} from "../discovery/curation";
@@ -60,7 +60,7 @@ export function sideProgress(p: PlayerModel, t: number, d: number) {
 /* ---------- écran ---------- */
 interface Refs {
   head?: HTMLElement; deck?: HTMLElement; flip?: HTMLElement; flipT?: HTMLElement; ctx?: HTMLElement;
-  bar?: HTMLElement; t1?: HTMLElement; t2?: HTMLElement; tt?: HTMLElement; pp?: HTMLButtonElement; msg?: HTMLElement;
+  bar?: HTMLElement; t1?: HTMLElement; t2?: HTMLElement; tt?: HTMLElement; pp?: HTMLButtonElement; msg?: HTMLElement; heart?: HTMLButtonElement;
   sides?: HTMLElement; list?: HTMLOListElement;
 }
 let V: HTMLElement | null = null, R: Refs = {};
@@ -71,6 +71,7 @@ export function mountDeck(view: HTMLElement) {
   on("flip", () => { const d = V?.querySelector<HTMLElement>(".rg-flip"); if (d) { d.classList.remove("flipping"); void d.offsetWidth; d.classList.add("flipping"); } renderTracks(); });
   on("error", (m: string) => toast(m));
   on("advance", (al: Album) => toast("Escale suivante : " + al.t));
+  onChange(w => { if (w === "heart") updHeart(); });   // retiré depuis l'onglet Coups de cœur : le cœur s'éteint
   render();
 }
 
@@ -118,15 +119,24 @@ function render() {
   const srcl = el("div", "srcline");
   srcl.appendChild(el("span", "badge", sourceBadge(al, engineInfo().full)));
   if (al.url) srcl.appendChild(link("srclink", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", al.url));
-  m.appendChild(srcl); now.append(sleeve(al), m, keepBtn(() => P.al, "rb")); V.appendChild(now);
+  m.appendChild(srcl); now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
   R.ctx = el("p", "dk-ctx", ""); V.appendChild(R.ctx);
 
   /* progression + commandes */
   const prog = el("div", "dk-prog"), tr = el("div", "tr"); R.bar = el("i"); tr.appendChild(R.bar);
   tr.addEventListener("click", e => { const r = tr.getBoundingClientRect(); seekFrac(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width))); });
   const tm = el("div", "tm"); R.t1 = el("span", "", "0:00"); R.t2 = el("span", "", "0:30"); R.tt = el("span", "tt", ""); tm.append(R.t1, R.tt, R.t2); prog.append(tr, tm); V.appendChild(prog);
+  /* une seule ligne, sous le pouce : ❤ coup de cœur · ⏮ · ⏯ · ⏭ · 🔖 mettre de côté */
   const ctl = el("div", "dk-ctl"); R.pp = svgBtn("pp", ICON.play, "Lecture / pause", () => toggle());
-  ctl.append(svgBtn("rb", ICON.prev, "Piste précédente", () => prev()), R.pp, svgBtn("rb", ICON.next, "Piste suivante", () => next())); V.appendChild(ctl);
+  R.heart = svgBtn("rb heart", ICON.heart, "Coup de cœur", () => {
+    const t = current(); if (!P.al) return;
+    const on = toggleHeart(P.al, t ? {i: t.i, t: t.t} : null);
+    R.heart!.classList.remove("pop"); void R.heart!.offsetWidth; if (on) R.heart!.classList.add("pop");
+    try { if (on && navigator.vibrate) navigator.vibrate(10); } catch (x) { /* non géré (iPhone) */ }
+    toast(on ? "Coup de cœur" + (t ? " · " + t.t : "") : "Retiré de tes coups de cœur"); updHeart();
+  }) as HTMLButtonElement;
+  ctl.append(R.heart, svgBtn("rb", ICON.prev, "Piste précédente", () => prev()), R.pp, svgBtn("rb", ICON.next, "Piste suivante", () => next()), keepBtn(() => P.al, "rb"));
+  V.appendChild(ctl);
   R.msg = el("p", "dk-msg", ""); V.appendChild(R.msg);
 
   /* faces + pistes */
@@ -155,7 +165,15 @@ function renderTracks() {
     if (t.src) li.addEventListener("click", () => playTrack(i)); R.list!.appendChild(li);
   });
 }
+/** le cœur s'allume si le morceau en cours est un coup de cœur */
+function updHeart() {
+  if (!R.heart || !P.al) return;
+  const t = current(), on = isHeart(P.al, t ? {i: t.i, t: t.t} : null);
+  R.heart.classList.toggle("on", on); R.heart.setAttribute("aria-pressed", String(on));
+  R.heart.setAttribute("aria-label", on ? "Retirer des coups de cœur" : "Coup de cœur");
+}
 function updTrack() {
+  updHeart();
   if (!R.list) return;
   R.list.querySelectorAll<HTMLElement>(".trk").forEach(li => li.classList.toggle("cur", +(li.dataset.i || -1) === P.i));
   const t = current(), s = P.sides[P.side]; if (R.tt) R.tt.textContent = t ? (s ? s.l + (s.idx.indexOf(t.i) + 1) + " · " : "") + t.t : "";
