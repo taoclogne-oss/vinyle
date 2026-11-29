@@ -58,7 +58,7 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .dchip.on{background:var(--ink);color:#141517;border-color:var(--ink)}
 .search{display:flex;align-items:center;gap:10px;margin:0 20px 12px;height:46px;padding:0 14px;border-radius:12px;background:var(--card)}
 .search svg{width:19px;height:19px;fill:none;stroke:var(--mut);stroke-width:1.8;flex:none}
-.search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font-size:15px}
+.search input{flex:1;min-width:0;height:100%;border:0;background:none;outline:none;font-size:16px}
 .inrow{display:flex;gap:8px;margin:6px 0 12px}
 .inrow input{flex:1;min-width:0;height:42px;padding:0 14px;border-radius:12px;border:0;background:var(--card);outline:none}
 .badge{display:inline-block;white-space:nowrap;padding:3px 8px;border-radius:6px;background:rgba(255,255,255,.06);font:500 10.5px var(--mono);letter-spacing:.04em;color:#cfc6b8}
@@ -170,49 +170,6 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .crrow span{font-size:12px;color:var(--mut)}
 .crrow i{font-style:normal;color:var(--mut);text-align:right;font-weight:700}
 .crrow.in i{color:var(--cop2)}
-
-/* ---------- SHOP ---------- */
-.shopres{margin-bottom:6px}
-.sh-album{display:flex;gap:16px;margin:4px 20px 0;align-items:flex-start}
-.sh-album>.cov{width:116px;flex:none}
-.sh-album>div{flex:1;min-width:0}
-.sh-album h2{font:700 20px/1.2 var(--disp)}
-.sh-album p{color:var(--mut);font-size:13.5px;margin-top:2px}
-.pref{display:none;margin:16px 20px 0;padding:12px 14px;border-radius:12px;background:rgba(201,138,91,.09);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35);flex-direction:column;gap:2px}
-.pref.on{display:flex}
-.pref b{font:700 22px var(--disp);color:var(--cop2)}
-.pref span:last-child{font-size:11.5px;color:var(--mut)}
-.eds{margin-top:8px}
-.eds>.muted{margin:14px 20px}
-.ed-sec{margin:20px 20px 0}
-.ed-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:6px}
-.ed-h b{font:650 16px var(--disp)}
-.ed-h span{font:500 10px var(--mono);color:var(--mut);text-align:right}
-.ed-row{display:grid;grid-template-columns:44px 1fr auto;grid-template-areas:"y lb pc" "y fm pc";gap:1px 10px;align-items:center;padding:9px 0;border-bottom:.5px solid var(--line);text-decoration:none}
-.ed-row .y{grid-area:y;font:600 13px var(--mono);color:var(--ink)}
-.ed-row .lb{grid-area:lb;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ed-row .fm{grid-area:fm;font-size:11.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ed-row .pc{grid-area:pc;font:500 11.5px var(--mono);color:var(--mut);text-align:right;max-width:120px}
-.ed-row .pc.ok{color:var(--cop2);font-weight:600}
-.ed-row.th{padding:2px 0 6px;font:500 9px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mut2)}
-.ed-row.th span{grid-area:auto}
-.ed-row.th span:nth-child(1){grid-area:y}.ed-row.th span:nth-child(2){grid-area:lb}.ed-row.th span:nth-child(3){grid-area:fm}.ed-row.th span:nth-child(4){grid-area:pc;text-align:right}
-.attr{margin:12px 20px 0;font-size:11.5px;color:var(--mut)}
-.attr a{color:var(--cop2)}
-.retail{margin:0 20px;border-radius:14px;overflow:hidden;background:var(--card)}
-.rt{display:grid;grid-template-columns:1fr auto 18px;gap:10px;align-items:center;padding:13px 14px;border-bottom:.5px solid var(--line);text-decoration:none}
-.rt:last-child{border-bottom:0}
-.rt b{font-size:14.5px;font-weight:600}
-.rt span{font-size:12px;color:var(--mut)}
-.rt i{font-style:normal;color:var(--cop2)}
-.wrow{display:grid;grid-template-columns:52px 1fr 104px;gap:12px;align-items:center;margin:0 20px;padding:9px 0;border-bottom:.5px solid var(--line)}
-.wrow>div{display:flex;flex-direction:column;min-width:0}
-.wrow b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wrow span{font-size:12px;color:var(--mut)}
-.tgt{height:36px;width:100%;padding:0 10px;border:0;border-radius:10px;background:var(--card);font-size:13px;outline:none}
-.shelf{display:flex;gap:12px;overflow-x:auto;padding:4px 20px 6px;scrollbar-width:none}
-.shelf::-webkit-scrollbar{display:none}
-.own{flex:none;width:96px}
 
 /* ---------- COLLECTION ---------- */
 .cbody{padding-bottom:10px}
