@@ -1,0 +1,195 @@
+import {describe, it, expect, beforeEach, afterEach, vi} from "vitest";
+import type {Engine, EngineEvents} from "../src/features/platine/engine";
+import type {Album, Track} from "../src/core/types";
+
+/* --- données factices : aucune requête réseau pendant les tests --- */
+const TRACKS: Record<string, Track[]> = {};
+vi.mock("../src/services/data", () => ({
+  albumTracks: async (al: Album) => (TRACKS[String(al.id)] || []).map(t => ({...t})),
+  refreshTrack: async () => null,
+  forgetTracks: () => {},
+  srcOf: (al: Album) => String(al.id || "").startsWith("dz") ? "deezer" : "apple"
+}));
+
+const mkTracks = (n: number, opts: {noSrc?: number[]; mins?: number} = {}): Track[] =>
+  Array.from({length: n}, (_, i) => ({i, n: i + 1, disc: 1, t: "Piste " + (i + 1), a: "Artiste", ms: (opts.mins || 4) * 60000, src: opts.noSrc?.includes(i) ? null : "https://audio.test/" + i + ".m4a", id: "t" + i}));
+const album = (id: string, t = "Disque " + id): Album => ({id, t, a: "Artiste " + id, year: 1982, y0: 1982, sc: "citypop", cc2: "JP"});
+
+function fakeEngine() {
+  let ev: EngineEvents | null = null;
+  const e = {
+    kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 30, playing: false, loads: [] as number[],
+    load(tr: Track) { this.loaded = tr; this.loads.push(tr.i); this.t = 0; },
+    play() { this.playing = true; return Promise.resolve(); },
+    pause() { this.playing = false; },
+    seek(t: number) { this.t = t; },
+    isLoaded(tr: Track | null | undefined) { return !!tr && this.loaded === tr; },
+    unlock() {},
+    bind(x: EngineEvents) { ev = x; },
+    fire(name: keyof EngineEvents) { ev?.[name](); }
+  };
+  return e satisfies Engine & Record<string, unknown>;
+}
+
+/* chaque test repart d'un lecteur et d'une mémoire neufs (comme une app qu'on rouvre) */
+async function freshPlayer() {
+  vi.resetModules();
+  const pl = await import("../src/features/platine/player");
+  const st = await import("../src/core/store");
+  const eng = fakeEngine(); pl.setEngine(eng);
+  return {pl, st, eng};
+}
+
+beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); for (const k in TRACKS) delete TRACKS[k]; });
+afterEach(() => { vi.useRealTimers(); });
+
+describe("lecteur : lancer un disque", () => {
+  it("le bras se pose (~0,9 s) AVANT que la musique parte", async () => {
+    TRACKS["1"] = mkTracks(8);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"));
+    expect(pl.P.state).toBe("ready");
+    pl.toggle();
+    expect(pl.P.state).toBe("starting");
+    vi.advanceTimersByTime(pl.ARM_DROP_MS - 50);
+    expect(eng.loads).toEqual([]);
+    vi.advanceTimersByTime(60);
+    expect(pl.P.state).toBe("playing");
+    expect(eng.loads).toEqual([0]);
+  });
+
+  it("toucher pendant que le bras descend annule le lancement", async () => {
+    TRACKS["1"] = mkTracks(8);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"));
+    pl.toggle(); pl.toggle();
+    vi.advanceTimersByTime(2000);
+    expect(pl.P.state).toBe("ready");
+    expect(eng.loads).toEqual([]);
+  });
+
+  it("pause puis reprise sans recharger la piste", async () => {
+    TRACKS["1"] = mkTracks(8);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    expect(pl.P.state).toBe("playing");
+    pl.toggle(); expect(pl.P.state).toBe("paused"); expect(eng.playing).toBe(false);
+    pl.toggle(); expect(pl.P.state).toBe("playing"); expect(eng.loads).toEqual([0]);
+  });
+
+  it("signale un disque sans aucun extrait au lieu de planter", async () => {
+    TRACKS["1"] = mkTracks(4, {noSrc: [0, 1, 2, 3]});
+    const {pl} = await freshPlayer();
+    expect(await pl.load(album("1"))).toBe(false);
+    expect(pl.P.msg).toMatch(/Aucun extrait/);
+  });
+});
+
+describe("lecteur : faces A/B, dans l'ordre, sans aléatoire", () => {
+  it("joue la face A dans l'ordre, puis propose de retourner le disque", async () => {
+    TRACKS["1"] = mkTracks(6);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    eng.fire("ended"); eng.fire("ended");
+    expect(eng.loads).toEqual([0, 1, 2]);
+    eng.fire("ended");
+    expect(pl.P.state).toBe("flip");
+    expect(pl.P.msg).toBe("Fin de la face A");
+    pl.toggle();   // « Retourner le disque »
+    expect(pl.P.state).toBe("playing");
+    expect(pl.P.side).toBe(1);
+    expect(eng.loads.at(-1)).toBe(3);
+  });
+
+  it("saute les pistes sans extrait", async () => {
+    TRACKS["1"] = mkTracks(6, {noSrc: [1]});
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    eng.fire("ended");
+    expect(eng.loads).toEqual([0, 2]);
+  });
+
+  it("fin du disque : s'arrête et oublie le point de reprise", async () => {
+    TRACKS["1"] = mkTracks(2);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    expect(localStorage.getItem("ph17:resume")).not.toBeNull();
+    eng.fire("ended"); eng.fire("ended");
+    expect(pl.P.state).toBe("end");
+    expect(localStorage.getItem("ph17:resume")).toBeNull();
+  });
+
+  it("fin du disque avec une file d'attente : enchaîne le disque suivant", async () => {
+    TRACKS["1"] = mkTracks(2); TRACKS["2"] = mkTracks(3);
+    const {pl, eng} = await freshPlayer();
+    const advanced: Album[] = []; pl.on("advance", al => advanced.push(al));
+    await pl.load(album("1"), {autoplay: true, queue: [album("2")]});
+    eng.fire("ended"); eng.fire("ended");
+    await vi.runAllTimersAsync();
+    expect(advanced.map(a => a.id)).toEqual(["2"]);
+    expect(pl.P.al?.id).toBe("2");
+    expect(pl.P.state).toBe("playing");
+  });
+
+  it("choisir une face lance sa première piste", async () => {
+    TRACKS["1"] = mkTracks(6);
+    const {pl, eng} = await freshPlayer();
+    await pl.load(album("1"));
+    pl.goSide(1);
+    expect(eng.loads).toEqual([3]);
+    expect(pl.P.side).toBe(1);
+  });
+});
+
+describe("reprise exacte après fermeture", () => {
+  it("rouvre l'app sur la même piste, quelques secondes avant, en pause", async () => {
+    TRACKS["1"] = mkTracks(8);
+    let s = await freshPlayer();
+    await s.pl.load(album("1"), {autoplay: true});
+    s.eng.fire("ended"); s.eng.fire("ended");   // piste 3 (i = 2)
+    s.eng.t = 73.6;
+    vi.setSystemTime(Date.now() + 5000); s.eng.fire("time");   // sauvegarde périodique
+    const saved = JSON.parse(localStorage.getItem("ph17:resume")!);
+    expect(saved).toMatchObject({i: 2, t: 73, side: 0});
+
+    s = await freshPlayer();   // l'app est fermée puis rouverte
+    expect(await s.pl.restore()).toBe(true);
+    expect(s.pl.P.state).toBe("paused");
+    expect(s.pl.P.i).toBe(2);
+    expect(s.pl.P.pendingSeek).toBe(72);
+    s.pl.toggle();
+    expect(s.eng.loads).toEqual([2]);
+    s.eng.fire("meta");
+    expect(s.eng.t).toBe(72);
+  });
+
+  it("ignore un point de reprise de plus de 45 jours", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 10, side: 0, ctx: null, queue: [], at: Date.now() - 46 * 864e5}));
+    const {pl} = await freshPlayer();
+    expect(await pl.restore()).toBe(false);
+  });
+});
+
+describe("le disque joué compte dans la collection", () => {
+  it("est marqué « déjà proposé » et entre dans le journal d'écoute", async () => {
+    TRACKS["1"] = mkTracks(4);
+    const {pl, st} = await freshPlayer();
+    await pl.load(album("1"), {autoplay: true});
+    expect(st.isSeen(album("1"))).toBe(true);
+    expect(st.log()[0]).toMatchObject({a: "Artiste 1", al: "Disque 1", y: 1982, c: "JP", sc: "citypop"});
+  });
+});
+
+describe("moteur interchangeable (MusicKit plus tard)", () => {
+  it("setEngine remplace le moteur sans toucher au reste", async () => {
+    TRACKS["1"] = mkTracks(4);
+    const {pl} = await freshPlayer();
+    expect(pl.engineInfo()).toEqual({kind: "fake", full: false});
+    const full = {...fakeEngine(), kind: "musickit", full: true};
+    pl.setEngine(full);
+    await pl.load(album("1"), {autoplay: true});
+    expect(pl.engineInfo()).toEqual({kind: "musickit", full: true});
+    expect(full.loads).toEqual([0]);
+  });
+});

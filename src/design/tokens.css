@@ -1,0 +1,52 @@
+/* =====================================================================
+   PHØNO · TOKENS DE DESIGN — la seule source des couleurs, typos, rayons, espacements, durées.
+   Changer l'identité visuelle = changer ce fichier. Les écrans n'utilisent que ces variables.
+   Base actuelle : charbon #141517, cuivre #C98A5B, noir spatial #020306, Terre de nuit.
+   (Les anciens noms courts --bg, --cop, --ink… restent valables : tout le CSS v18 les utilise.)
+   ===================================================================== */
+:root{
+  /* ---------- couleurs : fonds ---------- */
+  --space:#020306;            /* noir spatial (Atlas) */
+  --bg:#141517;               /* charbon */
+  --bg2:#18191C;
+  --card:#1E1F22;--card2:#26272B;--card3:#303136;
+  --line:rgba(237,231,221,.08);--line2:rgba(237,231,221,.16);
+
+  /* ---------- couleurs : texte ---------- */
+  --ink:#EDE7DD;--mut:#9A958C;--mut2:#6E6A63;
+
+  /* ---------- couleurs : accents ---------- */
+  --cop:#C98A5B;              /* cuivre */
+  --cop2:#E0A877;
+  --gold:#FFC46B;             /* lumières dorées de la Terre de nuit */
+  --a:#C98A5B;                /* accent courant (une scène peut le redéfinir) */
+
+  /* ---------- typographie ---------- */
+  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
+  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --fs-xs:10px;--fs-sm:12.5px;--fs-md:15px;--fs-lg:18px;--fs-xl:30px;
+
+  /* ---------- espacements et rayons ---------- */
+  --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
+  --r-sm:10px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+
+  /* ---------- mouvement ---------- */
+  --ease:cubic-bezier(.22,1,.36,1);
+  --dur-fast:.2s;--dur:.28s;--dur-slow:.4s;
+  --arm-drop:.9s;             /* le bras se pose (doit rester aligné sur le lecteur : 900 ms) */
+
+  /* ---------- gabarit iPhone ---------- */
+  --tab:58px;--sb:env(safe-area-inset-bottom,0px);--st:env(safe-area-inset-top,0px);
+}
+
+/* =====================================================================
+   THÈMES DE LA PLATINE (Rega minimaliste) — graphite actif ; blanc, noir, rouge prêts.
+   ===================================================================== */
+.rega{
+  --tt-plinth:#2b2c30;--tt-top1:rgba(255,255,255,.07);--tt-top2:rgba(0,0,0,.18);--tt-edge:rgba(255,255,255,.12);--tt-shadow:rgba(0,0,0,.55);
+  --tt-platter:#0d0e10;--tt-rim:rgba(255,255,255,.22);--tt-glint:rgba(255,255,255,.14);
+  --tt-base:#1d1e21;--tt-ring:rgba(255,255,255,.14);--tt-metal:#cfccc6;--tt-arm:#d9d6d0;--tt-armshadow:rgba(0,0,0,.4);--tt-accent:var(--cop);--tt-ink:rgba(237,231,221,.45)}
+.rega[data-theme=blanc]{--tt-plinth:#ecebe7;--tt-top1:rgba(255,255,255,.5);--tt-top2:rgba(0,0,0,.06);--tt-edge:rgba(0,0,0,.08);--tt-base:#d6d4cf;--tt-ring:rgba(0,0,0,.12);--tt-metal:#3a3b3f;--tt-arm:#2a2b2f;--tt-ink:rgba(30,30,32,.45);--tt-shadow:rgba(0,0,0,.4)}
+.rega[data-theme=noir]{--tt-plinth:#0f1012;--tt-top1:rgba(255,255,255,.04);--tt-edge:rgba(255,255,255,.08);--tt-base:#08090a;--tt-metal:#9c9a95;--tt-arm:#b9b6b0}
+.rega[data-theme=rouge]{--tt-plinth:#a8241c;--tt-top1:rgba(255,255,255,.12);--tt-top2:rgba(0,0,0,.2);--tt-edge:rgba(255,255,255,.16);--tt-base:#7d1a14;--tt-ring:rgba(255,255,255,.2);--tt-ink:rgba(255,235,225,.55)}
