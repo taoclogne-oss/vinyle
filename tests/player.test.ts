@@ -19,8 +19,11 @@ function fakeEngine() {
   let ev: EngineEvents | null = null;
   const e = {
     kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 30, playing: false, loads: [] as number[],
-    load(tr: Track) { this.loaded = tr; this.loads.push(tr.i); this.t = 0; },
-    play() { this.playing = true; return Promise.resolve(); },
+    loadAt: [] as number[], silent: false, retries: 0,
+    load(tr: Track, at = 0) { this.loaded = tr; this.loads.push(tr.i); this.loadAt.push(at); this.t = at; },
+    /* comme un vrai lecteur : le son démarre juste après (sauf si on simule un son bloqué) */
+    play() { this.playing = true; if (!this.silent) queueMicrotask(() => ev?.playing()); return Promise.resolve(); },
+    retry() { this.retries++; return this.play(); },
     pause() { this.playing = false; },
     seek(t: number) { this.t = t; },
     isLoaded(tr: Track | null | undefined) { return !!tr && this.loaded === tr; },
@@ -177,16 +180,53 @@ describe("reprise exacte après fermeture", () => {
     expect(JSON.parse(localStorage.getItem("ph17:resume")!).t).toBe(16.1);
   });
 
-  it("iOS ignore le déplacement : on le refait au vrai départ du son", async () => {
+  it("réouverture : la piste est rechargée avec sa position de départ (pas de déplacement après coup)", async () => {
     TRACKS["1"] = mkTracks(8);
     localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 15, side: 0, ctx: null, queue: [], at: Date.now()}));
     const {pl, eng} = await freshPlayer();
     await pl.restore(); pl.toggle();
-    eng.seek = function () { /* iOS : demande ignorée */ };
+    expect(eng.loads).toEqual([1]);
+    expect(eng.loadAt).toEqual([15]);
+    expect(pl.P.state).toBe("playing");
+  });
+
+  it("iOS ignore la position de départ : on la rejoint, puis on vérifie au vrai départ du son", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 15, side: 0, ctx: null, queue: [], at: Date.now()}));
+    const {pl, eng} = await freshPlayer();
+    eng.load = function (tr: Track) { this.loaded = tr; this.loads.push(tr.i); this.t = 0; };   // position ignorée
+    await pl.restore(); pl.toggle();
+    eng.seek = function () { /* iOS : demande ignorée aussi */ };
     eng.fire("meta"); expect(eng.t).toBe(0);
     eng.seek = function (t: number) { this.t = t; };
     eng.fire("playing");
     expect(eng.t).toBe(15);
+  });
+
+  it("son bloqué : une relance automatique, puis pause honnête — la touche lecture recharge la piste", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 15, side: 0, ctx: null, queue: [], at: Date.now()}));
+    const {pl, eng} = await freshPlayer();
+    eng.silent = true;
+    const errors: string[] = []; pl.on("error", m => errors.push(m));
+    await pl.restore(); pl.toggle();
+    expect(pl.P.state).toBe("playing");
+    vi.advanceTimersByTime(pl.STALL_MS);
+    expect(eng.retries).toBe(1);                 // 1re relance automatique
+    expect(pl.P.state).toBe("playing");
+    vi.advanceTimersByTime(pl.STALL_MS);
+    expect(pl.P.state).toBe("paused");           // plus de disque qui tourne sans son
+    expect(pl.P.msg).toMatch(/ne démarre pas/);
+    expect(errors.length).toBe(1);
+    expect(pl.P.pendingSeek).toBe(15);           // position gardée
+    expect(JSON.parse(localStorage.getItem("ph17:resume")!).t).toBe(15);
+    eng.silent = false;
+    pl.toggle();                                 // réessayer = recharger la piste au même endroit
+    expect(eng.loads).toEqual([1, 1]);
+    expect(eng.loadAt).toEqual([15, 15]);
+    await Promise.resolve();
+    vi.advanceTimersByTime(pl.STALL_MS * 3);
+    expect(pl.P.state).toBe("playing");
   });
 
   it("rouvrir puis quitter sans relancer ne perd pas la position", async () => {

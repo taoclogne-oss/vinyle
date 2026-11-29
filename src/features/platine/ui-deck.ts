@@ -29,6 +29,7 @@ export function deckMessage(p: PlayerModel): string {
   if (s === "starting") return "Le bras se pose…";
   if (s === "ready") return hasPreview(p) ? "Touche lecture : le disque tourne, le bras se pose, la musique part." : p.msg;
   if (s === "end") return "Fin du disque. Touche lecture pour le réécouter.";
+  if (s === "paused" && p.msg) return p.msg;     // problème signalé (son bloqué, lecture refusée…)
   if (s === "paused" && p.pendingSeek != null) {
     const side = p.sides[p.side] || {idx: []}, n = Math.max(0, side.idx.indexOf(p.i)) + 1;
     return "Reprise · face " + sideL(p) + ", piste " + n + (p.pendingSeek > 2 ? " à " + fmtTime(p.pendingSeek) : "");

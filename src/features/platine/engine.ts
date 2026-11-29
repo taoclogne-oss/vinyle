@@ -21,8 +21,11 @@ export interface Engine {
   readonly kind: string;
   /** true = morceaux entiers (MusicKit) ; false = extraits */
   readonly full: boolean;
-  load(tr: Track): void;
+  /** charge la piste ; `at` = position de départ en secondes (reprise) */
+  load(tr: Track, at?: number): void;
   play(): Promise<void> | void;
+  /** relance le chargement de la piste en cours (son bloqué) */
+  retry(): Promise<void> | void;
   pause(): void;
   seek(t: number): void;
   readonly t: number;
@@ -51,13 +54,16 @@ export function createPreviewEngine(): Engine {
   au.addEventListener("timeupdate", () => ev?.time());
   return {
     kind: "preview", full: false,
-    load(tr) { au.src = tr.src || ""; },
+    /* reprise : la position est donnée dans l'adresse (#t=15.0, norme « media fragments », gérée par Safari) :
+       le son démarre directement au bon endroit, sans déplacement après coup (qu'iPhone ignore parfois) */
+    load(tr, at) { au.src = (tr.src || "") + (at && at > 0 ? "#t=" + at.toFixed(1) : ""); },
     play() { return au.play(); },
+    retry() { au.load(); return au.play(); },
     pause() { au.pause(); },
     seek(t) { try { au.currentTime = Math.max(0, t); } catch (e) { /* pas encore prêt */ } },
     get t() { return au.currentTime || 0; },
     get d() { return isFinite(au.duration) && au.duration > 0 ? au.duration : 30; },
-    isLoaded(tr) { return real() && !!tr && au.src === tr.src; },
+    isLoaded(tr) { return real() && !!tr && au.src.split("#")[0] === tr.src; },
     unlock() {
       try { const n = navigator as Navigator & {audioSession?: {type: string}}; if (n.audioSession) n.audioSession.type = "playback"; } catch (e) { /* non géré */ }
       if (unlocked) return; unlocked = true;

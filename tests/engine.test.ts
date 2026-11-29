@@ -9,6 +9,7 @@ class FakeAudio extends EventTarget {
   src = ""; currentTime = 0; duration = NaN; ended = false; preload = ""; playsInline = false;
   constructor() { super(); FakeAudio.last = this; }
   setAttribute() {}
+  load() {}
   play() { return Promise.resolve(); }
   pause() {}
   fire(type: string) { this.dispatchEvent(new Event(type)); }
@@ -39,9 +40,19 @@ describe("moteur « extrait 30 s » et reprise sur iPhone", () => {
     expect(JSON.parse(localStorage.getItem("ph17:resume")!).t).toBe(15);
 
     pl.toggle();                                          // lecture
-    expect(au.src).toBe("https://audio.test/1.m4a");
-    au.fire("loadedmetadata");
-    expect(au.currentTime).toBe(15);                      // reprend à 0:15
+    expect(au.src).toBe("https://audio.test/1.m4a#t=15.0");   // la source est rechargée, position comprise
+    au.fire("loadedmetadata");                            // (ce faux lecteur ignore #t=) → on rejoint 0:15
+    expect(au.currentTime).toBe(15);
+  });
+
+  it("la piste chargée est reconnue malgré la position ajoutée à l'adresse", async () => {
+    vi.resetModules();
+    const {createPreviewEngine} = await import("../src/features/platine/engine");
+    const e = createPreviewEngine();
+    e.load(TRACKS[2], 42.37);
+    expect(FakeAudio.last.src).toBe("https://audio.test/2.m4a#t=42.4");
+    expect(e.isLoaded(TRACKS[2])).toBe(true);
+    expect(e.isLoaded(TRACKS[3])).toBe(false);
   });
 });
 

@@ -13,8 +13,14 @@ const OWNS_LEGACY = !/\/next\/$/.test(SCOPE);
 const mine = k => k.startsWith(PREFIX) || (OWNS_LEGACY && /^phono-v\d+$/.test(k));
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && mine(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* LE SON NE PASSE JAMAIS PAR LE CACHE. Safari lit l'audio par morceaux (requêtes « Range ») : une copie
+   en cache le rend muet. Or les extraits Deezer sont sur dzcdn.net, comme les pochettes Deezer :
+   la v18 les rangeait par erreur avec les pochettes, d'où « pas de son après réouverture ». */
 const IMG_HOSTS = /(^|\.)mzstatic\.com$|(^|\.)dzcdn\.net$|^images\.unsplash\.com$/;
+const AUDIO = /preview|\.(mp3|m4a|aac|mp4|wav)$/i;
+const isAudioUrl = url => { try { const u = new URL(url); return AUDIO.test(u.hostname) || AUDIO.test(u.pathname); } catch (e) { return false; } };
+const purgeAudio = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.filter(k => isAudioUrl(k.url)).map(k => c.delete(k)))));
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && mine(k)).map(k => caches.delete(k)))).then(purgeAudio).then(() => self.clients.claim())); });
 async function trim(c) { const ks = await c.keys(); if (ks.length > 450) await Promise.all(ks.slice(0, ks.length - 400).map(k => c.delete(k))); }
 const fromMine = r => caches.open(V).then(c => c.match(r, {ignoreSearch: true}));
 self.addEventListener("fetch", e => {
@@ -27,6 +33,7 @@ self.addEventListener("fetch", e => {
       .catch(() => fromMine(r).then(m => m || caches.open(V).then(c => c.match("./")))));
     return;
   }
+  if (r.destination === "audio" || r.destination === "video" || r.headers.has("range") || isAudioUrl(r.url)) return;   // son : réseau direct
   if (IMG_HOSTS.test(u.hostname)) {
     e.respondWith(caches.open(IMG).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok || res.type === "opaque") { c.put(r, res.clone()); trim(c); } return res; }))).catch(() => fetch(r)));
   }

@@ -99,10 +99,26 @@ export function drop(auto?: boolean) {
 }
 function startTrack(i: number, at: number | null) {
   const tr = P.tracks[i]; if (!tr) return;
-  P.i = i; P.side = Math.max(0, sideOfTrack(i)); P.pendingSeek = at || null; confirmSeek = null;
-  engine.load(tr); const p = engine.play(); if (p && p.catch) p.catch((err: {name?: string}) => { if (err && err.name === "NotAllowedError") { setState("paused", "Touche lecture pour lancer le son."); } });
+  P.i = i; P.side = Math.max(0, sideOfTrack(i)); P.pendingSeek = at || null; confirmSeek = null; needsReload = false;
+  engine.load(tr, at || 0); watch();
+  const p = engine.play(); if (p && p.catch) p.catch((err: {name?: string}) => { if (err && err.name === "NotAllowedError") { setState("paused", "Touche lecture pour lancer le son."); } });
   if (!P.started && P.al) { P.started = true; logPlay(P.al, {y: P.al.y0 || P.al.year, c: P.al.cc2 || null, sc: P.al.sc || null, g: P.al.genre || null}); markSeen(P.al); }
   setState("playing", ""); emit("track", tr); save();
+}
+
+/* ---------- garde-fou : jamais de disque qui tourne sans son ----------
+   Si le son n'a pas démarré après STALL_MS : on relance le chargement une fois ; toujours rien → pause + message,
+   la position est gardée et la touche lecture recharge la piste. */
+export const STALL_MS = 5000;
+let stallT: ReturnType<typeof setTimeout> | undefined, watchTok = 0, heard = false, needsReload = false;
+function watch() { clearTimeout(stallT); heard = false; const tok = ++watchTok; stallT = setTimeout(() => stalled(tok, 1), STALL_MS); }
+function stalled(tok: number, attempt: number) {
+  if (tok !== watchTok || heard || P.state !== "playing") return;
+  if (attempt === 1) { const p = engine.retry(); if (p && p.catch) p.catch(() => {}); stallT = setTimeout(() => stalled(tok, 2), STALL_MS); return; }
+  const keep = P.pendingSeek ?? confirmSeek ?? (engine.t > 0 ? engine.t : null);
+  engine.pause(); needsReload = true; P.pendingSeek = keep; confirmSeek = null;
+  const m = "Le son ne démarre pas (réseau ?). Touche lecture pour réessayer.";
+  setState("paused", m); emit("error", m); save();
 }
 export function toggle() {
   if (!P.al) return;
@@ -113,7 +129,7 @@ export function toggle() {
   if (P.state === "ready") { drop(); return; }
   if (P.state === "paused" && !P.started) { drop(); return; }
   unlock();
-  if (engine.isLoaded(P.tracks[P.i])) { const p = engine.play(); if (p && p.catch) p.catch(() => {}); setState("playing"); }
+  if (engine.isLoaded(P.tracks[P.i]) && !needsReload) { watch(); const p = engine.play(); if (p && p.catch) p.catch(() => {}); setState("playing", ""); }
   else startTrack(P.i < 0 ? firstPlayable(P.side) : P.i, P.pendingSeek);
 }
 export function playTrack(i: number) { if (!playable(i)) return; unlock(); startTrack(i, 0); }
@@ -153,11 +169,16 @@ export const time = () => (P.pendingSeek != null && !engine.isLoaded(current()))
 let errTries = 0, lastPos = 0, confirmSeek: number | null = null;
 const events = {
   ended() { if (P.state === "playing") next(); },
-  meta() { if (P.pendingSeek) { engine.seek(P.pendingSeek); confirmSeek = P.pendingSeek; P.pendingSeek = null; } },
+  meta() {
+    if (!P.pendingSeek) return;
+    /* normalement déjà au bon endroit (position donnée au chargement) ; sinon on y va */
+    if (engine.t < P.pendingSeek - 1.5) engine.seek(P.pendingSeek);
+    confirmSeek = P.pendingSeek; P.pendingSeek = null;
+  },
   paused() { if (P.state === "playing") { setState("paused"); save(); } },
   resumed() { if (P.state === "paused" || P.state === "ready") setState("playing"); },
   playing() {
-    errTries = 0;
+    errTries = 0; heard = true; clearTimeout(stallT);
     /* iOS ignore parfois un déplacement demandé trop tôt : on vérifie au vrai départ du son */
     if (confirmSeek != null) { if (engine.t < confirmSeek - 1.5) engine.seek(confirmSeek); confirmSeek = null; }
   },

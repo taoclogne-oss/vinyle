@@ -25,7 +25,7 @@ const FOR_YOU: Album = {id: "1", t: "For You", a: "Tatsuro Yamashita", year: 198
 function fakeEngine() {
   let ev: EngineEvents | null = null;
   return {kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 30,
-    load(tr: Track) { this.loaded = tr; }, play() { return Promise.resolve(); }, pause() {}, seek(t: number) { this.t = t; },
+    load(tr: Track) { this.loaded = tr; }, play() { queueMicrotask(() => ev?.playing()); return Promise.resolve(); }, retry() { return this.play(); }, pause() {}, seek(t: number) { this.t = t; },
     isLoaded(tr?: Track | null) { return !!tr && this.loaded === tr; }, unlock() {}, bind(x: EngineEvents) { ev = x; }, fire(n: keyof EngineEvents) { ev?.[n](); }};
 }
 async function freshDeck() {
