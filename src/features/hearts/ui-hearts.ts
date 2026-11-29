@@ -22,17 +22,24 @@ export function showHearts() {
   const view = V; view.textContent = "";
   const H = hearts();
   const h = el("header", "vhead"), t = el("div");
-  t.append(el("div", "kick", H.length ? H.length + " morceau" + (H.length > 1 ? "x" : "") + " aimé" + (H.length > 1 ? "s" : "") : "Rien pour l'instant"), el("h1", "", "Coups de cœur"));
+  t.append(el("div", "kick", heartsCount(H.length)), el("h1", "", "Coups de cœur"));
   h.appendChild(t); view.appendChild(h);
+  drawHearts(view);
+}
+/** « 3 morceaux aimés » */
+export const heartsCount = (n: number) => n ? n + " morceau" + (n > 1 ? "x" : "") + " aimé" + (n > 1 ? "s" : "") : "Rien pour l'instant";
+/** la liste (ou l'état vide) dans un conteneur : utilisé ici et dans Collection › Bibliothèque */
+export function drawHearts(box: HTMLElement) {
+  const H = hearts();
   if (!H.length) {
     const e = el("div", "hempty"); e.innerHTML = ICON.heart;
     e.append(el("b", "", "Ton espace coups de cœur est vide"), el("p", "", "Pendant l'écoute, touche le cœur à gauche de « Précédent » sur la platine : le morceau arrive ici, et tu pourras le relancer ou chercher son vinyle."));
     e.appendChild(btn("big ghost", "Ouvrir la platine", () => NAV.go("deck")));
-    view.appendChild(e); return;
+    box.appendChild(e); return;
   }
   const list = el("div", "hlist");
   H.forEach(it => list.appendChild(row(it)));
-  view.appendChild(list);
+  box.appendChild(list);
 }
 
 function row(it: Heart) {

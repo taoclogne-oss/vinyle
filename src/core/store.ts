@@ -185,6 +185,61 @@ export function weekStats(d = new Date()) {
   return {from: a, to: new Date(+b - 1), n: inW.length, countries: uniq(e => e.c), decades: uniq(e => e.y ? Math.floor(e.y / 10) * 10 : null).sort(), genres, fresh, items: inW};
 }
 
+/* ---------- exploration de l'Atlas (pour le passeport et l'XP) ---------- */
+/** genres mondiaux et scènes ouverts (avec la date), pays visités, vols en mode Avion */
+export interface Explore { g: Record<string, number>; sc: Record<string, number>; c: Record<string, number>; fl: number; stops: number }
+const EXP: Explore = Object.assign({g: {}, sc: {}, c: {}, fl: 0, stops: 0}, ld<Partial<Explore>>("explore", {}));
+export const explore = () => EXP;
+/** une fiche de genre (g) ou de scène (sc) ouverte dans l'Atlas, avec son pays */
+export function markExplore(o: {g?: string; sc?: string; c?: string | null}) {
+  const now = Date.now(); let changed = false;
+  if (o.g && !EXP.g[o.g]) { EXP.g[o.g] = now; changed = true; }
+  if (o.sc && !EXP.sc[o.sc]) { EXP.sc[o.sc] = now; changed = true; }
+  if (o.c && !EXP.c[o.c]) { EXP.c[o.c] = now; changed = true; }
+  if (changed) { sv("explore", EXP); emit("log"); }
+}
+/** un vol en mode Avion (n escales) */
+export function markFlight(n: number) { EXP.fl++; EXP.stops += n; sv("explore", EXP); emit("log"); }
+
+/** nombre d'avis écrits (onglet Communauté, à venir : clé ph17:reviews) */
+export const reviewCount = () => ld<unknown[]>("reviews", []).length;
+
+/* ---------- profil (sur cet appareil) ---------- */
+/** photo = petite image (256 px) gardée sur le téléphone ; le pseudo est aussi la signature des bacs partagés (SET.name) */
+export interface Profile { bio: string; status: string; photo: string | null }
+const PROFILE: Profile = Object.assign({bio: "", status: "", photo: null}, ld<Partial<Profile>>("profile", {}));
+export const profile = () => PROFILE;
+export function saveProfile(p: Partial<Profile> & {name?: string}) {
+  if (p.name !== undefined) { SET.name = String(p.name).trim().slice(0, 30); saveSet(); }
+  if (p.bio !== undefined) PROFILE.bio = String(p.bio).slice(0, 160);
+  if (p.status !== undefined) PROFILE.status = String(p.status).slice(0, 60);
+  if (p.photo !== undefined) PROFILE.photo = p.photo;
+  return sv("profile", PROFILE);
+}
+
+/* ---------- sauvegarde : exporter / importer toutes tes données (clés « ph17: » seulement) ---------- */
+export const BACKUP_KIND = "phono-sauvegarde";
+export function exportData() {
+  const data: Record<string, unknown> = {};
+  for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (!k || !k.startsWith(P)) continue; try { data[k] = JSON.parse(localStorage.getItem(k) || "null"); } catch (e) { data[k] = localStorage.getItem(k); } }
+  return {kind: BACKUP_KIND, v: 1, at: new Date().toISOString(), data};
+}
+/** vérifie une sauvegarde (rien n'est écrit) : nombre de clés valides, ou une erreur lisible */
+export function checkBackup(x: unknown): {ok: true; keys: string[]} | {ok: false; why: string} {
+  const b = x as {kind?: string; data?: Record<string, unknown>};
+  if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: "Ce fichier n'est pas une sauvegarde PHØNO."};
+  const keys = Object.keys(b.data).filter(k => k.startsWith(P));
+  if (!keys.length) return {ok: false, why: "La sauvegarde est vide."};
+  return {ok: true, keys};
+}
+/** remplace tes données par celles de la sauvegarde (clés ph17: seulement) ; l'app se recharge ensuite */
+export function importData(x: unknown): number {
+  const c = checkBackup(x); if (!c.ok) throw new Error(c.why);
+  const data = (x as {data: Record<string, unknown>}).data;
+  c.keys.forEach(k => localStorage.setItem(k, JSON.stringify(data[k])));
+  return c.keys.length;
+}
+
 /* ---------- reprise de lecture ---------- */
 /** t = position (s) ; d = durée de la piste (s), absente dans les reprises écrites par la v18 */
 export interface Resume { al: Slim & {dzId?: unknown; appleId?: unknown; cc?: unknown}; i: number; t: number; d?: number; side: number; ctx: unknown; queue: Slim[]; at?: number }

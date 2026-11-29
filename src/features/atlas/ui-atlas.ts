@@ -14,7 +14,7 @@ import {ukey} from "../../core/util";
 import {makeStream, farScene, flightRoute, flightLabel, worldScene, inArtistEra, dist} from "../discovery/discover";
 import {WORLD_LINKS} from "../../data/mondial-liens";
 import {genreHistory, trimText} from "../../services/liner";
-import {SET, saveSet, isSeen, markSeen, seenCount} from "../../core/store";
+import {SET, saveSet, isSeen, markSeen, seenCount, markExplore, markFlight} from "../../core/store";
 import {P, on as onPlayer} from "../platine/player";
 import {photoUrl} from "../../data/photos";
 import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
@@ -184,6 +184,7 @@ export function worldNeighbours(g: WorldGenre, n = 6): WorldGenre[] {
    artistes VÉRIFIÉS + bac strict (s'il n'y en a aucun : rien, juste la fiche) · genres voisins */
 export function openWorld(id: string) {
   const g = worldById.get(id); if (!g) return; stopPreview();
+  markExplore({g: g.id, c: g.pays});   // passeport : genre découvert, pays visité
   G?.focusWorld(id, {k: 3.6, dy: Math.round(innerHeight * .27)});
   const fam = familyOf(g.fam), wsc = worldScene(g.id), link = WORLD_LINKS.get(g.id);
   const root = el("div", "scene wgenre"); root.style.setProperty("--a", g.acc);
@@ -286,6 +287,7 @@ function searchSheet() {
 /* ---------- une scène : histoire, époques, disques ---------- */
 export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElement | null} = {}) {
   const sc = SC.get(id); if (!sc) return; curScene = sc; stopPreview();
+  markExplore({sc: sc.id, c: sc.pays});
   if (G) G.focusScene(id, {k: 3, dy: Math.round(innerHeight * .27)});
   let dec = o.dec !== undefined ? o.dec : (SET.dec && itemsFor(sc, SET.dec).length ? SET.dec : null);
   const root = el("div", "scene"); root.style.setProperty("--a", sc.acc);
@@ -369,7 +371,7 @@ async function flightSheet() {
   });
   go.disabled = false;
   go.onclick = () => {
-    stops.forEach(s => markSeen(s.al)); closeSheet();
+    stops.forEach(s => markSeen(s.al)); markFlight(stops.length); closeSheet();
     const label = "Vol · " + flightLabel(stops);
     NAV.play(stops[0].al, {queue: stops.slice(1).map(s => s.al), ctx: {kind: "vol", label}});
     G?.focusScene(stops[0].sc.id, {k: 2.6});

@@ -12,13 +12,13 @@ import {mountBac, showBac, bacSet} from "../features/bac/ui-bac";
 import {mountDeck} from "../features/platine/ui-deck";
 import {mountShop, showShop} from "../features/shop/ui-shop";
 import {mountColl, showColl, importCrate} from "../features/collection/ui-coll";
-import {mountHearts, showHearts} from "../features/hearts/ui-hearts";
 import {readCrateLink, SET} from "../core/store";
 import {quickProbe} from "../services/data";
 
 let view = "", back = "atlas";
-const VIEWS = ["atlas", "bac", "deck", "heart", "shop", "coll"];
+const VIEWS = ["atlas", "bac", "deck", "shop", "coll"];
 function go(v) {
+  if (v === "heart") { go("coll"); showColl("hearts"); return; }   // les coups de cœur sont dans Collection › Bibliothèque
   if (!VIEWS.includes(v)) v = "atlas";
   closeSheet();
   if (v === "deck" && view && view !== "deck") back = view;
@@ -31,7 +31,6 @@ function go(v) {
   if (v === "bac") showBac();
   if (v === "shop" && was !== "shop") showShop();
   if (v === "coll") showColl();
-  if (v === "heart") showHearts();
   mini();
 }
 NAV.go = go; NAV.view = () => view;
@@ -73,7 +72,7 @@ $("scrim").addEventListener("click", () => closeSheet());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetIsOpen()) closeSheet(); });
 
 /* ---------- démarrage ---------- */
-mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountHearts($("v-heart")); mountShop($("v-shop")); mountColl($("v-coll"));
+mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountColl($("v-coll"));
 quickProbe();
 go("atlas");
 restore().then(ok => { if (ok) mini(); }).catch(() => {});

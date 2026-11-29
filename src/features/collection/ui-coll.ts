@@ -1,0 +1,344 @@
+/* =====================================================================
+   ÉCRAN COLLECTION : ton espace, sur cet appareil (aucun compte, rien n'est envoyé).
+   · Profil : photo, pseudo (= signature des bacs partagés), bio, statut ; grade de collectionneur, XP, variété musicale.
+   · Bibliothèque : coups de cœur · mis de côté (consultables hors ligne) · mes vinyles (« Je l'ai »).
+   · Passeport PHØNO : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
+   · Bacs : tes sélections (créer, écouter, partager par lien, recevoir).
+   · Réglages : finition de la platine, craquement, mémoire des propositions, sauvegarde (exporter / importer), mentions.
+   ===================================================================== */
+import "./coll.css";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec} from "../../core/dom";
+import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
+  owned, hearts, explore, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
+import {resolveItem, probe} from "../../services/data";
+import {SC, decLabel} from "../discovery/curation";
+import {COUNTRIES} from "../../data/countries";
+import {worldById, familyOf} from "../../data/mondial";
+import {albumSheet, typoSleeve} from "../../shared/ui-common";
+import {setCrackle} from "../platine/player";
+import {TT_THEMES, ttTheme} from "../platine/turntable";
+import {drawHearts} from "../hearts/ui-hearts";
+import {myProgress, XP_RULES, GRADES} from "./progress";
+import {NAV} from "../../app/nav";
+import type {Album} from "../../core/types";
+
+type Tab = "bib" | "pass" | "crates" | "set";
+type Shelf = "hearts" | "side" | "vinyls";
+const TABS: [Tab, string][] = [["bib", "Bibliothèque"], ["pass", "Passeport"], ["crates", "Bacs"], ["set", "Réglages"]];
+const resolve = resolveItem as unknown as (it: {a: string; t: string; y?: number | null}, prio?: number) => Promise<Album | null>;
+const probeNet = probe as unknown as () => Promise<[string, string, boolean][]>;
+const sceneName = (id: string) => { const s = (SC as unknown as Map<string, {nom: string}>).get(id); return s ? s.nom : worldById.get(id)?.nom || id; };
+const decName = decLabel as (d: number) => string;
+const CNAME: Record<string, string> = Object.fromEntries((COUNTRIES as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
+export const cname = (c: string) => CNAME[c] || c;
+
+let V: HTMLElement | null = null, openId: string | null = null;
+let tab: Tab = (["bib", "pass", "crates", "set"].includes(String(SET.collTab)) ? SET.collTab : "bib") as Tab;
+let shelf: Shelf = "hearts";
+export function mountColl(view: HTMLElement) { V = view; onChange(() => { if (NAV.view() === "coll") showColl(); }); }
+/** ouvre Collection (t : onglet ; les anciens noms « side » et « hearts » ouvrent la Bibliothèque) */
+export function showColl(t?: string) {
+  if (!V) return;
+  if (t) {
+    if (t === "side" || t === "hearts" || t === "vinyls") { tab = "bib"; shelf = t === "side" ? "side" : t === "vinyls" ? "vinyls" : "hearts"; }
+    else if (["bib", "pass", "crates", "set"].includes(t)) tab = t as Tab;
+    openId = null; SET.collTab = tab; saveSet();
+  }
+  const view = V, st0 = view.scrollTop; view.textContent = "";
+  const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", "PHØNO · sur cet appareil"), el("h1", "", "Collection")); h.appendChild(tt); view.appendChild(h);
+  view.appendChild(profileCard());
+  const seg = el("div", "seg coll");
+  const n: Partial<Record<Tab, number>> = {bib: hearts().length + side().length + owned().length, crates: crates().length};
+  TABS.forEach(([id, lb]) => { const b = btn(tab === id ? "on" : "", null, () => { tab = id; openId = null; SET.collTab = id; saveSet(); showColl(); }); b.append(el("span", "", lb)); if (n[id]) b.append(el("i", "", String(n[id]))); seg.appendChild(b); });
+  view.appendChild(seg);
+  const body = el("div", "cbody"); view.appendChild(body);
+  if (tab === "bib") drawBib(body); else if (tab === "crates") drawCrates(body); else if (tab === "pass") drawPass(body); else drawSet(body);
+  view.scrollTop = st0;
+}
+
+/* ---------- profil : photo, pseudo, statut, grade, XP, variété ---------- */
+function avatar(cls = "avatar") {
+  const p = profile(), a = el("div", cls);
+  if (p.photo) { const im = new Image(); im.alt = ""; im.src = p.photo; a.appendChild(im); }
+  else a.textContent = (SET.name || "?").trim().slice(0, 1).toUpperCase() || "?";
+  return a;
+}
+function profileCard() {
+  const p = profile(), g = myProgress(), c = el("section", "pcard");
+  const top = el("div", "ptop"), who = el("div", "pwho");
+  who.append(el("b", "", SET.name || "Ton pseudo"), el("span", "pstatus", p.status || "Ajoute un statut"));
+  top.append(avatar(), who, btn("pill", "Modifier", () => editProfile()));
+  c.appendChild(top);
+  if (p.bio) c.appendChild(el("p", "pbio", p.bio));
+  const gr = el("div", "pgrade"); gr.append(el("span", "gbadge g" + g.grade.i, g.grade.name), el("span", "pxp", g.xp.toLocaleString("fr-FR") + " XP"), el("span", "pvar", "Variété " + g.variety + "/100"));
+  c.appendChild(gr);
+  const bar = el("div", "xpbar"), i = el("i"); i.style.width = Math.round(g.grade.pct * 100) + "%"; bar.appendChild(i); c.appendChild(bar);
+  const how = btn("lnk xphow", g.grade.next ? "Encore " + g.grade.need.toLocaleString("fr-FR") + " XP pour « " + g.grade.next + " » · comment gagner de l'XP ›" : "Grade maximal atteint · comment gagner de l'XP ›", () => xpSheet());
+  c.appendChild(how);
+  return c;
+}
+function xpSheet() {
+  const g = myProgress(), root = el("div", "sh-pad");
+  root.append(el("div", "kick", "Grade de collectionneur"), el("h2", "sh-h", g.grade.name + " · " + g.xp.toLocaleString("fr-FR") + " XP"));
+  root.appendChild(el("p", "fine", "Calculé à partir de ce que tu fais vraiment dans PHØNO, sur ton téléphone. Chaque chose ne compte qu'une fois (un même disque réécouté ne rapporte rien de plus)."));
+  const t = el("div", "xprules");
+  XP_RULES.forEach(([k, pts, label]) => { const r = el("div", "xprule"); r.append(el("span", "", label), el("b", "", "+" + pts), el("i", "", String(g.a[k]))); t.appendChild(r); });
+  root.appendChild(t);
+  root.appendChild(sec("", "Les grades"));
+  const gl = el("div", "glist"); GRADES.forEach(([n, x], k) => { const r = el("div", "grow" + (k === g.grade.i ? " on" : k < g.grade.i ? " done" : "")); r.append(el("span", "gbadge g" + k, n), el("i", "", x.toLocaleString("fr-FR") + " XP")); gl.appendChild(r); });
+  root.appendChild(gl);
+  root.appendChild(el("p", "fine", "Variété musicale (0 à 100) : nombre de pays, de décennies, de genres et de familles de genres que tu as explorés."));
+  openSheet(root, {tall: true, closeButton: true});
+}
+/** photo choisie → petite image carrée de 256 px (JPEG), gardée sur le téléphone */
+export function squarePhoto(file: Blob, size = 256): Promise<string> {
+  return new Promise((res, rej) => {
+    const url = URL.createObjectURL(file), im = new Image();
+    im.onload = () => {
+      const s = Math.min(im.naturalWidth, im.naturalHeight), cv = document.createElement("canvas"); cv.width = cv.height = size;
+      const cx = cv.getContext("2d"); if (!cx) { URL.revokeObjectURL(url); rej(new Error("canvas")); return; }
+      cx.drawImage(im, (im.naturalWidth - s) / 2, (im.naturalHeight - s) / 2, s, s, 0, 0, size, size);
+      URL.revokeObjectURL(url); res(cv.toDataURL("image/jpeg", .82));
+    };
+    im.onerror = () => { URL.revokeObjectURL(url); rej(new Error("image")); };
+    im.src = url;
+  });
+}
+function editProfile() {
+  const p = profile(), root = el("div", "sh-pad pedit");
+  root.append(el("div", "kick", "Profil · sur cet appareil"), el("h2", "sh-h", "Modifier mon profil"));
+  const ph = el("div", "pphoto"), av = el("div"); av.appendChild(avatar("avatar big")); ph.appendChild(av);
+  const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
+  let photo: string | null | undefined;
+  const pick = btn("pill", "Choisir une photo", () => file.click()), rm = btn("pill ghost", "Retirer", () => { photo = null; av.textContent = ""; const a = el("div", "avatar big"); a.textContent = (SET.name || "?").slice(0, 1).toUpperCase(); av.appendChild(a); });
+  file.addEventListener("change", async () => { const f = file.files && file.files[0]; if (!f) return; try { photo = await squarePhoto(f); av.textContent = ""; const a = el("div", "avatar big"), im = new Image(); im.src = photo; a.appendChild(im); av.appendChild(a); } catch (e) { toast("Cette image n'a pas pu être lue"); } });
+  const acts = el("div", "togs"); acts.append(pick, rm); ph.append(acts, file); root.appendChild(ph);
+  const field = (label: string, input: HTMLInputElement | HTMLTextAreaElement) => { const l = el("label", "pfield"); l.append(el("span", "", label), input); root.appendChild(l); return input; };
+  const nm = el("input"); nm.value = SET.name || ""; nm.maxLength = 30; nm.placeholder = "Ton pseudo"; nm.setAttribute("autocomplete", "nickname"); field("Pseudo (signe aussi tes bacs partagés)", nm);
+  const stt = el("input"); stt.value = p.status; stt.maxLength = 60; stt.placeholder = "Ex. En train de digger la City Pop"; field("Statut", stt);
+  const bio = el("textarea"); bio.value = p.bio; bio.maxLength = 160; bio.rows = 3; bio.placeholder = "Quelques mots sur tes goûts"; field("Bio", bio);
+  root.appendChild(el("p", "fine", "Tout reste sur ton téléphone. Ton pseudo et ta photo ne quittent l'appareil que si tu partages quelque chose (bac, passeport)."));
+  root.appendChild(btn("big cop", "Enregistrer", () => {
+    const ok = saveProfile({name: nm.value, status: stt.value, bio: bio.value, ...(photo !== undefined ? {photo} : {})});
+    if (!ok) { toast("Pas assez de place pour la photo sur ce téléphone"); return; }
+    closeSheet(); toast("Profil enregistré"); showColl();
+  }));
+  openSheet(root, {tall: true, closeButton: true});
+}
+
+/* ---------- bibliothèque : coups de cœur · mis de côté · mes vinyles ---------- */
+function drawBib(b: HTMLElement) {
+  const chips = el("div", "sc-decs bibchips");
+  const S: [Shelf, string, number][] = [["hearts", "Coups de cœur", hearts().length], ["side", "Mis de côté", side().length], ["vinyls", "Mes vinyles", owned().length]];
+  S.forEach(([id, name, n]) => chips.appendChild(btn("dchip" + (shelf === id ? " on" : ""), name + (n ? " · " + n : ""), () => { shelf = id; showColl(); })));
+  b.appendChild(chips);
+  if (shelf === "hearts") { drawHearts(b); return; }
+  if (shelf === "vinyls") {
+    const O = owned();
+    if (!O.length) { b.appendChild(el("p", "empty", "Aucun vinyle pour l'instant.\nSur la fiche vinyle d'un disque (Shop) : « Je l'ai — cette édition »."));  return; }
+    O.forEach(it => { const al = it as unknown as Album, ed = editionOf(it); const r = btn("lrow", null, () => NAV.shop(al)); const d = el("div"); d.append(el("b", "", al.t), el("span", "", al.a + " · " + (ed ? [ed.y, ed.c, ed.label].filter(Boolean).join(" · ") : "édition non précisée"))); r.append(cover(al), d); b.appendChild(r); });
+    return;
+  }
+  const L = side();
+  b.appendChild(el("p", "honest", "Les pochettes et les notes restent consultables hors ligne. L'écoute, elle, demande du réseau (les extraits ne peuvent pas être stockés)."));
+  if (!L.length) { b.appendChild(el("p", "empty", "Rien de côté pour l'instant.\nTouche le marque-page à droite de « Suivant » sur la platine pour garder un disque ici.")); return; }
+  const g = el("div", "grid3");
+  L.forEach(it => { const al = it as unknown as Album; const c = btn("acard", null, () => albumSheet(al, {ctx: {kind: "side", label: "Mis de côté"}})); c.appendChild(cover(al)); const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a)); c.appendChild(m); g.appendChild(c); });
+  b.appendChild(g);
+}
+
+/* ---------- passeport PHØNO ---------- */
+function drawPass(b: HTMLElement) {
+  const g = myProgress(), ex = explore();
+  const card = el("section", "passport");
+  const id = el("div", "pp-id"); const who = el("div"); who.append(el("span", "kick", "Passeport PHØNO"), el("b", "", SET.name || "Collectionneur"), el("span", "gbadge g" + g.grade.i, g.grade.name));
+  id.append(avatar("avatar"), who); card.appendChild(id);
+  const big = el("div", "pbig four");
+  [[g.a.countries, "pays"], [g.a.genres, "genres"], [g.a.decades, "décennies"], [g.a.flights, "vols"]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", String(l))); big.appendChild(d); });
+  card.appendChild(big);
+  card.appendChild(el("p", "pline", "Variété musicale : " + g.variety + "/100"));
+  b.appendChild(card);
+  /* tampons mérités (et ceux qui restent à gagner, avec la façon de les obtenir) */
+  b.appendChild(sec("", "Tampons", g.stamps.filter(s => s.got).length + "/" + g.stamps.length));
+  const ts = el("div", "tampons");
+  g.stamps.forEach(s => { const t = el("div", "tampon" + (s.got ? " got" : "")); t.append(el("b", "", s.name), el("span", "", s.got ? "Obtenu" : s.how)); ts.appendChild(t); });
+  b.appendChild(ts);
+  /* pays et genres explorés */
+  const cs = Object.entries(ex.c).sort((x, y) => x[1] - y[1]).map(x => x[0]);
+  const heardC = [...new Set(log().map(e => e.c).filter((x): x is string => !!x))].filter(c => !ex.c[c]);
+  const allC = cs.concat(heardC);
+  b.appendChild(sec("", "Pays visités", allC.length));
+  const stamps = el("div", "stamps pad"); allC.forEach(c => stamps.appendChild(el("span", "stamp", cname(c)))); if (!allC.length) stamps.appendChild(el("span", "muted", "Ouvre une scène ou un genre dans l'Atlas pour tamponner ton premier pays."));
+  b.appendChild(stamps);
+  const gs = Object.keys(ex.sc).concat(Object.keys(ex.g));
+  b.appendChild(sec("", "Genres découverts", gs.length));
+  const gl = el("div", "gdisc");
+  gs.slice(-60).reverse().forEach(id => { const w = worldById.get(id), f = w ? familyOf(w.fam) : null; const c = el("span", "gchip", sceneName(id)); if (f) c.style.setProperty("--f", f[2]); else c.classList.add("sig"); gl.appendChild(c); });
+  if (!gs.length) gl.appendChild(el("span", "muted", "Les fiches de genre que tu ouvres dans l'Atlas s'ajoutent ici."));
+  b.appendChild(gl);
+  /* passeport de la semaine (v18) */
+  drawWeek(b);
+}
+function drawWeek(b: HTMLElement) {
+  const w = weekStats(), f = (d: Date) => d.toLocaleDateString("fr-FR", {day: "numeric", month: "short"});
+  b.appendChild(sec("", "Cette semaine"));
+  const card = el("section", "passcard");
+  card.append(el("div", "kick", "Semaine du " + f(w.from) + " au " + f(w.to)));
+  const big = el("div", "pbig");
+  ([[w.countries.length, "pays"], [w.decades.length, "décennies"], [w.fresh.length, "genres nouveaux"]] as [number, string][]).forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", l)); big.appendChild(d); });
+  card.appendChild(big);
+  const stamps = el("div", "stamps"); w.countries.forEach(c => stamps.appendChild(el("span", "stamp", cname(c)))); if (!w.countries.length) stamps.appendChild(el("span", "muted", "Aucun tampon cette semaine."));
+  card.appendChild(stamps);
+  if (w.decades.length) card.appendChild(el("p", "pline", "Époques : " + w.decades.map(decName).join(" · ")));
+  if (w.fresh.length) card.appendChild(el("p", "pline", "Nouveau pour toi : " + w.fresh.map(sceneName).join(" · ")));
+  card.appendChild(el("p", "pline", w.n + " disque" + (w.n > 1 ? "s" : "") + " écouté" + (w.n > 1 ? "s" : "") + " cette semaine"));
+  b.appendChild(card);
+  const sh = btn("big cop", null, () => sharePass(w)); sh.innerHTML = ICON.share + "<span>Partager mon passeport de la semaine</span>"; b.appendChild(sh);
+  b.appendChild(sec("", "Écoutes de la semaine", w.items.length));
+  w.items.slice(0, 30).forEach(e => { const r = el("div", "lrow"); const d = el("div"); d.append(el("b", "", e.al), el("span", "", e.a + (e.y ? " · " + e.y : "") + (e.c ? " · " + cname(e.c) : ""))); r.append(cover({cover: e.cover, a: e.a, t: e.al}), d); b.appendChild(r); });
+  if (!w.items.length) b.appendChild(el("p", "empty sm", "Écoute un disque pour tamponner ton passeport."));
+  const prev = [1, 2, 3].map(k => weekStats(new Date(Date.now() - k * 7 * 864e5))).filter(x => x.n);
+  if (prev.length) { b.appendChild(sec("", "Semaines précédentes")); prev.forEach(x => b.appendChild(el("p", "pline", f(x.from) + " → " + f(x.to) + " · " + x.countries.length + " pays · " + x.decades.length + " décennies · " + x.fresh.length + " genres nouveaux"))); }
+}
+type Week = ReturnType<typeof weekStats>;
+function passPNG(w: Week): Promise<Blob | null> {
+  const W = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = W; cv.height = H; const c = cv.getContext("2d")!;
+  c.fillStyle = "#141517"; c.fillRect(0, 0, W, H);
+  const g = c.createRadialGradient(W * .8, H * .15, 10, W * .8, H * .15, W); g.addColorStop(0, "rgba(201,138,91,.22)"); g.addColorStop(1, "rgba(201,138,91,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  c.strokeStyle = "#C98A5B"; c.lineWidth = 3; c.strokeRect(48, 48, W - 96, H - 96); c.lineWidth = 1; c.strokeRect(62, 62, W - 124, H - 124);
+  const sans = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif', mono = 'ui-monospace,"SF Mono",Menlo,monospace';
+  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("PHØNO", 110, 190);
+  c.fillStyle = "#C98A5B"; c.font = `500 26px ${mono}`; c.fillText("PASSEPORT · SEMAINE DU " + w.from.toLocaleDateString("fr-FR").toUpperCase(), 110, 240);
+  if (SET.name) { c.fillStyle = "#9A958C"; c.font = `500 28px ${sans}`; c.fillText(SET.name + " · " + myProgress().grade.name, 110, 285); }
+  ([[w.countries.length, "pays"], [w.decades.length, "décennies"], [w.fresh.length, "genres nouveaux"]] as [number, string][]).forEach(([n, l], i) => { const x = 110 + i * 300; c.fillStyle = "#EDE7DD"; c.font = `700 150px ${sans}`; c.fillText(String(n), x, 470); c.fillStyle = "#9A958C"; c.font = `500 32px ${sans}`; c.fillText(l, x, 520); });
+  c.font = `600 30px ${mono}`; let x = 110, y = 640;
+  w.countries.slice(0, 14).forEach((cc, i) => { const t = cname(cc).toUpperCase(), tw = c.measureText(t).width + 56; if (x + tw > W - 110) { x = 110; y += 96; } c.save(); c.translate(x + tw / 2, y); c.rotate(((i * 37) % 9 - 4) * Math.PI / 180); c.strokeStyle = "#C98A5B"; c.lineWidth = 3; c.beginPath(); if (c.roundRect) c.roundRect(-tw / 2, -34, tw, 68, 34); else c.rect(-tw / 2, -34, tw, 68); c.stroke(); c.fillStyle = "#E0A877"; c.textAlign = "center"; c.fillText(t, 0, 11); c.restore(); x += tw + 22; });
+  c.textAlign = "left"; c.fillStyle = "#EDE7DD"; c.font = `500 34px ${sans}`;
+  if (w.decades.length) c.fillText("Époques : " + w.decades.map(decName).join(" · "), 110, y + 130);
+  if (w.fresh.length) c.fillText("Nouveau : " + w.fresh.slice(0, 4).map(sceneName).join(" · "), 110, y + 186);
+  c.fillStyle = "#9A958C"; c.font = `500 26px ${mono}`; c.fillText("ATLAS MUSICAL · LIEU × ÉPOQUE × GENRE", 110, H - 110);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+/** partage un fichier (feuille de partage iPhone) ; sinon le télécharge */
+async function shareFile(blob: Blob, name: string, type: string, text: string) {
+  const file = new File([blob], name, {type});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+async function sharePass(w: Week) {
+  const blob = await passPNG(w); if (!blob) return;
+  await shareFile(blob, "passeport-phono.png", "image/png", w.countries.length + " pays, " + w.decades.length + " décennies, " + w.fresh.length + " genres nouveaux cette semaine sur PHØNO");
+}
+
+/* ---------- bacs ---------- */
+function drawCrates(b: HTMLElement) {
+  const C = crates();
+  if (openId) { const c = C.find(x => x.id === openId); if (c) { drawCrate(b, c); return; } openId = null; }
+  const f = el("form", "inrow"), inp = el("input"); inp.placeholder = "Nouveau bac (ex. Jazz dimanche matin)"; inp.maxLength = 40; inp.setAttribute("aria-label", "Nom du nouveau bac");
+  const ok = btn("pill cop", "Créer"); ok.type = "submit"; f.append(inp, ok);
+  f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; newCrate(n); showColl(); }); b.appendChild(f);
+  if (!C.length) b.appendChild(el("p", "empty", "Un bac = une sélection à toi (une humeur, un voyage, une soirée).\nTu peux l'envoyer à un ami : il reçoit un lien."));
+  C.forEach(c => {
+    const r = btn("crt", null, () => { openId = c.id; showColl(); }), stk = el("div", "stk");
+    c.items.slice(0, 4).forEach((al, i) => { const x = cover(al as unknown as Album); x.style.setProperty("--i", String(i)); stk.appendChild(x); }); if (!c.items.length) stk.appendChild(el("div", "cov empty0"));
+    const d = el("div"); d.append(el("b", "", c.name), el("span", "", c.items.length + " disque" + (c.items.length > 1 ? "s" : "") + (c.by ? " · de " + c.by : ""))); r.append(stk, d); b.appendChild(r);
+  });
+}
+function drawCrate(b: HTMLElement, c: Crate) {
+  b.appendChild(btn("lnk", "← Mes bacs", () => { openId = null; showColl(); }));
+  b.append(el("h2", "ch2", c.name), el("p", "sh-sub", c.items.length + " disque(s)" + (c.by ? " · sélection de " + c.by : "")));
+  const acts = el("div", "togs");
+  const play = btn("pill cop", "Écouter le bac", async () => {
+    const list = await Promise.all(c.items.map(x => x.id ? x as unknown as Album : resolve({a: x.a, t: x.t, y: x.year}, -2)));
+    const ok = list.filter((x): x is Album => !!x); if (!ok.length) { toast("Aucun disque trouvé en écoute"); return; }
+    NAV.play(ok[0], {queue: ok.slice(1), ctx: {kind: "crate", label: "Bac · " + c.name}});
+  });
+  let armed = false;
+  const del = btn("pill ghost", "Supprimer", () => { if (!armed) { armed = true; del.textContent = "Confirmer ?"; return; } const i = crates().indexOf(c); if (i >= 0) crates().splice(i, 1); saveCrates(); openId = null; showColl(); });
+  acts.append(play, btn("pill", "Partager", () => shareCrate(c)), del); b.appendChild(acts);
+  if (!c.items.length) { b.appendChild(el("p", "empty sm", "Bac vide. Sur un disque : bouton « Ranger » → ce bac.")); return; }
+  c.items.forEach(it => {
+    const al = it as unknown as Album, r = el("div", "lrow"), d = el("div"); d.append(el("b", "", al.t), el("span", "", al.a + (al.year ? " · " + al.year : "")));
+    r.append(cover(al), d, svgBtn("ib", ICON.x, "Retirer", e => { e.stopPropagation(); toggleInCrate(c, al); showColl(); }));
+    r.addEventListener("click", () => albumSheet(al)); b.appendChild(r);
+  });
+}
+async function shareCrate(c: Crate) {
+  const url = crateLink(c), text = "Mon bac « " + c.name + " » sur PHØNO";
+  try { if (navigator.share) { await navigator.share({title: c.name, text, url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Lien copié"); } catch (e) { prompt("Copie ce lien :", url); }
+}
+/** bac reçu par lien */
+export function importCrate(d: SharedCrate) {
+  const root = el("div", "sh-pad");
+  root.append(el("div", "kick", "Bac partagé" + (d.by ? " par " + d.by : "")), el("h2", "sh-h", d.name), el("p", "sh-sub", d.items.length + " disque(s)"));
+  const g = el("div", "grid3"); root.appendChild(g);
+  const resolved: (Album | null)[] = new Array(d.items.length).fill(null);
+  d.items.forEach((it, k) => {
+    const card = btn("acard", null); card.appendChild(typoSleeve({a: it.a, t: it.t, y: it.year} as never, null as never)); const m = el("div", "am"); m.append(el("b", "", it.t), el("span", "", it.a)); card.appendChild(m); g.appendChild(card);
+    resolve({a: it.a, t: it.t, y: it.year}, -3).then(al => { if (!al) return; resolved[k] = {...al, y0: it.year || al.year}; if (al.cover) card.replaceChild(cover(al), card.firstChild!); card.onclick = () => albumSheet(resolved[k]!); });
+  });
+  const keep = btn("big cop", "Garder ce bac", () => { newCrate(d.name, d.items as unknown as Album[], d.by); closeSheet(); toast("Bac ajouté à ta collection"); NAV.go("coll"); showColl("crates"); });
+  const play = btn("big ghost", "Écouter", () => { const ok = resolved.filter((x): x is Album => !!x); if (!ok.length) { toast("Les disques chargent encore…"); return; } closeSheet(); NAV.play(ok[0], {queue: ok.slice(1), ctx: {kind: "crate", label: "Bac · " + d.name}}); });
+  root.append(keep, play); openSheet(root, {tall: true});
+}
+
+/* ---------- réglages ---------- */
+function drawSet(b: HTMLElement) {
+  const row = (title: string, sub: string, control: HTMLElement) => { const r = el("div", "srow"); const d = el("div"); d.append(el("b", "", title), el("span", "", sub)); r.append(d, control); b.appendChild(r); };
+  const sw = (on: boolean, fn: (v: boolean) => void) => { const s = btn("sw" + (on ? " on" : ""), null, () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); s.setAttribute("aria-pressed", String(v)); fn(v); }); s.setAttribute("aria-pressed", String(on)); s.appendChild(el("i")); return s; };
+  b.appendChild(sec("", "Platine"));
+  const th = el("div", "ttthemes"), cur = ttTheme(SET.ttTheme);
+  TT_THEMES.forEach(([id, name]) => { const t = btn("ttth" + (id === cur ? " on" : ""), null, () => { SET.ttTheme = id; saveSet(); document.querySelectorAll<HTMLElement>(".rega").forEach(r => { r.dataset.theme = id; }); showColl(); toast("Finition « " + name + " »"); }); t.setAttribute("aria-pressed", String(id === cur)); t.append(el("i", "tt-" + id), el("span", "", name)); th.appendChild(t); });
+  b.appendChild(th);
+  row("Craquement du vinyle", "Un léger souffle superposé, jamais mélangé au son.", sw(!!SET.crackle, v => { SET.crackle = v; saveSet(); (setCrackle as (v: boolean) => void)(v); }));
+  b.appendChild(sec("", "Découverte"));
+  row("Revoir les disques déjà proposés", seenCount() + " disques mémorisés · d'habitude, ils ne reviennent jamais.", sw(!!SET.showSeen, v => { SET.showSeen = v; saveSet(); }));
+  const clr = btn("pill ghost", "Effacer", () => { if (clr.dataset.a) { clearSeen(); toast("Mémoire des propositions effacée"); showColl(); } else { clr.dataset.a = "1"; clr.textContent = "Confirmer"; } });
+  row("Mémoire des propositions", "Repartir de zéro : tout pourra être reproposé.", clr);
+  /* sauvegarde */
+  b.appendChild(sec("", "Sauvegarde"));
+  b.appendChild(el("p", "honest", "Tes données (collection, bacs, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation."));
+  row("Exporter mes données", "Un fichier « .json » à garder (Fichiers, iCloud, mail…).", btn("pill", "Exporter", () => doExport()));
+  const file = el("input"); file.type = "file"; file.accept = "application/json,.json"; file.hidden = true;
+  file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (f) askImport(await f.text()); });
+  row("Importer une sauvegarde", "Remplace les données de ce téléphone par celles du fichier.", btn("pill ghost", "Importer", () => file.click()));
+  b.appendChild(file);
+  /* écoute & mentions (v18) */
+  b.appendChild(sec("", "Écoute"));
+  b.appendChild(el("p", "honest", "Les extraits durent 30 secondes : c'est ce qu'autorisent Apple Music et Deezer sans compte. L'écoute intégrale arrivera avec MusicKit (abonnement Apple Music + compte développeur Apple). Apple est la source principale ; Deezer prend le relais si Apple ne répond pas sur ton réseau."));
+  const out = el("div", "diag");
+  const dg = btn("pill", "Tester la connexion", async () => { dg.disabled = true; out.textContent = "Test…"; const r = await probeNet(); out.textContent = ""; r.forEach(([k, v, ok]) => out.appendChild(el("p", ok ? "ok" : "ko", (ok ? "✓ " : "✗ ") + k + " : " + v))); dg.disabled = false; });
+  b.append(dg, out);
+  b.appendChild(sec("", "Sources & mentions"));
+  const M: [string, string][] = [
+    ["Écoute", "Extraits Apple Music (iTunes Search API) · secours Deezer. Chaque disque renvoie vers sa page Apple Music."],
+    ["Crédits, labels, pressages", "MusicBrainz (données CC0), 1 requête par seconde maximum."],
+    ["Histoires des disques et des genres", "Wikipédia, texte sous licence CC BY-SA 4.0, avec lien vers l'article."],
+    ["Genres et artistes de l'Atlas mondial", "Wikidata (CC0), artistes vérifiés sur Deezer."],
+    ["Éditions et prix vinyle", "Discogs. « This application uses Discogs' API but is not affiliated with, sponsored or endorsed by Discogs. 'Discogs' is a trademark of Zink Media, LLC. »"],
+    ["Lecture des codes-barres", "ZXing (licence Apache 2.0), sur ton téléphone."],
+    ["Images de la Terre", "NASA Visible Earth : The Blue Marble et Earth's City Lights (domaine public). Contours : Natural Earth via world-atlas."],
+    ["Photos des scènes", "Unsplash (licence Unsplash)."],
+    ["Sélections", "Sélection PHØNO : albums de référence documentés pour chaque scène, puis accès au catalogue Apple Music / Deezer."],
+    ["Vie privée", "Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone."]];
+  M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", k), el("span", "", v)); b.appendChild(p); });
+  b.appendChild(el("p", "fine", "PHØNO · " + log().length + " écoutes enregistrées sur cet appareil."));
+}
+async function doExport() {
+  const data = exportData(), n = Object.keys(data.data).length;
+  const blob = new Blob([JSON.stringify(data)], {type: "application/json"});
+  await shareFile(blob, "phono-sauvegarde-" + data.at.slice(0, 10) + ".json", "application/json", "Sauvegarde PHØNO");
+  toast("Sauvegarde prête · " + n + " éléments");
+}
+function askImport(text: string) {
+  let x: unknown; try { x = JSON.parse(text); } catch (e) { toast("Ce fichier n'est pas lisible"); return; }
+  const c = checkBackup(x); if (!c.ok) { toast(c.why); return; }
+  const at = String((x as {at?: string}).at || "").slice(0, 10);
+  const root = el("div", "sh-pad");
+  root.append(el("div", "kick", "Importer une sauvegarde"), el("h2", "sh-h", "Remplacer tes données ?"),
+    el("p", "sh-sub", "Sauvegarde" + (at ? " du " + new Date(at).toLocaleDateString("fr-FR") : "") + " · " + c.keys.length + " éléments. Les données actuelles de ce téléphone seront remplacées (pense à exporter d'abord si besoin)."));
+  root.append(btn("big cop", "Remplacer et recharger", () => { try { importData(x); toast("Sauvegarde importée"); setTimeout(() => location.reload(), 600); } catch (e) { toast((e as Error).message); } }), btn("big ghost", "Annuler", () => closeSheet()));
+  openSheet(root, {closeButton: true});
+}
+export const collKey = (al: Album) => akey(al);

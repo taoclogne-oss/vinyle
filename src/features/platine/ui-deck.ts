@@ -12,7 +12,7 @@ import {dayCard} from "../bac/ui-day";
 import {SC} from "../discovery/curation";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
-import {turntable, armAngle} from "./turntable";
+import {turntable, armAngle, ttTheme} from "./turntable";
 import {linerSheet} from "./liner-sheet";
 
 /** contexte d'écoute (scène, vol, disque du jour…) transmis par l'écran qui a lancé le disque */
@@ -100,7 +100,7 @@ function render() {
   const al = P.al;
   if (!al) {
     V.appendChild(header("Aucun disque"));
-    const st = el("div", "dk-stage idle"); st.appendChild(turntable(null)); V.appendChild(st);
+    const st = el("div", "dk-stage idle"); st.appendChild(turntable(null, ttTheme(SET.ttTheme))); V.appendChild(st);
     V.append(el("p", "empty", "La platine attend un disque.\nSors-en un du bac, ou commence par celui du jour."), dayCard("indeck"));
     V.appendChild(btn("big ghost", "Ouvrir l'Atlas", () => NAV.go("atlas")));
     return;
@@ -108,7 +108,7 @@ function render() {
   const sc = al.sc ? SC.get(al.sc) : null;
   V.style.setProperty("--a", (sc && sc.acc) || "var(--cop)");
   R.head = header("Face " + sideL(P)); V.appendChild(R.head);
-  const stage = el("div", "dk-stage"); R.deck = turntable(al); stage.appendChild(R.deck);
+  const stage = el("div", "dk-stage"); R.deck = turntable(al, ttTheme(SET.ttTheme)); stage.appendChild(R.deck);
   R.flip = el("div", "flipcard"); const fl = btn("big cop", null, () => { if (P.state === "flip") toggle(); }); fl.innerHTML = ICON.flip + "<span>Retourner le disque</span>";
   R.flipT = el("b", "", ""); R.flip.append(R.flipT, fl); stage.appendChild(R.flip);
   V.appendChild(stage);

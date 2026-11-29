@@ -1,12 +1,15 @@
 /* =====================================================================
    PLATINE audiophile minimaliste (inspiration Rega), vue de dessus, en SVG.
-   Couleurs pilotées par les tokens --tt-* (tokens.css) : thème via data-theme="graphite|blanc|noir|rouge".
+   Couleurs pilotées par les tokens --tt-* (tokens.css) : thème via data-theme="graphite|bois|blanc|noir|rouge".
    Bras : axe (300,62) ; repos 5°, début du sillon 31°, fin de face 45° (variable CSS --arm).
    ===================================================================== */
 import {el, phono} from "../../core/dom";
 import type {Album} from "../../core/types";
 
-export type TurntableTheme = "graphite" | "blanc" | "noir" | "rouge";
+export type TurntableTheme = "graphite" | "bois" | "blanc" | "noir" | "rouge";
+/** finitions proposées dans Collection › Réglages : [id, nom] */
+export const TT_THEMES: [TurntableTheme, string][] = [["graphite", "Graphite"], ["bois", "Bois"], ["noir", "Noir"], ["blanc", "Blanc"], ["rouge", "Rouge"]];
+export const ttTheme = (v: unknown): TurntableTheme => (TT_THEMES.some(x => x[0] === v) ? v : "graphite") as TurntableTheme;
 export const ARM = {rest: 5, start: 31, sweep: 14} as const;
 
 /** angle du bras : au repos, ou posé et avançant dans la face (prog de 0 à 1) */
