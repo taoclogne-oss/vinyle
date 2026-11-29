@@ -2,7 +2,7 @@
    · l'app (coquille, textures NASA, contours) est en cache : l'Atlas s'ouvre même hors ligne ;
    · les pochettes déjà vues sont gardées (cache « ph-img ») : ta sélection reste consultable hors ligne ;
    · les API (Apple, Deezer, MusicBrainz, Wikipédia, Discogs) passent toujours par le réseau. */
-const V = "phono-v17", IMG = "ph-img-1";
+const V = "phono-v18", IMG = "ph-img-1";
 const SHELL = ["./", "index.html", "style.css", "app.js", "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png", "favicon.svg",
   "tex/earth-day.jpg", "tex/earth-night.jpg", "tex/earth-ocean.png", "geo/countries-110m.json"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
