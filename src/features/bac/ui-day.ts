@@ -16,6 +16,17 @@ import type {CurItem} from "../discovery/types";
 const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
 let cache: {key: string; p: Promise<Album | null>} | null = null;
 
+/** badge compact (en haut à droite du Bac) : petite pochette + « Du jour » ; un appui ouvre la fiche complète */
+export function dayBadge(onOpen: () => void) {
+  const {sc, it, key} = dayPick();
+  const b = btn("daybadge", null, onOpen); b.setAttribute("aria-label", "Disque du jour : " + it.t + " · " + it.a);
+  b.style.setProperty("--a", sc.acc);
+  const art = el("span", "db-art"); art.appendChild(typoSleeve(it, sc)); b.append(art, el("span", "db-t", "Jour"));
+  const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolve(it, -5)}).p;
+  p.then(al => { if (al && al.cover) { art.textContent = ""; art.appendChild(cover(al)); } });
+  return b;
+}
+
 export type DayFormat = "strip" | "full" | "indeck";
 export function dayCard(cls?: DayFormat) {
   const {sc, it, key} = dayPick();

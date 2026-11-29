@@ -224,6 +224,9 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 .sh-pad .sc-decs{padding-left:0;padding-right:0}
 
 
+/* « pourquoi ce disque » (fiche album, Atlas…) */
+.why{font:500 10.5px var(--mono);letter-spacing:.05em;color:var(--cop2);margin-top:5px}
+
 /* fiche album & notes de pochette */
 .albsheet,.liner{padding:0 20px}
 .as-top,.ln-top{display:flex;gap:16px;align-items:flex-end}

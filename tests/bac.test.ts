@@ -1,7 +1,7 @@
 import {describe, it, expect, beforeEach, afterEach, vi} from "vitest";
 import type {Album} from "../src/core/types";
 
-/* --- catalogue factice : chaque disque de la Sélection est trouvé, aucun appel réseau --- */
+/* --- catalogue factice : chaque disque de la Sélection est trouvé ; « Ailleurs » aussi. Aucun appel réseau --- */
 vi.mock("../src/services/data", () => ({
   resolveItem: async (it: {a: string; t: string; y: number}) => ({id: "x" + it.t, t: it.t, a: it.a, year: it.y, src: "apple", cover: null}),
   resolvedSync: () => false, loadArtist: async () => [], dzRelated: async () => [], itunesDown: () => false,
@@ -17,6 +17,7 @@ async function freshBac() {
   vi.resetModules();
   document.body.innerHTML = SHELL;
   const bac = await import("../src/features/bac/ui-bac");
+  const crate = await import("../src/features/bac/crate3d");
   const st = await import("../src/core/store");
   const {NAV} = await import("../src/app/nav");
   const played: {al: Album; o: unknown}[] = [];
@@ -24,78 +25,156 @@ async function freshBac() {
   const V = document.getElementById("v-bac")!;
   bac.mountBac(V); bac.showBac();
   await vi.advanceTimersByTimeAsync(50);   // le flux sort ses premiers disques
-  return {bac, st, V, played};
+  return {bac, crate, st, V, played};
 }
 const text = (root: ParentNode, sel: string) => root.querySelector(sel)?.textContent || "";
-const front = (V: HTMLElement) => text(V, "#cinfo h2");
+const active = (V: HTMLElement) => V.querySelector<HTMLElement>("#bin .rec.on")!;
+const activeTitle = (V: HTMLElement) => text(V, "#bin .rec.on .rec-top b");
+/** geste au doigt sur un élément du bac */
+function gesture(target: Element, from: [number, number], to: [number, number], steps = 6, msPerStep = 16) {
+  const at = (t: string, x: number, y: number, ts: number) => target.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: x, clientY: y, pointerType: "touch", pointerId: 1, timeStamp: ts} as PointerEventInit));
+  let ts = 1000; at("pointerdown", from[0], from[1], ts);
+  for (let k = 1; k <= steps; k++) { ts += msPerStep; at("pointermove", from[0] + (to[0] - from[0]) * k / steps, from[1] + (to[1] - from[1]) * k / steps, ts); }
+  at("pointerup", to[0], to[1], ts);
+}
 
 beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); });
 afterEach(() => vi.useRealTimers());
 
-describe("écran Bac", () => {
-  it("s'ouvre sur une scène avec des disques jamais proposés, et dit pourquoi chacun est là", async () => {
-    const {V, bac} = await freshBac();
-    expect(text(V, ".bac-head h1")).toBe("City Pop");
-    expect(text(V, ".bac-head .kick")).toBe("Bac · toutes époques · entre-deux");
-    expect(V.querySelectorAll("#bin .rec").length).toBe(6);
-    expect(V.querySelectorAll("#bin .rec.skel").length).toBe(0);
-    expect(front(V)).toBe(bac.bacState.pool[0].t);
-    expect(text(V, "#cinfo .why")).toBe("Sélection City Pop");
-  });
-
-  it("le disque du jour est un bandeau AU-DESSUS du bac : il ne le recouvre pas", async () => {
+describe("Bac plein écran", () => {
+  it("le bac prend toute la place : plus de bandeau, le disque du jour est une pastille en haut à droite", async () => {
     const {V} = await freshBac();
+    expect(V.querySelector(".daycard")).toBeNull();                       // plus de gros bloc
+    const head = V.querySelector(".bac-head")!;
+    expect(head.querySelector(".daybadge")).not.toBeNull();               // pastille dans l'en-tête
     const kids = [...V.children].map(c => c.className.split(" ")[0]);
-    expect(kids.indexOf("daycard")).toBeLessThan(kids.indexOf("binbox"));
-    expect(V.querySelector(".daycard.strip")).not.toBeNull();
-    // toucher le bandeau ouvre la fiche complète, avec le bouton « Fermer »
-    (V.querySelector(".daycard.strip") as HTMLElement).click();
+    expect(kids).toEqual(["vhead", "binbox", "bwhy", "bend", "crow"]);     // en-tête · bac · pourquoi · barre fine
+    (head.querySelector(".daybadge") as HTMLButtonElement).click();
     const sheet = document.getElementById("sheet")!;
-    expect(sheet.classList.contains("on")).toBe(true);
     expect(sheet.querySelector(".daycard.full")).not.toBeNull();
     sheet.querySelector<HTMLButtonElement>(".sheet-x")!.click();
     expect(sheet.classList.contains("on")).toBe(false);
   });
 
-  it("toucher « Sortir le disque » : la pochette glisse, puis le disque part sur la platine", async () => {
+  it("chaque disque a une tranche : titre en gras + artiste, couleur tirée de la pochette, texte lisible", async () => {
+    const {V, bac} = await freshBac();
+    const recs = V.querySelectorAll<HTMLElement>("#bin .rec");
+    expect(recs.length).toBe(6);
+    const al = bac.bacState.pool[0], r = recs[0];
+    expect(r.querySelector(".rec-top b")!.textContent).toBe(al.t);
+    expect(r.querySelector(".rec-top span")!.textContent).toBe(al.a + " · " + al.year);
+    expect(r.style.getPropertyValue("--tint")).toMatch(/^#[0-9a-f]{6}$/);
+    expect(["#17140f", "#f6f0e6"]).toContain(r.style.getPropertyValue("--tint-ink"));
+    expect(text(V, "#bwhy")).toBe("Pourquoi ce disque : Sélection City Pop");
+  });
+
+  it("le disque de devant est entier et droit ; ceux de derrière montent, reculent et s'inclinent", async () => {
+    const {V} = await freshBac();
+    const recs = [...V.querySelectorAll<HTMLElement>("#bin .rec")];
+    expect(recs[0].classList.contains("on")).toBe(true);
+    expect(recs[0].style.transform).toContain("rotateX(0.00deg)");
+    expect(recs[1].style.transform).toMatch(/rotateX\(-17/);
+    expect(+recs[0].style.zIndex).toBeGreaterThan(+recs[1].style.zIndex);  // le devant passe devant
+    expect(recs[5].style.visibility).toBe("hidden");                         // trop loin : masqué, jamais de fondu
+  });
+});
+
+describe("feuilleter", () => {
+  it("tirer vers le bas : le disque de devant bascule vers l'avant et révèle le suivant", async () => {
+    const {V, bac, crate} = await freshBac();
+    const second = bac.bacState.pool[1].t;
+    gesture(V.querySelector("#bin")!, [200, 300], [200, 300 + crate.DRAG_PX_PER_RECORD], 8, 40);   // geste lent
+    await vi.advanceTimersByTimeAsync(800);
+    expect(activeTitle(V)).toBe(second);
+    const first = V.querySelector<HTMLElement>('#bin .rec[data-i="0"]')!;
+    expect(first.style.transform).toMatch(/rotateX\(62/);                    // basculé vers l'avant
+  });
+
+  it("pousser vers le haut : on revient au disque d'avant", async () => {
+    const {V, bac, crate} = await freshBac();
+    const firstT = bac.bacState.pool[0].t, bin = V.querySelector("#bin")!;
+    gesture(bin, [200, 300], [200, 300 + crate.DRAG_PX_PER_RECORD], 8, 40); await vi.advanceTimersByTimeAsync(800);
+    gesture(bin, [200, 400], [200, 400 - crate.DRAG_PX_PER_RECORD], 8, 40); await vi.advanceTimersByTimeAsync(800);
+    expect(activeTitle(V)).toBe(firstT);
+  });
+
+  it("avant le premier disque, le bac résiste puis revient (pas de vide)", async () => {
+    const {V, bac} = await freshBac();
+    gesture(V.querySelector("#bin")!, [200, 400], [200, 100], 8, 40);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(bac.bacState.pos).toBe(0);
+    expect(activeTitle(V)).toBe(bac.bacState.pool[0].t);
+  });
+
+  it("toucher un disque derrière le fait venir devant", async () => {
+    const {V, bac} = await freshBac();
+    const r2 = V.querySelector('#bin .rec[data-i="2"] .cov')!;
+    gesture(r2, [200, 150], [200, 150], 0);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(activeTitle(V)).toBe(bac.bacState.pool[2].t);
+  });
+
+  it("infini vers le bas : le bac se recharge tout seul avant d'arriver au bout", async () => {
+    const {V, bac} = await freshBac();
+    const before = bac.bacState.pool.length;
+    bac.goTo(before - 2); await vi.advanceTimersByTimeAsync(1000);
+    expect(bac.bacState.pool.length).toBeGreaterThan(before);
+    expect(V.querySelectorAll("#bin .rec").length).toBe(bac.bacState.pool.length);
+  });
+
+  it("scène épuisée : le bac s'élargit (voisins, puis reste du monde) au lieu de s'arrêter — sans rien reproposer", async () => {
+    const {bac, V} = await freshBac();
+    for (let k = 0; k < 15; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    const pool = bac.bacState.pool;
+    expect(pool.some(al => String(al.why).startsWith("Ailleurs"))).toBe(true);   // élargi au reste du monde
+    const keys = pool.map(al => al.a + "|" + al.t);
+    expect(new Set(keys).size).toBe(keys.length);                                 // jamais deux fois le même
+    expect(text(V, ".bac-head .kick")).toMatch(/élargi/);
+    expect(text(document.body, "#toast")).not.toBe("");
+  });
+});
+
+describe("gestes et commandes", () => {
+  it("toucher la pochette du devant : elle monte hors du bac, puis part sur la platine", async () => {
     const {V, bac, played, st} = await freshBac();
     const al = bac.bacState.pool[0];
-    (V.querySelector(".crow .big") as HTMLButtonElement).click();
-    expect(V.querySelector('#bin .rec[data-i="0"]')!.classList.contains("out")).toBe(true);
-    expect(played.length).toBe(0);
+    gesture(active(V).querySelector(".cov")!, [200, 400], [200, 400], 0);
+    expect(active(V).classList.contains("out")).toBe(true);
     await vi.advanceTimersByTimeAsync(420);
     expect(played[0].al.t).toBe(al.t);
     expect(played[0].o).toEqual({ctx: {kind: "bac", label: "Bac City Pop"}});
     expect(st.isSeen(al)).toBe(true);
   });
 
-  it("toucher la pochette du devant la sort aussi", async () => {
+  it("toucher la tranche du devant ouvre la fiche album (avec « Fermer »)", async () => {
+    const {V} = await freshBac();
+    gesture(active(V).querySelector(".rec-top")!, [200, 200], [200, 200], 0);
+    const sheet = document.getElementById("sheet")!;
+    expect(sheet.querySelector(".albsheet")).not.toBeNull();
+    expect(sheet.querySelector(".sheet-x")).not.toBeNull();
+  });
+
+  it("« Sortir le disque » dans la barre du bas", async () => {
     const {V, played} = await freshBac();
-    const r = V.querySelector<HTMLElement>('#bin .rec[data-i="0"]')!;
-    r.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, clientX: 200, clientY: 300, pointerType: "touch"}));
-    r.dispatchEvent(new PointerEvent("pointerup", {bubbles: true, clientX: 200, clientY: 300, pointerType: "touch"}));
+    (V.querySelector(".crow .big") as HTMLButtonElement).click();
     await vi.advanceTimersByTimeAsync(420);
     expect(played.length).toBe(1);
   });
 
-  it("glisser à gauche écarte le disque : il est mémorisé et ne reviendra plus", async () => {
+  it("glisser à gauche écarte le disque : mémorisé, il ne reviendra plus", async () => {
     const {V, bac, st} = await freshBac();
     const al = bac.bacState.pool[0], next = bac.bacState.pool[1];
-    const r = V.querySelector<HTMLElement>('#bin .rec[data-i="0"]')!;
-    const ev = (type: string, x: number) => r.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: x, clientY: 300, pointerType: "touch"}));
-    ev("pointerdown", 300); ev("pointermove", 260); ev("pointermove", 300 - bac.DISMISS_PX - 30); ev("pointerup", 300 - bac.DISMISS_PX - 30);
+    gesture(active(V).querySelector(".cov")!, [300, 400], [300 - bac.DISMISS_PX - 40, 405]);
     expect(st.isSeen(al)).toBe(true);
     await vi.advanceTimersByTimeAsync(400);
     expect(bac.bacState.pool[0]).toBe(next);
-    expect(front(V)).toBe(next.t);
+    expect(activeTitle(V)).toBe(next.t);
   });
 
-  it("un petit glissement à gauche ne fait rien (le disque revient en place)", async () => {
+  it("un petit glissement à gauche ne fait rien", async () => {
     const {V, bac} = await freshBac();
     const al = bac.bacState.pool[0];
-    const r = V.querySelector<HTMLElement>('#bin .rec[data-i="0"]')!;
-    const ev = (type: string, x: number) => r.dispatchEvent(new PointerEvent(type, {bubbles: true, clientX: x, clientY: 300, pointerType: "touch"}));
-    ev("pointerdown", 300); ev("pointermove", 280); ev("pointermove", 250); ev("pointerup", 250);
+    gesture(active(V).querySelector(".cov")!, [300, 400], [250, 402]);
     await vi.advanceTimersByTimeAsync(400);
     expect(bac.bacState.pool[0]).toBe(al);
   });
@@ -117,41 +196,53 @@ describe("écran Bac", () => {
     expect(st.isSeen(al)).toBe(true);
   });
 
-  it("« Changer » : choisir une scène et une époque remplit le bac avec elles", async () => {
+  it("toucher le nom de la scène = changer de scène et d'époque", async () => {
     const {V, bac} = await freshBac();
-    V.querySelector<HTMLButtonElement>(".bac-head .pill")!.click();
+    V.querySelector<HTMLButtonElement>(".bac-title")!.click();
     const sheet = document.getElementById("sheet")!;
     expect(sheet.querySelector(".sheet-x")).not.toBeNull();
-    [...sheet.querySelectorAll<HTMLButtonElement>(".scbtn")].find(b => b.querySelector("b")!.textContent === "Afrobeat & Highlife" || b.querySelector("b")!.textContent!.startsWith("Afrobeat"))!.click();
-    const dec = [...sheet.querySelectorAll<HTMLButtonElement>(".dchip")].find(b => b.textContent === "70s")!;
-    dec.click();
+    [...sheet.querySelectorAll<HTMLButtonElement>(".scbtn")].find(b => b.querySelector("b")!.textContent!.startsWith("Afrobeat"))!.click();
+    [...sheet.querySelectorAll<HTMLButtonElement>(".dchip")].find(b => b.textContent === "70s")!.click();
     [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
     await vi.advanceTimersByTimeAsync(50);
-    expect(text(V, ".bac-head h1")).toMatch(/^Afrobeat/);
-    expect(text(V, ".bac-head .kick")).toBe("Bac · 70s · entre-deux");
-    expect(bac.bacState.pool.length).toBeGreaterThan(0);
+    expect(text(V, ".bac-title h1")).toMatch(/^Afrobeat/);
+    expect(text(V, ".bac-head .kick")).toBe("70s · entre-deux");
     bac.bacState.pool.forEach(al => expect(Math.floor(Number(al.year) / 10) * 10).toBe(1970));
     expect(JSON.parse(localStorage.getItem("ph17:set")!).lastSc).toBe("afrobeat");
   });
+});
 
-  it("toucher le titre ouvre la fiche album, avec le bouton « Fermer »", async () => {
-    const {V} = await freshBac();
-    V.querySelector<HTMLButtonElement>("#cinfo .ci-t")!.click();
-    const sheet = document.getElementById("sheet")!;
-    expect(sheet.querySelector(".albsheet")).not.toBeNull();
-    expect(sheet.querySelector(".sheet-x")).not.toBeNull();
-    expect(sheet.textContent).toContain("Pourquoi ce disque : Sélection City Pop");
+describe("géométrie du bac (crate3d)", () => {
+  it("taille et pas s'adaptent à l'écran (iPhone 15 Pro)", async () => {
+    const {metrics} = await import("../src/features/bac/crate3d");
+    const m = metrics(393, 553);
+    expect(m.w).toBeGreaterThan(250); expect(m.w).toBeLessThanOrEqual(340);
+    expect(m.step).toBeGreaterThanOrEqual(36);
+  });
+  it("élan : un lancer très rapide ne fait pas sauter plus de 3 disques", async () => {
+    const {settle} = await import("../src/features/bac/crate3d");
+    expect(settle(2, 0, 20)).toBe(2);
+    expect(settle(2.4, 0, 20)).toBe(2);
+    expect(settle(2, 4, 20)).toBe(3);
+    expect(settle(2, 999, 20)).toBe(5);
+    expect(settle(0.3, -999, 20)).toBe(0);
+    expect(settle(18, 999, 20)).toBe(20);
   });
 });
 
-describe("feuilletage 3D", () => {
-  it("pochette au centre : devant tout, nette ; trop loin : masquée (jamais de fondu)", async () => {
-    const {bac} = await freshBac();
-    const c = bac.recPose(0)!;
-    expect(c.z).toBe(500); expect(c.filter).toBe("");
-    expect(bac.recPose(-2)!.filter).toMatch(/brightness/);
-    expect(bac.recPose(-7.5)).toBeNull();
-    expect(bac.recPose(2)).toBeNull();
-    expect(bac.advLabel(0)).toBe("familier"); expect(bac.advLabel(.9)).toBe("aventure");
+describe("couleur de tranche", () => {
+  it("prend la teinte dominante (vive) de la pochette et choisit un texte lisible", async () => {
+    const {dominant, textOn} = await import("../src/features/bac/tint");
+    const px: number[] = [];
+    for (let k = 0; k < 60; k++) px.push(20, 20, 20, 255);       // beaucoup de noir…
+    for (let k = 0; k < 40; k++) px.push(220, 40, 40, 255);      // …et du rouge vif
+    const c = dominant(px), v = parseInt(c.slice(1), 16), [r, g, b] = [(v >> 16) & 255, (v >> 8) & 255, v & 255];
+    expect(r).toBeGreaterThan(g * 2); expect(r).toBeGreaterThan(b * 2);   // c'est le rouge qui l'emporte
+    expect(textOn("#f2e6a0")).toBe("#17140f");                              // fond clair → texte sombre
+    expect(textOn("#2a1d14")).toBe("#f6f0e6");                              // fond sombre → texte clair
+  });
+  it("couleur de secours stable quand la pochette ne peut pas être lue", async () => {
+    const {fallbackTint} = await import("../src/features/bac/tint");
+    expect(fallbackTint({a: "Fela Kuti", t: "Zombie"})).toBe(fallbackTint({a: "Fela Kuti", t: "Zombie"}));
   });
 });
