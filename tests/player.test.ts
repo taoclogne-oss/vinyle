@@ -163,6 +163,20 @@ describe("reprise exacte après fermeture", () => {
     expect(s.eng.t).toBe(72);
   });
 
+  it("rouvrir puis quitter sans relancer ne perd pas la position (défaut v18 corrigé)", async () => {
+    TRACKS["1"] = mkTracks(8);
+    localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 3, t: 95, side: 1, ctx: null, queue: [], at: Date.now()}));
+    for (let k = 0; k < 3; k++) {   // trois ouvertures / fermetures d'affilée : aucune dérive
+      const {pl} = await freshPlayer();
+      await pl.restore();
+      expect(pl.P.pendingSeek).toBe(94);
+      Object.defineProperty(document, "hidden", {configurable: true, get: () => true});
+      document.dispatchEvent(new Event("visibilitychange"));
+      Object.defineProperty(document, "hidden", {configurable: true, get: () => false});
+      expect(JSON.parse(localStorage.getItem("ph17:resume")!)).toMatchObject({i: 3, t: 95});
+    }
+  });
+
   it("ignore un point de reprise de plus de 45 jours", async () => {
     TRACKS["1"] = mkTracks(8);
     localStorage.setItem("ph17:resume", JSON.stringify({al: album("1"), i: 1, t: 10, side: 0, ctx: null, queue: [], at: Date.now() - 46 * 864e5}));

@@ -1,12 +1,14 @@
-"use strict";
 /* Petits outils d'interface partagés : éléments, icônes, logo, pochettes, feuille, toast. */
 import {hashStr} from "./util";
+import type {Album} from "./types";
 
-export const $ = id => document.getElementById(id);
-export const el = (tag, cls, txt) => { const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; };
-export const btn = (cls, txt, fn) => { const b = el("button", cls, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; };
-export const svgBtn = (cls, icon, label, fn) => { const b = btn(cls, null, fn); b.innerHTML = icon; if (label) b.setAttribute("aria-label", label); return b; };
-export const link = (cls, txt, href) => { const a = el("a", cls, txt); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
+export const $ = (id: string) => document.getElementById(id)!;
+export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string | null, txt?: string | null): HTMLElementTagNameMap[K] {
+  const e = document.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e;
+}
+export const btn = (cls: string | null, txt: string | null, fn?: (e: MouseEvent) => void) => { const b = el("button", cls, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; };
+export const svgBtn = (cls: string, icon: string, label: string | null, fn?: (e: MouseEvent) => void) => { const b = btn(cls, null, fn); b.innerHTML = icon; if (label) b.setAttribute("aria-label", label); return b; };
+export const link = (cls: string, txt: string, href: string) => { const a = el("a", cls, txt); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
 
 export const ICON = {
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>',
@@ -33,11 +35,11 @@ export const ICON = {
 };
 
 /* ---------- LOGO PHØNO : mot-symbole monoligne. Le Ø = disque traversé par le bras de lecture. ---------- */
-const PH_PATHS = (sw, arm) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">
+const PH_PATHS = (sw: number, arm: number) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">
 <path d="M3 50V10h15.5a10 10 0 0 1 0 20H3"/><path d="M54 10v40M80 10v40M54 30h26"/><circle cx="125" cy="30" r="20"/><path d="M170 50V10l26 40V10"/><circle cx="238" cy="30" r="20"/></g>
 <circle cx="125" cy="30" r="1.9" fill="#C98A5B"/>
 <g stroke-linecap="round"><path d="M151 2.5 112.5 45" stroke-width="${arm}" fill="none"/><path d="M110.2 43.2l4.6 4.2-3 3.2-4.6-4.2z" fill="#C98A5B" stroke="none"/><circle cx="151" cy="2.5" r="2.2" fill="currentColor" stroke="none"/></g>`;
-export function phono(cls) {
+export function phono(cls?: string) {
   const s = el("span", "phono " + (cls || "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "PHØNO");
   const xs = /\bxs\b/.test(cls || "");
   s.innerHTML = `<svg viewBox="0 0 262 54" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" color="currentColor">${PH_PATHS(xs ? 4 : 2.6, xs ? 2.4 : 1.3)}</g></svg>`;
@@ -45,37 +47,38 @@ export function phono(cls) {
 }
 
 /* ---------- toast ---------- */
-let tt = 0;
-export function toast(msg) { const e = $("toast"); if (!e) return; e.textContent = msg; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2800); }
+let tt: ReturnType<typeof setTimeout> | undefined;
+export function toast(msg: string) { const e = document.getElementById("toast"); if (!e) return; e.textContent = msg; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2800); }
 
 /* ---------- pochettes ---------- */
 const PAIRS = [["#c8553d", "#f2b36b"], ["#2f6f73", "#9fd6c4"], ["#6a4c93", "#f28fad"], ["#1d3557", "#a8c7e7"], ["#b8860b", "#f6e27a"], ["#3b6e3b", "#d4e79e"], ["#0f4c5c", "#e36414"], ["#9a031e", "#fb8b24"], ["#5f0f40", "#e9b44c"], ["#264653", "#e9c46a"]];
-export function artFallback(d, al) {
+type CoverLike = Pick<Album, "a" | "t"> & {cover?: string | null};
+export function artFallback(d: HTMLElement, al: CoverLike) {
   const [c1, c2] = PAIRS[hashStr(String(al.a) + al.t) % PAIRS.length];
   d.classList.add("fb"); d.style.background = `linear-gradient(135deg,${c1},${c2})`;
   const t = el("em"); t.append(el("b", "", al.t || ""), el("span", "", al.a || "")); d.appendChild(t);
 }
-export const bigCover = u => u ? u.replace(/\/\d+x\d+bb\./, "/600x600bb.").replace("/250x250-", "/500x500-") : u;
-export function cover(al, big, cls) {
+export const bigCover = (u?: string | null) => u ? u.replace(/\/\d+x\d+bb\./, "/600x600bb.").replace("/250x250-", "/500x500-") : u;
+export function cover(al: CoverLike | null | undefined, big?: boolean, cls?: string) {
   const d = el("div", "cov" + (cls ? " " + cls : ""));
   if (al && al.cover) {
     const im = new Image(); im.alt = ""; im.decoding = "async"; im.loading = "lazy"; im.referrerPolicy = "no-referrer";
     im.onerror = () => { im.remove(); artFallback(d, al); };
-    im.src = big ? bigCover(al.cover) : al.cover; d.appendChild(im);
+    im.src = (big ? bigCover(al.cover) : al.cover) || ""; d.appendChild(im);
   } else if (al) artFallback(d, al);
   return d;
 }
 
 /* ---------- feuille (panneau qui monte du bas) ---------- */
-let sheetClose = null;
-export function openSheet(node, opts = {}) {
+let sheetClose: (() => void) | null = null;
+export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onClose?: () => void} = {}) {
   const s = $("sheet"), inner = $("sheetin"); inner.textContent = "";
   const grab = el("div", "grab"); inner.append(grab, node);
   s.classList.toggle("tall", !!opts.tall && !opts.half); s.classList.toggle("half", !!opts.half); s.scrollTop = 0; s.classList.add("on"); s.setAttribute("aria-hidden", "false");
   s.onscroll = opts.half ? () => { if (s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } } : null;
   $("scrim").classList.add("on"); sheetClose = opts.onClose || null;
   /* glisser vers le bas pour fermer */
-  let y0 = null, dy = 0;
+  let y0: number | null = null, dy = 0;
   grab.onpointerdown = e => { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); };
   grab.onpointermove = e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); s.style.transform = `translateY(${dy}px)`; };
   grab.onpointerup = grab.onpointercancel = () => { s.style.transform = ""; if (dy > 90) closeSheet(); y0 = null; };
@@ -87,9 +90,9 @@ export function closeSheet() {
 }
 export const sheetIsOpen = () => $("sheet").classList.contains("on");
 
-/* titre de section (numéro + titre + compteur) */
-export function sec(num, title, count) {
+/** titre de section (numéro + titre + compteur) */
+export function sec(num: string | null, title: string, count?: number | string | null) {
   const h = el("div", "sec"); if (num) h.appendChild(el("i", "", num)); h.appendChild(el("h2", "", title)); if (count != null) h.appendChild(el("span", "", String(count))); return h;
 }
-export const fmtTime = s => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-export const eur = n => n.toFixed(2).replace(".", ",") + " €";
+export const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
+export const eur = (n: number) => n.toFixed(2).replace(".", ",") + " €";

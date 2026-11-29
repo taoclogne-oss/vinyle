@@ -1,0 +1,143 @@
+import {describe, it, expect, beforeEach, afterEach, vi} from "vitest";
+import type {Album, Track} from "../src/core/types";
+import type {EngineEvents} from "../src/features/platine/engine";
+
+/* --- aucune requête réseau : catalogue et notes de pochette factices --- */
+const TRACKS: Record<string, Track[]> = {};
+vi.mock("../src/services/data", () => ({
+  albumTracks: async (al: Album) => (TRACKS[String(al.id)] || []).map(t => ({...t})),
+  refreshTrack: async () => null, forgetTracks: () => {},
+  srcOf: (al: Album) => String(al.id || "").startsWith("dz") ? "deezer" : "apple",
+  resolveItem: async () => null, resolvedSync: () => false, loadArtist: async () => [], dzRelated: async () => [],
+  itunesDown: () => false, jsonp: async () => ({}), searchAlbumsAny: async () => [], probe: async () => [], quickProbe: async () => true
+}));
+vi.mock("../src/services/liner", () => ({
+  historyText: async () => ({text: "Un disque majeur de la City Pop.", url: "https://fr.wikipedia.org/wiki/For_You", lang: "fr", title: "For You"}),
+  credits: async () => ({mb: {rg: "rg1", date: "1982-01-21"}, label: "Air Records", catno: "RAL-8801", country: "JP", format: "12\" Vinyl", credits: [{role: "Production", names: ["Tatsuro Yamashita"]}], url: "https://musicbrainz.org/release/r1"}),
+  mbAlbum: async () => null
+}));
+
+const SHELL = `<div id="app"><main id="views"><section class="view" id="v-deck"></section></main>
+<div id="scrim"></div><div id="sheet" aria-hidden="true"><div id="sheetin"></div></div><div id="toast"></div></div>`;
+const mkTracks = (n: number): Track[] => Array.from({length: n}, (_, i) => ({i, n: i + 1, disc: 1, t: "Piste " + (i + 1), a: "Tatsuro Yamashita", ms: 240000, src: "https://audio.test/" + i + ".m4a", id: "t" + i}));
+const FOR_YOU: Album = {id: "1", t: "For You", a: "Tatsuro Yamashita", year: 1982, y0: 1982, sc: "citypop", cc2: "JP", url: "https://music.apple.com/x", why: "Sélection City Pop"};
+
+function fakeEngine() {
+  let ev: EngineEvents | null = null;
+  return {kind: "fake", full: false, loaded: null as Track | null, t: 0, d: 30,
+    load(tr: Track) { this.loaded = tr; }, play() { return Promise.resolve(); }, pause() {}, seek(t: number) { this.t = t; },
+    isLoaded(tr?: Track | null) { return !!tr && this.loaded === tr; }, unlock() {}, bind(x: EngineEvents) { ev = x; }, fire(n: keyof EngineEvents) { ev?.[n](); }};
+}
+async function freshDeck() {
+  vi.resetModules();
+  document.body.innerHTML = SHELL;
+  const pl = await import("../src/features/platine/player");
+  const deck = await import("../src/features/platine/ui-deck");
+  const eng = fakeEngine(); pl.setEngine(eng);
+  const V = document.getElementById("v-deck")!;
+  deck.mountDeck(V);
+  return {pl, deck, eng, V};
+}
+const text = (root: ParentNode, sel: string) => root.querySelector(sel)?.textContent || "";
+
+beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); TRACKS["1"] = mkTracks(6); });
+afterEach(() => vi.useRealTimers());
+
+describe("écran Platine", () => {
+  it("sans disque : la platine attend, avec un accès à l'Atlas", async () => {
+    const {V} = await freshDeck();
+    expect(text(V, ".kick")).toBe("Aucun disque");
+    expect(V.textContent).toContain("La platine attend un disque.");
+    expect(V.querySelector(".rega")).not.toBeNull();
+  });
+
+  it("affiche le disque, la face A, et dit honnêtement « Extrait 30 s »", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    expect(text(V, ".dk-meta h2")).toBe("For You");
+    expect(text(V, ".dk-meta p")).toBe("Tatsuro Yamashita · 1982");
+    expect(text(V, ".badge")).toBe("Extrait 30 s · Apple Music");
+    expect(text(V, ".kick")).toBe("Face A");
+    expect([...V.querySelectorAll(".sides button")].map(b => b.textContent)).toEqual(["Face A", "Face B"]);
+    expect(V.querySelectorAll(".trk").length).toBe(3);
+    expect(text(V, ".dk-ctx")).toBe("Pourquoi ce disque : Sélection City Pop");
+    expect(text(V, ".dk-msg")).toBe("Touche lecture : le disque tourne, le bras se pose, la musique part.");
+    expect(V.querySelector(".rega")!.getAttribute("data-theme")).toBe("graphite");
+  });
+
+  it("aucun bouton « poser le diamant » : la touche lecture fait tout", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    expect(V.textContent).not.toMatch(/diamant/i);
+    (V.querySelector(".pp") as HTMLButtonElement).click();
+    expect(text(V, ".dk-msg")).toBe("Le bras se pose…");
+    expect(V.querySelector(".rega")!.classList.contains("spin")).toBe(true);
+    expect(V.querySelector(".rega")!.classList.contains("armdown")).toBe(true);
+    vi.advanceTimersByTime(pl.ARM_DROP_MS + 10);
+    expect(pl.P.state).toBe("playing");
+    expect(V.querySelector(".trk.cur b")!.textContent).toBe("Piste 1");
+  });
+
+  it("fin de face : la carte « Retourner le disque » apparaît et lance la face B", async () => {
+    const {pl, eng, V} = await freshDeck();
+    await pl.load(FOR_YOU, {autoplay: true});
+    eng.fire("ended"); eng.fire("ended"); eng.fire("ended");
+    const card = V.querySelector(".flipcard")!;
+    expect(card.classList.contains("on")).toBe(true);
+    expect(text(card, "b")).toBe("Fin de la face A · face B ensuite");
+    (card.querySelector("button") as HTMLButtonElement).click();
+    expect(pl.P.side).toBe(1);
+    expect(card.classList.contains("on")).toBe(false);
+    expect(text(V, ".kick")).toBe("Face B");
+  });
+
+  it("toucher la pochette ouvre les notes : histoire Wikipédia + crédits MusicBrainz, sources citées", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const sl = V.querySelector(".dk-sleeve")!;
+    sl.dispatchEvent(new PointerEvent("pointerdown", {clientY: 300})); sl.dispatchEvent(new PointerEvent("pointerup", {clientY: 300}));
+    await vi.runAllTimersAsync();
+    const sheet = document.getElementById("sheet")!;
+    expect(sheet.classList.contains("on")).toBe(true);
+    expect(sheet.textContent).toContain("Un disque majeur de la City Pop.");
+    expect(sheet.textContent).toContain("Air Records");
+    expect(sheet.textContent).toContain("RAL-8801");
+    expect(sheet.textContent).toContain("Tatsuro Yamashita");
+    const chips = [...sheet.querySelectorAll(".chip")].map(a => a.textContent);
+    expect(chips).toContain("Texte : Wikipédia · CC BY-SA");
+    expect(chips).toContain("Crédits : MusicBrainz · CC0");
+  });
+
+  it("le craquement se coupe et le réglage est mémorisé (ph17:set)", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const cr = [...V.querySelectorAll<HTMLButtonElement>(".dk-foot .tog")].find(b => b.textContent === "Craquement")!;
+    expect(cr.classList.contains("on")).toBe(true);
+    cr.click();
+    expect(cr.classList.contains("on")).toBe(false);
+    expect(JSON.parse(localStorage.getItem("ph17:set")!).crackle).toBe(false);
+  });
+});
+
+describe("textes de la Platine", () => {
+  it("message de reprise : face, piste et minute", async () => {
+    const {deck} = await freshDeck();
+    const p = {al: FOR_YOU, tracks: mkTracks(6), sides: [{l: "A", idx: [0, 1, 2]}, {l: "B", idx: [3, 4, 5]}], side: 1, i: 4, state: "paused" as const, queue: [], ctx: null, msg: "", started: true, pendingSeek: 72};
+    expect(deck.deckMessage(p)).toBe("Reprise · face B, piste 2 à 1:12");
+    expect(deck.deckMessage({...p, pendingSeek: 1})).toBe("Reprise · face B, piste 2");
+  });
+
+  it("secours Deezer signalé, écoute intégrale prête pour MusicKit", async () => {
+    const {deck} = await freshDeck();
+    expect(deck.sourceBadge({...FOR_YOU, id: "dz42"}, false)).toBe("Extrait 30 s · Deezer (secours)");
+    expect(deck.sourceBadge(FOR_YOU, true)).toBe("Écoute intégrale");
+  });
+
+  it("le bras avance dans la face : repos 5°, début 31°, fin 45°", async () => {
+    const tt = await import("../src/features/platine/turntable");
+    expect(tt.armAngle(false, .5)).toBe(5);
+    expect(tt.armAngle(true, 0)).toBe(31);
+    expect(tt.armAngle(true, 1)).toBe(45);
+    expect(tt.armAngle(true, 3)).toBe(45);
+  });
+});

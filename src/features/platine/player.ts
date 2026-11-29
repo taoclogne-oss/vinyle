@@ -164,13 +164,18 @@ engine.bind(events);
 if (typeof document !== "undefined") document.addEventListener("visibilitychange", () => { if (document.hidden) save(); });
 
 /* ---------- reprise : là où tu t'étais arrêté (à quelques secondes près) ---------- */
+/** à la réouverture, on reprend 1 s avant l'endroit exact (on raccroche mieux le morceau) */
+export const RESUME_BACK_S = 1;
 function save() {
   if (!P.al || P.i < 0) return;
-  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.floor(engine.t), side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
+  /* position pas encore rejointe (app rouverte sans relancer, ou extrait en cours de chargement) :
+     on garde la position mémorisée au lieu d'écrire 0:00 (défaut corrigé de la v18) */
+  const t = P.pendingSeek != null ? P.pendingSeek + RESUME_BACK_S : engine.t;
+  saveResume({al: {...slim(P.al), dzId: P.al.dzId || null, appleId: P.al.appleId || null, cc: P.al.cc || null}, i: P.i, t: Math.floor(t), side: P.side, ctx: P.ctx || null, queue: P.queue.map(x => slim(x))});
 }
 export async function restore() {
   const r = loadResume(); if (!r || !r.al) return false;
-  return load(r.al as Album, {at: {i: r.i, t: Math.max(0, (r.t || 0) - 1)}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
+  return load(r.al as Album, {at: {i: r.i, t: Math.max(0, (r.t || 0) - RESUME_BACK_S)}, ctx: r.ctx || null, queue: (r.queue || []) as Album[]});
 }
 
 /* ---------- écran verrouillé / Centre de contrôle ---------- */
