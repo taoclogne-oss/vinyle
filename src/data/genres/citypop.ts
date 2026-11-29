@@ -47,24 +47,26 @@ Meiko Nakahara|8|JP|1|g|中原めいこ
 Miki Matsubara|8|JP|2|g|松原みき
 Anri|8|JP|2|g|杏里
 Minako Yoshida|78|JP|2|n|吉田美奈子
-Akina Nakamori|8|JP|3|gm|中森明菜
-Seiko Matsuda|8|JP|3|g|松田聖子
 Momoko Kikuchi|8|JP|1|n|菊池桃子
 Haruomi Hosono|78|JP|2|ni|細野晴臣
 Kiyotaka Sugiyama|8|JP|1|n|杉山清貴
 Omega Tribe|8|JP|1|g|オメガトライブ
 Hiroshi Sato|8|JP|1|n|佐藤博
 Masayoshi Takanaka|78|JP|2|gi|高中正義
-T-SQUARE|8|JP|2|gi
-Casiopea|78|JP|2|gi|カシオペア
 Yumi Matsutoya|78|JP|3|nm|松任谷由実
 Eiichi Ohtaki|78|JP|3|ng|大滝詠一
-Akiko Yano|78|JP|2|n|矢野顕子
-Happy End|7|JP|1|n|はっぴいえんど
 Tomoko Aran|8|JP|1|n
 Junko Yagami|78|JP|1|g|八神純子
 Kingo Hamada|8|JP|1|g|濱田金吾
-Ryuichi Sakamoto|8|JP|2|ni|坂本龍一
-Hiroko Yakushimaru|8|JP|1|g|薬師丸ひろ子
+Hitomi Tohyama|8|JP|1|n|当山ひとみ
+Makoto Matsushita|8|JP|1|n|松下誠
+Yurie Kokubu|8|JP|1|ng|国分友里恵
+EPO|8|JP|2|g
+Piper|8|JP|1|gi|パイパー
+Yasuha|8|JP|1|ng|泰葉
+Rajie|7|JP|1|n|ラジ
+Kaoru Akimoto|8|JP|1|n|秋元薫
+Takako Mamiya|8|JP|1|n|間宮貴子
+Sugar Babe|7|JP|2|g|シュガー・ベイブ
 `
 });

@@ -33,13 +33,28 @@ const rad = (d: number) => d * Math.PI / 180;
 export const dist = (a: [number, number], b: [number, number]) => { const [l1, p1] = a.map(rad), [l2, p2] = b.map(rad); return Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(l1 - l2))); };
 const unseenIn = (sc: Scene, dec: number | null) => itemsFor(sc, dec).filter(it => !isSeen(it)).length;
 
-/* artistes rattachés à une scène : ceux de la Sélection + ceux du catalogue */
-function sceneArtists(sc: Scene): Artist[] {
+/* artistes rattachés à une scène : ceux de la Sélection + ceux du catalogue.
+   Décennies de chaque artiste = celles de la fiche genre, + celles de ses disques de la Sélection. */
+export function sceneArtists(sc: Scene): Artist[] {
   const names = new Map<string, Artist>();
-  sc.items.forEach(it => { if (!names.has(norm(it.a))) names.set(norm(it.a), {n: it.a, ja: it.ja, c: sc.pays, dec: [], tier: 3, m: []}); });
-  ARTISTS.filter(a => a.g === sc.id).forEach(a => { if (!names.has(norm(a.n))) names.set(norm(a.n), a); });
+  sc.items.forEach(it => {
+    const k = norm(it.a), d = decOf(it.y), cur = names.get(k);
+    if (!cur) names.set(k, {n: it.a, ja: it.ja, c: sc.pays, dec: d ? [d] : [], tier: 3, m: [], sel: true});
+    else if (d && !cur.dec.includes(d)) cur.dec.push(d);
+  });
+  ARTISTS.filter(a => a.g === sc.id).forEach(a => {
+    const cur = names.get(norm(a.n));
+    if (!cur) names.set(norm(a.n), {...a, dec: [...a.dec]});
+    else { a.dec.forEach(d => { if (!cur.dec.includes(d)) cur.dec.push(d); }); if (!cur.ja && a.ja) cur.ja = a.ja; cur.sel = false; }
+  });
   return [...names.values()];
 }
+/** genre strict : un album n'est retenu que s'il est sorti dans une décennie où l'artiste appartient au genre
+ *  (date connue obligatoire). Évite qu'un artiste fasse entrer ses autres périodes, d'un autre style. */
+export const inArtistEra = (al: Pick<Album, "year">, a: Pick<Artist, "dec">) => {
+  const y = Number(al.year); if (!y || !a.dec.length) return false;
+  return a.dec.includes(Math.floor(y / 10) * 10);
+};
 const withSc = (al: Album, sc: Scene, why: string): Album => ({...al, src: al.src || srcOf(al), sc: al.sc || sc.id, cc2: al.cc2 || sc.pays, why});
 
 /* ---------- flux de propositions pour une scène (+ décennie) ---------- */
@@ -69,9 +84,10 @@ export function makeStream(o: StreamOpts): Stream {
         if (abuf.length) return abuf.shift()!;
         if (ai >= arts.length) { this.dead = true; return null; }
         const a = arts[ai++]; let albums: Album[] = [];
+        if (strict && a.sel) continue;   // genre strict : seuls les artistes de la liste vérifiée apportent leur discographie
         try { albums = await artistAlbums(a, -2); } catch (e) { albums = []; }
         /* strict : tous les albums de l'artiste (le réservoir du genre est fini, on le prend en entier) ; sinon 2 */
-        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al))).slice(0, strict ? 99 : 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
+        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al)) && (!strict || inArtistEra(al, a))).slice(0, strict ? 99 : 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
       }
       return null;
     }};

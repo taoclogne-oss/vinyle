@@ -2,10 +2,15 @@ import {describe, it, expect, beforeEach, vi} from "vitest";
 import type {Album} from "../src/core/types";
 
 /* --- catalogue factice : chaque disque de la Sélection est « trouvé », aucun appel réseau --- */
+const mockState = vi.hoisted(() => ({disco: false}));
 vi.mock("../src/services/data", () => ({
   resolveItem: async (it: {a: string; t: string; y: number}) => ({id: "x" + it.a + it.t, t: it.t, a: it.a, year: it.y, src: "apple"}),
   resolvedSync: () => false,
-  loadArtist: async () => [],
+  /* discographie factice pour un artiste City Pop de la liste : une époque City Pop, une époque tardive, une date inconnue */
+  loadArtist: async (a: {n: string}) => mockState.disco && a.n === "Tatsuro Yamashita"
+    ? [{id: "t1", t: "Moonglow", a: "Tatsuro Yamashita", year: 1979}, {id: "t2", t: "Melodies", a: "Tatsuro Yamashita", year: 1983},
+       {id: "t3", t: "Sonorite", a: "Tatsuro Yamashita", year: 2005}, {id: "t4", t: "Sans date", a: "Tatsuro Yamashita", year: null}]
+    : mockState.disco && a.n === "Kenji Ozawa" ? [{id: "k1", t: "Eclectic", a: "Kenji Ozawa", year: 1996}] : [],
   dzRelated: async () => [],
   srcOf: () => "apple",
   itunesDown: () => false
@@ -75,6 +80,26 @@ describe("découverte anti-boucle", () => {
     const got = await drain((d as unknown as {makeStream(o: object): Stream}).makeStream({sc: "afrobeat", adv: 1, strict: true}));
     expect(got.length).toBeGreaterThan(5);
     got.forEach(al => { expect(al.sc).toBe("afrobeat"); expect(String(al.why)).not.toMatch(/Ailleurs|Voisin/); });
+  });
+
+  it("mode strict : un artiste n'apporte que les albums de SON époque dans le genre (ni date inconnue, ni période tardive)", async () => {
+    mockState.disco = true;
+    try {
+      const {d} = await fresh();
+      const got = await drain((d as unknown as {makeStream(o: object): Stream}).makeStream({sc: "citypop", adv: .9, strict: true}));
+      const tats = got.filter(al => String(al.why) === "Même scène · Tatsuro Yamashita").map(al => al.t).sort();
+      expect(tats).toEqual(["Melodies", "Moonglow"]);              // 1979 et 1983 oui ; 2005 et « sans date » non
+    } finally { mockState.disco = false; }
+  });
+
+  it("mode strict : un artiste connu seulement par la Sélection n'apporte que son disque de la Sélection", async () => {
+    mockState.disco = true;
+    try {
+      const {d} = await fresh();
+      const got = await drain((d as unknown as {makeStream(o: object): Stream}).makeStream({sc: "shibuya", adv: .9, strict: true}));
+      expect(got.some(al => al.t === "Eclectic")).toBe(false);     // Kenji Ozawa : pas dans la liste vérifiée du genre
+      expect(got.some(al => al.a === "Kenji Ozawa" && al.t === "Life")).toBe(true);   // son disque de la Sélection, oui
+    } finally { mockState.disco = false; }
   });
 
   it("sans le mode strict (Atlas), l'aventure part bien ailleurs", async () => {

@@ -22,4 +22,5 @@ export interface Scene {
   decs: number[];
 }
 /** un artiste du catalogue (artists.js) */
-export interface Artist { n: string; ja: string | null; c: string; dec: number[]; tier: number; m: string[]; g?: string }
+/** sel = artiste connu seulement par la Sélection (absent de la liste vérifiée du genre) */
+export interface Artist { n: string; ja: string | null; c: string; dec: number[]; tier: number; m: string[]; g?: string; sel?: boolean }

@@ -142,11 +142,14 @@ export function quickProbe() {
 }
 
 
-/* ---------- Un artiste du catalogue → ses albums (cache 7 jours iTunes, 3 h Deezer) ---------- */
-const nameOk = (found, a) => {
-  const t = norm(found || "").replace(/\s+/g, ""); if (!t) return true;          // nom en caractères non latins : on accepte
-  const key = norm(a.n).replace(/\s+/g, ""), longest = norm(a.n).split(/\s+/).sort((x, y) => y.length - x.length)[0] || "";
-  return t.includes(key) || (longest.length >= 4 && t.includes(longest));
+/* ---------- Un artiste du catalogue → ses albums ----------
+   IDENTITÉ EXACTE : le nom trouvé doit être exactement celui de l'artiste (ou son nom japonais), ou bien l'artiste
+   doit être le premier crédité (« Kiyotaka Sugiyama & Omega Tribe » pour Kiyotaka Sugiyama). Jamais d'approximation :
+   « Omega Tribe » acceptait « Omega » (hard rock hongrois), et tout nom en japonais passait d'office. */
+const primaryCredit = s => String(s || "").split(/\s*(?:&|,|\/|\+|\bfeat\.?\s|\bfeaturing\b|\bwith\b)\s*/i)[0];
+export const nameOk = (found, a) => {
+  const f = ukey(found), p = ukey(primaryCredit(found)); if (!f) return false;
+  return [a.n, a.ja].filter(Boolean).map(ukey).some(k => k === f || k === p);
 };
 function mockArtistAlbums(a) {
   const r = rng(hashStr(a.n));
@@ -163,7 +166,8 @@ export function loadArtist(a, prio = 5) {
    · Apple : on trouve l'artiste (son identifiant), puis on demande TOUS ses albums (Lookup, jusqu'à 200).
    · Deezer (secours, ou réseau qui bloque iTunes) : même principe (artiste → tous ses albums).
    · On garde albums et EP ; on écarte singles, compilations, best-of et doublons (remaster, deluxe…).
-   · Cache 7 jours (clés ph17ad: Apple, ph17dd: Deezer). L'ancienne méthode (40 morceaux) reste en dernier recours.
+   · Cache 7 jours (clés ph17ad2: Apple, ph17dd2: Deezer — « 2 » depuis l'identité exacte : les anciennes listes,
+     qui pouvaient contenir des homonymes, sont ignorées). L'ancienne méthode (40 morceaux) reste en dernier recours.
    ===================================================================== */
 export const DISCO_MAX = 60;
 const dupKey = t => ukey(String(t || "").replace(/\s*[([][^)\]]*(remaster|edition|édition|deluxe|version|anniversary|expanded|mono|stereo|bonus|reissue)[^)\]]*[)\]]/gi, "").replace(/\s+-\s+(single|ep)$/i, ""));
@@ -183,7 +187,7 @@ async function appleDiscography(a, prio) {
   for (const [term, cc] of tries) {
     const s = await limited(() => getJSON("https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&media=music&entity=musicArtist&limit=8&country=" + cc), prio, a.n);
     const arts = (s && s.results || []).filter(r => r.artistId && r.artistName);
-    const hit = arts.find(r => sameArtist(r.artistName, a)) || arts.find(r => nameOk(r.artistName, a));
+    const hit = arts.find(r => sameArtist(r.artistName, a));
     if (!hit) continue;
     const d = await limited(() => getJSON("https://itunes.apple.com/lookup?id=" + hit.artistId + "&entity=album&limit=200&country=" + cc), prio, a.n);
     const albums = (d && d.results || []).filter(r => r.wrapperType === "collection" && r.collectionId && r.collectionName && r.collectionType !== "Compilation" && nameOk(r.artistName, a))
@@ -199,7 +203,7 @@ async function deezerDiscography(a) {
   for (const q of [a.n, a.ja].filter(Boolean)) {
     const s = await jsonp("https://api.deezer.com/search/artist?q=" + encodeURIComponent(q) + "&limit=8&output=jsonp");
     const arts = (s && s.data || []).filter(x => x.id && x.name);
-    const hit = arts.find(x => sameArtist(x.name, a)) || arts.find(x => nameOk(x.name, a));
+    const hit = arts.find(x => sameArtist(x.name, a));
     if (!hit) continue;
     const d = await jsonp("https://api.deezer.com/artist/" + hit.id + "/albums?limit=100&output=jsonp");
     const albums = (d && d.data || []).filter(x => x.id && x.title && (x.record_type === "album" || x.record_type === "ep"))
@@ -215,7 +219,7 @@ export const THIN_DISCO = 6;
 async function loadArtistNow(a, prio) {
   if (CONFIG.source === "mock") { await wait(150); return mockArtistAlbums(a); }
   /* 1) discographie complète (Apple, puis Deezer) */
-  const ak = "ph17ad:" + a.n, ac = discoRead(ak); if (ac && ac.length) return ac;
+  const ak = "ph17ad2:" + a.n, ac = discoRead(ak); if (ac && ac.length) return ac;
   if (!itunesDown()) {
     try {
       let list = await appleDiscography(a, prio);
@@ -223,14 +227,14 @@ async function loadArtistNow(a, prio) {
       if (list.length) { discoWrite(ak, list); return list; }
     } catch (e) { markDown(); }
   }
-  const dk = "ph17dd:" + a.n, dcc = discoRead(dk); if (dcc && dcc.length) return dcc;
+  const dk = "ph17dd2:" + a.n, dcc = discoRead(dk); if (dcc && dcc.length) return dcc;
   try {
     let list = await deezerDiscography(a);
     if (list.length < THIN_DISCO) { try { const tr = (await dzSearch('artist:"' + a.n + '"', 60)).filter(t => nameOk(t.artist && t.artist.name, a)); list = cleanDiscography(list.concat(dzAlbums(tr, 0).map(x => ({...x, preview: null})))); } catch (e) { /* on garde ce qu'on a */ } }
     if (list.length) { discoWrite(dk, list); return list; }
   } catch (e) { /* on tente l'ancienne méthode */ }
   /* 2) dernier recours : l'ancienne méthode (albums trouvés via 40 morceaux) */
-  const key = "vb6a:" + a.n, cached = readCache(key);
+  const key = "ph17as:" + a.n, cached = readCache(key);   /* (l'ancienne clé vb6a: de la v18 pouvait contenir des homonymes) */
   if (cached) return cached;
   if (!itunesDown()) {
     try {
@@ -239,7 +243,7 @@ async function loadArtistNow(a, prio) {
       if (list.length) { writeCache(key, list); return list; }
     } catch (e) { markDown(); }
   }
-  const dkey = "vb6dza:" + a.n, dc = dzRead(dkey); if (dc) return dc;
+  const dkey = "ph17dsa:" + a.n, dc = dzRead(dkey); if (dc) return dc;
   for (const q of [a.n, a.ja].filter(Boolean)) {
     try {
       const tr = (await dzSearch('artist:"' + q + '"', 60)).filter(t => nameOk(t.artist && t.artist.name, a));

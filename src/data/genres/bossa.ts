@@ -53,9 +53,20 @@ Djavan|8|BR|2|n
 Ivan Lins|78|BR|2|n
 Joyce Moreno|7|BR|1|n
 Egberto Gismonti|7|BR|1|i
-Hermeto Pascoal|7|BR|1|i
 Maria Bethânia|67|BR|2|m
-Cartola|7|BR|2|m
-Paulinho da Viola|7|BR|2|n
+Marcos Valle|67|BR|2|gn
+Sérgio Mendes|67|BR|3|g
+Wanda Sá|6|BR|1|n
+Os Cariocas|6|BR|1|n
+Walter Wanderley|6|BR|1|gi
+João Donato|67|BR|2|gi
+Quarteto em Cy|6|BR|1|n
+Sylvia Telles|5|BR|1|n
+Leny Andrade|6|BR|1|n
+Lô Borges|7|BR|2|n
+Johnny Alf|5|BR|1|n
+Agostinho dos Santos|5|BR|1|n
+Bebel Gilberto|0|BR|2|n
+Marisa Monte|90|BR|2|n
 `
 });

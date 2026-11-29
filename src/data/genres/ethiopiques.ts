@@ -37,10 +37,14 @@ Mahmoud Ahmed|7|ET|2|g
 Girma Bèyènè|6|ET|1|g
 Tilahun Gessesse|6|ET|1|g
 Getatchew Mekurya|6|ET|1|g
-Aster Aweke|8|ET|1|n
-Teddy Afro|0|ET|2|g
 Menelik Wesenachew|6|ET|1|n
 Samuel Yirga|0|ET|1|ni
-Rophnan|0|ET|1|g
+Muluken Melesse|7|ET|1|m
+Hirut Bekele|7|ET|1|m
+Ayalew Mesfin|7|ET|1|g
+Roha Band|8|ET|1|g
+Kassa Tessema|6|ET|1|m
+Asnaketch Worku|6|ET|1|m
+Krar Collective|0|UK|1|g
 `
 });

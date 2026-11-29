@@ -43,9 +43,9 @@ Fantastic Plastic Machine|9|JP|1|g
 Original Love|9|JP|1|n|オリジナル・ラブ
 Towa Tei|9|JP|1|g|テイ・トウワ
 Cibo Matto|9|JP|1|g
-Shonen Knife|9|JP|1|g
 Buffalo Daughter|9|JP|1|g
 Takako Minekawa|9|JP|1|n
-Capsule|0|JP|1|g
+Hideki Kaji|9|JP|1|g|カジヒデキ
+Plus-Tech Squeeze Box|0|JP|1|g
 `
 });

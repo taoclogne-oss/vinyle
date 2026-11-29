@@ -35,16 +35,13 @@ Selda Bağcan|7|TR|2|m
 Cem Karaca|7|TR|2|g
 Moğollar|7|TR|1|i
 Altın Gün|0|TR|2|g
-Müzeyyen Senar|5|TR|1|n
-Zeki Müren|6|TR|2|n
-Sezen Aksu|8|TR|3|n
-Tarkan|9|TR|3|g
-Ajda Pekkan|7|TR|2|g
-Orhan Gencebay|7|TR|2|m
-Neşet Ertaş|7|TR|2|m
-Ruhi Su|6|TR|1|m
 Baba Zula|0|TR|1|g
-Mor ve Ötesi|0|TR|1|g
 Gaye Su Akyol|0|TR|1|g
+Mustafa Özkent|7|TR|1|gi
+Fikret Kızılok|7|TR|1|m
+Edip Akbayram|7|TR|1|m
+3 Hürel|7|TR|1|g
+Kurtalan Ekspres|7|TR|1|g
+Ersen ve Dadaşlar|7|TR|1|g
 `
 });

@@ -6,6 +6,20 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 type Disco = {cleanDiscography(l: object[]): {t: string; year: number | null}[]; loadArtist(a: object, prio?: number): Promise<{t: string; year: number | null; cc?: string; src?: string}[]>};
 async function data() { vi.resetModules(); return await import("../src/services/data") as unknown as Disco; }
 
+describe("identité exacte des artistes (plus d'homonymes)", () => {
+  it("« Omega Tribe » n'attrape plus « Omega » (hard rock), « Happy End » plus « Happy Mondays »", async () => {
+    vi.resetModules();
+    const {nameOk} = await import("../src/services/data") as unknown as {nameOk(f: string, a: {n: string; ja?: string | null}): boolean};
+    expect(nameOk("Omega", {n: "Omega Tribe"})).toBe(false);
+    expect(nameOk("Happy Mondays", {n: "Happy End"})).toBe(false);
+    expect(nameOk("Omega Tribe", {n: "Omega Tribe"})).toBe(true);
+    expect(nameOk("山下達郎", {n: "Tatsuro Yamashita", ja: "山下達郎"})).toBe(true);          // nom japonais exact : oui
+    expect(nameOk("山下久美子", {n: "Tatsuro Yamashita", ja: "山下達郎"})).toBe(false);        // autre nom japonais : non (avant : accepté d'office)
+    expect(nameOk("Kiyotaka Sugiyama & Omega Tribe", {n: "Kiyotaka Sugiyama"})).toBe(true);  // premier crédité
+    expect(nameOk("Various Artists", {n: "Anri"})).toBe(false);
+  });
+});
+
 describe("discographie complète d'un artiste", () => {
   it("garde albums et EP, écarte singles, compilations, best-of et doublons remastérisés", async () => {
     const {cleanDiscography} = await data();
@@ -40,6 +54,6 @@ describe("discographie complète d'un artiste", () => {
     expect(list.length).toBe(25);                                        // toute la discographie
     expect(list.every(al => al.cc === "JP" && al.src === "apple")).toBe(true);
     expect(calls.some(u => u.includes("lookup?id=7") || u.includes("lookup?id=8"))).toBe(true);
-    expect(localStorage.getItem("ph17ad:Tatsuro Yamashita")).not.toBeNull();   // mis en cache 7 jours
+    expect(localStorage.getItem("ph17ad2:Tatsuro Yamashita")).not.toBeNull();   // mis en cache 7 jours
   });
 });

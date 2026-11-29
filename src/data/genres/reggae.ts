@@ -58,7 +58,6 @@ Linton Kwesi Johnson|7|UK|1|m
 Alpha Blondy|8|CI|1|g
 Lucky Dube|9|ZA|2|g
 Yellowman|8|JM|1|g
-Damian Marley|0|JM|2|g
 Culture|7|JM|1|n
 The Heptones|67|JM|1|n
 Max Romeo|7|JM|1|g
@@ -67,5 +66,26 @@ Barrington Levy|8|JM|1|g
 Sugar Minott|8|JM|1|n
 Israel Vibration|78|JM|1|n
 Dawn Penn|9|JM|1|n
+The Congos|7|JM|2|n
+Junior Murvin|7|JM|1|n
+Horace Andy|78|JM|2|n
+Johnny Clarke|7|JM|1|n
+The Abyssinians|7|JM|2|m
+Ken Boothe|67|JM|1|n
+Alton Ellis|67|JM|2|n
+John Holt|67|JM|1|n
+The Mighty Diamonds|7|JM|1|n
+Prince Far I|7|JM|1|m
+U-Roy|7|JM|2|g
+Big Youth|7|JM|1|g
+I-Roy|7|JM|1|g
+Mad Professor|8|UK|1|ni
+Keith Hudson|7|JM|1|m
+Yabby You|7|JM|1|m
+Freddie McGregor|8|JM|1|n
+Marcia Griffiths|7|JM|1|n
+Twinkle Brothers|7|JM|1|n
+Ijahman Levi|7|JM|1|n
+Don Carlos|8|JM|1|n
 `
 });

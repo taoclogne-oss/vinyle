@@ -36,5 +36,35 @@ export default defineGenre({
       ["Alice Coltrane","Journey in Satchidananda",1971]]
   },
   artistes: `
+Miles Davis|56|US|3|nm
+John Coltrane|56|US|3|mi
+Sonny Rollins|56|US|3|i
+Thelonious Monk|56|US|3|i
+Charles Mingus|56|US|3|i
+Art Blakey|56|US|3|gi
+Horace Silver|56|US|2|gi
+Lee Morgan|6|US|2|gi
+Hank Mobley|56|US|2|i
+Freddie Hubbard|67|US|2|gi
+McCoy Tyner|67|US|2|i
+Wayne Shorter|6|US|2|i
+Herbie Hancock|6|US|3|i
+Eric Dolphy|6|US|2|i
+Ornette Coleman|56|US|2|i
+Bill Evans|56|US|3|ni
+Cannonball Adderley|56|US|2|gi
+Dexter Gordon|6|US|2|i
+Joe Henderson|67|US|2|i
+Andrew Hill|6|US|1|i
+Bobby Hutcherson|6|US|1|i
+Grant Green|6|US|2|gi
+Kenny Burrell|56|US|1|ni
+Donald Byrd|6|US|1|gi
+Jackie McLean|56|US|1|i
+Max Roach|56|US|2|i
+Archie Shepp|67|US|1|i
+Pharoah Sanders|67|US|2|ni
+Alice Coltrane|7|US|2|ni
+Dave Brubeck|56|US|3|i
 `
 });

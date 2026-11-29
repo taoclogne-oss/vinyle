@@ -45,7 +45,14 @@ Popol Vuh|7|DE|1|i
 Ash Ra Tempel|7|DE|1|i
 Klaus Schulze|7|DE|1|i
 Michael Rother|7|DE|1|i
-DAF|8|DE|1|g
-Einstürzende Neubauten|8|DE|1|m
+Neu!|7|DE|3|i
+Cluster|7|DE|2|ni
+Harmonia|7|DE|2|ni
+Tangerine Dream|7|DE|3|ni
+Manuel Göttsching|78|DE|1|ni
+Guru Guru|7|DE|1|i
+Agitation Free|7|DE|1|i
+Brainticket|7|CH|1|i
+Gila|7|DE|1|i
 `
 });

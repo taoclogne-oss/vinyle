@@ -48,12 +48,16 @@ Bob Sinclar|0|FR|1|g
 Modjo|0|FR|1|g
 Mr. Oizo|9|FR|1|g
 Kavinsky|0|FR|1|g
-M83|0|FR|2|n
 Breakbot|0|FR|1|g
 Yuksek|0|FR|1|g
-Sébastien Tellier|0|FR|1|n
-Jean-Michel Jarre|78|FR|2|i
-Jean-Jacques Perrey|6|FR|1|gi
-Gesaffelstein|0|FR|1|m
+Alan Braxe|90|FR|1|g
+Fred Falke|0|FR|1|g
+Motorbass|9|FR|1|g
+Thomas Bangalter|9|FR|1|g
+DJ Falcon|0|FR|1|g
+Superfunk|9|FR|1|g
+SebastiAn|0|FR|1|g
+Busy P|0|FR|1|g
+Lifelike|0|FR|1|g
 `
 });

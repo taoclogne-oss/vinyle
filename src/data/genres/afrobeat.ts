@@ -49,9 +49,12 @@ Ebo Taylor|7|GH|1|g
 Pat Thomas|7|GH|1|g
 Manu Dibango|7|CM|2|g
 Orchestre Poly-Rythmo|67|BJ|1|g
-Hugh Masekela|6|ZA|2|g
-Miriam Makeba|6|ZA|2|n
-Youssou N'Dour|8|SN|2|g
-Orchestra Baobab|7|SN|1|g
+Gyedu-Blay Ambolley|7|GH|1|g
+K. Frimpong|7|GH|1|g
+Victor Olaiya|6|NG|1|g
+Rex Lawson|6|NG|1|g
+Geraldo Pino|7|SL|1|g
+Segun Bucknor|7|NG|1|g
+Antibalas|0|US|2|g
 `
 });
