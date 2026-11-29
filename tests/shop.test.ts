@@ -126,6 +126,63 @@ describe("moteur Discogs", () => {
   });
 });
 
+describe("Wishlist : alertes prix et remise en vente", () => {
+  const ED = {id: 1, y: 1982, c: "Japan", label: "Moon", catno: "MOON-28008", fmt: "LP", tags: []};
+
+  it("règle des alertes : une seule fois sous le prix visé ; « remis en vente » seulement après une rupture", async () => {
+    vi.resetModules();
+    const {evaluate} = await import("../src/features/shop/alerts");
+    const sale = (low: number, n = 3) => ({low, n}), none = {low: null, n: 0};
+    let r = evaluate({target: 20, last: null}, sale(18));
+    expect(r.hit?.kind).toBe("price"); expect(r.last.under).toBe(true);
+    r = evaluate({target: 20, last: r.last}, sale(17));
+    expect(r.hit).toBeNull();                                                     // toujours sous le prix : pas de nouvelle alerte
+    r = evaluate({target: 20, last: r.last}, sale(25)); expect(r.hit).toBeNull();
+    r = evaluate({target: 20, last: r.last}, sale(19)); expect(r.hit?.kind).toBe("price");   // repassé dessous : nouvelle alerte
+    expect(evaluate({target: null, restock: true, last: null}, sale(30)).hit).toBeNull();     // 1re observation : pas de « remis en vente »
+    const out = evaluate({target: null, restock: true, last: null}, none);
+    expect(evaluate({target: null, restock: true, last: out.last}, sale(30)).hit?.kind).toBe("restock");
+    expect(evaluate({target: null, restock: false, last: out.last}, sale(30)).hit).toBeNull();
+  });
+
+  it("vérification : prix de l'édition choisie, alerte gardée dans ph17:want, pastille sur l'onglet Shop, pas plus d'une fois par 6 h", async () => {
+    const {shop, st} = await freshShop();
+    document.body.insertAdjacentHTML("beforeend", '<nav id="tabs"><button data-v="shop"><span>Shop</span></button></nav>');
+    st.setWantedEdition(AL, ED); st.setTarget(AL, 12);
+    st.setWantedEdition({t: "Timely!!", a: "Anri"} as never, {...ED, id: 2});           // l'édition 2 n'est pas en vente
+    st.toggleWanted({t: "Sans édition", a: "X"} as never);                              // pas d'édition : ignoré
+    let p = shop.runChecks(false); await settle(10000); const hits = await p;
+    expect(hits.map(h => h.kind)).toEqual(["price"]);
+    const saved = JSON.parse(localStorage.getItem("ph17:want")!);
+    expect(saved.find((x: {t: string}) => x.t === "For You").hit).toMatchObject({kind: "price", low: 11, seen: false});
+    expect(saved.find((x: {t: string}) => x.t === "Timely!!").last).toMatchObject({low: null, n: 0});
+    expect(document.querySelector("#tabs .tabdot")!.textContent).toBe("1");
+    expect(document.getElementById("toast")!.textContent).toBe("Alerte : For You dès 11,00 € (prix visé 12,00 €)");
+    const before = net.calls.length;
+    p = shop.runChecks(false); await settle(5000); await p;
+    expect(net.calls.length).toBe(before);                                             // moins de 6 h : rien redemandé
+  });
+
+  it("onglet Wishlist : alerte « nouveau », dernier prix vu, « Prévenir si remis en vente », choix d'édition ; puis l'alerte est vue", async () => {
+    const {shop, st, V} = await freshShop();
+    document.body.insertAdjacentHTML("beforeend", '<nav id="tabs"><button data-v="shop"><span>Shop</span></button></nav>');
+    st.setWantedEdition(AL, ED); st.setTarget(AL, 12);
+    st.toggleWanted({t: "Sans édition", a: "X"} as never);
+    const p = shop.runChecks(false); await settle(10000); await p;
+    shop.showShop(null);
+    [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent!.startsWith("Wishlist"))!.click();
+    const chips = [...V.querySelectorAll(".wchip")].map(c => c.textContent);
+    expect(chips).toEqual(["Sous ton prix visé · nouveau"]);
+    expect(V.querySelector(".wprice")!.textContent).toMatch(/^dès 11,00 € · 3 en vente · à l'instant$/);
+    expect(V.textContent).toMatch(/Choisis l'édition pour activer les alertes/);
+    expect(V.textContent).toMatch(/Pas de notification quand l'app est fermée/);
+    expect(document.querySelector("#tabs .tabdot")).toBeNull();                         // vue : la pastille disparaît
+    const rs = V.querySelector<HTMLButtonElement>(".wrs")!; rs.click();
+    expect(JSON.parse(localStorage.getItem("ph17:want")!).find((x: {t: string}) => x.t === "For You").restock).toBe(true);
+    expect(rs.textContent).toBe("✓ Prévenir si remis en vente");
+  });
+});
+
 describe("Scanner : code-barres", () => {
   it("contrôle du code : EAN-13, EAN-8, UPC-A valides ; une erreur de chiffre est repérée", async () => {
     vi.resetModules();

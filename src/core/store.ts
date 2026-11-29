@@ -92,7 +92,13 @@ export function readCrateLink(hash: string | null | undefined): SharedCrate | nu
 /** édition précise d'un vinyle (pressage Discogs) */
 export interface VinylEdition { id: number; y: number | null; c: string; label: string; catno: string; fmt: string; tags?: string[] }
 export type Owned = Slim & {ed?: VinylEdition | null; at?: number};
-export type Wanted = Slim & {target: number | null; ed?: VinylEdition | null; at?: number};
+/** dernier prix Discogs observé pour l'édition recherchée (low = plus bas prix, n = exemplaires en vente) */
+export interface WantSeen { low: number | null; n: number; at: number; under?: boolean }
+/** alerte déclenchée : sous le prix visé, ou remis en vente ; seen = déjà vue par l'utilisateur */
+export interface WantHit { kind: "price" | "restock"; low: number | null; at: number; seen: boolean }
+export type Wanted = Slim & {target: number | null; ed?: VinylEdition | null; at?: number;
+  /** prévenir si l'édition est remise en vente */
+  restock?: boolean; last?: WantSeen | null; hit?: WantHit | null};
 /** édition enregistrée (les anciennes versions pouvaient stocker autre chose : on ne garde que les éditions valides) */
 export const editionOf = (it?: {ed?: unknown} | null): VinylEdition | null => { const e = it && it.ed as VinylEdition | null; return e && typeof e === "object" && typeof e.id === "number" ? e : null; };
 let OWN: Owned[] | null = ld<Owned[] | null>("own", null), WANT: Wanted[] | null = ld<Wanted[] | null>("want", null);
@@ -128,7 +134,18 @@ export function setWantedEdition(al: Album, ed: VinylEdition) {
   if (it) it.ed = ed; else WA.unshift({...slim(al), target: null, ed, at: Date.now()});
   sv("want", WA); emit("vinyl");
 }
-export function setTarget(al: Album, v: number) { const it = WA.find(x => akey(x) === akey(al)); if (it) { it.target = v > 0 ? v : null; sv("want", WA); emit("vinyl"); } }
+/** met à jour les infos d'alerte d'un disque de la wishlist (prévenir si remis en vente, dernier prix vu, alerte) */
+export function patchWanted(al: Pick<Album, "a" | "t">, patch: Partial<Pick<Wanted, "restock" | "last" | "hit">>, quiet = false) {
+  const it = WA.find(x => akey(x) === akey(al)); if (!it) return;
+  Object.assign(it, patch); sv("want", WA); if (!quiet) emit("vinyl");
+}
+export function setTarget(al: Album, v: number) {
+  const it = WA.find(x => akey(x) === akey(al)); if (!it) return;
+  it.target = v > 0 ? v : null;
+  if (it.last) delete it.last.under;              // nouveau prix visé : on réévalue à la prochaine vérification
+  if (it.hit && it.hit.kind === "price") it.hit = null;
+  sv("want", WA); emit("vinyl");
+}
 
 /* ---------- journal d'écoute (passeport hebdomadaire) ---------- */
 export interface LogEntry { k: string; t: number; a: string; al: string; cover: string | null; y: number | null; c: string | null; sc: string | null; g: string | null }

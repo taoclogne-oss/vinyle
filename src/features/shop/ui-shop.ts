@@ -16,7 +16,8 @@ import {mbAlbum} from "../../services/liner";
 import {versions, price, release, classify, byBarcode, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet,
-  ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, type VinylEdition} from "../../core/store";
+  ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, type VinylEdition, type Wanted} from "../../core/store";
+import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {P} from "../platine/player";
 import {albumSheet} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
@@ -33,9 +34,35 @@ export const TABS: [string, string][] = [["compare", "Comparer"], ["scan", "Scan
 const CAT_NAME = (c: Cat) => (CAT.find(x => x[0] === c) || ["", ""])[1];
 
 let V: HTMLElement | null = null, curAl: Album | null = null;
+/** première vérification des alertes, un peu après l'ouverture (laisse l'app démarrer tranquillement) */
+export const ALERT_FIRST_CHECK_MS = 6000;
 export function mountShop(view: HTMLElement) {
   V = view;
   onChange(w => { if (w === "vinyl" && NAV.view() === "shop" && !curAl) renderShop(); });
+  setTimeout(() => runChecks(false), ALERT_FIRST_CHECK_MS);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") runChecks(false); });
+  updateBadges();
+}
+/** vérifie les alertes de la wishlist ; prévient (petit message + pastille sur l'onglet Shop) s'il y en a de nouvelles */
+export async function runChecks(force: boolean) {
+  let hits: Awaited<ReturnType<typeof checkAlerts>> = [];
+  try { hits = await checkAlerts(force); } catch (e) { hits = []; }
+  updateBadges();
+  if (hits.length) {
+    const first = unseenAlerts()[0];
+    toast(hits.length > 1 ? hits.length + " alertes dans ta wishlist vinyle" : first ? alertText(first) : "Alerte dans ta wishlist vinyle");
+  }
+  if (NAV.view() === "shop" && !curAl && tabNow() === "wish") renderShop();
+  return hits;
+}
+const alertText = (it: Wanted) => it.hit!.kind === "price" ? "Alerte : " + it.t + " dès " + eur(it.hit!.low!) + (it.target ? " (prix visé " + eur(it.target) + ")" : "") : "Remis en vente : " + it.t + (it.hit!.low != null ? " dès " + eur(it.hit!.low) : "");
+/** pastille sur l'onglet Shop (alertes non vues) */
+function updateBadges() {
+  const n = unseenAlerts().length, tab = document.querySelector<HTMLElement>('#tabs button[data-v="shop"]'); if (!tab) return;
+  let dot = tab.querySelector<HTMLElement>(".tabdot");
+  if (!n) { dot?.remove(); return; }
+  if (!dot) { dot = el("i", "tabdot"); tab.appendChild(dot); }
+  dot.textContent = String(n); dot.setAttribute("aria-label", n + " alerte" + (n > 1 ? "s" : ""));
 }
 /** ouvre le Shop (al = un disque → sa fiche vinyle ; null → accueil ; rien → reste où on était) */
 export function showShop(al?: Album | null) { if (al !== undefined) curAl = al; if (curAl) renderAlbum(curAl); else renderShop(); }
@@ -59,7 +86,9 @@ function renderShop() {
     TABS.forEach(([id, name]) => {
       const b = btn("shtab" + (id === cur ? " on" : ""), null, () => { SET.shopTab = id; saveSet(); draw(); });
       b.setAttribute("role", "tab"); b.setAttribute("aria-selected", String(id === cur));
-      b.append(name); if (counts[id]) b.appendChild(el("i", "", String(counts[id]))); bar.appendChild(b);
+      b.append(name); if (counts[id]) b.appendChild(el("i", "", String(counts[id])));
+      if (id === "wish" && unseenAlerts().length) b.classList.add("alert");
+      bar.appendChild(b);
     });
     body.textContent = "";
     if (cur === "wish") drawWish(body); else if (cur === "coll") drawColl(body); else if (cur === "scan") drawScan(body); else drawCompare(body);
@@ -203,19 +232,39 @@ function drawHit(card: HTMLElement, h: BarcodeHit) {
   card.appendChild(link("srcbtn", "Voir cette édition sur Discogs ↗", "https://www.discogs.com/release/" + h.id));
 }
 
+/** « il y a 5 min », « il y a 3 h », « il y a 2 j » */
+export const ago = (t: number, now = Date.now()) => { const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? "à l'instant" : m < 60 ? "il y a " + m + " min" : m < 1440 ? "il y a " + Math.round(m / 60) + " h" : "il y a " + Math.round(m / 1440) + " j"; };
 function drawWish(body: HTMLElement) {
   const W = wanted();
   if (!W.length) { body.appendChild(el("p", "empty sm", "Vide. Sur la fiche vinyle d'un disque : « Wishlist vinyle »."));  return; }
-  body.appendChild(el("p", "fine top", "Prix visé : enregistré pour les alertes (bientôt)."));
+  const head = el("div", "whead");
+  head.appendChild(el("p", "fine", "Alertes vérifiées à chaque ouverture de l'app (prix Discogs de l'édition choisie, moins de 6 h, hors port). Pas de notification quand l'app est fermée."));
+  const now = btn("pill", "Vérifier maintenant", async () => { now.disabled = true; now.textContent = "Vérification…"; await runChecks(true); if (now.isConnected) { now.disabled = false; now.textContent = "Vérifier maintenant"; } });
+  head.appendChild(now); body.appendChild(head);
   W.forEach(it => {
-    const al = it as unknown as Album, ed = editionOf(it);
-    const r = el("div", "wrow"), c = cover(al), d = row2(al.t, al.a + (ed ? " · " + editionLine(ed) : ""));
+    const al = it as unknown as Album, ed = editionOf(it), hit = it.hit, last = it.last;
+    const r = el("div", "wrow" + (hit && !hit.seen ? " alert" : "")), c = cover(al), d = row2(al.t, al.a + (ed ? " · " + editionLine(ed) : ""));
     const ti = el("input", "tgt"); ti.type = "number"; ti.inputMode = "decimal"; ti.step = "0.5"; ti.min = "0"; ti.placeholder = "Prix visé €"; ti.setAttribute("aria-label", "Prix visé");
     if (it.target) ti.value = String(it.target);
     ti.addEventListener("change", () => setTarget(al, parseFloat(ti.value)));
     c.addEventListener("click", () => showShop(al)); d.addEventListener("click", () => showShop(al));
     r.append(c, d, ti); body.appendChild(r);
+    /* ligne d'état : alerte, dernier prix vu, « prévenir si remis en vente » — ou choisir l'édition */
+    const st = el("div", "wstate");
+    if (!ed) st.appendChild(btn("lnk", "Choisis l'édition pour activer les alertes ›", () => showShop(al)));
+    else {
+      if (hit) st.appendChild(el("span", "wchip " + hit.kind, hit.kind === "price" ? "Sous ton prix visé" + (hit.seen ? "" : " · nouveau") : "De nouveau en vente" + (hit.seen ? "" : " · nouveau")));
+      st.appendChild(el("span", "wprice", last ? (last.low != null ? "dès " + eur(last.low) + " · " + last.n + " en vente" : "aucune en vente") + " · " + ago(last.at) : "prix pas encore vérifié"));
+      const rs = btn("wrs" + (it.restock ? " on" : ""), it.restock ? "✓ Prévenir si remis en vente" : "Prévenir si remis en vente", () => {
+        const on = !it.restock; patchWanted(it, {restock: on}, true); rs.classList.toggle("on", on); rs.textContent = on ? "✓ Prévenir si remis en vente" : "Prévenir si remis en vente";
+      });
+      st.appendChild(rs);
+    }
+    body.appendChild(st);
   });
+  body.appendChild(el("p", "attr", "Prix : Data provided by Discogs."));
+  /* elles sont affichées : elles ne sont plus « nouvelles » (l'étiquette reste jusqu'au prochain affichage) */
+  markAlertsSeen(); updateBadges();
 }
 function drawColl(body: HTMLElement) {
   const O = owned();

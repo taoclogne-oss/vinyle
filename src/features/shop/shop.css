@@ -115,8 +115,25 @@ button.ed-row:active{background:rgba(255,255,255,.04)}
 .rt span{font-size:12px;color:var(--mut)}
 .rt i{font-style:normal;color:var(--cop2)}
 
+/* ---------- alertes de la wishlist ---------- */
+/* pastille sur l'onglet Shop de la barre du bas */
+#tabs button{position:relative}
+.tabdot{position:absolute;top:6px;left:calc(50% + 6px);min-width:17px;height:17px;padding:0 4px;border-radius:999px;background:var(--cop2);color:#1b120b;font:700 10px/17px var(--sans);font-style:normal;text-align:center;box-shadow:0 0 0 2px var(--bg)}
+.shtab.alert i{background:var(--cop2);color:#1b120b}
+.whead{display:flex;align-items:flex-start;gap:10px;margin:0 20px 6px}
+.whead .fine{margin:0;flex:1}
+.whead .pill{flex:none}
+.wrow.alert{box-shadow:inset 3px 0 0 var(--cop2);padding-left:8px}
+.wstate{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 20px;padding:2px 0 10px 64px;border-bottom:.5px solid var(--line)}
+.wstate .lnk{padding:2px 0;font-size:12.5px}
+.wchip{padding:3px 9px;border-radius:999px;font:600 11px var(--sans);background:rgba(201,138,91,.2);color:var(--ink);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.55)}
+.wchip.restock{background:rgba(159,214,165,.16);box-shadow:inset 0 0 0 .5px rgba(159,214,165,.5)}
+.wprice{font:500 11px var(--mono);color:var(--mut)}
+.wrs{min-height:30px;padding:0 10px;border-radius:999px;font:600 11.5px var(--sans);color:var(--mut);box-shadow:inset 0 0 0 .5px var(--line2);touch-action:manipulation}
+.wrs.on{color:var(--ink);background:rgba(255,255,255,.06)}
+
 /* ---------- accueil : wishlist (prix visé) et mes vinyles ---------- */
-.wrow{display:grid;grid-template-columns:52px 1fr 104px;gap:12px;align-items:center;margin:0 20px;padding:9px 0;border-bottom:.5px solid var(--line)}
+.wrow{display:grid;grid-template-columns:52px minmax(0,1fr) 104px;gap:12px;align-items:center;margin:0 20px;padding:9px 0 6px}
 .wrow>div{display:flex;flex-direction:column;min-width:0}
 .wrow b{font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .wrow span{font-size:12px;color:var(--mut)}
