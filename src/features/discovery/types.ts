@@ -20,7 +20,13 @@ export interface Scene {
   items: CurItem[];
   /** décennies présentes dans la Sélection */
   decs: number[];
+  /** genre de l'Atlas mondial : ses artistes vérifiés (pas de Sélection PHØNO) */
+  world?: boolean; arts?: Artist[];
 }
 /** un artiste du catalogue (artists.js) */
 /** sel = artiste connu seulement par la Sélection (absent de la liste vérifiée du genre) */
-export interface Artist { n: string; ja: string | null; c: string; dec: number[]; tier: number; m: string[]; g?: string; sel?: boolean }
+export interface Artist { n: string; ja: string | null; c: string; dec: number[]; tier: number; m: string[]; g?: string; sel?: boolean;
+  /** identifiants vérifiés (Deezer, Apple) : on charge SA discographie, jamais celle d'un homonyme */
+  dz?: number; am?: number | null;
+  /** genre ancien (dates des albums = rééditions) : pas de filtre d'époque sur ses albums */
+  anyEra?: boolean }

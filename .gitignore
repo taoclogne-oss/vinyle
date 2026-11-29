@@ -35,3 +35,9 @@ $RECYCLE.BIN/
 
 # Archives
 *.zip
+
+# Atlas mondial : caches de travail (recréés par les outils)
+tools/mondial/wd-genres.json
+tools/mondial/candidats.json
+tools/mondial/verif-cache.json
+tools/mondial/relecture.txt

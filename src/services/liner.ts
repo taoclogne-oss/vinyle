@@ -118,6 +118,23 @@ async function wpSummary(lang: string, title: string): Promise<History | null> {
   if (!s || s.type === "disambiguation" || !s.extract) return null;
   return {text: s.extract, url: (s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page) || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`, lang, title: s.title};
 }
+/** présentation Wikipédia d'un genre (page vérifiée à l'avance) : français d'abord, sinon anglais. Cache 30 jours. */
+export function genreHistory(id: string, fr: string | null, en: string | null): Promise<History | null> {
+  const k = "ph17wg:" + id;
+  if (wkMem.has(k)) return wkMem.get(k)!;
+  const c = rd<History | null>(k, 30); if (c && (c.v || Date.now() - c.at < 3 * 864e5)) { const p = Promise.resolve(c.v); wkMem.set(k, p); return p; }
+  const p = (async (): Promise<History | null> => {
+    if (MOCK) return null;
+    for (const [lang, t] of [["fr", fr], ["en", en]] as const) {
+      if (!t) continue;
+      try { const s = await wpSummary(lang, t); if (s && s.text.length > 80) return s; } catch (e) { /* suivante */ }
+    }
+    return null;
+  })();
+  wkMem.set(k, p);
+  p.then(v => wr(k, v), () => wkMem.delete(k));
+  return p;
+}
 const wkMem = new Map<string, Promise<History | null>>();
 export function history(al: AlbumRef): Promise<History | null> {
   const k = "ph17wk:" + akey(al);

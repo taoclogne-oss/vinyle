@@ -10,11 +10,14 @@ vi.mock("../src/services/data", () => ({
   loadArtist: async (a: {n: string}) => mockState.disco && a.n === "Tatsuro Yamashita"
     ? [{id: "t1", t: "Moonglow", a: "Tatsuro Yamashita", year: 1979}, {id: "t2", t: "Melodies", a: "Tatsuro Yamashita", year: 1983},
        {id: "t3", t: "Sonorite", a: "Tatsuro Yamashita", year: 2005}, {id: "t4", t: "Sans date", a: "Tatsuro Yamashita", year: null}]
-    : mockState.disco && a.n === "Kenji Ozawa" ? [{id: "k1", t: "Eclectic", a: "Kenji Ozawa", year: 1996}] : [],
+    : mockState.disco && a.n === "Kenji Ozawa" ? [{id: "k1", t: "Eclectic", a: "Kenji Ozawa", year: 1996}]
+    : a.n === "Orhan Gencebay" ? [{id: "o1", t: "Batsın Bu Dünya", a: "Orhan Gencebay", year: 1975}, {id: "o2", t: "Plus tard", a: "Orhan Gencebay", year: 2012}] : [],
   dzRelated: async () => [],
   srcOf: () => "apple",
   itunesDown: () => false
 }));
+
+vi.mock("../src/data/mondial-artistes", () => ({WORLD_ARTISTS: new Map([["arabesk", [{n: "Orhan Gencebay", dz: 101, am: null, dec: [1970, 1980]}]]])}));
 
 /* discover.js et curation.js sont encore en JavaScript (migration écran par écran) : on décrit ici ce qu'on en utilise */
 type Stream = {next: (n?: number) => Promise<Album[]>; done: boolean};
@@ -100,6 +103,16 @@ describe("découverte anti-boucle", () => {
       expect(got.some(al => al.t === "Eclectic")).toBe(false);     // Kenji Ozawa : pas dans la liste vérifiée du genre
       expect(got.some(al => al.a === "Kenji Ozawa" && al.t === "Life")).toBe(true);   // son disque de la Sélection, oui
     } finally { mockState.disco = false; }
+  });
+
+  it("genre mondial vérifié : bac strict avec SES artistes, dans leur époque ; genre sans artiste vérifié : pas de bac", async () => {
+    const {d} = await fresh();
+    const dd = d as unknown as {makeStream(o: object): Stream; worldScene(id: string): unknown; sceneById(id: string): {world?: boolean} | null};
+    const got = await drain(dd.makeStream({sc: "arabesk", adv: 1, strict: true}));
+    expect(got.map(al => al.t)).toEqual(["Batsın Bu Dünya"]);             // 2012 : hors de son époque arabesk
+    got.forEach(al => { expect(al.sc).toBe("arabesk"); expect(String(al.why)).not.toMatch(/Ailleurs|Voisin|Sélection/); });
+    expect(dd.worldScene("kizomba")).toBeNull();
+    expect(dd.sceneById("citypop")!.world).toBeUndefined(); expect(dd.sceneById("arabesk")!.world).toBe(true);
   });
 
   it("sans le mode strict (Atlas), l'aventure part bien ailleurs", async () => {

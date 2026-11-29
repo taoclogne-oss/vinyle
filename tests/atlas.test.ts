@@ -20,7 +20,13 @@ vi.mock("../src/services/data", () => ({
   albumTracks: async () => [{i: 0, n: 1, disc: 1, t: "Piste 1", ms: 200000, src: "https://audio.test/p.m4a", id: "t0"}],
   refreshTrack: async () => null, forgetTracks: () => {}, jsonp: async () => ({}), searchAlbumsAny: async () => [], probe: async () => [], quickProbe: async () => true
 }));
-vi.mock("../src/services/liner", () => ({historyText: async () => null, credits: async () => null, mbAlbum: async () => null}));
+vi.mock("../src/services/liner", () => ({historyText: async () => null, credits: async () => null, mbAlbum: async () => null,
+  trimText: (t: string) => t,
+  genreHistory: async (_id: string, fr: string | null) => fr ? {text: "L'arabesk est un genre musical turc.", url: "https://fr.wikipedia.org/wiki/Arabesk", lang: "fr", title: fr} : null}));
+/* données de test : un genre avec des artistes vérifiés (arabesk), un sans (kizomba) */
+vi.mock("../src/data/mondial-artistes", () => ({WORLD_ARTISTS: new Map([["arabesk", [
+  {n: "Orhan Gencebay", dz: 101, am: null, dec: [1970, 1980]}, {n: "Müslüm Gürses", dz: 102, am: null, dec: [1970, 1980]}]]])}));
+vi.mock("../src/data/mondial-liens", () => ({WORLD_LINKS: new Map([["arabesk", {qid: "Q1", fr: "Arabesk", en: "Arabesque (Turkish music)", exact: true}]])}));
 
 const SHELL = `<div id="app"><main id="views"><section class="view" id="v-atlas"></section></main>
 <div id="scrim"></div><div id="sheet" aria-hidden="true"><div id="sheetin"></div></div><div id="toast"></div></div>`;
@@ -173,21 +179,44 @@ describe("Atlas mondial : 394 genres à leur ville d'origine", () => {
     expect(mockGlobe.calls.some(c => c[0] === "focusWorld" && c[1][0] === "kizomba")).toBe(true);
     expect(text(sheet(), ".sc-ht h2")).toBe("Kizomba");
     expect(text(sheet(), ".sc-ht .kick")).toMatch(/^Luanda · /);
-    expect(sheet().querySelectorAll(".wg-f").length).toBeGreaterThan(0);       // artistes fondateurs
     expect(sheet().querySelector(".sheet-x")).not.toBeNull();
   });
 
-  it("toucher un genre mondial sur le globe ouvre sa fiche ; « Écouter » un fondateur charge ses albums", async () => {
+  it("genre SANS artiste vérifié : juste la fiche (origine, ADN, voisins), aucun artiste ni bac", async () => {
     const {cb} = await freshAtlas();
+    const {worldById} = await import("../src/data/mondial");
+    cb.onPickWorld!(worldById.get("kizomba")!, 0, 0);
+    const s = sheet();
+    expect(text(s, ".sc-ht h2")).toBe("Kizomba");
+    expect(s.querySelector(".sc-hist p")).not.toBeNull();
+    expect(s.querySelectorAll(".wg-art").length).toBe(0);
+    expect(s.querySelector(".sc-acts")).toBeNull();                             // ni « Sortir un disque », ni « Remplir le bac »
+    expect(s.querySelector(".wg-wiki")).toBeNull();                             // pas de page Wikipédia sûre ici
+    expect(s.querySelectorAll(".wg-near .wg-nb").length).toBe(6);              // genres voisins
+  });
+
+  it("genre AVEC artistes vérifiés : Wikipédia cité, artistes, bac strict ; les voisins ouvrent leur fiche", async () => {
+    const {cb, calls} = await freshAtlas();
     const {worldById} = await import("../src/data/mondial");
     cb.onPickWorld!(worldById.get("arabesk")!, 0, 0);
     const s = sheet();
     expect(text(s, ".sc-ht h2")).toBe("Arabesk");
-    expect([...s.querySelectorAll(".wg-adn")].length).toBeGreaterThan(0);
-    expect(text(s, ".wg-f b")).toBe("Orhan Gencebay");
-    (s.querySelector(".wg-f .pill") as HTMLButtonElement).click();
-    for (let i = 0; i < 100 && !/Pas trouvé en écoute|·/.test(text(s, ".wg-f")); i++) await vi.advanceTimersByTimeAsync(20);
-    expect(text(s, ".wg-f")).toMatch(/Pas trouvé en écoute|·/);               // (catalogue factice vide ici)
+    await vi.advanceTimersByTimeAsync(20);
+    expect(text(s, ".wg-wiki p")).toMatch(/genre musical turc/);
+    expect(text(s, ".wg-src")).toMatch(/Wikipédia · Arabesk/); expect(text(s, ".wg-src")).toMatch(/CC BY-SA/);
+    expect([...s.querySelectorAll(".wg-art")].map(b => b.textContent)).toEqual(["Orhan Gencebay", "Müslüm Gürses"]);
+    expect(text(s, ".curator")).toMatch(/2 artistes vérifiés/);
+    expect(s.textContent).not.toMatch(/Sélection PHØNO/);                       // réservé aux 10 scènes signées
+    [...s.querySelectorAll<HTMLButtonElement>(".sc-acts .big")].find(b => b.textContent === "Remplir le bac")!.click();
+    expect(calls.bac[0]).toEqual(["arabesk", null]);
+  });
+
+  it("voisins : les plus proches sur la carte, même famille d'abord, jamais lui-même", async () => {
+    const {atlas} = await freshAtlas();
+    const {worldById} = await import("../src/data/mondial");
+    const g = worldById.get("enka")!, nb = atlas.worldNeighbours(g);
+    expect(nb.length).toBe(6); expect(nb.some(x => x.id === "enka")).toBe(false);
+    expect(nb[0].fam).toBe(g.fam);
   });
 
   it("filtre de famille mémorisé (ph17:set) ; la décennie estompe les genres pas encore nés", async () => {

@@ -1,0 +1,3151 @@
+{
+ "jjazz": {
+  "qid": "Q16821210",
+  "label": "Jazz japonais",
+  "fr": "Jazz japonais",
+  "en": "Japanese jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "enka": {
+  "qid": "Q873478",
+  "label": "enka",
+  "fr": "Enka",
+  "en": "Enka",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "ymo": {
+  "qid": "Q861823",
+  "label": "electroclash",
+  "fr": "Electroclash",
+  "en": "Electroclash",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "kankyo": {
+  "qid": "Q112159506",
+  "label": "kankyō ongaku",
+  "fr": null,
+  "en": null,
+  "sur": "exact",
+  "score": 2
+ },
+ "jrock": {
+  "qid": "Q1055871",
+  "label": "rock japonais",
+  "fr": "Rock japonais",
+  "en": "Japanese rock",
+  "sur": "proche",
+  "score": 0.97
+ },
+ "noisejp": {
+  "qid": "Q2456019",
+  "label": "Japanoise",
+  "fr": "Japanoise",
+  "en": "Japanoise",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "okinawa": {
+  "qid": "Q901610",
+  "label": "Min'yō",
+  "fr": "Min'yō",
+  "en": "Min'yō",
+  "sur": "proche",
+  "score": 0.97
+ },
+ "kpop": {
+  "qid": "Q213665",
+  "label": "K-pop",
+  "fr": "K-pop",
+  "en": "K-pop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "trot": {
+  "qid": "Q485915",
+  "label": "Trot",
+  "fr": "Trot (genre musical)",
+  "en": "Trot (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kpsych": {
+  "qid": "Q206159",
+  "label": "rock psychédélique",
+  "fr": "Rock psychédélique",
+  "en": "Psychedelic rock",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "cantopop": {
+  "qid": "Q853873",
+  "label": "cantopop",
+  "fr": "Cantopop",
+  "en": "Cantopop",
+  "sur": "exact",
+  "score": 2
+ },
+ "shidaiqu": {
+  "qid": "Q7496127",
+  "label": "Shidaiqu",
+  "fr": "Shidaiqu",
+  "en": "Shidaiqu",
+  "sur": "exact",
+  "score": 2
+ },
+ "chinarock": {
+  "qid": "Q1064810",
+  "label": "rock chinois",
+  "fr": "Rock chinois",
+  "en": "Chinese rock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mandopop": {
+  "qid": "Q973150",
+  "label": "mandopop",
+  "fr": "Mandopop",
+  "en": "Mandopop",
+  "sur": "exact",
+  "score": 2
+ },
+ "khoomei": {
+  "qid": "Q16801007",
+  "label": "khöömii",
+  "fr": null,
+  "en": null,
+  "sur": "exact",
+  "score": 2
+ },
+ "nhacvang": {
+  "qid": "Q1499262",
+  "label": "yellow music",
+  "fr": null,
+  "en": "Yellow music",
+  "sur": "exact",
+  "score": 2
+ },
+ "lukthung": {
+  "qid": "Q665286",
+  "label": "Luk thung",
+  "fr": "Luk thung",
+  "en": "Luk thung",
+  "sur": "exact",
+  "score": 2
+ },
+ "molam": {
+  "qid": "Q1753803",
+  "label": "lam",
+  "fr": "Mor lam",
+  "en": "Mor lam",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "khmerrock": {
+  "qid": "Q573484",
+  "label": "rocksteady",
+  "fr": "Rocksteady",
+  "en": "Rocksteady",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "dangdut": {
+  "qid": "Q1159539",
+  "label": "dangdut",
+  "fr": "Dangdut",
+  "en": "Dangdut",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gamelan": {
+  "qid": "Q194492",
+  "label": "gamelan",
+  "fr": "Gamelan",
+  "en": "Gamelan",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "kroncong": {
+  "qid": "Q1930107",
+  "label": "keroncong",
+  "fr": "Keroncong",
+  "en": "Kroncong",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "opm": {
+  "qid": "Q107565104",
+  "label": "original Pilipino music",
+  "fr": null,
+  "en": "Original Pilipino music",
+  "sur": "exact",
+  "score": 2
+ },
+ "malaypop": {
+  "qid": "Q6742070",
+  "label": "Malaysian popular music",
+  "fr": null,
+  "en": "Malaysian popular music",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "bollywood": {
+  "qid": "Q216926",
+  "label": "râga",
+  "fr": "Râga (musique)",
+  "en": "Raga",
+  "sur": "proche",
+  "score": 1
+ },
+ "hindustani": {
+  "qid": "Q1770695",
+  "label": "musique hindoustanie",
+  "fr": "Musique hindoustanie",
+  "en": "Hindustani classical music",
+  "sur": "exact",
+  "score": 2
+ },
+ "carnatic": {
+  "qid": "Q956883",
+  "label": "musique carnatique",
+  "fr": "Musique carnatique",
+  "en": "Carnatic music",
+  "sur": "exact",
+  "score": 2
+ },
+ "bhangra": {
+  "qid": "Q854844",
+  "label": "bhangra",
+  "fr": "Bhangra",
+  "en": "Bhangra (music)",
+  "sur": "exact",
+  "score": 2
+ },
+ "goatrance": {
+  "qid": "Q835131",
+  "label": "trance Goa",
+  "fr": "Trance Goa",
+  "en": "Goa trance",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "qawwali": {
+  "qid": "Q512410",
+  "label": "qawwalî",
+  "fr": "Qawwalî",
+  "en": "Qawwali",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "pakpop": {
+  "qid": "Q7125908",
+  "label": "Pakistani popular music",
+  "fr": null,
+  "en": "Pakistani popular music",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "baul": {
+  "qid": "Q13058900",
+  "label": "baul gaan",
+  "fr": null,
+  "en": "Baul music",
+  "sur": "proche",
+  "score": 1
+ },
+ "baila": {
+  "qid": "Q2879826",
+  "label": "Baila",
+  "fr": "Baila",
+  "en": "Baila music",
+  "sur": "exact",
+  "score": 2
+ },
+ "nepali": {
+  "qid": "Q55642856",
+  "label": "adhunik geet",
+  "fr": null,
+  "en": "Adhunik Geet",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "afghan": {
+  "qid": "Q383103",
+  "label": "musique afghane",
+  "fr": "Musique afghane",
+  "en": "Music of Afghanistan",
+  "sur": "exact",
+  "score": 2
+ },
+ "shashmaqam": {
+  "qid": "Q3091180",
+  "label": "Shashmaqam",
+  "fr": "Shashmaqam",
+  "en": "Shashmaqam",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "dombra": {
+  "qid": "Q4251198",
+  "label": "Dombra kuï",
+  "fr": "Dombra kuï",
+  "en": "Kui (music)",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "tuva": {
+  "qid": "Q2956224",
+  "label": "chant de gorge inuit",
+  "fr": "Chant de gorge inuit",
+  "en": "Inuit throat singing",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "russianrock": {
+  "qid": "Q2624785",
+  "label": "rock russe",
+  "fr": "Rock russe",
+  "en": "Rock music in Russia",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "estrada": {
+  "qid": "Q130572",
+  "label": "musique soviétique",
+  "fr": null,
+  "en": "Music of the Soviet Union",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "arabesk": {
+  "qid": "Q623824",
+  "label": "arabesque",
+  "fr": null,
+  "en": "Arabesque (Turkish music)",
+  "sur": "exact",
+  "score": 2
+ },
+ "turkpop": {
+  "qid": "Q1810546",
+  "label": "musique traditionnelle turque",
+  "fr": null,
+  "en": "Turkish folk music",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "tarab": {
+  "qid": "Q25230739",
+  "label": "mahraganat",
+  "fr": "Mahraganat",
+  "en": "Mahraganat",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "mahraganat": {
+  "qid": "Q25230739",
+  "label": "mahraganat",
+  "fr": "Mahraganat",
+  "en": "Mahraganat",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "fairuz": {
+  "qid": "Q6510987",
+  "label": "Hip-hop libanais",
+  "fr": "Hip-hop libanais",
+  "en": "Lebanese hip-hop",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "dabke": {
+  "qid": "Q1156570",
+  "label": "Dabkeh",
+  "fr": "Dabkeh",
+  "en": "Dabke",
+  "sur": "exact",
+  "score": 2
+ },
+ "iraqmaqam": {
+  "qid": "Q12193614",
+  "label": "Iraqi maqam",
+  "fr": null,
+  "en": "Iraqi maqam",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "persian": {
+  "qid": "Q1672398",
+  "label": "musique iranienne",
+  "fr": "Musique d'Iran",
+  "en": "Music of Iran",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "iranpop": {
+  "qid": "Q1672398",
+  "label": "musique iranienne",
+  "fr": "Musique d'Iran",
+  "en": "Music of Iran",
+  "sur": "proche",
+  "score": 0.55
+ },
+ "mizrahi": {
+  "qid": "Q2738544",
+  "label": "musique mizrahi",
+  "fr": "Musique mizrahi",
+  "en": "Mizrahi music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "palestine": {
+  "qid": "Q7127417",
+  "label": "Palestinian hip-hop",
+  "fr": null,
+  "en": "Palestinian hip-hop",
+  "sur": "proche",
+  "score": 1.2
+ },
+ "amman": {
+  "qid": "Q6942121",
+  "label": "music of Indiana",
+  "fr": null,
+  "en": "Music of Indiana",
+  "sur": "proche",
+  "score": 0.33
+ },
+ "saudi": {
+  "qid": "Q623715",
+  "label": "musique aléatoire",
+  "fr": "Musique aléatoire",
+  "en": "Aleatoric music",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "khaleeji": {
+  "qid": "Q585588",
+  "label": "Khaliji",
+  "fr": null,
+  "en": "Khaliji (music)",
+  "sur": "exact",
+  "score": 2
+ },
+ "yemen": {
+  "qid": "Q2681826",
+  "label": "Chant des Sana´a",
+  "fr": "Sana'a (chant)",
+  "en": null,
+  "sur": "proche",
+  "score": 0.7
+ },
+ "georgia": {
+  "qid": "Q179465",
+  "label": "polyphonie",
+  "fr": "Polyphonie",
+  "en": "Polyphony",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "duduk": {
+  "qid": "Q4159719",
+  "label": "Armenian jazz",
+  "fr": null,
+  "en": "Armenian jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "mugham": {
+  "qid": "Q1474372",
+  "label": "mugham",
+  "fr": "Mugham",
+  "en": "Mugham",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chanson": {
+  "qid": "Q1062400",
+  "label": "chanson française",
+  "fr": "Chanson française",
+  "en": "Chanson",
+  "sur": "exact",
+  "score": 2
+ },
+ "yeye": {
+  "qid": "Q1636684",
+  "label": "yéyé",
+  "fr": "Yéyé",
+  "en": "Yé-yé",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rapfr": {
+  "qid": "Q138020",
+  "label": "hip-hop français",
+  "fr": "Rap français",
+  "en": "French hip-hop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "manouche": {
+  "qid": "Q844245",
+  "label": "jazz manouche",
+  "fr": "Jazz manouche",
+  "en": "Gypsy jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "musette": {
+  "qid": "Q7770873",
+  "label": "bal musette",
+  "fr": "Bal musette",
+  "en": "Bal-musette",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "coldwave": {
+  "qid": "Q2343562",
+  "label": "coldwave",
+  "fr": "Cold wave",
+  "en": "Cold wave (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "zouk": {
+  "qid": "Q227045",
+  "label": "zouk",
+  "fr": "Zouk",
+  "en": "Zouk",
+  "sur": "exact",
+  "score": 2
+ },
+ "maloya": {
+  "qid": "Q496929",
+  "label": "maloya",
+  "fr": "Maloya",
+  "en": "Maloya",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "ukrock": {
+  "qid": "Q2566660",
+  "label": "Rock britannique",
+  "fr": "Rock britannique",
+  "en": "British rock music",
+  "sur": "exact",
+  "score": 2
+ },
+ "ukelectro": {
+  "qid": "Q898709",
+  "label": "musique rave",
+  "fr": "Rave (musique)",
+  "en": "Rave music",
+  "sur": "exact",
+  "score": 2
+ },
+ "ukgarage": {
+  "qid": "Q1166726",
+  "label": "grime",
+  "fr": "Grime",
+  "en": "Grime music",
+  "sur": "exact",
+  "score": 2
+ },
+ "britpop": {
+  "qid": "Q189045",
+  "label": "Britpop",
+  "fr": "Britpop",
+  "en": "Britpop",
+  "sur": "exact",
+  "score": 2
+ },
+ "punkuk": {
+  "qid": "Q189045",
+  "label": "Britpop",
+  "fr": "Britpop",
+  "en": "Britpop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "postpunk": {
+  "qid": "Q598929",
+  "label": "post-punk",
+  "fr": "Post-punk",
+  "en": "Post-punk",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "grime": {
+  "qid": "Q1166726",
+  "label": "grime",
+  "fr": "Grime",
+  "en": "Grime music",
+  "sur": "exact",
+  "score": 2
+ },
+ "dnb": {
+  "qid": "Q188994",
+  "label": "drum and bass",
+  "fr": "Drum and bass",
+  "en": "Drum and bass",
+  "sur": "exact",
+  "score": 2
+ },
+ "triphop": {
+  "qid": "Q205560",
+  "label": "trip hop",
+  "fr": "Trip hop",
+  "en": "Trip hop",
+  "sur": "exact",
+  "score": 2
+ },
+ "dubstep": {
+  "qid": "Q20474",
+  "label": "dubstep",
+  "fr": "Dubstep",
+  "en": "Dubstep",
+  "sur": "exact",
+  "score": 2
+ },
+ "idm": {
+  "qid": "Q660984",
+  "label": "intelligent dance music",
+  "fr": "Intelligent dance music",
+  "en": "Intelligent dance music",
+  "sur": "exact",
+  "score": 2
+ },
+ "northernsoul": {
+  "qid": "Q1928583",
+  "label": "Northern soul",
+  "fr": "Northern soul",
+  "en": "Northern soul",
+  "sur": "exact",
+  "score": 2
+ },
+ "twotone": {
+  "qid": "Q209498",
+  "label": "2 Tone",
+  "fr": "2 tone (musique)",
+  "en": "Two-tone (music genre)",
+  "sur": "exact",
+  "score": 2
+ },
+ "nwobhm": {
+  "qid": "Q370515",
+  "label": "New Wave of British Heavy Metal",
+  "fr": "New wave of British heavy metal",
+  "en": "New wave of British heavy metal",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "shoegaze": {
+  "qid": "Q272167",
+  "label": "shoegazing",
+  "fr": "Shoegaze (genre musical)",
+  "en": "Shoegaze",
+  "sur": "exact",
+  "score": 2
+ },
+ "britfolk": {
+  "qid": "Q2614533",
+  "label": "British folk rock",
+  "fr": null,
+  "en": "British folk rock",
+  "sur": "proche",
+  "score": 0.9
+ },
+ "asianunder": {
+  "qid": "Q1976128",
+  "label": "Asian underground",
+  "fr": "Asian underground",
+  "en": "Asian Underground",
+  "sur": "exact",
+  "score": 2
+ },
+ "welsh": {
+  "qid": "Q573484",
+  "label": "rocksteady",
+  "fr": "Rocksteady",
+  "en": "Rocksteady",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "glasgow": {
+  "qid": "Q842324",
+  "label": "pop indépendante",
+  "fr": "Indie pop",
+  "en": "Indie pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "irishtrad": {
+  "qid": "Q7482056",
+  "label": "musique traditionnelle irlandaise",
+  "fr": "Musique traditionnelle irlandaise",
+  "en": "Irish traditional music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "technode": {
+  "qid": "Q2302695",
+  "label": "Tech trance",
+  "fr": "Tech trance",
+  "en": "Tech trance",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "ndw": {
+  "qid": "Q646679",
+  "label": "Neue Deutsche Welle",
+  "fr": "Neue Deutsche Welle",
+  "en": "Neue Deutsche Welle",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "schlager": {
+  "qid": "Q959583",
+  "label": "schlager",
+  "fr": "Schlager",
+  "en": "Schlager music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "eurodance": {
+  "qid": "Q216961",
+  "label": "eurodance",
+  "fr": "Eurodance",
+  "en": "Eurodance",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gabber": {
+  "qid": "Q820049",
+  "label": "gabber",
+  "fr": "Gabber (musique)",
+  "en": "Gabber",
+  "sur": "exact",
+  "score": 2
+ },
+ "trancenl": {
+  "qid": "Q377185",
+  "label": "musique néerlandaise",
+  "fr": "Musique néerlandaise",
+  "en": "Music of the Netherlands",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "newbeat": {
+  "qid": "Q1890098",
+  "label": "New beat",
+  "fr": "New beat",
+  "en": "New beat",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "swisselectro": {
+  "qid": "Q3437879",
+  "label": "Rock suisse",
+  "fr": "Rock suisse",
+  "en": "Rock music in Switzerland",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "austropop": {
+  "qid": "Q700423",
+  "label": "Austropop",
+  "fr": "Austropop",
+  "en": "Austropop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "viennadub": {
+  "qid": "Q251192",
+  "label": "downtempo",
+  "fr": "Downtempo",
+  "en": "Downtempo",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "italia": {
+  "qid": "Q774475",
+  "label": "Canto a tenore",
+  "fr": "Cantu a tenore",
+  "en": "Cantu a tenore",
+  "sur": "proche",
+  "score": 1.2
+ },
+ "canzone": {
+  "qid": "Q1195630",
+  "label": "chanson napolitaine",
+  "fr": "Chanson napolitaine",
+  "en": "Canzone napoletana",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "progit": {
+  "qid": "Q725888",
+  "label": "rock progressif italien",
+  "fr": "Rock progressif italien",
+  "en": "Italian progressive rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "italodisco": {
+  "qid": "Q744417",
+  "label": "italo disco",
+  "fr": "Italo disco",
+  "en": "Italo disco",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "napoli": {
+  "qid": "Q1195630",
+  "label": "chanson napolitaine",
+  "fr": "Chanson napolitaine",
+  "en": "Canzone napoletana",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "tarantella": {
+  "qid": "Q324617",
+  "label": "tarentelle",
+  "fr": "Tarentelle",
+  "en": "Tarantella",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "flamenco": {
+  "qid": "Q9764",
+  "label": "flamenco",
+  "fr": "Flamenco",
+  "en": "Flamenco",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rumbacat": {
+  "qid": "Q2707994",
+  "label": "rumba catalane",
+  "fr": "Rumba catalane",
+  "en": "Catalan rumba",
+  "sur": "exact",
+  "score": 2
+ },
+ "movida": {
+  "qid": "Q492264",
+  "label": "musique de film",
+  "fr": "Musique de film",
+  "en": "Film score",
+  "sur": "proche",
+  "score": 1
+ },
+ "galicia": {
+  "qid": "Q10334896",
+  "label": "musique galicienne",
+  "fr": "Musique galicienne",
+  "en": null,
+  "sur": "exact",
+  "score": 2.3
+ },
+ "fado": {
+  "qid": "Q185676",
+  "label": "fado",
+  "fr": "Fado",
+  "en": "Fado",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rebetiko": {
+  "qid": "Q220528",
+  "label": "Rebetiko",
+  "fr": "Rébétiko",
+  "en": "Rebetiko",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "entechno": {
+  "qid": "Q53806314",
+  "label": "éntekhno",
+  "fr": null,
+  "en": "Éntekhno",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "nordic": {
+  "qid": "Q7655004",
+  "label": "jazz suédois",
+  "fr": "Jazz suédois",
+  "en": "Swedish jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "melodeath": {
+  "qid": "Q253918",
+  "label": "death metal mélodique",
+  "fr": "Death metal mélodique",
+  "en": "Melodic death metal",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "blackmetal": {
+  "qid": "Q2296521",
+  "label": "Black metal norvégien",
+  "fr": "Black metal norvégien",
+  "en": "Early Norwegian black metal scene",
+  "sur": "exact",
+  "score": 2
+ },
+ "ecmjazz": {
+  "qid": "Q136537836",
+  "label": "Nordic jazz",
+  "fr": null,
+  "en": "Nordic jazz",
+  "sur": "proche",
+  "score": 1
+ },
+ "spacedisco": {
+  "qid": "Q2608506",
+  "label": "space disco",
+  "fr": "Space disco",
+  "en": "Space disco",
+  "sur": "exact",
+  "score": 2
+ },
+ "bergen": {
+  "qid": "Q2897092",
+  "label": "bergerette",
+  "fr": "Bergerette",
+  "en": "Bergerette",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "danishindie": {
+  "qid": "Q5219842",
+  "label": "Jazz danois",
+  "fr": "Jazz danois",
+  "en": "Danish jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "suomirock": {
+  "qid": "Q2988851",
+  "label": "Histoire du rock finlandais",
+  "fr": "Rock finlandais",
+  "en": "Rock music in Finland",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "fintango": {
+  "qid": "Q1762761",
+  "label": "tango finlandais",
+  "fr": "Tango finlandais",
+  "en": "Finnish tango",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "iceland": {
+  "qid": "Q209137",
+  "label": "post-rock",
+  "fr": "Post-rock",
+  "en": "Post-rock",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "estonia": {
+  "qid": "Q2164565",
+  "label": "holy minimalism",
+  "fr": null,
+  "en": "Holy minimalism",
+  "sur": "proche",
+  "score": 1
+ },
+ "latvia": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "vilnius": {
+  "qid": "Q211781",
+  "label": "free jazz",
+  "fr": "Free jazz",
+  "en": "Free jazz",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "polishjazz": {
+  "qid": "Q7210038",
+  "label": "jazz polonais",
+  "fr": "Jazz polonais",
+  "en": "Polish jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "discopolo": {
+  "qid": "Q1185390",
+  "label": "disco polo",
+  "fr": "Disco polo",
+  "en": "Disco polo",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "prague": {
+  "qid": "Q11379448",
+  "label": "Prague underground",
+  "fr": null,
+  "en": "Prague underground (culture)",
+  "sur": "proche",
+  "score": 1
+ },
+ "czpop": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "slovpop": {
+  "qid": "Q7541571",
+  "label": "Slovak folk music",
+  "fr": null,
+  "en": "Slovak folk music",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "tanchaz": {
+  "qid": "Q3437846",
+  "label": "Rock hongrois",
+  "fr": "Rock hongrois",
+  "en": "Rock music in Hungary",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "hubeat": {
+  "qid": "Q3437846",
+  "label": "Rock hongrois",
+  "fr": "Rock hongrois",
+  "en": "Rock music in Hungary",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "lautari": {
+  "qid": "Q98528195",
+  "label": "lăutărească music",
+  "fr": null,
+  "en": "Lăutărească music",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "rominimal": {
+  "qid": "Q17091278",
+  "label": "musique folklorique roumaine",
+  "fr": null,
+  "en": "Muzică populară",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "bgvoices": {
+  "qid": "Q25483671",
+  "label": "Bulgarian jazz",
+  "fr": null,
+  "en": "Bulgarian jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "chalga": {
+  "qid": "Q870340",
+  "label": "tchalga",
+  "fr": "Tchalga",
+  "en": "Chalga",
+  "sur": "exact",
+  "score": 2
+ },
+ "turbofolk": {
+  "qid": "Q786815",
+  "label": "turbo folk",
+  "fr": "Turbo folk",
+  "en": "Turbo-folk",
+  "sur": "exact",
+  "score": 2
+ },
+ "guca": {
+  "qid": "Q3135801",
+  "label": "Hip-hop serbe",
+  "fr": "Hip-hop serbe",
+  "en": "Serbian hip-hop",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "klapa": {
+  "qid": "Q1428470",
+  "label": "Klapa",
+  "fr": "Klapa",
+  "en": "Klapa",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "laibach": {
+  "qid": "Q3437876",
+  "label": "Rock slovène",
+  "fr": "Rock slovène",
+  "en": "Rock music in Slovenia",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "sevdah": {
+  "qid": "Q674684",
+  "label": "sevdalinka",
+  "fr": "Sevdalinka",
+  "en": "Sevdalinka",
+  "sur": "exact",
+  "score": 2
+ },
+ "skopje": {
+  "qid": "Q7361460",
+  "label": "rom kbach",
+  "fr": null,
+  "en": "Rom kbach",
+  "sur": "proche",
+  "score": 0.4
+ },
+ "isopoly": {
+  "qid": "Q47112",
+  "label": "iso-polyphonie albanaise",
+  "fr": "Iso-polyphonie albanaise",
+  "en": "Albanian iso-polyphony",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "kyiv": {
+  "qid": "Q18324847",
+  "label": "Kievan chant",
+  "fr": null,
+  "en": "Kievan chant",
+  "sur": "proche",
+  "score": 0.9
+ },
+ "minsk": {
+  "qid": "Q598929",
+  "label": "post-punk",
+  "fr": "Post-punk",
+  "en": "Post-punk",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "moldova": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "hiphop": {
+  "qid": "Q11401",
+  "label": "hip-hop",
+  "fr": "Hip-hop",
+  "en": "Hip-hop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "soul": {
+  "qid": "Q850412",
+  "label": "RnB contemporain",
+  "fr": "RnB contemporain",
+  "en": "Contemporary R&B",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "blues": {
+  "qid": "Q9759",
+  "label": "blues",
+  "fr": "Blues",
+  "en": "Blues",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "funk": {
+  "qid": "Q164444",
+  "label": "funk",
+  "fr": "Funk",
+  "en": "Funk",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "usrock": {
+  "qid": "Q3437802",
+  "label": "rock américain",
+  "fr": "Rock américain",
+  "en": "American rock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bebop": {
+  "qid": "Q105513",
+  "label": "bebop",
+  "fr": "Bebop",
+  "en": "Bebop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "nola": {
+  "qid": "Q1982426",
+  "label": "jazz Nouvelle-Orléans",
+  "fr": "Jazz Nouvelle-Orléans",
+  "en": "New Orleans jazz",
+  "sur": "proche",
+  "score": 1
+ },
+ "freejazz": {
+  "qid": "Q211781",
+  "label": "free jazz",
+  "fr": "Free jazz",
+  "en": "Free jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "spiritual": {
+  "qid": "Q98528204",
+  "label": "spiritual jazz",
+  "fr": null,
+  "en": "Spiritual jazz",
+  "sur": "exact",
+  "score": 2
+ },
+ "memphis": {
+  "qid": "Q3510161",
+  "label": "Memphis soul",
+  "fr": "Memphis soul",
+  "en": "Memphis soul",
+  "sur": "proche",
+  "score": 1
+ },
+ "phillysoul": {
+  "qid": "Q1546028",
+  "label": "Philadelphia soul",
+  "fr": "Philadelphia soul",
+  "en": "Philadelphia soul",
+  "sur": "exact",
+  "score": 2
+ },
+ "disco": {
+  "qid": "Q58339",
+  "label": "disco",
+  "fr": "Disco",
+  "en": "Disco",
+  "sur": "exact",
+  "score": 2
+ },
+ "gospel": {
+  "qid": "Q180268",
+  "label": "gospel",
+  "fr": "Gospel",
+  "en": "Gospel music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gogo": {
+  "qid": "Q2697917",
+  "label": "go-go",
+  "fr": "Go-go",
+  "en": "Go-go",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "doowop": {
+  "qid": "Q546359",
+  "label": "Doo-wop",
+  "fr": "Doo-wop",
+  "en": "Doo-wop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "detroittechno": {
+  "qid": "Q526463",
+  "label": "Techno de Détroit",
+  "fr": "Techno de Détroit",
+  "en": "Detroit techno",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chicagohouse": {
+  "qid": "Q874038",
+  "label": "deep house",
+  "fr": "Deep house",
+  "en": "Deep house",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "westcoast": {
+  "qid": "Q429264",
+  "label": "rap West Coast",
+  "fr": "Rap West Coast",
+  "en": "West Coast hip-hop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "southrap": {
+  "qid": "Q6010",
+  "label": "rap",
+  "fr": "Rap",
+  "en": "Rapping",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "newjack": {
+  "qid": "Q840065",
+  "label": "new jack swing",
+  "fr": "New jack swing",
+  "en": "New jack swing",
+  "sur": "exact",
+  "score": 2
+ },
+ "grunge": {
+  "qid": "Q11365",
+  "label": "grunge",
+  "fr": "Grunge",
+  "en": "Grunge",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "nypunk": {
+  "qid": "Q928825",
+  "label": "garage house",
+  "fr": "Garage house",
+  "en": "Garage house",
+  "sur": "proche",
+  "score": 0.87
+ },
+ "dchc": {
+  "qid": "Q824948",
+  "label": "Washington, D.C. hardcore",
+  "fr": "Washington, D.C. hardcore",
+  "en": "Washington, D.C., hardcore",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "sfpsych": {
+  "qid": "Q1778129",
+  "label": "San Francisco Sound",
+  "fr": "San Francisco Sound",
+  "en": "San Francisco sound",
+  "sur": "proche",
+  "score": 0.87
+ },
+ "surf": {
+  "qid": "Q106581470",
+  "label": "surf rock",
+  "fr": null,
+  "en": "Surf-rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "yacht": {
+  "qid": "Q28401124",
+  "label": "Yacht rock",
+  "fr": "Yacht rock",
+  "en": "Yacht rock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rockabilly": {
+  "qid": "Q203720",
+  "label": "rockabilly",
+  "fr": "Rockabilly",
+  "en": "Rockabilly",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "country": {
+  "qid": "Q83440",
+  "label": "musique country",
+  "fr": "Musique country",
+  "en": "Country music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bluegrass": {
+  "qid": "Q213714",
+  "label": "bluegrass",
+  "fr": "Bluegrass",
+  "en": "Bluegrass music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "cajun": {
+  "qid": "Q245296",
+  "label": "zarico",
+  "fr": "Zarico",
+  "en": "Zydeco",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "tejano": {
+  "qid": "Q431415",
+  "label": "tejano",
+  "fr": null,
+  "en": "Tejano music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "salsa": {
+  "qid": "Q208239",
+  "label": "salsa",
+  "fr": "Salsa",
+  "en": "Salsa music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "slackkey": {
+  "qid": "Q6956465",
+  "label": "Na mele paleoleo",
+  "fr": "Na mele paleoleo",
+  "en": "Nā mele paleoleo",
+  "sur": "proche",
+  "score": 0.43
+ },
+ "canfolk": {
+  "qid": "Q17513988",
+  "label": "Canadian folk music",
+  "fr": null,
+  "en": "Canadian folk music",
+  "sur": "proche",
+  "score": 1
+ },
+ "quebec": {
+  "qid": "Q2956164",
+  "label": "chanson québécoise",
+  "fr": "Chanson québécoise",
+  "en": null,
+  "sur": "exact",
+  "score": 2.3
+ },
+ "toronto": {
+  "qid": "Q4428744",
+  "label": "son cubain",
+  "fr": "Son cubain",
+  "en": "Son cubano",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "inuit": {
+  "qid": "Q2956224",
+  "label": "chant de gorge inuit",
+  "fr": "Chant de gorge inuit",
+  "en": "Inuit throat singing",
+  "sur": "exact",
+  "score": 2
+ },
+ "mariachi": {
+  "qid": "Q464129",
+  "label": "mariachi",
+  "fr": "Mariachi",
+  "en": "Mariachi",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "norteno": {
+  "qid": "Q1780056",
+  "label": "musique norteña",
+  "fr": "Musique norteña",
+  "en": "Norteño (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bolero": {
+  "qid": "Q25101770",
+  "label": "Mexican jazz",
+  "fr": null,
+  "en": "Jazz in Mexico",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "jarocho": {
+  "qid": "Q1797650",
+  "label": "son jarocho",
+  "fr": "Son jarocho",
+  "en": "Son jarocho",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "punta": {
+  "qid": "Q283405",
+  "label": "Punta",
+  "fr": "Punta (musique)",
+  "en": "Punta",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "nicaragua": {
+  "qid": "Q623715",
+  "label": "musique aléatoire",
+  "fr": "Musique aléatoire",
+  "en": "Aleatoric music",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "panama": {
+  "qid": "Q500879",
+  "label": "reggae en español",
+  "fr": "Reggae en español",
+  "en": "Reggae en Español",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "son": {
+  "qid": "Q4428744",
+  "label": "son cubain",
+  "fr": "Son cubain",
+  "en": "Son cubano",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mambo": {
+  "qid": "Q16986699",
+  "label": "cha-cha-cha",
+  "fr": "Cha-cha-cha (musique)",
+  "en": "Cha-cha-chá (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "afrocuban": {
+  "qid": "Q3163340",
+  "label": "jazz afro-cubain",
+  "fr": "Jazz afro-cubain",
+  "en": "Afro-Cuban jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rumbacuba": {
+  "qid": "Q388475",
+  "label": "rumba",
+  "fr": "Rumba",
+  "en": "Cuban rumba",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "ska": {
+  "qid": "Q54365",
+  "label": "ska",
+  "fr": "Ska",
+  "en": "Ska",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rocksteady": {
+  "qid": "Q573484",
+  "label": "rocksteady",
+  "fr": "Rocksteady",
+  "en": "Rocksteady",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "dancehall": {
+  "qid": "Q474027",
+  "label": "dance hall",
+  "fr": "Dancehall",
+  "en": "Dancehall",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kompa": {
+  "qid": "Q2726026",
+  "label": "Konpa",
+  "fr": "Compas (genre musical)",
+  "en": "Compas",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rasin": {
+  "qid": "Q7295057",
+  "label": "Musique racine",
+  "fr": "Musique racine",
+  "en": "Rasin",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "merengue": {
+  "qid": "Q282131",
+  "label": "merengue",
+  "fr": "Merengue",
+  "en": "Merengue music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bachata": {
+  "qid": "Q40461",
+  "label": "bachata",
+  "fr": "Bachata",
+  "en": "Bachata (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "reggaeton": {
+  "qid": "Q202930",
+  "label": "reggaeton",
+  "fr": "Reggaeton",
+  "en": "Reggaeton",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "calypso": {
+  "qid": "Q752785",
+  "label": "calypso",
+  "fr": "Calypso (musique)",
+  "en": "Calypso music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "soca": {
+  "qid": "Q1051735",
+  "label": "Soca",
+  "fr": "Soca",
+  "en": "Soca music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "cumbia": {
+  "qid": "Q723418",
+  "label": "cumbia",
+  "fr": "Cumbia",
+  "en": "Cumbia (Colombia)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "champeta": {
+  "qid": "Q1061165",
+  "label": "Champeta",
+  "fr": "Champeta",
+  "en": "Champeta",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "vallenato": {
+  "qid": "Q1574985",
+  "label": "vallenato",
+  "fr": "Vallenato",
+  "en": "Vallenato",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "salsacali": {
+  "qid": "Q535402",
+  "label": "Tropipop",
+  "fr": "Tropipop",
+  "en": "Tropipop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "joropo": {
+  "qid": "Q1202208",
+  "label": "joropo",
+  "fr": "Joropo",
+  "en": "Joropo",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "pasillo": {
+  "qid": "Q7142141",
+  "label": "pasillo",
+  "fr": "Pasillo",
+  "en": "Pasillo",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chicha": {
+  "qid": "Q1143741",
+  "label": "Chicha (musique)",
+  "fr": "Chicha (musique)",
+  "en": null,
+  "sur": "exact",
+  "score": 2.3
+ },
+ "afroperu": {
+  "qid": "Q16993565",
+  "label": "Afro-Peruvian music",
+  "fr": null,
+  "en": "Afro-Peruvian music",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "andean": {
+  "qid": "Q492096",
+  "label": "musique andine",
+  "fr": "Musique andine",
+  "en": "Andean music",
+  "sur": "exact",
+  "score": 2
+ },
+ "nuevacancion": {
+  "qid": "Q1151259",
+  "label": "Nueva canción",
+  "fr": "Nueva canción",
+  "en": "Nueva canción",
+  "sur": "exact",
+  "score": 2
+ },
+ "argentina": {
+  "qid": "Q646026",
+  "label": "Rock argentin",
+  "fr": "Rock argentin",
+  "en": "Argentine rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "folkarg": {
+  "qid": "Q25116",
+  "label": "tango argentin",
+  "fr": null,
+  "en": "Argentine tango",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "rockarg": {
+  "qid": "Q646026",
+  "label": "Rock argentin",
+  "fr": "Rock argentin",
+  "en": "Argentine rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "candombe": {
+  "qid": "Q1033073",
+  "label": "Candombe",
+  "fr": "Candombe",
+  "en": "Candombe",
+  "sur": "exact",
+  "score": 2
+ },
+ "guarania": {
+  "qid": "Q3278092",
+  "label": "Guarania",
+  "fr": "Guarania",
+  "en": "Guarania (music)",
+  "sur": "exact",
+  "score": 2
+ },
+ "tropicalia": {
+  "qid": "Q1413061",
+  "label": "tropicalisme",
+  "fr": "Tropicalisme",
+  "en": "Tropicália",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "samba": {
+  "qid": "Q11403",
+  "label": "samba",
+  "fr": "Samba (musique)",
+  "en": "Samba",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "choro": {
+  "qid": "Q1076539",
+  "label": "choro",
+  "fr": "Choro",
+  "en": "Choro",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "forro": {
+  "qid": "Q586110",
+  "label": "Forró",
+  "fr": "Forró",
+  "en": "Forró",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "funkcarioca": {
+  "qid": "Q1931130",
+  "label": "funk carioca",
+  "fr": "Funk carioca",
+  "en": "Funk carioca",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "axe": {
+  "qid": "Q1435485",
+  "label": "axé",
+  "fr": "Axé",
+  "en": "Axé",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mangue": {
+  "qid": "Q1759189",
+  "label": "Mangue beat",
+  "fr": "Mangue beat",
+  "en": "Mangue bit",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "sambasoul": {
+  "qid": "Q108556056",
+  "label": "samba soul",
+  "fr": "Samba soul",
+  "en": null,
+  "sur": "exact",
+  "score": 2
+ },
+ "afrobeats": {
+  "qid": "Q25099840",
+  "label": "afrobeats",
+  "fr": "Afrobeats",
+  "en": "Afrobeats",
+  "sur": "exact",
+  "score": 2
+ },
+ "juju": {
+  "qid": "Q1715700",
+  "label": "musique juju",
+  "fr": "Juju (musique)",
+  "en": "Jùjú music",
+  "sur": "exact",
+  "score": 2
+ },
+ "fuji": {
+  "qid": "Q3509353",
+  "label": "fuji",
+  "fr": "Fuji (musique)",
+  "en": "Fuji music",
+  "sur": "exact",
+  "score": 2
+ },
+ "highlife": {
+  "qid": "Q963061",
+  "label": "highlife",
+  "fr": "Highlife (musique)",
+  "en": "Highlife",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "hiplife": {
+  "qid": "Q1619932",
+  "label": "Hiplife",
+  "fr": "Hiplife",
+  "en": "Hiplife",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mbalax": {
+  "qid": "Q556959",
+  "label": "Mbalax",
+  "fr": "Mbalax",
+  "en": "Mbalax",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "baobab": {
+  "qid": "Q388475",
+  "label": "rumba",
+  "fr": "Rumba",
+  "en": "Cuban rumba",
+  "sur": "proche",
+  "score": 0.75
+ },
+ "mali": {
+  "qid": "Q7800608",
+  "label": "Tichoumaren",
+  "fr": "Tichoumaren",
+  "en": "Desert blues",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "wassoulou": {
+  "qid": "Q7972788",
+  "label": "musique wassoulou",
+  "fr": null,
+  "en": "Wassoulou music",
+  "sur": "exact",
+  "score": 2
+ },
+ "guinea": {
+  "qid": "Q3328774",
+  "label": "musique symphonique",
+  "fr": "Musique symphonique",
+  "en": null,
+  "sur": "proche",
+  "score": 0.5
+ },
+ "coupedecale": {
+  "qid": "Q227036",
+  "label": "zouglou",
+  "fr": "Zouglou",
+  "en": "Zouglou",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "burkina": {
+  "qid": "Q3328774",
+  "label": "musique symphonique",
+  "fr": "Musique symphonique",
+  "en": null,
+  "sur": "proche",
+  "score": 0.5
+ },
+ "tuareg": {
+  "qid": "Q10292943",
+  "label": "guitarrada",
+  "fr": null,
+  "en": "Guitarrada",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "benin": {
+  "qid": "Q164444",
+  "label": "funk",
+  "fr": "Funk",
+  "en": "Funk",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "togo": {
+  "qid": "Q3135799",
+  "label": "Hip-hop togolais",
+  "fr": "Hip-hop togolais",
+  "en": "Togolese hip-hop",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "makossa": {
+  "qid": "Q1815364",
+  "label": "Makossa",
+  "fr": "Makossa",
+  "en": "Makossa",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bikutsi": {
+  "qid": "Q860196",
+  "label": "bikutsi",
+  "fr": "Bikutsi",
+  "en": "Bikutsi",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gabon": {
+  "qid": "Q3328684",
+  "label": "musique gabonaise",
+  "fr": "Musique gabonaise",
+  "en": "Music of Gabon",
+  "sur": "exact",
+  "score": 2
+ },
+ "rumbacongo": {
+  "qid": "Q3453150",
+  "label": "rumba congolaise",
+  "fr": "Rumba congolaise",
+  "en": "Congolese rumba",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "congotronics": {
+  "qid": "Q1125657",
+  "label": "conga",
+  "fr": null,
+  "en": "Conga (music)",
+  "sur": "proche",
+  "score": 1
+ },
+ "brazza": {
+  "qid": "Q3453150",
+  "label": "rumba congolaise",
+  "fr": "Rumba congolaise",
+  "en": "Congolese rumba",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "semba": {
+  "qid": "Q1470503",
+  "label": "semba",
+  "fr": "Semba (musique)",
+  "en": "Semba",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kuduro": {
+  "qid": "Q1191544",
+  "label": "Kuduro",
+  "fr": "Kuduro",
+  "en": "Kuduro",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kwaito": {
+  "qid": "Q956717",
+  "label": "Kwaito",
+  "fr": "Kwaito",
+  "en": "Kwaito",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "amapiano": {
+  "qid": "Q85741139",
+  "label": "amapiano",
+  "fr": "Amapiano",
+  "en": "Amapiano",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gqom": {
+  "qid": "Q29973057",
+  "label": "Gqom",
+  "fr": "Gqom",
+  "en": "Gqom",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "sajazz": {
+  "qid": "Q7565881",
+  "label": "South African jazz",
+  "fr": null,
+  "en": "South African jazz",
+  "sur": "proche",
+  "score": 0.87
+ },
+ "mbaqanga": {
+  "qid": "Q1914924",
+  "label": "Mbaqanga",
+  "fr": "Mbaqanga",
+  "en": "Mbaqanga",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chimurenga": {
+  "qid": "Q5099460",
+  "label": "Chimurenga",
+  "fr": "Chimurenga",
+  "en": "Chimurenga music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "zamrock": {
+  "qid": "Q145980",
+  "label": "rock zambien",
+  "fr": "Rock zambien",
+  "en": "Zamrock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "marrabenta": {
+  "qid": "Q1786724",
+  "label": "Marrabenta",
+  "fr": "Marrabenta",
+  "en": "Marrabenta",
+  "sur": "exact",
+  "score": 2
+ },
+ "salegy": {
+  "qid": "Q3032090",
+  "label": "Salegy",
+  "fr": "Salegy",
+  "en": "Salegy",
+  "sur": "exact",
+  "score": 2
+ },
+ "sega": {
+  "qid": "Q1781796",
+  "label": "séga",
+  "fr": "Séga",
+  "en": "Sega (genre)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "benga": {
+  "qid": "Q6301761",
+  "label": "Benga (musique)",
+  "fr": "Benga (musique)",
+  "en": "Benga music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "taarab": {
+  "qid": "Q1564596",
+  "label": "Twarab",
+  "fr": "Twarab",
+  "en": "Taarab",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "bongoflava": {
+  "qid": "Q630689",
+  "label": "Bongo Flava",
+  "fr": "Bongo Flava",
+  "en": "Bongo Flava",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kampala": {
+  "qid": null,
+  "label": null,
+  "fr": null,
+  "en": null,
+  "sur": null
+ },
+ "burundi": {
+  "qid": "Q505343",
+  "label": "jongo",
+  "fr": "Jongo",
+  "en": "Jongo",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "somalia": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "sudan": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "gnawa": {
+  "qid": "Q2000173",
+  "label": "musique gnaoua",
+  "fr": "Musique gnaoua",
+  "en": "Gnawa music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "ghiwane": {
+  "qid": "Q16977816",
+  "label": "pop marocaine",
+  "fr": null,
+  "en": "Moroccan pop",
+  "sur": "proche",
+  "score": 0.53
+ },
+ "rai": {
+  "qid": "Q839029",
+  "label": "raï",
+  "fr": "Raï",
+  "en": "Raï",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chaabi": {
+  "qid": "Q2961766",
+  "label": "chaâbi",
+  "fr": "Chaâbi (Algérie)",
+  "en": "Chaabi (Algeria)",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "kabyle": {
+  "qid": "Q3328694",
+  "label": "musique kabyle",
+  "fr": "Musique kabyle",
+  "en": null,
+  "sur": "proche",
+  "score": 0.8
+ },
+ "oudtn": {
+  "qid": "Q936552",
+  "label": "musique tunisienne",
+  "fr": "Musique tunisienne",
+  "en": "Music of Tunisia",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "libya": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "mauritania": {
+  "qid": "Q15362491",
+  "label": "moresque",
+  "fr": "Moresque",
+  "en": "Moresca",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "morna": {
+  "qid": "Q502535",
+  "label": "morna",
+  "fr": "Morna",
+  "en": "Morna (music)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kora": {
+  "qid": "Q1492977",
+  "label": "Gambian hip hop",
+  "fr": null,
+  "en": "Gambian hip-hop",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "gumbe": {
+  "qid": "Q5618068",
+  "label": "Goumbé",
+  "fr": "Gumbe",
+  "en": "Gumbe",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "palmwine": {
+  "qid": "Q5480212",
+  "label": "palm-wine music",
+  "fr": "Palm-wine music",
+  "en": "Palm-wine music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "aboriginal": {
+  "qid": "Q2340395",
+  "label": "Musique aborigène",
+  "fr": "Musique aborigène",
+  "en": "Indigenous music of Australia",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "outback": {
+  "qid": "Q3437817",
+  "label": "Rock australien",
+  "fr": "Rock australien",
+  "en": "Rock music in Australia",
+  "sur": "exact",
+  "score": 2
+ },
+ "ozpsych": {
+  "qid": "Q2137519",
+  "label": "Australian reggae",
+  "fr": null,
+  "en": "Australian reggae",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "dunedin": {
+  "qid": "Q267287",
+  "label": "Dunedin Sound",
+  "fr": "Dunedin sound",
+  "en": "Dunedin sound",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "maori": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "jpop": {
+  "qid": "Q131578",
+  "label": "J-pop",
+  "fr": "J-pop",
+  "en": "J-pop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "jfusion": {
+  "qid": "Q105527",
+  "label": "jazz fusion",
+  "fr": "Jazz fusion",
+  "en": "Jazz fusion",
+  "sur": "proche",
+  "score": 1
+ },
+ "jrockmain": {
+  "qid": "Q1055871",
+  "label": "rock japonais",
+  "fr": "Rock japonais",
+  "en": "Japanese rock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "visualkei": {
+  "qid": "Q131425",
+  "label": "visual kei",
+  "fr": "Visual kei",
+  "en": "Visual kei",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "anisong": {
+  "qid": "Q608862",
+  "label": "anison",
+  "fr": "Anison",
+  "en": "Anime song",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "vgmjp": {
+  "qid": "Q1062702",
+  "label": "musique de jeu vidéo",
+  "fr": "Musique de jeu vidéo",
+  "en": "Video game music",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "tsugaru": {
+  "qid": "Q3541635",
+  "label": "Tsugaru shamisen",
+  "fr": "Tsugaru shamisen",
+  "en": "Tsugaru-jamisen",
+  "sur": "exact",
+  "score": 2
+ },
+ "jhiphop": {
+  "qid": "Q1683348",
+  "label": "J-Rap",
+  "fr": "J-rap",
+  "en": "Japanese hip-hop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "khiphop": {
+  "qid": "Q6431989",
+  "label": "Hip-hop en Corée du Sud",
+  "fr": "Hip-hop sud-coréen",
+  "en": "Korean hip-hop",
+  "sur": "proche",
+  "score": 1.2
+ },
+ "krnb": {
+  "qid": null,
+  "label": null,
+  "fr": null,
+  "en": null,
+  "sur": null
+ },
+ "pansori": {
+  "qid": "Q482981",
+  "label": "Pansori",
+  "fr": "Pansori",
+  "en": "Pansori",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "cantorock": {
+  "qid": "Q573484",
+  "label": "rocksteady",
+  "fr": "Rocksteady",
+  "en": "Rocksteady",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "chineseclassic": {
+  "qid": "Q51446080",
+  "label": "Chinese traditional music",
+  "fr": null,
+  "en": "Chinese traditional music",
+  "sur": "proche",
+  "score": 1
+ },
+ "hokkien": {
+  "qid": "Q278409",
+  "label": "Tpop",
+  "fr": "T-pop",
+  "en": "Hokkien pop",
+  "sur": "proche",
+  "score": 0.97
+ },
+ "vpop": {
+  "qid": "Q5398894",
+  "label": "V-pop",
+  "fr": "V-pop",
+  "en": "V-pop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "indopop": {
+  "qid": "Q1884689",
+  "label": "pop indonésienne",
+  "fr": null,
+  "en": "Indo pop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "jaipong": {
+  "qid": "Q3160589",
+  "label": "Jaipongan",
+  "fr": "Jaipongan",
+  "en": "Jaipongan",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "pinoyhiphop": {
+  "qid": "Q7196456",
+  "label": "Hip-hop pinoy",
+  "fr": "Hip-hop pinoy",
+  "en": "Pinoy hip-hop",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "indianindie": {
+  "qid": "Q6168383",
+  "label": "Indian jazz",
+  "fr": null,
+  "en": "Jazz in India",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "punjabipop": {
+  "qid": "Q3535998",
+  "label": "pop indienne",
+  "fr": null,
+  "en": "Indian pop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "ghazal": {
+  "qid": "Q281111",
+  "label": "ghazal",
+  "fr": "Ghazal",
+  "en": "Ghazal",
+  "sur": "exact",
+  "score": 2
+ },
+ "kollywood": {
+  "qid": null,
+  "label": null,
+  "fr": null,
+  "en": null,
+  "sur": null
+ },
+ "rabindra": {
+  "qid": "Q3345491",
+  "label": "Rabindra Sangeet",
+  "fr": null,
+  "en": "Rabindra Sangeet",
+  "sur": "exact",
+  "score": 2
+ },
+ "shaabieg": {
+  "qid": "Q16323732",
+  "label": "Chaâbi",
+  "fr": null,
+  "en": "Shaabi",
+  "sur": "exact",
+  "score": 2
+ },
+ "egpop": {
+  "qid": "Q25230739",
+  "label": "mahraganat",
+  "fr": "Mahraganat",
+  "en": "Mahraganat",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "lebindie": {
+  "qid": "Q6510987",
+  "label": "Hip-hop libanais",
+  "fr": "Hip-hop libanais",
+  "en": "Lebanese hip-hop",
+  "sur": "proche",
+  "score": 0.6
+ },
+ "arabpop": {
+  "qid": "Q624081",
+  "label": "pop arabe",
+  "fr": "Pop arabe",
+  "en": "Arabic pop",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "israrock": {
+  "qid": "Q2917227",
+  "label": "Rock israélien",
+  "fr": "Rock israélien",
+  "en": "Israeli rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "iranrap": {
+  "qid": "Q840748",
+  "label": "hip-hop iranien",
+  "fr": "Hip-hop iranien",
+  "en": "Iranian hip-hop",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "kurdish": {
+  "qid": "Q1793004",
+  "label": "musique kurde",
+  "fr": "Musique kurde",
+  "en": "Kurdish music",
+  "sur": "exact",
+  "score": 2
+ },
+ "turkrap": {
+  "qid": "Q483740",
+  "label": "Rock turc",
+  "fr": "Rock turc",
+  "en": "Anatolian rock",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "turku": {
+  "qid": "Q1939197",
+  "label": "Türkü",
+  "fr": "Türkü",
+  "en": "Türkü",
+  "sur": "exact",
+  "score": 2
+ },
+ "varfr": {
+  "qid": "Q7915876",
+  "label": "musique de variétés",
+  "fr": "Variété (musique)",
+  "en": "Variety (radio)",
+  "sur": "exact",
+  "score": 2
+ },
+ "frpop": {
+  "qid": "Q1162954",
+  "label": "pop française",
+  "fr": "Pop française",
+  "en": "French pop music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "jazzparis": {
+  "qid": "Q844245",
+  "label": "jazz manouche",
+  "fr": "Jazz manouche",
+  "en": "Gypsy jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "bretagne": {
+  "qid": "Q910606",
+  "label": "musique bretonne",
+  "fr": "Musique bretonne",
+  "en": "Music of Brittany",
+  "sur": "exact",
+  "score": 2
+ },
+ "corse": {
+  "qid": "Q2936886",
+  "label": "cantèra",
+  "fr": "Polyphonie dans les Pyrénées gasconnes",
+  "en": null,
+  "sur": "proche",
+  "score": 0.8
+ },
+ "synthwavefr": {
+  "qid": "Q113509746",
+  "label": "RnB contemporain français",
+  "fr": "RnB contemporain français",
+  "en": null,
+  "sur": "proche",
+  "score": 0.8
+ },
+ "belgianscene": {
+  "qid": "Q815536",
+  "label": "hip-hop en Belgique",
+  "fr": "Rap belge",
+  "en": "Belgian hip-hop",
+  "sur": "proche",
+  "score": 1.2
+ },
+ "ebm": {
+  "qid": "Q372103",
+  "label": "electronic body music",
+  "fr": "Electronic body music",
+  "en": "Electronic body music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "nederpop": {
+  "qid": "Q1936659",
+  "label": "Nederpop",
+  "fr": "Nederpop",
+  "en": "Nederpop",
+  "sur": "exact",
+  "score": 2
+ },
+ "merseybeat": {
+  "qid": "Q546264",
+  "label": "beat",
+  "fr": "Beat (musique)",
+  "en": "Beat music",
+  "sur": "exact",
+  "score": 2
+ },
+ "acidjazz": {
+  "qid": "Q221772",
+  "label": "acid jazz",
+  "fr": "Acid jazz",
+  "en": "Acid jazz",
+  "sur": "exact",
+  "score": 2
+ },
+ "madchester": {
+  "qid": "Q4841596",
+  "label": "Baggy",
+  "fr": "Baggy (musique)",
+  "en": "Baggy",
+  "sur": "exact",
+  "score": 2
+ },
+ "loversrock": {
+  "qid": "Q1872505",
+  "label": "Lovers rock",
+  "fr": "Lovers rock",
+  "en": "Lovers rock",
+  "sur": "exact",
+  "score": 2
+ },
+ "ukdrill": {
+  "qid": "Q189045",
+  "label": "Britpop",
+  "fr": "Britpop",
+  "en": "Britpop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "ukjazz": {
+  "qid": "Q1982426",
+  "label": "jazz Nouvelle-Orléans",
+  "fr": "Jazz Nouvelle-Orléans",
+  "en": "New Orleans jazz",
+  "sur": "proche",
+  "score": 0.57
+ },
+ "ukambient": {
+  "qid": "Q189045",
+  "label": "Britpop",
+  "fr": "Britpop",
+  "en": "Britpop",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "irishrock": {
+  "qid": "Q3437850",
+  "label": "Rock irlandais",
+  "fr": "Rock irlandais",
+  "en": "Rock music in Ireland",
+  "sur": "exact",
+  "score": 2
+ },
+ "deutschrap": {
+  "qid": "Q454071",
+  "label": "hip-hop allemand",
+  "fr": "Hip-hop allemand",
+  "en": "German hip-hop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "hamburg": {
+  "qid": "Q896513",
+  "label": "Hamburger Schule",
+  "fr": "Hamburger Schule",
+  "en": "Hamburger Schule",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "itpop": {
+  "qid": "Q930592",
+  "label": "Italodance",
+  "fr": "Italo dance",
+  "en": "Italo dance",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "itrap": {
+  "qid": "Q470611",
+  "label": "rap italien",
+  "fr": "Hip-hop italien",
+  "en": "Italian hip-hop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "italohouse": {
+  "qid": "Q2702280",
+  "label": "Italo house",
+  "fr": "Italo house",
+  "en": "Italo house",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "spanpop": {
+  "qid": "Q547137",
+  "label": "pop latino",
+  "fr": "Pop latino",
+  "en": "Latin pop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "newflamenco": {
+  "qid": "Q3053954",
+  "label": "nouveau flamenco",
+  "fr": "Nouveau flamenco",
+  "en": "New flamenco",
+  "sur": "exact",
+  "score": 2
+ },
+ "spindie": {
+  "qid": "Q2994332",
+  "label": "rock en espagnol",
+  "fr": "Rock en espagnol",
+  "en": "Rock en español",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "intervencao": {
+  "qid": "Q623715",
+  "label": "musique aléatoire",
+  "fr": "Musique aléatoire",
+  "en": "Aleatoric music",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "laiko": {
+  "qid": "Q2087267",
+  "label": "Laïkó",
+  "fr": "Laïkó",
+  "en": "Laïko",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "swejazz": {
+  "qid": "Q7655004",
+  "label": "jazz suédois",
+  "fr": "Jazz suédois",
+  "en": "Swedish jazz",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "swehouse": {
+  "qid": "Q7655004",
+  "label": "jazz suédois",
+  "fr": "Jazz suédois",
+  "en": "Swedish jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "russpop": {
+  "qid": "Q378495",
+  "label": "musique pop russe",
+  "fr": "Pop russe",
+  "en": "Russian pop",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "russrap": {
+  "qid": "Q3785732",
+  "label": "Hip-hop russe",
+  "fr": "Hip-hop russe",
+  "en": "Russian hip-hop",
+  "sur": "proche",
+  "score": 1
+ },
+ "bards": {
+  "qid": "Q1891685",
+  "label": "chanson russe",
+  "fr": "Chanson russe",
+  "en": "Russian chanson",
+  "sur": "proche",
+  "score": 0.97
+ },
+ "novival": {
+  "qid": "Q646528",
+  "label": "nouvelle vague musicale yougoslave",
+  "fr": "Nouvelle vague musicale yougoslave",
+  "en": "Yugoslav new wave",
+  "sur": "proche",
+  "score": 0.67
+ },
+ "rnbus": {
+  "qid": "Q850412",
+  "label": "RnB contemporain",
+  "fr": "RnB contemporain",
+  "en": "Contemporary R&B",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "uspop": {
+  "qid": "Q4745516",
+  "label": "American pop",
+  "fr": null,
+  "en": "American pop",
+  "sur": "proche",
+  "score": 1
+ },
+ "indieus": {
+  "qid": "Q183504",
+  "label": "rock indépendant",
+  "fr": "Rock indépendant",
+  "en": "Indie rock",
+  "sur": "proche",
+  "score": 0.97
+ },
+ "emo": {
+  "qid": "Q10926",
+  "label": "emo",
+  "fr": "Emo",
+  "en": "Emo",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "thrash": {
+  "qid": "Q483352",
+  "label": "thrash metal",
+  "fr": "Thrash metal",
+  "en": "Thrash metal",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "neosoul": {
+  "qid": "Q268253",
+  "label": "neo soul",
+  "fr": "Neo soul",
+  "en": "Neo soul",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "hyphy": {
+  "qid": "Q2043175",
+  "label": "Hyphy",
+  "fr": "Hyphy",
+  "en": "Hyphy",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "exotica": {
+  "qid": "Q916387",
+  "label": "exotica",
+  "fr": "Exotica (genre musical)",
+  "en": "Exotica",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "minimalism": {
+  "qid": "Q572901",
+  "label": "musique minimaliste",
+  "fr": "Musique minimaliste",
+  "en": "Minimal music",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "montreal": {
+  "qid": "Q7118426",
+  "label": "RnB alternatif",
+  "fr": "RnB alternatif",
+  "en": "Alternative R&B",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "banda": {
+  "qid": "Q2812726",
+  "label": "Banda de Sinaloa",
+  "fr": "Banda de Sinaloa",
+  "en": "Banda music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "tumbados": {
+  "qid": "Q108665706",
+  "label": "Corridos tumbados",
+  "fr": "Corridos tumbados",
+  "en": "Corridos tumbados",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "rockmx": {
+  "qid": "Q3437861",
+  "label": "Rock mexicain",
+  "fr": "Rock mexicain",
+  "en": "Rock music in Mexico",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "timba": {
+  "qid": "Q371745",
+  "label": "Timba",
+  "fr": "Timba",
+  "en": "Timba",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "trova": {
+  "qid": "Q497957",
+  "label": "Nueva Trova",
+  "fr": "Nueva trova",
+  "en": "Nueva trova",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "plena": {
+  "qid": "Q2715398",
+  "label": "Plena",
+  "fr": "Plena",
+  "en": "Plena",
+  "sur": "exact",
+  "score": 2
+ },
+ "dembow": {
+  "qid": "Q16491869",
+  "label": "Dembow dominicain",
+  "fr": "Dembow dominicain",
+  "en": "Dominican dembow",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mento": {
+  "qid": "Q1262697",
+  "label": "mento",
+  "fr": "Mento",
+  "en": "Mento",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "mpb": {
+  "qid": "Q1046768",
+  "label": "música popular brasileira",
+  "fr": "Música popular brasileira",
+  "en": "Música popular brasileira",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "sertanejo": {
+  "qid": "Q1958273",
+  "label": "Música sertaneja",
+  "fr": "Sertanejo",
+  "en": "Sertanejo music",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "pagode": {
+  "qid": "Q7124405",
+  "label": "pagode de viola",
+  "fr": null,
+  "en": "Caipira pagode",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "brrock": {
+  "qid": "Q2631396",
+  "label": "rock brésilien",
+  "fr": "Rock brésilien",
+  "en": "Brazilian rock",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "clube": {
+  "qid": "Q11787389",
+  "label": "club/dance music",
+  "fr": null,
+  "en": "Club music",
+  "sur": "proche",
+  "score": 0.33
+ },
+ "brjazz": {
+  "qid": "Q1136331",
+  "label": "nu jazz",
+  "fr": "Nu jazz",
+  "en": "Nu jazz",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "tecnobrega": {
+  "qid": "Q1634085",
+  "label": "Tecno-brega",
+  "fr": "Tecno-brega",
+  "en": "Tecno brega",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "tango": {
+  "qid": "Q1632601",
+  "label": "tango nuevo",
+  "fr": "Tango nuevo",
+  "en": "Nuevo tango",
+  "sur": "proche",
+  "score": 0.8
+ },
+ "cumbiavillera": {
+  "qid": "Q1143752",
+  "label": "Cumbia villera",
+  "fr": "Cumbia villera",
+  "en": "Cumbia villera",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "chamame": {
+  "qid": "Q1060475",
+  "label": "Chamamé",
+  "fr": "Chamamé",
+  "en": "Chamamé",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "argtrap": {
+  "qid": "Q25116",
+  "label": "tango argentin",
+  "fr": null,
+  "en": "Argentine tango",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "chilepop": {
+  "qid": "Q11399",
+  "label": "rock",
+  "fr": "Rock",
+  "en": "Rock music",
+  "sur": "exact",
+  "score": 2
+ },
+ "reggaetoncol": {
+  "qid": "Q9794",
+  "label": "reggae",
+  "fr": "Reggae",
+  "en": "Reggae",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "salsave": {
+  "qid": "Q16947034",
+  "label": "Venezuelan bambuco",
+  "fr": null,
+  "en": "Venezuelan bambuco",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "nghighlife": {
+  "qid": "Q2835456",
+  "label": "Nigerian hip hop",
+  "fr": null,
+  "en": "Nigerian hip hop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "alte": {
+  "qid": "Q110592306",
+  "label": "Alté",
+  "fr": null,
+  "en": "Alté",
+  "sur": "exact",
+  "score": 2
+ },
+ "afrohouse": {
+  "qid": "Q388100",
+  "label": "Afro house",
+  "fr": null,
+  "en": "Afro house",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "gengetone": {
+  "qid": "Q5533135",
+  "label": "genge",
+  "fr": "Genge",
+  "en": "Genge",
+  "sur": "proche",
+  "score": 1
+ },
+ "singeli": {
+  "qid": "Q65330805",
+  "label": "singeli",
+  "fr": "Singeli",
+  "en": "Singeli",
+  "sur": "exact",
+  "score": 2
+ },
+ "soukous": {
+  "qid": "Q1752683",
+  "label": "soukous",
+  "fr": "Soukous",
+  "en": "Soukous",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "ethpop": {
+  "qid": "Q3591962",
+  "label": "Éthio-jazz",
+  "fr": "Éthio-jazz",
+  "en": "Ethio-jazz",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "senhiphop": {
+  "qid": "Q7450478",
+  "label": "Hip-hop sénégalais",
+  "fr": "Hip-hop sénégalais",
+  "en": "Senegalese hip-hop",
+  "sur": "proche",
+  "score": 1.3
+ },
+ "mandinggriot": {
+  "qid": "Q6748116",
+  "label": "Mando",
+  "fr": null,
+  "en": "Mando (music)",
+  "sur": "proche",
+  "score": 0.5
+ },
+ "reggaeci": {
+  "qid": "Q3135791",
+  "label": "hip-hop en Côte d'Ivoire",
+  "fr": "Hip-hop en Côte d'Ivoire",
+  "en": "Ivorian hip-hop",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "chaabima": {
+  "qid": "Q2961759",
+  "label": "chaâbi marocain",
+  "fr": "Chaâbi marocain",
+  "en": "Chaabi (Morocco)",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "kizomba": {
+  "qid": "Q1597549",
+  "label": "kizomba",
+  "fr": "Kizomba",
+  "en": "Kizomba",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "funana": {
+  "qid": "Q3090876",
+  "label": "funaná",
+  "fr": "Funaná",
+  "en": "Funaná",
+  "sur": "exact",
+  "score": 2.3
+ },
+ "burgerhl": {
+  "qid": "Q1014887",
+  "label": "burger-highlife",
+  "fr": null,
+  "en": "Burger-highlife",
+  "sur": "exact",
+  "score": 2
+ },
+ "ozelectro": {
+  "qid": "Q2137519",
+  "label": "Australian reggae",
+  "fr": null,
+  "en": "Australian reggae",
+  "sur": "proche",
+  "score": 0.7
+ },
+ "wellington": {
+  "qid": "Q212688",
+  "label": "dub",
+  "fr": "Dub",
+  "en": "Dub music",
+  "sur": "proche",
+  "score": 0.5
+ }
+}

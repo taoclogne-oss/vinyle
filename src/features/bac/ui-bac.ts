@@ -12,7 +12,7 @@
 import "./bac.css";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast} from "../../core/dom";
 import * as CUR from "../discovery/curation";
-import {makeStream, makeMixStream, type Stream} from "../discovery/discover";
+import {makeStream, makeMixStream, sceneById, type Stream} from "../discovery/discover";
 import {SET, saveSet, markSeen, akey} from "../../core/store";
 import {P} from "../platine/player";
 import {keepBtn, albumSheet} from "../../shared/ui-common";
@@ -24,7 +24,6 @@ import {metrics, pose, settle, resist, DRAG_PX_PER_RECORD, type CrateMetrics} fr
 import {knownTint, readTint, fallbackTint, textOn} from "./tint";
 
 const SCENES10 = CUR.SCENES10 as unknown as Scene[];
-const SC = CUR.SC as unknown as Map<string, Scene>;
 const itemsFor = CUR.itemsFor as unknown as (sc: Scene, dec: number | null) => CurItem[];
 const decLabel = CUR.decLabel as (d: number) => string;
 
@@ -65,12 +64,12 @@ export function mountBac(view: HTMLElement) {
   if (typeof window !== "undefined") window.addEventListener("resize", () => { measure(); layout(); });
 }
 export function bacSet(scId: string, dec?: number | null) {
-  B.all = false; B.sc = SC.get(scId) || SCENES10[0]; B.dec = dec || null; restart();
+  B.all = false; B.sc = sceneById(scId) || SCENES10[0]; B.dec = dec || null; restart();
 }
 export function showBac() {
   if (!B.sc) {
     B.all = SET.lastSc === "all";
-    B.sc = (!B.all && P.al && P.al.sc && SC.get(P.al.sc)) || SC.get(String(SET.lastSc)) || SCENES10[0];
+    B.sc = (!B.all && P.al && P.al.sc && sceneById(P.al.sc)) || sceneById(String(SET.lastSc)) || SCENES10[0];
     B.dec = hasDec(SET.dec) ? SET.dec : null; restart();
   } else if (B.adv !== SET.adv || B.gdec !== SET.dec) {
     if (B.gdec !== SET.dec) B.dec = hasDec(SET.dec) ? SET.dec : B.dec;

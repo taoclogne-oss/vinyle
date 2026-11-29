@@ -159,8 +159,9 @@ function mockArtistAlbums(a) {
 }
 const inflight = new Map();
 export function loadArtist(a, prio = 5) {
-  if (inflight.has(a.n)) return inflight.get(a.n);
-  const p = loadArtistNow(a, prio).finally(() => inflight.delete(a.n)); inflight.set(a.n, p); return p;
+  const k = a.n + (a.dz || a.am ? "#" + (a.am || a.dz) : "");
+  if (inflight.has(k)) return inflight.get(k);
+  const p = loadArtistNow(a, prio).finally(() => inflight.delete(k)); inflight.set(k, p); return p;
 }
 /* =====================================================================
    DISCOGRAPHIE COMPLÈTE d'un artiste (tous genres) :
@@ -217,8 +218,38 @@ async function deezerDiscography(a) {
 }
 /** discographie officielle maigre (artiste peu présent en streaming) : on la complète avec l'ancienne méthode */
 export const THIN_DISCO = 6;
+/* artiste à identité vérifiée (identifiants Apple / Deezer connus) : SA discographie, sans aucune recherche par nom
+   (aucun risque d'homonyme). Cache à part, suffixé par l'identifiant. */
+async function idDiscography(a, prio) {
+  const ak = "ph17ad2:" + a.n + "#" + (a.am || a.dz), c = discoRead(ak); if (c && c.length) return cleanDiscography(c);
+  if (a.am && !itunesDown()) {
+    for (const cc of [a.ja ? "JP" : "FR", "US"]) {
+      try {
+        const d = await limited(() => getJSON("https://itunes.apple.com/lookup?id=" + a.am + "&entity=album&limit=200&country=" + cc), prio, a.n);
+        const albums = (d && d.results || []).filter(r => r.wrapperType === "collection" && r.collectionId && r.collectionName && r.collectionType !== "Compilation")
+          .map(r => mk({id: String(r.collectionId), appleId: r.collectionId, t: String(r.collectionName).replace(/\s+-\s+(Single|EP)$/i, ""), a: r.artistName,
+            cover: big(r.artworkUrl100), year: (r.releaseDate || "").slice(0, 4), url: r.collectionViewUrl, genre: r.primaryGenreName, src: "apple", cc,
+            fmt: /\s-\sSingle$/i.test(r.collectionName) || (r.trackCount && r.trackCount <= 3) ? "single" : /\s-\sEP$/i.test(r.collectionName) || (r.trackCount && r.trackCount <= 6) ? "ep" : "album"}));
+        const list = cleanDiscography(albums);
+        if (list.length) { discoWrite(ak, list); return list; }
+      } catch (e) { markDown(); break; }
+    }
+  }
+  if (a.dz) {
+    try {
+      const d = await jsonp("https://api.deezer.com/artist/" + a.dz + "/albums?limit=100&output=jsonp");
+      const albums = (d && d.data || []).filter(x => x.id && x.title && (x.record_type === "album" || x.record_type === "ep"))
+        .map(x => mk({id: "dz" + x.id, dzId: x.id, t: String(x.title).replace(/\s+-\s+(Single|EP)$/i, ""), a: a.n, cover: x.cover_xl || x.cover_big || x.cover_medium,
+          year: (x.release_date || "").slice(0, 4), url: x.link, src: "deezer", fmt: x.record_type}));
+      const list = cleanDiscography(albums);
+      if (list.length) { discoWrite(ak, list); return list; }
+    } catch (e) { /* rien */ }
+  }
+  return [];
+}
 async function loadArtistNow(a, prio) {
   if (CONFIG.source === "mock") { await wait(150); return mockArtistAlbums(a); }
+  if (a.dz || a.am) return idDiscography(a, prio);
   /* 1) discographie complète (Apple, puis Deezer) */
   const ak = "ph17ad2:" + a.n, ac = discoRead(ak); if (ac && ac.length) return cleanDiscography(ac);   // (re-filtré : le filtre peut avoir progressé)
   if (!itunesDown()) {

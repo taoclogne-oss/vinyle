@@ -41,6 +41,23 @@ describe("discographie complète d'un artiste", () => {
     expect(out.map(x => x.t)).toEqual(["Inigualable"]);
   });
 
+  it("artiste à identité vérifiée (identifiant Apple) : sa discographie directement, AUCUNE recherche par nom (pas d'homonyme)", async () => {
+    const calls: string[] = [];
+    vi.stubGlobal("fetch", vi.fn(async (url: string) => {
+      calls.push(url);
+      if (url.includes("lookup?id=77")) return new Response(JSON.stringify({results: [{wrapperType: "artist", artistId: 77},
+        {wrapperType: "collection", collectionType: "Album", collectionId: 5, collectionName: "Rainbow Kiss", artistName: "Eve", artworkUrl100: "https://is1-ssl.mzstatic.com/x/100x100bb.jpg", releaseDate: "1984-01-01", trackCount: 10}]}));
+      return new Response("{}", {status: 404});
+    }));
+    const {loadArtist} = await data();
+    const p = loadArtist({n: "Eve", ja: null, dec: [1980], c: "JP", tier: 2, m: [], am: 77, dz: 9});
+    await vi.runAllTimersAsync();
+    const list = await p;
+    expect(list.map(x => x.t)).toEqual(["Rainbow Kiss"]);
+    expect(calls.some(u => u.includes("/search?"))).toBe(false);
+    expect(localStorage.getItem("ph17ad2:Eve#77")).not.toBeNull();             // cache à part : jamais mélangé à un homonyme « Eve »
+  });
+
   it("Apple : trouve l'artiste puis TOUTE sa discographie (et pas seulement 40 morceaux)", async () => {
     const calls: string[] = [];
     const albums = Array.from({length: 25}, (_, i) => ({wrapperType: "collection", collectionType: "Album", collectionId: 100 + i, collectionName: "Album " + (i + 1), artistName: "Tatsuro Yamashita", artworkUrl100: "https://is1-ssl.mzstatic.com/x/100x100bb.jpg", releaseDate: (1976 + i) + "-01-01", trackCount: 10}));
