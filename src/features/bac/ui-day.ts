@@ -1,5 +1,8 @@
-"use strict";
-/* Disque du jour : un album, trois lignes d'histoire. Le même pour tout le monde, chaque jour. */
+/* =====================================================================
+   DISQUE DU JOUR : un album, quelques lignes d'histoire. Le même pour tout le monde, chaque jour.
+   Trois formats : « strip » (bandeau en haut du Bac, ne bloque jamais le bac), « full » (fiche), « indeck » (Platine vide).
+   ===================================================================== */
+import "./bac.css";
 import {el, btn, ICON, cover} from "../../core/dom";
 import {resolveItem} from "../../services/data";
 import {historyText} from "../../services/liner";
@@ -7,9 +10,14 @@ import {dayPick} from "../discovery/discover";
 import {markSeen} from "../../core/store";
 import {typoSleeve, keepBtn} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
+import type {Album} from "../../core/types";
+import type {CurItem} from "../discovery/types";
 
-let cache = null;
-export function dayCard(cls) {
+const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
+let cache: {key: string; p: Promise<Album | null>} | null = null;
+
+export type DayFormat = "strip" | "full" | "indeck";
+export function dayCard(cls?: DayFormat) {
   const {sc, it, key} = dayPick();
   const card = el("article", "daycard" + (cls ? " " + cls : "")); card.style.setProperty("--a", sc.acc);
   const art = el("div", "dc-art"); art.appendChild(typoSleeve(it, sc)); card.appendChild(art);
@@ -19,11 +27,12 @@ export function dayCard(cls) {
   const txt = el("p", "dc-txt", sc.histoire[0]); body.appendChild(txt);
   const row = el("div", "dc-row"); const play = btn("pill cop", null); play.innerHTML = ICON.vinyl + "<span>Sortir le disque</span>"; play.disabled = true;
   row.appendChild(play); body.appendChild(row); card.appendChild(body);
-  const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolveItem(it, -5)}).p;
+  /* une seule recherche par jour, partagée entre les cartes */
+  const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolve(it, -5)}).p;
   p.then(al => {
     if (!card.isConnected && !card.parentNode) return;
     if (!al) { play.textContent = "Introuvable en écoute"; return; }
-    const full = {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: "Disque du jour"};
+    const full: Album = {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: "Disque du jour"};
     art.textContent = ""; art.appendChild(cover(full, true)); play.disabled = false;
     play.onclick = () => { markSeen(full); NAV.play(full, {ctx: {kind: "day", label: "Disque du jour"}}); };
     row.appendChild(keepBtn(() => full, "rb"));

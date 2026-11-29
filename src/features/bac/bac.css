@@ -1,0 +1,60 @@
+/* =====================================================================
+   BAC · styles de l'écran et du disque du jour (déplacés tels quels depuis style.css v18).
+   Couleurs : tokens.css.
+   ===================================================================== */
+#v-bac{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0}
+body.hasmini #v-bac{padding-bottom:68px}
+.bac-head{padding-bottom:8px}
+.bac-head h1{font-size:26px}
+.daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:16px;background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,#1c1d20),#18191c);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}
+.daycard .dc-art{width:96px;flex:none}
+.daycard .dc-body{flex:1;min-width:0;display:flex;flex-direction:column}
+.daycard .kick{color:var(--cop2)}
+.daycard h3{font:700 17px/1.2 var(--disp);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dc-by{font-size:12.5px;color:var(--mut);margin-top:1px}
+.dc-txt{font-size:12.5px;line-height:1.45;color:#d6cfc4;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-row{display:flex;align-items:center;gap:8px;margin-top:10px}
+.dc-row .rb{width:36px;height:36px}
+.dc-row .rb svg{width:18px;height:18px}
+.daycard.strip{flex:none;padding:9px;gap:11px;align-items:center;cursor:pointer;position:relative;z-index:1}
+.daycard.strip .dc-art{width:54px}
+.daycard.strip .dc-txt,.daycard.strip .dc-by{display:none}
+.daycard.strip h3{font-size:14.5px;-webkit-line-clamp:1}
+.daycard.strip .dc-row{margin-top:6px}
+.daycard.strip .pill{height:28px;font-size:12px;padding:0 11px}
+.daycard.full{flex-direction:column;margin:0 20px;background:none;box-shadow:none;padding:0}
+.daycard.full .dc-art{width:min(62vw,240px);margin:0 auto}
+.daycard.full h3{font-size:22px;-webkit-line-clamp:3}
+.daycard.full .dc-txt{font-size:14px;-webkit-line-clamp:6}
+.daycard.indeck{margin-top:18px}
+.binbox{position:relative;z-index:2;isolation:isolate;flex:1;min-height:0;display:flex;flex-direction:column;margin-top:8px;overflow:hidden}
+.bin{position:relative;flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;transform:translateZ(0);display:flex;flex-direction:column-reverse;align-items:center;perspective:900px;perspective-origin:50% 30%;scroll-snap-type:y mandatory;touch-action:pan-y;overscroll-behavior:contain;scrollbar-width:none;-webkit-mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent)}
+.bin::-webkit-scrollbar{display:none}
+.binpad{flex:none;height:42%}
+.rec{--w:min(60vw,31vh,270px);flex:none;width:var(--w);aspect-ratio:1;margin-bottom:calc(var(--w) * -.62);scroll-snap-align:center;transform-origin:50% 100%;will-change:transform;transition:filter .2s}
+.rec:first-of-type{margin-bottom:0}
+.rec .cov{width:100%;height:100%;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.6),0 -1px 0 1px rgba(255,255,255,.07),0 -10px 18px rgba(0,0,0,.55),0 16px 30px rgba(0,0,0,.6)}
+.rec.skel .cov{background:linear-gradient(90deg,var(--card2),var(--card3),var(--card2));background-size:200% 100%;animation:sk 1.4s linear infinite}
+@keyframes sk{to{background-position:-200% 0}}
+.rec.out .cov{animation:out .9s var(--ease)}
+@keyframes out{0%{transform:none}45%{transform:translateY(-34%) scale(1.04);box-shadow:0 30px 50px rgba(0,0,0,.7)}100%{transform:translateY(-120%) scale(.9);opacity:0}}
+.cinfo{flex:none;text-align:center;padding:6px 24px 0;min-height:76px}
+.ci-t{display:block;width:100%;text-align:center}
+.cinfo h2{font:700 19px/1.2 var(--disp);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.cinfo p{color:var(--mut);font-size:13.5px;margin-top:2px}
+.cinfo .why,.why{font:500 10.5px var(--mono);letter-spacing:.05em;color:var(--cop2);margin-top:5px}
+.crow{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:8px 20px 4px}
+.crow .big{margin:0;width:auto;flex:1;max-width:230px}
+.bfoot{flex:none;text-align:center;padding:6px 20px 10px;font:500 10px var(--mono);letter-spacing:.06em;color:var(--mut2);min-height:26px;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 10px;align-items:center}
+.bfoot .lnk{font:600 11px var(--sans);padding:2px 0}
+
+/* les pochettes du bac sont des commandes (toucher, glisser) : pas de menu « Enregistrer l'image » à l'appui long (iPhone),
+   pas de glisser-déposer d'image (souris), qui annulait le geste « écarter » */
+.bin .rec,.bin .rec img{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-user-drag:none}
+
+/* écrans bas (iPhone SE…) : le bandeau du disque du jour s'efface pour laisser toute la place au bac */
+@media (max-height:720px){
+  .bac-head h1{font-size:25px}
+  .daycard.strip{display:none}
+  .cinfo{min-height:66px}
+}

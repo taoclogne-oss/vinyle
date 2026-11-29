@@ -1,0 +1,169 @@
+/* =====================================================================
+   DÉCOUVERTE ANTI-BOUCLE
+   · Tout ce qui t'a été proposé est mémorisé (store.ts) et ne revient jamais, sauf si tu le demandes (« revoir »).
+   · Curseur familier ↔ aventure : familier = la Sélection PHØNO de la scène ; aventure = artistes voisins,
+     puis d'autres scènes du monde.
+   · « Ailleurs » saute loin sur la planète ; l'avion enchaîne trois escales (ville + année).
+   Aucun algorithme de recommandation opaque : chaque disque dit pourquoi il est là (champ `why`).
+   ===================================================================== */
+import * as CUR from "./curation";
+import {resolveItem, resolvedSync, loadArtist, dzRelated, srcOf, itunesDown} from "../../services/data";
+import {isSeen, akey, SET} from "../../core/store";
+import {ARTISTS as ARTISTS_JS} from "../../data/artists";
+import {ukey as norm} from "../../core/util";
+import type {Album} from "../../core/types";
+import type {CurItem, Scene, Artist} from "./types";
+
+/* données de curation encore en JavaScript : on leur donne ici leur forme */
+const SCENES10 = CUR.SCENES10 as unknown as Scene[];
+const SC = CUR.SC as unknown as Map<string, Scene>;
+const itemsFor = CUR.itemsFor as unknown as (sc: Scene, dec: number | null) => CurItem[];
+const decOf = CUR.decOf as (y: unknown) => number | null;
+const ARTISTS = ARTISTS_JS as unknown as Artist[];
+type Resolved = Album | null;
+const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Resolved>;
+const artistAlbums = loadArtist as unknown as (a: Artist, prio?: number) => Promise<Album[]>;
+const related = dzRelated as unknown as (name: string) => Promise<string[]>;
+
+const shuffle = <T>(a: T[]) => { const b = a.slice(); for (let i = b.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [b[i], b[j]] = [b[j], b[i]]; } return b; };
+/** compilations, best-of, karaoké… : jamais proposés */
+const COMP = /best of|greatest|collection|essential|anthology|hits|ultimate|platinum|gold|karaoke|tribute|remix(es)?\b/i;
+const rad = (d: number) => d * Math.PI / 180;
+/** distance angulaire (radians) entre deux points [lon, lat] */
+export const dist = (a: [number, number], b: [number, number]) => { const [l1, p1] = a.map(rad), [l2, p2] = b.map(rad); return Math.acos(Math.min(1, Math.sin(p1) * Math.sin(p2) + Math.cos(p1) * Math.cos(p2) * Math.cos(l1 - l2))); };
+const unseenIn = (sc: Scene, dec: number | null) => itemsFor(sc, dec).filter(it => !isSeen(it)).length;
+
+/* artistes rattachés à une scène : ceux de la Sélection + ceux du catalogue */
+function sceneArtists(sc: Scene): Artist[] {
+  const names = new Map<string, Artist>();
+  sc.items.forEach(it => { if (!names.has(norm(it.a))) names.set(norm(it.a), {n: it.a, ja: it.ja, c: sc.pays, dec: [], tier: 3, m: []}); });
+  ARTISTS.filter(a => a.g === sc.id).forEach(a => { if (!names.has(norm(a.n))) names.set(norm(a.n), a); });
+  return [...names.values()];
+}
+const withSc = (al: Album, sc: Scene, why: string): Album => ({...al, src: al.src || srcOf(al), sc: al.sc || sc.id, cc2: al.cc2 || sc.pays, why});
+
+/* ---------- flux de propositions pour une scène (+ décennie) ---------- */
+export interface StreamOpts { sc: string; dec?: number | null; adv?: number; seenOk?: boolean; exclude?: string[] }
+export interface Stream { sc: Scene; dec: number | null; adv: number; seenOk: boolean; done: boolean; next(n?: number): Promise<Album[]>; give(al: Album): void }
+interface Source { name: string; dead: boolean; pull(): Promise<Album | null> }
+
+export function makeStream(o: StreamOpts): Stream {
+  const sc = SC.get(o.sc)!, dec = o.dec || null, given = new Set(o.exclude || []);
+  const st = {sc, dec, adv: o.adv != null ? o.adv : SET.adv, seenOk: !!o.seenOk, done: false} as Stream;
+  const okAl = (al: Album | null): al is Album => !!al && !!al.t && !given.has(akey(al)) && (st.seenOk || !isSeen(al)) && !COMP.test(al.t);
+  const inDec = (al: Album) => !dec || !al.year || decOf(al.year) === dec || (!!al.y0 && decOf(al.y0) === dec);
+
+  /* sources, de la plus familière à la plus lointaine */
+  const its = itemsFor(sc, dec);
+  const queue = shuffle(its.filter(it => resolvedSync(it))).concat(shuffle(its.filter(it => !resolvedSync(it))));
+  let ci = 0;
+  const cur: Source = {name: "cur", dead: false,
+    async pull() { while (ci < queue.length) { const it = queue[ci++]; if (!st.seenOk && isSeen(it)) continue; const al = await resolve(it, -8); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, sc, "Sélection " + sc.nom); } this.dead = true; return null; }};
+  const arts = shuffle(sceneArtists(sc));
+  let ai = 0; const abuf: Album[] = [];
+  const art: Source = {name: "art", dead: false,
+    async pull() {
+      for (let guard = 0; guard < 6; guard++) {
+        if (abuf.length) return abuf.shift()!;
+        if (ai >= arts.length) { this.dead = true; return null; }
+        const a = arts[ai++]; let albums: Album[] = [];
+        try { albums = await artistAlbums(a, -2); } catch (e) { albums = []; }
+        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al))).slice(0, 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
+      }
+      return null;
+    }};
+  const seeds = shuffle(arts).slice(0, 10), known = new Set(arts.map(a => norm(a.n))), rq: {n: string; from: string}[] = [];
+  let si = 0;
+  const rel: Source = {name: "rel", dead: false,
+    async pull() {
+      for (let guard = 0; guard < 8; guard++) {
+        if (!rq.length) {
+          if (si >= seeds.length) { this.dead = true; return null; }
+          const seed = seeds[si++]; let names: string[] = [];
+          try { names = await related(seed.n); } catch (e) { names = []; }
+          shuffle(names).forEach(n => { if (!known.has(norm(n))) { known.add(norm(n)); rq.push({n, from: seed.n}); } });
+          continue;
+        }
+        const r = rq.shift()!; let albums: Album[] = [];
+        try { albums = await artistAlbums({n: r.n, ja: null, dec: [], c: "", tier: 2, m: []}, -2); } catch (e) { albums = []; }
+        const al = shuffle(albums).find(x => okAl(x) && (st.adv > .7 || inDec(x)));
+        if (al) return withSc(al, sc, "Voisin de " + r.from);
+      }
+      return null;
+    }};
+  const far: Source = {name: "far", dead: false,
+    async pull() {
+      const pick = farScene(sc.id, []); if (!pick) { this.dead = true; return null; }
+      const items = shuffle(itemsFor(pick.sc, pick.dec)).filter(it => st.seenOk || !isSeen(it));
+      for (const it of items.slice(0, 4)) { const al = await resolve(it, -7); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, pick.sc, "Ailleurs · " + pick.sc.lieu + " " + it.y); }
+      return null;
+    }};
+  const SRC = [cur, art, rel, far];
+  /* poids alignés sur le curseur : la Sélection → + même scène → + artistes voisins → + le reste du monde */
+  const weight = (s: Source) => {
+    const a = st.adv;
+    if (s.dead) return 0;
+    if (s === cur) return 1.2 - .7 * a;
+    if (s === art) return a < .25 ? .08 : .35 + .2 * a;
+    if (s === rel) return a < .55 ? 0 : .3 + (a - .55) / .45;
+    return a < .8 ? 0 : .6 + 2 * (a - .8);
+  };
+  st.next = async (n = 6) => {
+    const out: Album[] = [];
+    for (let guard = 0; out.length < n && guard < n * 4; guard++) {
+      const live = SRC.filter(s => weight(s) > 0); if (!live.length) { st.done = true; break; }
+      const tot = live.reduce((t, s) => t + weight(s), 0); let r = Math.random() * tot, s = live[0];
+      for (const x of live) { r -= weight(x); if (r <= 0) { s = x; break; } }
+      let al: Album | null = null; try { al = await s.pull(); } catch (e) { al = null; }
+      if (okAl(al)) { given.add(akey(al)); out.push(al); }
+      if (!al && SRC.every(x => x.dead || weight(x) === 0)) { st.done = true; break; }
+    }
+    return out;
+  };
+  st.give = al => { given.add(akey(al)); };
+  return st;
+}
+
+/* ---------- « Ailleurs » : une scène loin d'ici, qui a encore des disques à te proposer ---------- */
+export function farScene(fromId: string | null, exclude: string[] = []): {sc: Scene; dec: number} | null {
+  const from = fromId ? SC.get(fromId) : undefined;
+  const cand = SCENES10.filter(s => s.id !== fromId && !exclude.includes(s.id)).map(s => {
+    const decs = s.decs.filter(d => unseenIn(s, d) > 0);
+    return {s, d: from ? dist(from.ll, s.ll) : Math.random() * 3, left: decs.length ? decs : s.decs, unseen: unseenIn(s, null)};
+  }).filter(x => x.unseen > 0 || SET.showSeen);
+  if (!cand.length) return null;
+  cand.sort((a, b) => b.d - a.d);
+  const top = cand.slice(0, Math.min(4, cand.length)), x = top[Math.floor(Math.random() * top.length)];
+  return {sc: x.s, dec: x.left[Math.floor(Math.random() * x.left.length)]};
+}
+
+/* ---------- l'avion : trois escales, trois villes, trois époques ---------- */
+export interface Stop { sc: Scene; dec: number; y: number; al: Album }
+export async function flightRoute(fromId: string | null): Promise<Stop[]> {
+  const stops: Stop[] = [], usedDec = new Set<number>(); let cur = fromId || null;
+  for (let k = 0; k < 3; k++) {
+    let found: Stop | null = null;
+    for (let tries = 0; tries < 4 && !found; tries++) {
+      const pick = farScene(cur, stops.map(s => s.sc.id)); if (!pick) break;
+      const decs = pick.sc.decs.filter(d => !usedDec.has(d) && unseenIn(pick.sc, d) > 0);
+      const dec = decs.length ? decs[Math.floor(Math.random() * decs.length)] : pick.dec;
+      for (const it of shuffle(itemsFor(pick.sc, dec)).filter(it => !isSeen(it)).sort((a, b) => +resolvedSync(b) - +resolvedSync(a)).slice(0, 3)) {
+        const al = await resolve(it, -7);
+        if (al) { found = {sc: pick.sc, dec, y: it.y, al: withSc({...al, y0: it.y, year: it.y}, pick.sc, "Vol · escale " + (k + 1))}; break; }
+      }
+      if (!found && itunesDown() && tries > 1) break;
+    }
+    if (!found) break;
+    stops.push(found); usedDec.add(found.dec); cur = found.sc.id;
+  }
+  return stops;
+}
+export const flightLabel = (stops: Stop[]) => stops.map(s => s.sc.lieu.split(" · ")[0] + " " + s.y).join(" → ");
+
+/* ---------- disque du jour : le même pour tout le monde, un jour donné ---------- */
+export function dayPick(d = new Date()) {
+  const key = d.getFullYear() + "-" + (d.getMonth() + 1) + "-" + d.getDate();
+  let h = 2166136261; for (const c of key) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } h >>>= 0;
+  const sc = SCENES10[h % SCENES10.length], it = sc.items[(h >>> 8) % sc.items.length];
+  return {sc, it, key};
+}
