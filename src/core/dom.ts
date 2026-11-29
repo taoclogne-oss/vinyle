@@ -71,9 +71,16 @@ export function cover(al: CoverLike | null | undefined, big?: boolean, cls?: str
 
 /* ---------- feuille (panneau qui monte du bas) ---------- */
 let sheetClose: (() => void) | null = null;
-export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onClose?: () => void} = {}) {
+export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onClose?: () => void; closeButton?: boolean} = {}) {
   const s = $("sheet"), inner = $("sheetin"); inner.textContent = "";
   const grab = el("div", "grab"); inner.append(grab, node);
+  /* bouton « refermer » (chevron bas) en haut à droite : reste visible pendant le défilement ;
+     le glissement vers le bas reste possible */
+  if (opts.closeButton) {
+    const x = svgBtn("sheet-x", ICON.down, "Fermer", () => closeSheet());
+    x.addEventListener("pointerdown", e => e.stopPropagation());   // ne pas déclencher le glissement de la poignée
+    grab.appendChild(x);
+  }
   s.classList.toggle("tall", !!opts.tall && !opts.half); s.classList.toggle("half", !!opts.half); s.scrollTop = 0; s.classList.add("on"); s.setAttribute("aria-hidden", "false");
   s.onscroll = opts.half ? () => { if (s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } } : null;
   $("scrim").classList.add("on"); sheetClose = opts.onClose || null;

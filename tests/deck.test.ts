@@ -148,6 +148,23 @@ describe("écran Platine", () => {
     expect(chips).toContain("Crédits : MusicBrainz · CC0");
   });
 
+  it("notes de pochette : un bouton « Fermer » (chevron bas) en haut à droite referme la fiche d'un appui", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    [...V.querySelectorAll<HTMLButtonElement>(".dk-foot .tog")].find(b => b.textContent === "Notes de pochette")!.click();
+    const sheet = document.getElementById("sheet")!;
+    expect(sheet.classList.contains("on")).toBe(true);
+    const x = sheet.querySelector<HTMLButtonElement>(".grab .sheet-x")!;
+    expect(x).not.toBeNull();
+    expect(x.getAttribute("aria-label")).toBe("Fermer");
+    expect(x.innerHTML).toContain("m5 9 7 7 7-7");                       // chevron vers le bas
+    x.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true}));  // l'appui ne lance pas le glissement…
+    expect(sheet.style.transform).toBe("");
+    x.click();                                                          // …et le referme
+    expect(sheet.classList.contains("on")).toBe(false);
+    expect(document.getElementById("scrim")!.classList.contains("on")).toBe(false);
+  });
+
   it("le craquement se coupe et le réglage est mémorisé (ph17:set)", async () => {
     const {pl, V} = await freshDeck();
     await pl.load(FOR_YOU);

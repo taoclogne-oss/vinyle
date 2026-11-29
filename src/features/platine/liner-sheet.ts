@@ -36,6 +36,6 @@ export function linerSheet(al: Album) {
     sl.appendChild(link("chip", "Crédits : MusicBrainz · CC0", c.url || ("https://musicbrainz.org/release-group/" + c.mb.rg)));
   }).catch(() => { cp.textContent = "MusicBrainz ne répond pas pour l'instant. Réessaie dans un moment."; });
   if (al.url) sl.appendChild(link("chip", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", al.url));
-  openSheet(root, {tall: true});
+  openSheet(root, {tall: true, closeButton: true});
   return root;
 }
