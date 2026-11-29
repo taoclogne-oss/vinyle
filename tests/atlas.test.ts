@@ -70,13 +70,10 @@ describe("écran Atlas", () => {
     expect(setDim({items: [{y: 1985}]} as never)).toBe(true);                    // scène sans disque des 70s : grisée
   });
 
-  it("curseur familier ↔ aventure : légende et réglage mémorisé", async () => {
-    const {V, atlas} = await freshAtlas();
-    expect([0, .3, .6, .9].map(atlas.advCaption)).toEqual(["la sélection", "+ même scène", "+ artistes voisins", "+ le reste du monde"]);
-    const rg = V.querySelector<HTMLInputElement>(".advs input")!;
-    rg.value = "0.9"; rg.dispatchEvent(new Event("input"));
-    expect(text(V, ".advl")).toBe("+ le reste du monde");
-    expect(JSON.parse(localStorage.getItem("ph17:set")!).adv).toBe(.9);
+  it("plus de curseur familier ↔ aventure : le dock n'a que « Ailleurs » et « Avion »", async () => {
+    const {V} = await freshAtlas();
+    expect(V.querySelector(".a-dock input[type=range]")).toBeNull();
+    expect(V.textContent).not.toMatch(/Familier|Aventure/);
   });
 
   it("viseur : une scène dans l'anneau → encart, puis un extrait discret après un court instant", async () => {

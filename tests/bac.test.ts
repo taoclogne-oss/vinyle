@@ -239,7 +239,7 @@ describe("gestes et commandes", () => {
     [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
     await vi.advanceTimersByTimeAsync(50);
     expect(text(V, ".bac-title h1")).toMatch(/^Afrobeat/);
-    expect(text(V, ".bac-head .kick")).toBe("70s · entre-deux");
+    expect(text(V, ".bac-head .kick")).toBe("70s");
     bac.bacState.pool.forEach(al => expect(Math.floor(Number(al.year) / 10) * 10).toBe(1970));
     expect(JSON.parse(localStorage.getItem("ph17:set")!).lastSc).toBe("afrobeat");
   });

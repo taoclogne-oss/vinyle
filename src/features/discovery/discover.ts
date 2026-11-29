@@ -76,13 +76,16 @@ const withSc = (al: Album, sc: Scene, why: string): Album => ({...al, src: al.sr
 /* ---------- flux de propositions pour une scène (+ décennie) ---------- */
 /** strict = rester EXCLUSIVEMENT dans le genre de la scène : Sélection + tous les albums des artistes de la scène,
  *  jamais d'artistes « voisins » (genre non garanti) ni d'autres scènes. Utilisé par le Bac. */
+/** degré d'exploration, désormais fixe (le curseur familier ↔ aventure a été retiré) :
+ *  la Sélection PHØNO + les artistes de la même scène, sans voisins ni reste du monde */
+export const ADV = 0.35;
 export interface StreamOpts { sc: string; dec?: number | null; adv?: number; seenOk?: boolean; exclude?: string[]; strict?: boolean }
 export interface Stream { sc: Scene; dec: number | null; adv: number; seenOk: boolean; done: boolean; next(n?: number): Promise<Album[]>; give(al: Album): void }
 interface Source { name: string; dead: boolean; pull(): Promise<Album | null> }
 
 export function makeStream(o: StreamOpts): Stream {
   const sc = sceneById(o.sc)!, dec = o.dec || null, given = new Set(o.exclude || []), strict = !!o.strict;
-  const st = {sc, dec, adv: o.adv != null ? o.adv : SET.adv, seenOk: !!o.seenOk, done: false} as Stream;
+  const st = {sc, dec, adv: o.adv != null ? o.adv : ADV, seenOk: !!o.seenOk, done: false} as Stream;
   const okAl = (al: Album | null): al is Album => !!al && !!al.t && !given.has(akey(al)) && (st.seenOk || !isSeen(al)) && !COMP.test(al.t);
   const inDec = (al: Album) => !dec || !al.year || decOf(al.year) === dec || (!!al.y0 && decOf(al.y0) === dec);
 
@@ -181,7 +184,7 @@ export function makeMixStream(o: Omit<StreamOpts, "sc" | "strict">): Stream {
   const scenes = shuffle(SCENES10.filter(s => !o.dec || itemsFor(s, o.dec).length));
   const subs = scenes.map(s => makeStream({...o, sc: s.id, strict: true}));
   let k = 0;
-  const st = {sc: scenes[0] || SCENES10[0], dec: o.dec || null, adv: o.adv != null ? o.adv : SET.adv, seenOk: !!o.seenOk, done: false} as Stream;
+  const st = {sc: scenes[0] || SCENES10[0], dec: o.dec || null, adv: o.adv != null ? o.adv : ADV, seenOk: !!o.seenOk, done: false} as Stream;
   st.next = async (n = 6) => {
     const out: Album[] = [];
     for (let guard = 0; out.length < n && guard < n * 6; guard++) {

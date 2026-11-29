@@ -36,14 +36,6 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 .dbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:42px;border-radius:12px;background:rgba(255,255,255,.06);font-weight:650;font-size:14px}
 .dbtn svg{width:20px;height:20px;fill:none;stroke:var(--gold);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .dbtn:active{background:rgba(255,255,255,.12)}
-.advs{display:block;margin-top:10px}
-.advends{display:flex;justify-content:space-between;align-items:baseline;font:500 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.advl{color:var(--gold);text-transform:none;letter-spacing:.02em;font-size:11px}
-.advs input{-webkit-appearance:none;appearance:none;width:100%;height:22px;background:transparent;margin-top:2px}
-.advs input::-webkit-slider-runnable-track{height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold) var(--v,35%),rgba(255,255,255,.14) var(--v,35%))}
-.advs input::-moz-range-track{height:3px;border-radius:3px;background:rgba(255,255,255,.14)}
-.advs input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;border-radius:50%;margin-top:-8.5px;background:#fff6e8;box-shadow:0 0 0 4px rgba(255,196,107,.25),0 2px 8px rgba(0,0,0,.5)}
-.advs input::-moz-range-thumb{width:20px;height:20px;border-radius:50%;border:0;background:#fff6e8}
 
 /* ---------- fiche d'une scène ---------- */
 .scene{--a:#C98A5B}
@@ -81,10 +73,6 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 .stop b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .stop span{font-size:12px;color:var(--mut)}
 
-/* écrans bas (iPhone SE…) */
-@media (max-height:720px){
-  .a-dock .advs{margin-top:6px}
-}
 
 /* ---------- recherche de genre (loupe en haut à droite) ---------- */
 .a-find{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(var(--st) + 14px);width:44px;height:44px;display:grid;place-items:center;z-index:3;touch-action:manipulation}

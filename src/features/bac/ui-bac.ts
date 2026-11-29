@@ -34,7 +34,6 @@ export const DISMISS_PX = 80;
 export const SEEN_AFTER_MS = 1500;
 /** quand il reste moins de … disques derrière, on en sort d'autres */
 export const REFILL_LEFT = 5;
-export const advLabel = (a: number) => a < .25 ? "familier" : a < .55 ? "entre-deux" : a < .8 ? "curieux" : "aventure";
 /** nom du bac global (toutes les scènes mélangées, sur choix explicite) */
 export const ALL_LABEL = "Tous les genres";
 
@@ -45,7 +44,7 @@ interface BacState {
   all: boolean;
   /** position de lecture (0 = premier disque ; peut être fractionnaire pendant un geste) */
   pos: number; i: number; loading: boolean; done: boolean; tok: number;
-  seenT: ReturnType<typeof setTimeout> | undefined; adv?: number; gdec?: number | null;
+  seenT: ReturnType<typeof setTimeout> | undefined; gdec?: number | null;
   /** 1 = l'époque choisie est épuisée, on continue sur toutes les époques du même genre */
   widen: number;
 }
@@ -71,18 +70,18 @@ export function showBac() {
     B.all = SET.lastSc === "all";
     B.sc = (!B.all && P.al && P.al.sc && sceneById(P.al.sc)) || sceneById(String(SET.lastSc)) || SCENES10[0];
     B.dec = hasDec(SET.dec) ? SET.dec : null; restart();
-  } else if (B.adv !== SET.adv || B.gdec !== SET.dec) {
+  } else if (B.gdec !== SET.dec) {
     if (B.gdec !== SET.dec) B.dec = hasDec(SET.dec) ? SET.dec : B.dec;
     restart();
   } else if (V && !V.firstChild) render();
   requestAnimationFrame(() => { measure(); layout(); });
 }
 function newStream() {
-  const o = {dec: B.widen >= 1 ? null : B.dec, adv: SET.adv, seenOk: !!SET.showSeen, exclude: B.pool.map(akey)};
+  const o = {dec: B.widen >= 1 ? null : B.dec, seenOk: !!SET.showSeen, exclude: B.pool.map(akey)};
   B.st = B.all ? makeMixStream(o) : makeStream({...o, sc: scene().id, strict: true});
 }
 function restart() {
-  B.tok++; B.pool = []; B.pos = 0; B.i = 0; B.done = false; B.loading = false; B.adv = SET.adv; B.gdec = SET.dec; B.widen = 0;
+  B.tok++; B.pool = []; B.pos = 0; B.i = 0; B.done = false; B.loading = false; B.gdec = SET.dec; B.widen = 0;
   stopAnim();
   SET.lastSc = B.all ? "all" : scene().id; saveSet();
   newStream();
@@ -91,7 +90,7 @@ function restart() {
 
 /* ---------- écran ---------- */
 function kickText() {
-  return (B.dec && B.widen < 1 ? decLabel(B.dec) : "Toutes époques") + " · " + advLabel(SET.adv);
+  return B.dec && B.widen < 1 ? decLabel(B.dec) : "Toutes époques";
 }
 function render() {
   if (!V) return; V.textContent = "";

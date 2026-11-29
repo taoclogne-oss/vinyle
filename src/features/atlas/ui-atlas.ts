@@ -48,8 +48,6 @@ export function searchGenres(q: string, fam: string | null = null, max = 40): Se
 }
 
 /* ---------- textes (purs : testés) ---------- */
-/** légende du curseur familier ↔ aventure */
-export const advCaption = (a: number) => a < .25 ? "la sélection" : a < .55 ? "+ même scène" : a < .8 ? "+ artistes voisins" : "+ le reste du monde";
 /** nombre de scènes qui ont des disques dans une décennie (null = toutes) */
 export const scenesWith = (d: number | null) => d ? SCENES10.filter(s => itemsFor(s, d).length).length : SCENES10.length;
 
@@ -76,17 +74,12 @@ export function mountAtlas(view: HTMLElement) {
   const zc = el("div", "zctl"); zc.append(btn("glass", "+", () => G && G.zoomBy(1.7)), btn("glass", "−", () => G && G.zoomBy(1 / 1.7))); wrap.appendChild(zc);
   const fchip = el("div", "fchip"); wrap.appendChild(fchip);
 
-  /* dock : Ailleurs · Avion · familier ↔ aventure */
+  /* dock : Ailleurs · Avion (le curseur familier ↔ aventure a été retiré : réglage fixe, voir ADV dans discover.ts) */
   const dock = el("div", "a-dock");
   const row = el("div", "dock-row");
   const far = btn("dbtn", null, () => ailleurs()); far.innerHTML = ICON.far + "<span>Ailleurs</span>";
   const vol = btn("dbtn", null, () => flightSheet()); vol.innerHTML = ICON.plane + "<span>Avion</span>";
-  row.append(far, vol); dock.appendChild(row);
-  const sl = el("label", "advs"), lab = el("span", "advl"), rg = el("input"); rg.type = "range"; rg.min = "0"; rg.max = "1"; rg.step = ".05"; rg.value = String(SET.adv); rg.setAttribute("aria-label", "Familier ou aventure");
-  const ends = el("div", "advends"); ends.append(el("span", "", "Familier"), lab, el("span", "", "Aventure"));
-  const setLab = () => { const a = +rg.value; lab.textContent = advCaption(a); rg.style.setProperty("--v", (a * 100) + "%"); };
-  rg.addEventListener("input", () => { SET.adv = +rg.value; saveSet(); setLab(); }); setLab();
-  sl.append(ends, rg); dock.appendChild(sl); wrap.appendChild(dock);
+  row.append(far, vol); dock.appendChild(row); wrap.appendChild(dock);
 
   G = createGlobe(gh, SCENES10, {
     onPick: sc => openScene(sc.id),
