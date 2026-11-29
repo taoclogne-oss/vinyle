@@ -5,7 +5,7 @@
    Sécurité : les caches sont partagés par tout le site (/vinyle/ et /vinyle/next/). Ce service worker
    ne supprime donc QUE ses propres anciennes versions (même adresse), jamais celles d'une autre version de l'app.
    La liste des fichiers et le numéro de version ci-dessous sont remplis à la construction (vite.config.ts). */
-const SHELL = ["./","index.html","assets/index-CHp8dcHB.js","assets/index-BxvUm6Z0.css","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261129103155";
+const SHELL = ["./","index.html","assets/index-B6sSGJPP.js","assets/index-BxvUm6Z0.css","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261129105534";
 const SCOPE = self.registration.scope;
 const PREFIX = "phono-b|" + SCOPE + "|", V = PREFIX + BUILD, IMG = "ph-img-1";
 /* anciennes versions (phono-v17, phono-v18…) : seulement quand cette app a pris la place de la v18, à la racine du site */
@@ -13,8 +13,14 @@ const OWNS_LEGACY = !/\/next\/$/.test(SCOPE);
 const mine = k => k.startsWith(PREFIX) || (OWNS_LEGACY && /^phono-v\d+$/.test(k));
 
 self.addEventListener("install", e => { e.waitUntil(caches.open(V).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
-self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && mine(k)).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
+/* LE SON NE PASSE JAMAIS PAR LE CACHE. Safari lit l'audio par morceaux (requêtes « Range ») : une copie
+   en cache le rend muet. Or les extraits Deezer sont sur dzcdn.net, comme les pochettes Deezer :
+   la v18 les rangeait par erreur avec les pochettes, d'où « pas de son après réouverture ». */
 const IMG_HOSTS = /(^|\.)mzstatic\.com$|(^|\.)dzcdn\.net$|^images\.unsplash\.com$/;
+const AUDIO = /preview|\.(mp3|m4a|aac|mp4|wav)$/i;
+const isAudioUrl = url => { try { const u = new URL(url); return AUDIO.test(u.hostname) || AUDIO.test(u.pathname); } catch (e) { return false; } };
+const purgeAudio = () => caches.open(IMG).then(c => c.keys().then(ks => Promise.all(ks.filter(k => isAudioUrl(k.url)).map(k => c.delete(k)))));
+self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== V && mine(k)).map(k => caches.delete(k)))).then(purgeAudio).then(() => self.clients.claim())); });
 async function trim(c) { const ks = await c.keys(); if (ks.length > 450) await Promise.all(ks.slice(0, ks.length - 400).map(k => c.delete(k))); }
 const fromMine = r => caches.open(V).then(c => c.match(r, {ignoreSearch: true}));
 self.addEventListener("fetch", e => {
@@ -27,6 +33,7 @@ self.addEventListener("fetch", e => {
       .catch(() => fromMine(r).then(m => m || caches.open(V).then(c => c.match("./")))));
     return;
   }
+  if (r.destination === "audio" || r.destination === "video" || r.headers.has("range") || isAudioUrl(r.url)) return;   // son : réseau direct
   if (IMG_HOSTS.test(u.hostname)) {
     e.respondWith(caches.open(IMG).then(c => c.match(r).then(m => m || fetch(r).then(res => { if (res.ok || res.type === "opaque") { c.put(r, res.clone()); trim(c); } return res; }))).catch(() => fetch(r)));
   }
