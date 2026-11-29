@@ -158,8 +158,78 @@ export function loadArtist(a, prio = 5) {
   if (inflight.has(a.n)) return inflight.get(a.n);
   const p = loadArtistNow(a, prio).finally(() => inflight.delete(a.n)); inflight.set(a.n, p); return p;
 }
+/* =====================================================================
+   DISCOGRAPHIE COMPLÈTE d'un artiste (tous genres) :
+   · Apple : on trouve l'artiste (son identifiant), puis on demande TOUS ses albums (Lookup, jusqu'à 200).
+   · Deezer (secours, ou réseau qui bloque iTunes) : même principe (artiste → tous ses albums).
+   · On garde albums et EP ; on écarte singles, compilations, best-of et doublons (remaster, deluxe…).
+   · Cache 7 jours (clés ph17ad: Apple, ph17dd: Deezer). L'ancienne méthode (40 morceaux) reste en dernier recours.
+   ===================================================================== */
+export const DISCO_MAX = 60;
+const dupKey = t => ukey(String(t || "").replace(/\s*[([][^)\]]*(remaster|edition|édition|deluxe|version|anniversary|expanded|mono|stereo|bonus|reissue)[^)\]]*[)\]]/gi, "").replace(/\s+-\s+(single|ep)$/i, ""));
+const sameArtist = (found, a) => { const f = ukey(found); return !!f && (f === ukey(a.n) || (!!a.ja && f === ukey(a.ja))); };
+/** garde albums et EP d'un artiste, sans compilations ni doublons, les plus anciens d'abord */
+export function cleanDiscography(list) {
+  const seen = new Map();
+  list.filter(al => al && al.t && !COMPILATION.test(al.t) && al.fmt !== "single")
+    .sort((x, y) => (x.year || 9999) - (y.year || 9999) || x.t.length - y.t.length)
+    .forEach(al => { const k = dupKey(al.t); if (k && !seen.has(k)) seen.set(k, al); });
+  return [...seen.values()].slice(0, DISCO_MAX);
+}
+const discoRead = key => { try { const c = JSON.parse(localStorage.getItem(key) || "null"); if (c && Date.now() - c.at < CONFIG.cacheDays * 864e5 && Array.isArray(c.albums)) return c.albums.map(mk).filter(Boolean); } catch (e) { /* */ } return null; };
+const discoWrite = (key, albums) => { try { localStorage.setItem(key, JSON.stringify({at: Date.now(), albums})); } catch (e) { /* plein */ } };
+async function appleDiscography(a, prio) {
+  const tries = a.ja ? [[a.ja, "JP"], [a.n, "JP"], [a.n, "FR"]] : [[a.n, "FR"], [a.n, "US"]];
+  for (const [term, cc] of tries) {
+    const s = await limited(() => getJSON("https://itunes.apple.com/search?term=" + encodeURIComponent(term) + "&media=music&entity=musicArtist&limit=8&country=" + cc), prio, a.n);
+    const arts = (s && s.results || []).filter(r => r.artistId && r.artistName);
+    const hit = arts.find(r => sameArtist(r.artistName, a)) || arts.find(r => nameOk(r.artistName, a));
+    if (!hit) continue;
+    const d = await limited(() => getJSON("https://itunes.apple.com/lookup?id=" + hit.artistId + "&entity=album&limit=200&country=" + cc), prio, a.n);
+    const albums = (d && d.results || []).filter(r => r.wrapperType === "collection" && r.collectionId && r.collectionName && r.collectionType !== "Compilation" && nameOk(r.artistName, a))
+      .map(r => mk({id: String(r.collectionId), appleId: r.collectionId, t: String(r.collectionName).replace(/\s+-\s+(Single|EP)$/i, ""), a: r.artistName,
+        cover: big(r.artworkUrl100), year: (r.releaseDate || "").slice(0, 4), url: r.collectionViewUrl, genre: r.primaryGenreName, src: "apple", cc,
+        fmt: /\s-\sSingle$/i.test(r.collectionName) || (r.trackCount && r.trackCount <= 3) ? "single" : /\s-\sEP$/i.test(r.collectionName) || (r.trackCount && r.trackCount <= 6) ? "ep" : "album"}));
+    const list = cleanDiscography(albums);
+    if (list.length) return list;
+  }
+  return [];
+}
+async function deezerDiscography(a) {
+  for (const q of [a.n, a.ja].filter(Boolean)) {
+    const s = await jsonp("https://api.deezer.com/search/artist?q=" + encodeURIComponent(q) + "&limit=8&output=jsonp");
+    const arts = (s && s.data || []).filter(x => x.id && x.name);
+    const hit = arts.find(x => sameArtist(x.name, a)) || arts.find(x => nameOk(x.name, a));
+    if (!hit) continue;
+    const d = await jsonp("https://api.deezer.com/artist/" + hit.id + "/albums?limit=100&output=jsonp");
+    const albums = (d && d.data || []).filter(x => x.id && x.title && (x.record_type === "album" || x.record_type === "ep"))
+      .map(x => mk({id: "dz" + x.id, dzId: x.id, t: String(x.title).replace(/\s+-\s+(Single|EP)$/i, ""), a: hit.name, cover: x.cover_xl || x.cover_big || x.cover_medium,
+        year: (x.release_date || "").slice(0, 4), url: x.link, src: "deezer", fmt: x.record_type}));
+    const list = cleanDiscography(albums);
+    if (list.length) return list;
+  }
+  return [];
+}
+/** discographie officielle maigre (artiste peu présent en streaming) : on la complète avec l'ancienne méthode */
+export const THIN_DISCO = 6;
 async function loadArtistNow(a, prio) {
   if (CONFIG.source === "mock") { await wait(150); return mockArtistAlbums(a); }
+  /* 1) discographie complète (Apple, puis Deezer) */
+  const ak = "ph17ad:" + a.n, ac = discoRead(ak); if (ac && ac.length) return ac;
+  if (!itunesDown()) {
+    try {
+      let list = await appleDiscography(a, prio);
+      if (list.length < THIN_DISCO) { try { list = cleanDiscography(list.concat(albumsFrom((await searchArtist(a.ja || a.n, a.ja ? "JP" : "FR", prio, a.n)).filter(r => nameOk(r.artistName, a)), 0).map(x => ({...x, cc: a.ja ? "JP" : "FR"})))); } catch (e) { /* on garde ce qu'on a */ } }
+      if (list.length) { discoWrite(ak, list); return list; }
+    } catch (e) { markDown(); }
+  }
+  const dk = "ph17dd:" + a.n, dcc = discoRead(dk); if (dcc && dcc.length) return dcc;
+  try {
+    let list = await deezerDiscography(a);
+    if (list.length < THIN_DISCO) { try { const tr = (await dzSearch('artist:"' + a.n + '"', 60)).filter(t => nameOk(t.artist && t.artist.name, a)); list = cleanDiscography(list.concat(dzAlbums(tr, 0).map(x => ({...x, preview: null})))); } catch (e) { /* on garde ce qu'on a */ } }
+    if (list.length) { discoWrite(dk, list); return list; }
+  } catch (e) { /* on tente l'ancienne méthode */ }
+  /* 2) dernier recours : l'ancienne méthode (albums trouvés via 40 morceaux) */
   const key = "vb6a:" + a.n, cached = readCache(key);
   if (cached) return cached;
   if (!itunesDown()) {
