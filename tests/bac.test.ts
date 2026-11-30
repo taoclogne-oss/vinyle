@@ -59,7 +59,7 @@ describe("Bac plein écran", () => {
   it("chaque disque a une tranche : titre en gras + artiste, couleur tirée de la pochette, texte lisible", async () => {
     const {V, bac} = await freshBac();
     const recs = V.querySelectorAll<HTMLElement>("#bin .rec");
-    expect(recs.length).toBe(6);
+    expect(recs.length).toBe(Math.min(bac.bacState.pool.length, bac.WINDOW_AHEAD + 1));   // fenêtre : le devant et 6 derrière
     const al = bac.bacState.pool[0], r = recs[0];
     expect(r.querySelector(".rec-top b")!.textContent).toBe(al.t);
     expect(r.querySelector(".rec-top span")!.textContent).toBe(al.a + " · " + al.year);
@@ -119,7 +119,25 @@ describe("feuilleter", () => {
     const before = bac.bacState.pool.length;
     bac.goTo(before - 2); await vi.advanceTimersByTimeAsync(1000);
     expect(bac.bacState.pool.length).toBeGreaterThan(before);
-    expect(V.querySelectorAll("#bin .rec").length).toBe(bac.bacState.pool.length);
+    /* fenêtre : seules les pochettes proches du devant sont dans la page, quelle que soit la longueur du bac */
+    const shown = [...V.querySelectorAll<HTMLElement>("#bin .rec")].map(r => +r.dataset.i!).sort((a, b) => a - b);
+    expect(shown.length).toBeLessThanOrEqual(bac.WINDOW_BEHIND + bac.WINDOW_AHEAD + 2);
+    expect(shown).toContain(bac.bacState.i);
+    expect(Math.min(...shown)).toBeGreaterThanOrEqual(bac.bacState.i - bac.WINDOW_BEHIND - 1);
+  });
+
+  it("long bac : la page ne garde qu'une poignée de pochettes, et un geste ne recalcule qu'une fois par image", async () => {
+    const {V, bac} = await freshBac();
+    for (let k = 0; k < 14 && bac.bacState.pool.length < 80; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    expect(bac.bacState.pool.length).toBeGreaterThan(bac.WINDOW_BEHIND + bac.WINDOW_AHEAD + 4);   // plus de disques que la fenêtre
+    expect(V.querySelectorAll("#bin .rec").length).toBeLessThanOrEqual(bac.WINDOW_BEHIND + bac.WINDOW_AHEAD + 2);
+    let raf = 0; const orig = window.requestAnimationFrame; window.requestAnimationFrame = ((cb: FrameRequestCallback) => { raf++; return orig(cb); }) as typeof window.requestAnimationFrame;
+    const bin = V.querySelector("#bin")!;
+    bin.dispatchEvent(new PointerEvent("pointerdown", {bubbles: true, clientX: 200, clientY: 300, pointerId: 1}));
+    for (let k = 1; k <= 30; k++) bin.dispatchEvent(new PointerEvent("pointermove", {bubbles: true, clientX: 200, clientY: 300 - k * 3, pointerId: 1}));
+    expect(raf).toBeLessThanOrEqual(2);                                                 // 30 mouvements du doigt → 1 calcul à la prochaine image
+    window.requestAnimationFrame = orig;
+    bin.dispatchEvent(new PointerEvent("pointerup", {bubbles: true, clientX: 200, clientY: 210, pointerId: 1}));
   });
 
   it("genre strict : en City Pop, 100 % City Pop jusqu'au bout — jamais d'autre style, même en mode aventure", async () => {

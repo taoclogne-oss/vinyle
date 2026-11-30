@@ -51,6 +51,9 @@ function pump() {
   if (lim.queue.length) lim.timer = setTimeout(pump, Math.max(200, lim.every - (performance.now() - lim.last)));
 }
 const limited = (run, prio, tag) => new Promise((res, rej) => { lim.queue.push({run, prio, tag, res, rej}); pump(); });
+/** Apple saturé : une nouvelle demande devrait attendre son tour (≥ 3,5 s). Dans ce cas, Deezer prend le relais
+ *  tout de suite au lieu de faire patienter (Apple reste la source principale dès qu'il répond sans attente). */
+export function appleBusy() { refill(); return lim.tokens <= 0 && lim.queue.length > 0 || lim.queue.length >= 2; }
 export function bump(tag, prio = -1) { let n = 0; lim.queue.forEach(j => { if (j.tag === tag && j.prio > prio) { j.prio = prio; n++; } }); if (n) pump(); }
 
 /* JSONP d'abord ; si ça échoue (bloqueur, réseau mobile…), repli sur fetch CORS. net.err garde la dernière cause pour le diagnostic. */
@@ -222,7 +225,7 @@ export const THIN_DISCO = 6;
    (aucun risque d'homonyme). Cache à part, suffixé par l'identifiant. */
 async function idDiscography(a, prio) {
   const ak = "ph17ad2:" + a.n + "#" + (a.am || a.dz), c = discoRead(ak); if (c && c.length) return cleanDiscography(c);
-  if (a.am && !itunesDown()) {
+  if (a.am && !itunesDown() && !appleBusy()) {
     for (const cc of [a.ja ? "JP" : "FR", "US"]) {
       try {
         const d = await limited(() => getJSON("https://itunes.apple.com/lookup?id=" + a.am + "&entity=album&limit=200&country=" + cc), prio, a.n);
@@ -252,10 +255,10 @@ async function loadArtistNow(a, prio) {
   if (a.dz || a.am) return idDiscography(a, prio);
   /* 1) discographie complète (Apple, puis Deezer) */
   const ak = "ph17ad2:" + a.n, ac = discoRead(ak); if (ac && ac.length) return cleanDiscography(ac);   // (re-filtré : le filtre peut avoir progressé)
-  if (!itunesDown()) {
+  if (!itunesDown() && !appleBusy()) {
     try {
       let list = await appleDiscography(a, prio);
-      if (list.length < THIN_DISCO) { try { list = cleanDiscography(list.concat(albumsFrom((await searchArtist(a.ja || a.n, a.ja ? "JP" : "FR", prio, a.n)).filter(r => nameOk(r.artistName, a)), 0).map(x => ({...x, cc: a.ja ? "JP" : "FR"})))); } catch (e) { /* on garde ce qu'on a */ } }
+      if (list.length < THIN_DISCO && !appleBusy()) { try { list = cleanDiscography(list.concat(albumsFrom((await searchArtist(a.ja || a.n, a.ja ? "JP" : "FR", prio, a.n)).filter(r => nameOk(r.artistName, a)), 0).map(x => ({...x, cc: a.ja ? "JP" : "FR"})))); } catch (e) { /* on garde ce qu'on a */ } }
       if (list.length) { discoWrite(ak, list); return list; }
     } catch (e) { markDown(); }
   }
@@ -357,9 +360,10 @@ export function resolveItem(it, prio = 0) {
 async function resolveNow(it, prio, tag) {
   const want = it.q || (it.a + " " + it.t);
   if (CONFIG.source === "mock") return mk({id: "m" + hashStr(want), t: it.t, a: it.a, cover: null, year: it.y, y0: it.y, src: "apple", sc: it.sc});
-  if (!itunesDown()) {
+  if (!itunesDown() && !appleBusy()) {
     try {
-      const tries = [[want, "FR"]]; if (it.ja) tries.push([it.ja + " " + it.t, "JP"], [want, "JP"]); tries.push([want, "US"]);
+      /* 2 recherches Apple au plus (avant : jusqu'à 4, soit ~14 s d'attente par disque) ; sinon Deezer */
+      const tries = [[want, "FR"]]; if (it.ja) tries.push([it.ja + " " + it.t, "JP"]); else tries.push([want, "US"]);
       for (const [term, cc] of tries) {
         const res = (await itunesAlbumSearch(term, cc, prio, tag)).filter(r => artistOk(r.artistName, it.a) || (it.ja && artistOk(r.artistName, it.ja)));
         const hit = bestTitle(res, it.t, r => r.collectionName);

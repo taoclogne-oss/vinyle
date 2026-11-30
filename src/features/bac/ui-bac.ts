@@ -33,7 +33,9 @@ export const DISMISS_PX = 80;
 /** un disque resté devant … ms compte comme « proposé » (anti-boucle) */
 export const SEEN_AFTER_MS = 1500;
 /** quand il reste moins de … disques derrière, on en sort d'autres */
-export const REFILL_LEFT = 5;
+export const REFILL_LEFT = 8;
+/** disques sortis d'affilée quand le bac se remplit */
+export const BATCH = 6;
 /** nom du bac global (toutes les scènes mélangées, sur choix explicite) */
 export const ALL_LABEL = "Tous les genres";
 
@@ -141,9 +143,17 @@ function chooser() {
 /* ---------- remplir le bac : flux anti-boucle, puis élargissement automatique ---------- */
 async function more(): Promise<void> {
   if (B.loading || B.done || !B.st) return; B.loading = true; const tok = B.tok;
-  const got = await B.st.next(6);
-  if (tok !== B.tok) return; B.loading = false;
-  if (!got.length) {
+  /* un disque à la fois : chacun apparaît dès qu'il est trouvé (avant : on attendait un lot de 6, jusqu'à une minute) */
+  let got = 0;
+  for (let k = 0; k < BATCH; k++) {
+    const one = await B.st.next(1);
+    if (tok !== B.tok) return;
+    if (!one.length) break;
+    const from = B.pool.length; B.pool.push(...one); appendBin(from); layout(); if (!from) updInfo();
+    got += one.length; if (B.st.done) break;
+  }
+  B.loading = false;
+  if (!got) {
     /* époque choisie épuisée : on continue sur toutes les époques, MÊME genre */
     if (B.widen === 0 && B.dec) {
       toast("Plus rien d'inédit en " + decLabel(B.dec) + " · le bac continue sur toutes les époques (" + label() + ")");
@@ -154,8 +164,7 @@ async function more(): Promise<void> {
     /* au bout du genre : on le dit, sans jamais mélanger d'autres styles */
     B.done = true; toast(endText()); updInfo(); return;
   }
-  const from = B.pool.length; B.pool.push(...got); appendBin(from); layout();
-  if (!from) updInfo();
+  layout();   // encore près du bout ? on continue d'en sortir
 }
 
 /* ---------- le bac en 3D ---------- */
@@ -175,18 +184,32 @@ function rec(al: Album, i: number) {
 function drawBin() {
   const b = $id("bin"); if (!b) return; b.textContent = "";
   if (!B.pool.length) { const r = el("div", "rec skel"); r.append(el("div", "rec-top"), el("div", "cov")); b.appendChild(r); return; }
-  B.pool.forEach((al, i) => b.appendChild(rec(al, i)));
+  syncWindow(b);
 }
-function appendBin(from: number) {
-  const b = $id("bin"); if (!b) return; b.querySelector(".skel")?.remove();
-  for (let i = from; i < B.pool.length; i++) b.appendChild(rec(B.pool[i], i));
+function appendBin(_from: number) {
+  const b = $id("bin"); if (!b) return; b.querySelector(".skel")?.remove(); syncWindow(b);
+}
+/** seules les pochettes proches du devant existent dans la page (les autres sont retirées, puis recréées si on revient) */
+export const WINDOW_BEHIND = 2, WINDOW_AHEAD = 6;
+function syncWindow(b: HTMLElement) {
+  if (!B.pool.length) return;
+  const lo = Math.max(0, Math.floor(B.pos) - WINDOW_BEHIND), hi = Math.min(last(), Math.ceil(B.pos) + WINDOW_AHEAD), have = new Set<number>();
+  b.querySelectorAll<HTMLElement>(".rec:not(.skel)").forEach(r => {
+    const i = +(r.dataset.i || -1);
+    if (i < lo || i > hi) { if (!r.classList.contains("gone") && !r.classList.contains("out")) r.remove(); } else have.add(i);
+  });
+  for (let i = lo; i <= hi; i++) if (!have.has(i) && B.pool[i]) b.appendChild(rec(B.pool[i], i));
 }
 function measure() {
   const b = $id("bin"); if (!b) return;
   const r = b.getBoundingClientRect(); M = metrics(r.width, r.height); b.style.setProperty("--w", M.w + "px");
 }
+/** pendant le geste : un seul calcul d'affichage par image (le doigt envoie souvent plus d'événements que l'écran n'affiche d'images) */
+let layoutRaf = 0;
+function requestLayout() { if (!layoutRaf) layoutRaf = requestAnimationFrame(() => { layoutRaf = 0; layout(); }); }
 function layout() {
   const b = $id("bin"); if (!b) return;
+  syncWindow(b);
   b.querySelectorAll<HTMLElement>(".rec").forEach(r => {
     const i = r.classList.contains("skel") ? 0 : +(r.dataset.i || 0), p = pose(i - B.pos, M);
     if (p.hidden) { r.style.visibility = "hidden"; return; }
@@ -227,7 +250,7 @@ function initBin(b: HTMLElement) {
     if (!mode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) mode = Math.abs(dx) > Math.abs(dy) * 1.3 && r && +(r.dataset.i || -1) === B.i ? "x" : "y";
     if (mode === "x" && r) { r.classList.add("drag"); r.style.translate = `${Math.min(0, dx)}px 0`; r.style.rotate = `${Math.min(0, dx) / 30}deg`; }
     else if (mode === "y") {
-      B.pos = resist(sp + dy / DRAG_PX_PER_RECORD, last()); layout();
+      B.pos = resist(sp + dy / DRAG_PX_PER_RECORD, last()); requestLayout();
       samples.push([e.timeStamp, e.clientY]); if (samples.length > 12) samples.shift();
     }
   });
@@ -258,7 +281,7 @@ function initBin(b: HTMLElement) {
   let wheelT: ReturnType<typeof setTimeout> | undefined;
   b.addEventListener("wheel", e => {
     e.preventDefault(); stopAnim();
-    B.pos = resist(B.pos + e.deltaY / (DRAG_PX_PER_RECORD * 1.4), last()); layout();
+    B.pos = resist(B.pos + e.deltaY / (DRAG_PX_PER_RECORD * 1.4), last()); requestLayout();
     clearTimeout(wheelT); wheelT = setTimeout(() => goTo(Math.round(B.pos)), 120);
   }, {passive: false});
 }
