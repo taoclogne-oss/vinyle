@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (164 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (170 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -29,7 +29,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
-- `features/` : `atlas/` (globe WebGL, 394 genres), `bac/`, `platine/`, `shop/` (Discogs, scanner ZXing, alertes), `collection/` (profil, grades XP, passeport, réglages, sauvegarde), `hearts/` (coups de cœur, affichés dans Collection).
+- `features/` : `atlas/` (globe WebGL, 394 genres), `bac/`, `platine/`, `shop/` (Discogs, scanner ZXing, alertes), `collection/` (profil, grades XP, passeport, réglages, sauvegarde), `hearts/` (coups de cœur, affichés dans Collection), `community/` (avis /10 partagés par lien).
 - `tools/mondial/` : chaîne de fabrication des genres et artistes de l'Atlas (lier-local → valides.json → ecrire-liens → recolter-artistes → verifier-artistes, exclusions dans exclus.json).
 
 ## Pièges connus
@@ -38,4 +38,4 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Discogs : `fetch` direct (CORS ouvert) ; le JSONP échoue pour `/releases/{id}`. MusicBrainz renvoie souvent 503.
 
 ## Suite prévue
-Communauté (avis /10 partagés par lien, avec grade ; aucun faux profil) → Shop « Ma collection » (coût de rachat, top 3, carte de wishlist) → bascule → filtres de précision → MusicKit / Capacitor.
+Communauté faite (avis /10 par lien) → Shop « Ma collection » (coût de rachat, top 3, carte de wishlist) → bascule → filtres de précision → MusicKit / Capacitor.

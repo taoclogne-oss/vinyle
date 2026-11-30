@@ -42,7 +42,7 @@ export const seenCount = () => Object.keys(SEEN).length;
 export function clearSeen() { Object.keys(SEEN).forEach(k => delete SEEN[k]); sv("seen", SEEN); }
 
 /* ---------- abonnements (les écrans se redessinent quand la collection change) ---------- */
-type What = "side" | "crates" | "vinyl" | "log" | "heart";
+type What = "side" | "crates" | "vinyl" | "log" | "heart" | "review";
 const subs = new Set<(what: What) => void>();
 export const onChange = (fn: (what: What) => void) => { subs.add(fn); return () => subs.delete(fn); };
 const emit = (what: What) => subs.forEach(fn => { try { fn(what); } catch (e) { /* un écran en erreur ne bloque pas les autres */ } });
@@ -76,6 +76,54 @@ export function toggleHeart(al: Album, tr: HeartTrack | null) {
   const k = hkey(al, tr), i = HEARTS.findIndex(x => hkey(x, x.tr) === k);
   if (i >= 0) HEARTS.splice(i, 1); else { HEARTS.unshift({...slim(al), tr: tr ? {i: tr.i, t: tr.t} : null, at: Date.now()}); warmCover(al.cover); }
   sv("heart", HEARTS.slice(0, 1000)); emit("heart"); return i < 0;
+}
+
+
+/* ---------- avis (Communauté) : notes sur 10 + courte chronique, partagés par lien (aucun serveur) ---------- */
+/** auteur d'un avis reçu : pseudo, grade et variété calculés sur SON téléphone (non vérifiables) */
+export interface ReviewBy { name: string; grade: string; gi: number; v: number }
+/** un avis sur un album (tr = null) ou sur un morceau ; by = null → c'est le mien */
+export interface Review { id: string; a: string; t: string; tr: string | null; y: number | null; cover: string | null; al: Slim | null; note: number; text: string; at: number; by: ReviewBy | null }
+export const REVIEW_MAX = 600;
+const REVIEWS: Review[] = ld<Review[]>("reviews", []), RECEIVED: Review[] = ld<Review[]>("revin", []);
+const rkey = (x: Pick<Review, "a" | "t" | "tr">) => akey(x) + "#" + ukey(x.tr || "");
+/** note ramenée entre 0 et 10, au demi-point */
+export const clampNote = (n: unknown) => { const v = Math.round(Number(n) * 2) / 2; return isFinite(v) ? Math.max(0, Math.min(10, v)) : 0; };
+export const myReviews = () => REVIEWS;
+export const receivedReviews = () => RECEIVED;
+/** mon avis sur ce disque / ce morceau (s'il existe) */
+export const myReviewOf = (al: Pick<Album, "a" | "t">, tr: string | null = null) => REVIEWS.find(x => rkey(x) === rkey({a: al.a, t: al.t, tr})) || null;
+/** tous les avis (miens + reçus) sur un album, morceaux compris */
+export const reviewsFor = (al: Pick<Album, "a" | "t">) => REVIEWS.concat(RECEIVED).filter(x => akey(x) === akey(al)).sort((x, y) => y.at - x.at);
+/** publie (ou met à jour) mon avis ; un seul avis par disque / par morceau */
+export function saveReview(al: Album, tr: string | null, note: number, text: string): Review {
+  const old = myReviewOf(al, tr);
+  const r: Review = {id: old ? old.id : "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), a: al.a, t: al.t, tr: tr || null, y: Number(al.y0 || al.year) || null,
+    cover: al.cover || null, al: slim(al), note: clampNote(note), text: String(text || "").trim().slice(0, REVIEW_MAX), at: Date.now(), by: null};
+  if (old) REVIEWS.splice(REVIEWS.indexOf(old), 1);
+  REVIEWS.unshift(r); sv("reviews", REVIEWS); emit("review"); return r;
+}
+export function deleteReview(id: string) { const i = REVIEWS.findIndex(x => x.id === id); if (i >= 0) { REVIEWS.splice(i, 1); sv("reviews", REVIEWS); emit("review"); } }
+/** ajoute un avis reçu par lien à mon fil (false s'il y était déjà) */
+export function addReceived(r: Review): boolean {
+  if (RECEIVED.some(x => x.id === r.id) || REVIEWS.some(x => x.id === r.id)) return false;
+  RECEIVED.unshift(r); sv("revin", RECEIVED.slice(0, 500)); emit("review"); return true;
+}
+export function removeReceived(id: string) { const i = RECEIVED.findIndex(x => x.id === id); if (i >= 0) { RECEIVED.splice(i, 1); sv("revin", RECEIVED); emit("review"); } }
+/** lien de partage d'un avis : tout est dans l'adresse (pas de photo, pour garder un lien court) */
+export function reviewLink(r: Review, by: ReviewBy) {
+  const d = {i: r.id, n: r.note, x: r.text, a: r.a, t: r.t, r: r.tr, y: r.y, b: {n: by.name, g: by.grade, k: by.gi, v: by.v}};
+  return location.origin + location.pathname.replace(/[^/]*$/, "") + "#avis=" + b64u(JSON.stringify(d));
+}
+/** lit un lien d'avis (null si absent ou abîmé) ; tout est borné et nettoyé */
+export function readReviewLink(hash: string | null | undefined): Review | null {
+  const m = /#avis=([A-Za-z0-9_-]+)/.exec(hash || ""); if (!m) return null;
+  try {
+    const d = JSON.parse(ub64u(m[1])); if (!d || typeof d.a !== "string" || typeof d.t !== "string" || !d.a || !d.t) return null;
+    const s = (v: unknown, n: number) => String(v == null ? "" : v).slice(0, n), b = d.b || {};
+    return {id: s(d.i, 40) || "x" + Date.now().toString(36), a: s(d.a, 80), t: s(d.t, 120), tr: d.r ? s(d.r, 120) : null, y: +d.y || null, cover: null, al: null,
+      note: clampNote(d.n), text: s(d.x, REVIEW_MAX), at: Date.now(), by: {name: s(b.n, 30) || "Anonyme", grade: s(b.g, 30) || "Débutant", gi: Math.max(0, Math.min(6, Math.round(+b.k || 0))), v: Math.max(0, Math.min(100, Math.round(+b.v || 0)))}};
+  } catch (e) { return null; }
 }
 
 /* ---------- bacs ---------- */
@@ -202,7 +250,7 @@ export function markExplore(o: {g?: string; sc?: string; c?: string | null}) {
 export function markFlight(n: number) { EXP.fl++; EXP.stops += n; sv("explore", EXP); emit("log"); }
 
 /** nombre d'avis écrits (onglet Communauté, à venir : clé ph17:reviews) */
-export const reviewCount = () => ld<unknown[]>("reviews", []).length;
+export const reviewCount = () => REVIEWS.length;
 
 /* ---------- profil (sur cet appareil) ---------- */
 /** photo = petite image (256 px) gardée sur le téléphone ; le pseudo est aussi la signature des bacs partagés (SET.name) */

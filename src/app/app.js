@@ -12,11 +12,12 @@ import {mountBac, showBac, bacSet} from "../features/bac/ui-bac";
 import {mountDeck} from "../features/platine/ui-deck";
 import {mountShop, showShop} from "../features/shop/ui-shop";
 import {mountColl, showColl, importCrate} from "../features/collection/ui-coll";
-import {readCrateLink, SET} from "../core/store";
+import {mountCommunity, showCommunity, importReview} from "../features/community/ui-community";
+import {readCrateLink, readReviewLink, SET} from "../core/store";
 import {quickProbe} from "../services/data";
 
 let view = "", back = "atlas";
-const VIEWS = ["atlas", "bac", "deck", "shop", "coll"];
+const VIEWS = ["atlas", "bac", "deck", "shop", "comm", "coll"];
 function go(v) {
   if (v === "heart") { go("coll"); showColl("hearts"); return; }   // les coups de cœur sont dans Collection › Bibliothèque
   if (!VIEWS.includes(v)) v = "atlas";
@@ -31,6 +32,7 @@ function go(v) {
   if (v === "bac") showBac();
   if (v === "shop" && was !== "shop") showShop();
   if (v === "coll") showColl();
+  if (v === "comm") showCommunity();
   mini();
 }
 NAV.go = go; NAV.view = () => view;
@@ -72,13 +74,16 @@ $("scrim").addEventListener("click", () => closeSheet());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetIsOpen()) closeSheet(); });
 
 /* ---------- démarrage ---------- */
-mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountColl($("v-coll"));
+mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountCommunity($("v-comm")); mountColl($("v-coll"));
 quickProbe();
 go("atlas");
 restore().then(ok => { if (ok) mini(); }).catch(() => {});
+/* liens reçus : un bac (#bac=…) ou un avis (#avis=…) */
+const sharedRev = readReviewLink(location.hash);
+if (sharedRev) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importReview(sharedRev), 400); }
 const shared = readCrateLink(location.hash);
 if (shared) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importCrate(shared), 400); }
-window.addEventListener("hashchange", () => { const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
+window.addEventListener("hashchange", () => { const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
 if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
 window.addEventListener("online", () => toast("De retour en ligne"));
 window.addEventListener("offline", () => toast("Hors ligne · ta sélection reste consultable"));

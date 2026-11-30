@@ -1,0 +1,47 @@
+/* =====================================================================
+   COMMUNAUTÉ — avis notés sur 10
+   ===================================================================== */
+.write{display:flex;align-items:center;justify-content:center;gap:10px;width:calc(100% - 40px);margin:0 20px 12px}
+.write svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.cm-chips{margin:0 20px 10px;padding:0}
+.cm-empty{margin:36px 28px 0;text-align:center;display:flex;flex-direction:column;gap:8px;align-items:center}
+.cm-empty b{font:650 17px var(--disp)}
+.cm-empty p{color:var(--mut);font-size:13.5px;line-height:1.5;max-width:300px}
+.cm-feed{display:flex;flex-direction:column;gap:12px;margin:0 20px 10px}
+.cm-card{padding:12px 14px;border-radius:16px;background:var(--card);box-shadow:inset 0 0 0 .5px var(--line2);display:flex;flex-direction:column;gap:10px}
+.cm-card.mine{box-shadow:inset 0 0 0 .5px rgba(201,138,91,.4)}
+.cm-card.compact{padding:10px 12px;gap:8px;background:rgba(255,255,255,.04)}
+.cm-head{display:flex;align-items:center;gap:10px}
+.avatar.sm{width:38px;height:38px;font-size:15px}
+.cm-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.cm-who>b{font-size:14px;font-weight:650;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.cm-line .gbadge{padding:2px 8px;font-size:10px}
+.cm-var,.cm-when{font:500 10.5px var(--mono);color:var(--mut)}
+.cm-note{flex:none;font:750 22px var(--disp);color:var(--cop2);letter-spacing:-.02em}
+.cm-disc{display:flex;align-items:center;gap:12px}
+.cm-disc .cov{width:56px;flex:none;box-shadow:none}
+.cm-disc>div{flex:1;min-width:0;display:flex;flex-direction:column}
+.cm-disc b{font-size:14.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-disc span{font-size:12.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-text{font-size:14px;line-height:1.5;color:#e2dcd2;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-tr{font:500 11.5px var(--mono);color:var(--mut)}
+.cm-fine{font-size:11px;color:var(--mut2)}
+.cm-acts{display:flex;gap:2px;margin:-4px -6px -6px}
+.cm-acts .hb.heart.on svg{fill:#e2685f;stroke:#e2685f}
+.cm-sec{margin:14px 0 4px;font:500 10.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cm-edit .cm-disc{margin-top:10px}
+.cm-big{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:16px}
+.cm-big b{font:800 56px/1 var(--disp);color:var(--cop2);letter-spacing:-.03em}
+.cm-big span{font:600 18px var(--disp);color:var(--mut)}
+.cm-range{-webkit-appearance:none;appearance:none;width:100%;height:30px;margin-top:6px;background:transparent}
+.cm-range::-webkit-slider-runnable-track{height:4px;border-radius:4px;background:linear-gradient(90deg,var(--cop2) var(--v,70%),rgba(255,255,255,.14) var(--v,70%))}
+.cm-range::-moz-range-track{height:4px;border-radius:4px;background:rgba(255,255,255,.14)}
+.cm-range::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;background:#fff6e8;box-shadow:0 0 0 5px rgba(224,168,119,.25),0 2px 8px rgba(0,0,0,.5)}
+.cm-range::-moz-range-thumb{width:26px;height:26px;border:0;border-radius:50%;background:#fff6e8}
+.cm-ta{width:100%;margin-top:14px;padding:12px;border:0;border-radius:12px;background:var(--card);font:16px/1.5 var(--sans);color:var(--ink);outline:none;resize:none}
+.cm-count{margin-top:4px;text-align:right;font:500 10.5px var(--mono);color:var(--mut)}
+.cm-edit .big.cop{margin-top:12px}
+/* fiche d'un disque */
+.as-reviews{display:flex;flex-direction:column;gap:8px;margin:16px 20px 0}
+.as-reviews .pill{align-self:flex-start}

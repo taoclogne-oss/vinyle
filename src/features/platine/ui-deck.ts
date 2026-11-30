@@ -14,6 +14,7 @@ import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import {turntable, armAngle, ttTheme} from "./turntable";
 import {linerSheet} from "./liner-sheet";
+import {pickForReview} from "../community/ui-community";
 
 /** contexte d'écoute (scène, vol, disque du jour…) transmis par l'écran qui a lancé le disque */
 interface PlayCtx { label?: string; kind?: string }
@@ -147,7 +148,7 @@ function render() {
   /* réglages rapides */
   const foot = el("div", "dk-foot");
   const cr = btn("tog" + (SET.crackle ? " on" : ""), "Craquement", () => { SET.crackle = !SET.crackle; saveSet(); setCrackle(SET.crackle); cr.classList.toggle("on", SET.crackle); });
-  foot.append(cr, btn("tog", "Notes de pochette", () => linerSheet(al)), btn("tog", "Ranger", () => crateSheet(al)), btn("tog", "Vinyle", () => NAV.shop(al)));
+  foot.append(cr, btn("tog", "Notes de pochette", () => linerSheet(al)), btn("tog", "Ranger", () => crateSheet(al)), btn("tog", "Vinyle", () => NAV.shop(al)), btn("tog", "Mon avis", () => pickForReview()));
   V.appendChild(foot);
   renderTracks(); updTrack(); updState(); updTime();
 }

@@ -7,6 +7,7 @@ import * as CUR from "../features/discovery/curation";
 import {NAV, type PlayOpts} from "../app/nav";
 import type {Album} from "../core/types";
 import type {Scene} from "../features/discovery/types";
+import {reviewsBlock} from "../features/community/ui-community";
 
 const SC = CUR.SC as unknown as Map<string, Scene>;
 
@@ -79,6 +80,7 @@ export function albumSheet(al: Album, ctx?: PlayOpts) {
     if (h) { p.textContent = h.text; notes.appendChild(link("src", "Wikipédia" + (h.lang === "en" ? " (en anglais)" : "") + " · CC BY-SA ↗", h.url)); }
     else p.textContent = sc ? sc.histoire[0] : "Pas d'article trouvé pour ce disque.";
   }).catch(() => { p.textContent = ""; });
+  root.appendChild(reviewsBlock(al));   // avis (les miens et ceux reçus de proches)
   if (al.url) root.appendChild(link("srcbtn", (sourceLabel(al) === "Deezer" ? "Ouvrir dans Deezer" : "Écouter en entier sur Apple Music") + " ↗", al.url));
   openSheet(root, {closeButton: true});
 }
