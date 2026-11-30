@@ -49,7 +49,10 @@ body.hasmini #v-bac{padding-bottom:68px}
    elles s'ajoutent à la position 3D sans l'écraser */
 .rec.drag{transition:none}
 .rec.back{transition:translate .3s var(--ease),rotate .3s var(--ease)}
-.rec.gone{transition:translate .34s var(--ease),rotate .34s var(--ease);translate:-130% 0;rotate:-8deg}
+.rec.gone{transition:translate .24s var(--ease),rotate .24s var(--ease),opacity .24s var(--ease);translate:-130% 0;rotate:-8deg;opacity:0;pointer-events:none}
+/* pendant qu'un disque sort, les autres avancent d'une place en douceur */
+.bin.shift .rec:not(.gone){transition:transform .24s var(--ease)}
+@media (prefers-reduced-motion:reduce){.rec.gone{translate:0 0;rotate:0deg}}
 .rec.out{transition:translate .42s var(--ease);translate:0 -48%}
 
 /* ---------- sous le bac : pourquoi ce disque + barre fine ---------- */

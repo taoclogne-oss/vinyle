@@ -177,7 +177,8 @@ function rec(al: Album, i: number) {
   const r = el("div", "rec"); r.dataset.i = String(i);
   const top = el("div", "rec-top"); top.append(el("b", "", al.t), el("span", "", al.a + (al.y0 || al.year ? " · " + (al.y0 || al.year) : "")));
   r.append(top, cover(al, true), el("i", "shade"));
-  r.querySelector("img")?.setAttribute("draggable", "false");
+  /* pochette chargée et décodée d'avance (pas de chargement « paresseux ») : prête quand elle passe devant */
+  const im = r.querySelector("img"); if (im) { im.setAttribute("draggable", "false"); im.loading = "eager"; }
   applyTint(r, al);
   return r;
 }
@@ -211,6 +212,7 @@ function layout() {
   const b = $id("bin"); if (!b) return;
   syncWindow(b);
   b.querySelectorAll<HTMLElement>(".rec").forEach(r => {
+    if (r.classList.contains("gone")) return;                                     // en train de sortir : on n'y touche plus
     const i = r.classList.contains("skel") ? 0 : +(r.dataset.i || 0), p = pose(i - B.pos, M);
     if (p.hidden) { r.style.visibility = "hidden"; return; }
     r.style.visibility = ""; r.style.transform = p.transform; r.style.zIndex = String(p.z);
@@ -241,7 +243,7 @@ export function goTo(t: number) {
 function initBin(b: HTMLElement) {
   let sx = 0, sy = 0, sp = 0, down = false, mode = "", r: HTMLElement | null = null, onTop = false, t0 = 0, samples: [number, number][] = [];
   b.addEventListener("pointerdown", e => {
-    stopAnim(); down = true; sx = e.clientX; sy = e.clientY; sp = B.pos; mode = ""; t0 = Date.now(); samples = [[e.timeStamp, e.clientY]];
+    stopAnim(); b.classList.remove("shift"); down = true; sx = e.clientX; sy = e.clientY; sp = B.pos; mode = ""; t0 = Date.now(); samples = [[e.timeStamp, e.clientY]];
     r = (e.target as Element).closest<HTMLElement>(".rec"); onTop = !!(e.target as Element).closest(".rec-top");
     try { b.setPointerCapture(e.pointerId); } catch (x) { /* */ }
   });
@@ -286,16 +288,27 @@ function initBin(b: HTMLElement) {
   }, {passive: false});
 }
 
-/** écarter : le disque part à gauche, il est mémorisé comme « proposé » et ne reviendra pas */
+/** écarter : le disque part à gauche, il est mémorisé comme « proposé » et ne reviendra pas.
+    1) tout de suite : la pochette s'en va (animation GPU) et le disque suivant glisse à sa place ;
+    2) après l'animation seulement : la sauvegarde (localStorage). */
+export const EXIT_MS = 240;
+let shiftT: ReturnType<typeof setTimeout> | undefined;
 function dismiss(i: number) {
-  if (!B.pool.length) return; const b = $id("bin"), r = b?.querySelector<HTMLElement>(`.rec[data-i="${i}"]`);
-  const al = B.pool[i]; if (al) markSeen(al);
-  const kill = () => {
-    B.pool.splice(i, 1);
-    b?.querySelectorAll<HTMLElement>(".rec").forEach(x => { const j = +(x.dataset.i || -1); if (j > i) x.dataset.i = String(j - 1); });
-    r?.remove(); B.pos = Math.min(B.pos, last()); B.i = -1; layout(); updInfo();
-  };
-  if (r) { r.classList.remove("drag"); r.classList.add("gone"); setTimeout(kill, 340); } else kill();
+  if (!B.pool.length) return; const b = $id("bin"), r = b?.querySelector<HTMLElement>(`.rec[data-i="${i}"]:not(.gone)`);
+  const al = B.pool[i];
+  if (r) {
+    /* la position laissée par le doigt est retirée en même temps que la classe « gone » est posée :
+       la sortie part de là où le doigt a lâché, sans arrêt */
+    r.classList.remove("drag", "back"); r.classList.add("gone"); r.dataset.i = "-1";
+    r.style.translate = ""; r.style.rotate = "";
+    setTimeout(() => r.remove(), EXIT_MS + 60);
+  }
+  B.pool.splice(i, 1);
+  b?.querySelectorAll<HTMLElement>(".rec:not(.gone)").forEach(x => { const j = +(x.dataset.i || -1); if (j > i) x.dataset.i = String(j - 1); });
+  B.pos = Math.min(B.pos, last()); B.i = -1;
+  if (b) { b.classList.add("shift"); clearTimeout(shiftT); shiftT = setTimeout(() => b.classList.remove("shift"), EXIT_MS + 20); }
+  layout();
+  if (al) setTimeout(() => markSeen(al), EXIT_MS + 20);
 }
 /** sortir le disque : il monte hors du bac, puis part sur la platine */
 function takeOut(r?: HTMLElement | null) {

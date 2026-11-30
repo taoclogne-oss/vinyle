@@ -215,11 +215,30 @@ describe("gestes et commandes", () => {
   it("glisser à gauche écarte le disque : mémorisé, il ne reviendra plus", async () => {
     const {V, bac, st} = await freshBac();
     const al = bac.bacState.pool[0], next = bac.bacState.pool[1];
-    gesture(active(V).querySelector(".cov")!, [300, 400], [300 - bac.DISMISS_PX - 40, 405]);
-    expect(st.isSeen(al)).toBe(true);
-    await vi.advanceTimersByTimeAsync(400);
+    const card = active(V);
+    gesture(card.querySelector(".cov")!, [300, 400], [300 - bac.DISMISS_PX - 40, 405]);
+    /* au relâché, sans attendre : la pochette part (la position du doigt ne la retient plus) et le suivant prend la place */
+    expect(card.classList.contains("gone")).toBe(true);
+    expect(card.style.translate).toBe("");
     expect(bac.bacState.pool[0]).toBe(next);
     expect(activeTitle(V)).toBe(next.t);
+    expect(V.querySelector("#bin")!.classList.contains("shift")).toBe(true);
+    /* la sauvegarde attend la fin de l'animation */
+    expect(st.isSeen(al)).toBe(false);
+    await vi.advanceTimersByTimeAsync(bac.EXIT_MS + 100);
+    expect(st.isSeen(al)).toBe(true);
+    expect(card.isConnected).toBe(false);
+    expect(V.querySelector("#bin")!.classList.contains("shift")).toBe(false);
+  });
+
+  it("les pochettes du bac se chargent d'avance (pas de chargement paresseux)", async () => {
+    const {V, bac} = await freshBac();
+    /* un disque hors de la fenêtre reçoit une pochette ; il est créé quand on s'en approche */
+    const far = bac.WINDOW_AHEAD + 3; bac.bacState.pool[far].cover = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    bac.goTo(far - bac.WINDOW_AHEAD); await vi.advanceTimersByTimeAsync(1000);
+    const imgs = [...V.querySelectorAll<HTMLImageElement>("#bin .rec img")];
+    expect(imgs.length).toBeGreaterThan(0);
+    for (const im of imgs) { expect(im.loading).toBe("eager"); expect(im.decoding).toBe("async"); }
   });
 
   it("un petit glissement à gauche ne fait rien", async () => {
