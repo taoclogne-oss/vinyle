@@ -389,3 +389,45 @@ describe("écran Shop", () => {
     expect(/\.search input\{[^}]*font-size:16px/.test(baseCss)).toBe(true);
   });
 });
+
+describe("Ma collection : coût de rachat et top 3", () => {
+  const ED = (id: number, catno: string) => ({id, y: 1982, c: "Japan", label: "Moon", catno, fmt: "LP"});
+  it("somme des plus bas prix des éditions possédées (pas une cote) ; à vérifier / pas en vente / sans édition comptés à part", async () => {
+    const {st} = await freshShop();
+    vi.resetModules();
+    const store = await import("../src/core/store");
+    store.setOwnedEdition({t: "A", a: "X"} as never, ED(1, "C1"));
+    store.setOwnedEdition({t: "B", a: "X"} as never, ED(2, "C2"));                       // pas en vente
+    store.setOwnedEdition({t: "C", a: "X"} as never, ED(3, "C3"));
+    store.toggleOwned({t: "D", a: "X"} as never);                                         // sans édition
+    const sh = await import("../src/features/shop/shelf");
+    let v = sh.shelfValue(sh.shelfItems());
+    expect(v).toMatchObject({count: 4, onSale: 0, unknown: 3, noEdition: 1, total: 0});   // rien demandé tant qu'on n'a pas mis à jour
+    const p = sh.refreshShelf(() => {}); await settle(40000); expect(await p).toBe(3);
+    v = sh.shelfValue(sh.shelfItems());
+    expect(v).toMatchObject({onSale: 2, notOnSale: 1, unknown: 0, noEdition: 1, total: 24});
+    expect(v.topPrice.map(x => x.al.t)).toEqual(["C", "A"]);
+    expect(v.topWanted.length).toBe(3);
+    void st;
+  });
+
+  it("onglet Collection : encart « au minimum », bouton de mise à jour, puis total et top 3 ; partage de la wishlist", async () => {
+    const {shop, st, V} = await freshShop();
+    st.setOwnedEdition({t: "A", a: "X"} as never, ED(1, "C1"));
+    st.setOwnedEdition({t: "C", a: "X"} as never, ED(3, "C3"));
+    shop.showShop(null);
+    [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent!.startsWith("Collection"))!.click();
+    expect(V.querySelector(".valcard b")!.textContent).toBe("—");
+    expect(V.querySelector(".valcard .fine")!.textContent).toMatch(/Ce n'est pas une cote/);
+    (V.querySelector(".valcard .pill") as HTMLButtonElement).click();
+    await settle(40000);
+    expect(V.querySelector(".valcard b")!.textContent).toBe("24,00 €");
+    expect([...V.querySelectorAll(".toprow")].length).toBeGreaterThanOrEqual(2);
+    expect(V.querySelector(".valcard .pill")).toBeNull();                                // tout est à jour
+    st.toggleWanted(AL);
+    [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent!.startsWith("Wishlist"))!.click();
+    (V.querySelector(".wshare") as HTMLButtonElement).click();
+    expect([...document.querySelectorAll<HTMLButtonElement>("#sheet .big")].map(b => b.textContent)).toEqual(["Partager l'image", "Partager le lien"]);
+    expect(document.querySelector("#sheet .fine")!.textContent).toMatch(/Ni ton historique ni tes prix visés/);
+  });
+});

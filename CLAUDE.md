@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (170 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (172 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -38,4 +38,4 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Discogs : `fetch` direct (CORS ouvert) ; le JSONP échoue pour `/releases/{id}`. MusicBrainz renvoie souvent 503.
 
 ## Suite prévue
-Communauté faite (avis /10 par lien) → Shop « Ma collection » (coût de rachat, top 3, carte de wishlist) → bascule → filtres de précision → MusicKit / Capacitor.
+Communauté faite (avis /10 par lien) → Shop « Ma collection » faite → bascule → filtres de précision → MusicKit / Capacitor.

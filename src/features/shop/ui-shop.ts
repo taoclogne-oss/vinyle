@@ -16,8 +16,9 @@ import {mbAlbum} from "../../services/liner";
 import {versions, price, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet,
-  ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, type VinylEdition, type Wanted} from "../../core/store";
+  ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, crateLink, type VinylEdition, type Wanted} from "../../core/store";
 import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
+import {shelfItems, shelfValue, missing, refreshShelf} from "./shelf";
 import {P} from "../platine/player";
 import {albumSheet} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
@@ -241,6 +242,7 @@ function drawWish(body: HTMLElement) {
   head.appendChild(el("p", "fine", "Alertes vérifiées à chaque ouverture de l'app (prix Discogs de l'édition choisie, moins de 6 h, hors port). Pas de notification quand l'app est fermée."));
   const now = btn("pill", "Vérifier maintenant", async () => { now.disabled = true; now.textContent = "Vérification…"; await runChecks(true); if (now.isConnected) { now.disabled = false; now.textContent = "Vérifier maintenant"; } });
   head.appendChild(now); body.appendChild(head);
+  const share = btn("big ghost wshare", null, () => shareWishSheet()); share.innerHTML = ICON.share + "<span>Partager ma wishlist</span>"; body.appendChild(share);
   W.forEach(it => {
     const al = it as unknown as Album, ed = editionOf(it), hit = it.hit, last = it.last;
     const r = el("div", "wrow" + (hit && !hit.seen ? " alert" : "")), c = cover(al), d = row2(al.t, al.a + (ed ? " · " + editionLine(ed) : ""));
@@ -266,9 +268,87 @@ function drawWish(body: HTMLElement) {
   /* elles sont affichées : elles ne sont plus « nouvelles » (l'étiquette reste jusqu'au prochain affichage) */
   markAlertsSeen(); updateBadges();
 }
+/* ---------- partager ma wishlist : une image (carte) ou un lien (reçu comme un bac) ---------- */
+function shareWishSheet() {
+  const W = wanted(), who = SET.name || "";
+  const root = el("div", "sh-pad");
+  root.append(el("div", "kick", "Wishlist vinyle"), el("h2", "sh-h", "Partager ma wishlist"),
+    el("p", "sh-sub", W.length + " disque" + (W.length > 1 ? "s" : "") + ". L'image se partage partout (Messages, Instagram…) ; le lien s'ouvre dans PHØNO comme un bac."));
+  root.append(btn("big cop", "Partager l'image", async () => { const b = await wishPNG(); if (b) await shareBlob(b, "wishlist-phono.png", "Ma wishlist vinyle sur PHØNO"); }),
+    btn("big ghost", "Partager le lien", async () => {
+      const url = crateLink({name: who ? "Wishlist vinyle de " + who : "Wishlist vinyle", by: who, items: W.slice(0, 40)});
+      try { if (navigator.share) { await navigator.share({title: "Ma wishlist vinyle", url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
+      try { await navigator.clipboard.writeText(url); toast("Lien copié"); } catch (e) { prompt("Copie ce lien :", url); }
+    }));
+  root.appendChild(el("p", "fine", "Ni ton historique ni tes prix visés ne sont envoyés : seulement les titres, les artistes et les éditions recherchées."));
+  openSheet(root, {closeButton: true});
+}
+/** carte « Wishlist vinyle » (1080 × 1350) dans le style PHØNO ; sans pochettes (elles ne peuvent pas être dessinées hors de leur site) */
+export function wishPNG(): Promise<Blob | null> {
+  const W = wanted().slice(0, 10), Wd = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = Wd; cv.height = H;
+  const c = cv.getContext("2d"); if (!c) return Promise.resolve(null);
+  c.fillStyle = "#141517"; c.fillRect(0, 0, Wd, H);
+  const g = c.createRadialGradient(Wd * .85, H * .1, 10, Wd * .85, H * .1, Wd); g.addColorStop(0, "rgba(201,138,91,.24)"); g.addColorStop(1, "rgba(201,138,91,0)"); c.fillStyle = g; c.fillRect(0, 0, Wd, H);
+  c.strokeStyle = "#C98A5B"; c.lineWidth = 3; c.strokeRect(48, 48, Wd - 96, H - 96);
+  const sans = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif', mono = 'ui-monospace,"SF Mono",Menlo,monospace';
+  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("PHØNO", 110, 180);
+  c.fillStyle = "#C98A5B"; c.font = `500 26px ${mono}`; c.fillText("WISHLIST VINYLE" + (SET.name ? " · " + SET.name.toUpperCase() : ""), 110, 228);
+  const clip = (s: string, max: number, font: string) => { c.font = font; let t = s; while (c.measureText(t).width > max && t.length > 3) t = t.slice(0, -2); return t === s ? s : t.trimEnd() + "…"; };
+  W.forEach((it, i) => {
+    const y = 320 + i * 96, ed = editionOf(it);
+    c.fillStyle = "#C98A5B"; c.font = `600 26px ${mono}`; c.fillText(String(i + 1).padStart(2, "0"), 110, y);
+    c.fillStyle = "#EDE7DD"; c.font = `650 36px ${sans}`; c.fillText(clip(it.t, 700, `650 36px ${sans}`), 180, y);
+    c.fillStyle = "#9A958C"; c.font = `500 26px ${sans}`; c.fillText(clip(it.a + (ed ? " · " + editionLine(ed) : ""), 700, `500 26px ${sans}`), 180, y + 36);
+  });
+  if (!W.length) { c.fillStyle = "#9A958C"; c.font = `500 34px ${sans}`; c.fillText("Wishlist vide pour l'instant", 110, 360); }
+  if (wanted().length > 10) { c.fillStyle = "#9A958C"; c.font = `500 26px ${sans}`; c.fillText("+ " + (wanted().length - 10) + " autres disques", 180, 320 + 10 * 96); }
+  c.fillStyle = "#9A958C"; c.font = `500 24px ${mono}`; c.fillText("ATLAS MUSICAL · LIEU × ÉPOQUE × GENRE", 110, H - 100);
+  return new Promise(res => cv.toBlob(res, "image/png"));
+}
+async function shareBlob(blob: Blob, name: string, text: string) {
+  const file = new File([blob], name, {type: blob.type});
+  try { if (navigator.canShare && navigator.canShare({files: [file]})) { await navigator.share({files: [file], text}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
+}
+
+let shelfBusy = false;
 function drawColl(body: HTMLElement) {
   const O = owned();
   if (!O.length) { body.appendChild(el("p", "empty sm", "Aucun pour l'instant. « Je l'ai en vinyle » sur la fiche d'un disque.")); return; }
+  /* combien coûterait au minimum de tout racheter aujourd'hui + top 3 */
+  const box = el("div", "shelfbox"); body.appendChild(box);
+  const draw = (progress?: string) => {
+    box.textContent = "";
+    const items = shelfItems(), v = shelfValue(items), todo = missing(items).length;
+    const card = el("section", "valcard");
+    card.append(el("span", "kick", "Racheter tes éditions coûterait au minimum"), el("b", "", v.onSale ? eur(v.total) : "—"));
+    const parts = [v.onSale + " édition" + (v.onSale > 1 ? "s" : "") + " en vente sur Discogs"];
+    if (v.notOnSale) parts.push(v.notOnSale + " sans exemplaire en vente");
+    if (v.unknown) parts.push(v.unknown + " prix à vérifier");
+    if (v.noEdition) parts.push(v.noEdition + " sans édition précisée");
+    card.appendChild(el("span", "", parts.join(" · ")));
+    card.appendChild(el("p", "fine", "Ce n'est pas une cote : c'est la somme du moins cher des exemplaires en vente de chacune de tes éditions, hors frais de port (prix de moins de 6 h). Data provided by Discogs."));
+    if (progress) card.appendChild(el("p", "valprog", progress));
+    else if (todo) {
+      const up = btn("pill", "Mettre à jour les prix (≈ " + Math.ceil(todo * 5.2 / 60) + " min)", async () => {
+        if (shelfBusy) return; shelfBusy = true; draw("Je demande les prix à Discogs… 0/" + todo);
+        await refreshShelf((k, n) => { if (box.isConnected) draw("Je demande les prix à Discogs… " + k + "/" + n); }, () => box.isConnected);
+        shelfBusy = false; if (box.isConnected) draw();
+      });
+      card.appendChild(up);
+    }
+    box.appendChild(card);
+    if (v.noEdition) box.appendChild(el("p", "fine top", "Pour compter un vinyle, précise son édition : ouvre-le, touche le pressage qui est le tien, puis « Je l'ai — cette édition »."));
+    const top = (title: string, list: typeof v.topPrice, sub: (x: (typeof v.topPrice)[number]) => string) => {
+      if (!list.length) return;
+      box.appendChild(sec("", title));
+      list.forEach((x, i) => { const r = btn("lrow toprow", null, () => showShop(x.al)); r.append(el("i", "rank", String(i + 1)), cover(x.al), row2(x.al.t, sub(x))); box.appendChild(r); });
+    };
+    top("Les plus chères", v.topPrice, x => x.al.a + " · dès " + eur(x.p!.low!) + " · " + editionLine(x.ed!));
+    top("Les plus recherchées", v.topWanted, x => x.al.a + " · " + x.r!.want.toLocaleString("fr-FR") + " la veulent, " + x.r!.have.toLocaleString("fr-FR") + " l'ont");
+    box.appendChild(sec("", "Mes vinyles", O.length));
+  };
+  draw(shelfBusy ? "Mise à jour des prix en cours…" : undefined);
   const list = el("div", "olist");
   O.forEach(it => {
     const al = it as unknown as Album, ed = editionOf(it);

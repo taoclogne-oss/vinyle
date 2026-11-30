@@ -154,3 +154,14 @@ button.ed-row:active{background:rgba(255,255,255,.04)}
 .wrow span{font-size:12px;color:var(--mut)}
 /* 16 px minimum : en dessous, iPhone zoome la page quand on tape dedans */
 .tgt{height:36px;width:100%;padding:0 10px;border:0;border-radius:10px;background:var(--card);font-size:16px;outline:none}
+
+/* ---------- Ma collection : coût de rachat, top 3 ; partage de la wishlist ---------- */
+.valcard{margin:0 20px 6px;padding:14px;border-radius:16px;background:radial-gradient(110% 90% at 100% 0,rgba(201,138,91,.18),transparent 60%),var(--card);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35);display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+.valcard>b{font:800 34px/1.1 var(--disp);color:var(--cop2);letter-spacing:-.02em}
+.valcard>span:not(.kick){font-size:12.5px;color:var(--ink)}
+.valcard .fine{margin:6px 0 0}
+.valcard .pill{margin-top:8px}
+.valprog{margin-top:8px;font:500 11.5px var(--mono);color:var(--cop2)}
+.toprow .rank{flex:none;width:18px;font:700 13px var(--mono);font-style:normal;color:var(--cop2);text-align:center}
+.wshare{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);margin:4px 20px 10px}
+.wshare svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

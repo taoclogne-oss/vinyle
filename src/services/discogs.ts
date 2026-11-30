@@ -55,6 +55,10 @@ export async function versions(master: number): Promise<Edition[]> {
     .map((x: Json) => ({id: x.id, y: +String(x.released || "").slice(0, 4) || null, c: x.country || "", label: x.label || "", catno: x.catno || "", fmt: x.format || "", t: x.title || ""}));
   wr(k, v); return v;
 }
+/** prix déjà en mémoire (moins de 6 h), sans requête ; undefined sinon */
+export const priceCached = (id: number) => rd<Price>("ph17dp:" + id, PRICE_TTL_H);
+/** fiche d'édition déjà en mémoire (moins de 7 jours), sans requête */
+export const releaseCached = (id: number) => rd<ReleaseInfo>("ph17dr:" + id, VERSIONS_TTL_H);
 /** plus bas prix en euros et nombre d'exemplaires en vente (cache 6 h maximum) */
 export async function price(id: number): Promise<Price> {
   const k = "ph17dp:" + id, c = rd<Price>(k, PRICE_TTL_H); if (c !== undefined) return c;
