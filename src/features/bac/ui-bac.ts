@@ -145,10 +145,12 @@ async function more(): Promise<void> {
   if (B.loading || B.done || !B.st) return; B.loading = true; const tok = B.tok;
   /* un disque à la fois : chacun apparaît dès qu'il est trouvé (avant : on attendait un lot de 6, jusqu'à une minute) */
   let got = 0;
-  for (let k = 0; k < BATCH; k++) {
+  /* une recherche vide (artiste sans album utilisable…) ne veut pas dire « fini » : seul le flux décide (st.done) ;
+     on réessaie jusqu'à 24 fois, comme le faisait l'ancien lot de 6 */
+  for (let k = 0, miss = 0; k < BATCH && miss < BATCH * 4; k++) {
     const one = await B.st.next(1);
     if (tok !== B.tok) return;
-    if (!one.length) break;
+    if (!one.length) { if (B.st.done) break; miss++; k--; continue; }
     const from = B.pool.length; B.pool.push(...one); appendBin(from); layout(); if (!from) updInfo();
     got += one.length; if (B.st.done) break;
   }

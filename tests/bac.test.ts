@@ -13,10 +13,13 @@ vi.mock("../src/services/liner", () => ({historyText: async () => null, credits:
 const SHELL = `<div id="app"><main id="views"><section class="view" id="v-bac"></section></main>
 <div id="scrim"></div><div id="sheet" aria-hidden="true"><div id="sheetin"></div></div><div id="toast"></div></div>`;
 
+/* le bac du test précédent est arrêté : ses chargements encore en route ne touchent plus la page du test suivant */
+let lastBac: {bacState: {tok: number}} | null = null;
 async function freshBac() {
   vi.resetModules();
   document.body.innerHTML = SHELL;
   const bac = await import("../src/features/bac/ui-bac");
+  lastBac = bac;
   const crate = await import("../src/features/bac/crate3d");
   const st = await import("../src/core/store");
   const {NAV} = await import("../src/app/nav");
@@ -25,7 +28,17 @@ async function freshBac() {
   const V = document.getElementById("v-bac")!;
   bac.mountBac(V); bac.showBac();
   await vi.advanceTimersByTimeAsync(50);   // le flux sort ses premiers disques
+  /* disque par disque : on attend que les premiers soient là (la machine de test peut être lente) */
+  /* vi.waitFor attend aussi en temps réel (chargements de modules) tout en avançant l'horloge factice */
+  await vi.waitFor(() => { if (bac.bacState.pool.length < 6 && !bac.bacState.done) throw new Error("bac pas prêt"); }, {timeout: 4000, interval: 20}).catch(() => {});
+  await vi.advanceTimersByTimeAsync(50);
   return {bac, crate, st, V, played};
+}
+/** avance l'horloge factice, puis laisse finir en temps réel un chargement en cours (machine de test lente) */
+const REAL_ST = globalThis.setTimeout;
+async function step(bac: {bacState: {loading: boolean}}, ms: number) {
+  await vi.advanceTimersByTimeAsync(ms);
+  for (let k = 0; k < 100 && bac.bacState.loading; k++) { await new Promise(r => REAL_ST(r, 10)); await vi.advanceTimersByTimeAsync(20); }
 }
 const text = (root: ParentNode, sel: string) => root.querySelector(sel)?.textContent || "";
 const active = (V: HTMLElement) => V.querySelector<HTMLElement>("#bin .rec.on")!;
@@ -38,8 +51,9 @@ function gesture(target: Element, from: [number, number], to: [number, number], 
   at("pointerup", to[0], to[1], ts);
 }
 
-beforeEach(() => { localStorage.clear(); vi.useFakeTimers(); });
-afterEach(() => vi.useRealTimers());
+/* horloge entièrement simulée, animations comprises (sinon elles tournent en temps réel et les tests deviennent aléatoires) */
+beforeEach(() => { localStorage.clear(); vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "setImmediate", "clearImmediate", "Date", "requestAnimationFrame", "cancelAnimationFrame", "performance"]}); });
+afterEach(() => { if (lastBac) lastBac.bacState.tok++; lastBac = null; vi.useRealTimers(); });
 
 describe("Bac plein écran", () => {
   it("le bac prend toute la place : plus de bandeau, le disque du jour est une pastille en haut à droite", async () => {
@@ -126,9 +140,19 @@ describe("feuilleter", () => {
     expect(Math.min(...shown)).toBeGreaterThanOrEqual(bac.bacState.i - bac.WINDOW_BEHIND - 1);
   });
 
+  it("une recherche vide ne met pas fin au bac : seul le flux dit quand c'est fini", async () => {
+    const {bac} = await freshBac();
+    const B = bac.bacState, n0 = B.pool.length; let calls = 0;
+    B.st = {...B.st!, done: false, next: async () => { calls++; return calls <= 3 ? [] : [{id: "z" + calls, t: "Disque " + calls, a: "Artiste " + calls, year: 1982, src: "apple", cover: null} as unknown as Album]; }};
+    B.done = false; B.loading = false;
+    bac.goTo(B.pool.length - 1); await step(bac, 1200);
+    expect(B.pool.length).toBeGreaterThan(n0);   // 3 recherches vides, puis des disques : le bac continue
+    expect(B.done).toBe(false);
+  });
+
   it("long bac : la page ne garde qu'une poignée de pochettes, et un geste ne recalcule qu'une fois par image", async () => {
     const {V, bac} = await freshBac();
-    for (let k = 0; k < 14 && bac.bacState.pool.length < 80; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    for (let k = 0; k < 14 && bac.bacState.pool.length < 80; k++) { bac.goTo(bac.bacState.pool.length - 1); await step(bac, 1200); }
     expect(bac.bacState.pool.length).toBeGreaterThan(bac.WINDOW_BEHIND + bac.WINDOW_AHEAD + 4);   // plus de disques que la fenêtre
     expect(V.querySelectorAll("#bin .rec").length).toBeLessThanOrEqual(bac.WINDOW_BEHIND + bac.WINDOW_AHEAD + 2);
     let raf = 0; const orig = window.requestAnimationFrame; window.requestAnimationFrame = ((cb: FrameRequestCallback) => { raf++; return orig(cb); }) as typeof window.requestAnimationFrame;
@@ -143,7 +167,7 @@ describe("feuilleter", () => {
   it("genre strict : en City Pop, 100 % City Pop jusqu'au bout — jamais d'autre style, même en mode aventure", async () => {
     localStorage.setItem("ph17:set", JSON.stringify({adv: 1}));          // curseur à fond sur « aventure »
     const {bac, V} = await freshBac();
-    for (let k = 0; k < 15; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    for (let k = 0; k < 15; k++) { bac.goTo(bac.bacState.pool.length - 1); await step(bac, 1200); }
     const pool = bac.bacState.pool;
     expect(pool.length).toBeGreaterThan(10);
     pool.forEach(al => { expect(al.sc).toBe("citypop"); expect(String(al.why)).not.toMatch(/Ailleurs|Voisin/); });
@@ -162,7 +186,7 @@ describe("feuilleter", () => {
     const sheet = document.getElementById("sheet")!;
     [...sheet.querySelectorAll<HTMLButtonElement>(".dchip")].find(b => b.textContent === "70s")!.click();
     [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
-    for (let k = 0; k < 12; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    for (let k = 0; k < 12; k++) { bac.goTo(bac.bacState.pool.length - 1); await step(bac, 1200); }
     const decs = new Set(bac.bacState.pool.map(al => Math.floor(Number(al.year) / 10) * 10));
     expect(decs.has(1970)).toBe(true); expect(decs.has(1980)).toBe(true);        // 70s d'abord, puis le reste
     bac.bacState.pool.forEach(al => expect(al.sc).toBe("citypop"));
@@ -178,7 +202,7 @@ describe("feuilleter", () => {
     all.click();
     [...sheet.querySelectorAll<HTMLButtonElement>(".big")].find(b => b.textContent === "Remplir le bac")!.click();
     await vi.advanceTimersByTimeAsync(100);
-    for (let k = 0; k < 3; k++) { bac.goTo(bac.bacState.pool.length - 1); await vi.advanceTimersByTimeAsync(1200); }
+    for (let k = 0; k < 3; k++) { bac.goTo(bac.bacState.pool.length - 1); await step(bac, 1200); }
     expect(text(V, ".bac-title h1")).toBe("Tous les genres");
     expect(new Set(bac.bacState.pool.map(al => al.sc)).size).toBeGreaterThan(3);
     expect(JSON.parse(localStorage.getItem("ph17:set")!).lastSc).toBe("all");
@@ -234,7 +258,10 @@ describe("gestes et commandes", () => {
   it("les pochettes du bac se chargent d'avance (pas de chargement paresseux)", async () => {
     const {V, bac} = await freshBac();
     /* un disque hors de la fenêtre reçoit une pochette ; il est créé quand on s'en approche */
-    const far = bac.WINDOW_AHEAD + 3; bac.bacState.pool[far].cover = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
+    const far = bac.WINDOW_AHEAD + 3;
+    for (let k = 0; k < 10 && bac.bacState.pool.length <= far; k++) { bac.goTo(bac.bacState.pool.length - 1); await step(bac, 1200); }
+    bac.goTo(0); await vi.advanceTimersByTimeAsync(1000);
+    bac.bacState.pool[far].cover = "data:image/gif;base64,R0lGODlhAQABAAAAACw=";
     bac.goTo(far - bac.WINDOW_AHEAD); await vi.advanceTimersByTimeAsync(1000);
     const imgs = [...V.querySelectorAll<HTMLImageElement>("#bin .rec img")];
     expect(imgs.length).toBeGreaterThan(0);
@@ -260,9 +287,11 @@ describe("gestes et commandes", () => {
 
   it("un disque resté devant 1,5 s compte comme proposé (anti-boucle)", async () => {
     const {bac, st} = await freshBac();
-    const al = bac.bacState.pool[0];
+    /* on part d'un disque qui vient de passer devant (l'attente du démarrage ne compte pas) */
+    const al = bac.bacState.pool[1]; st.clearSeen(); bac.goTo(1);
+    await vi.advanceTimersByTimeAsync(50);
     expect(st.isSeen(al)).toBe(false);
-    await vi.advanceTimersByTimeAsync(bac.SEEN_AFTER_MS + 10);
+    await vi.advanceTimersByTimeAsync(bac.SEEN_AFTER_MS + 400);
     expect(st.isSeen(al)).toBe(true);
   });
 
