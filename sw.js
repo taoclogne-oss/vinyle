@@ -5,7 +5,7 @@
    Sécurité : les caches sont partagés par tout le site (/vinyle/ et /vinyle/next/). Ce service worker
    ne supprime donc QUE ses propres anciennes versions (même adresse), jamais celles d'une autre version de l'app.
    La liste des fichiers et le numéro de version ci-dessous sont remplis à la construction (vite.config.ts). */
-const SHELL = ["./","index.html","assets/index-DjRH0amk.js","assets/zxing-lite-CHb2rY0X.js","assets/index-CD-QC2xK.css","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261130181134";
+const SHELL = ["./","index.html","assets/index-DgcQidjh.js","assets/zxing-lite-CHb2rY0X.js","assets/index-Bl6XuM_M.css","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261202192327";
 const SCOPE = self.registration.scope;
 const PREFIX = "phono-b|" + SCOPE + "|", V = PREFIX + BUILD, IMG = "ph-img-1";
 /* anciennes versions (phono-v17, phono-v18…) : seulement quand cette app a pris la place de la v18, à la racine du site */
