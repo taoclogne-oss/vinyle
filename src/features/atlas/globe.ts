@@ -14,7 +14,7 @@ import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
 import type {Scene} from "../discovery/types";
 import {EARTH_VS, EARTH_FS, SUN} from "./earth-shader";
 import {makeStars, drawStars, type StarLayer} from "./stars";
-import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, worldDotR, K_WORLD_LABELS, WORLD_LABELS_MAX} from "./globe-math";
+import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, worldDotR, K_WORLD_LABELS, WORLD_LABELS_MAX, indexLines, linesInView, viewAngle as viewAngleOf, type Line} from "./globe-math";
 import type {WorldGenre} from "../../data/mondial";
 
 interface Country { c: string; n: number; name: string; r: string; ll: [number, number]; k: number }
@@ -51,7 +51,7 @@ export interface Globe {
   project(ll: [number, number]): [number, number] | null;
   state: {lon: number; lat: number; k: number; focus: string | null; active: string | null};
 }
-interface Geo { feats: GeoJSON.Feature[]; borders: GeoJSON.MultiLineString; coast: GeoJSON.MultiLineString }
+interface Geo { feats: GeoJSON.Feature[]; borders: GeoJSON.MultiLineString; coast: GeoJSON.MultiLineString; bl: Line[]; cl: Line[] }
 
 export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallbacks, worldIn: WorldGenre[] = []): Globe {
   const scenes = scenesIn as GScene[], world = worldIn as GWorld[];
@@ -71,7 +71,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
 
   /* ---------- contours (fichiers statiques, hors du code de l'app) ---------- */
   /* fichier TopoJSON brut (world-atlas), lu tel quel */
-  const pack = (topo: any): Geo => { const o = topo.objects.countries; return {feats: (feature(topo, o) as unknown as GeoJSON.FeatureCollection).features, borders: mesh(topo, o, (a, b) => a !== b), coast: mesh(topo, o, (a, b) => a === b)}; };
+  const pack = (topo: any): Geo => { const o = topo.objects.countries, borders = mesh(topo, o, (a, b) => a !== b), coast = mesh(topo, o, (a, b) => a === b); return {feats: (feature(topo, o) as unknown as GeoJSON.FeatureCollection).features, borders, coast, bl: indexLines(borders), cl: indexLines(coast)}; };
   fetch("geo/countries-110m.json").then(r => r.json()).then(t => { geo.lo = pack(t); dirty = true; }).catch(() => {});
   const needHi = () => { if (geo.hi || loadingHi) return; loadingHi = true; fetch("geo/countries-50m.json").then(r => r.json()).then(t => { geo.hi = pack(t); dirty = true; }).catch(() => { loadingHi = false; }); };
 
@@ -131,6 +131,13 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   const cy = () => st.h * .44;
   function setProj() { proj.translate([st.w / 2, cy()]).scale(S()).rotate([-st.lon, -st.lat, 0]); }
   const visible = (ll: [number, number]) => geoDistance([st.lon, st.lat], ll) < Math.PI / 2 - .04;
+  /* angle (depuis le centre de la vue) au-delà duquel rien n'est à l'écran : l'hémisphère entier, ou moins quand on zoome */
+  const viewAngle = () => viewAngleOf(S(), st.w, st.h, cy());
+  /* seulement les tracés qui peuvent apparaître (le rendu est identique : on n'enlève que l'invisible) */
+  const inView = (lines: Line[], a: number) => linesInView(lines, [st.lon, st.lat], a);
+  /* largeur des textes mémorisée (police + texte) : elle ne change pas d'une image à l'autre */
+  const MW = new Map<string, number>();
+  const mw = (c: CanvasRenderingContext2D, txt: string) => { const k = c.font + "|" + txt; let v = MW.get(k); if (v === undefined) { if (MW.size > 3000) MW.clear(); v = c.measureText(txt).width; MW.set(k, v); }   /* borné : la taille des noms de pays varie avec le zoom */ return v; };
 
   function drawGL() {
     if (!gl) return;
@@ -158,8 +165,9 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     }
     if (G) {
       c.lineJoin = "round";
-      c.beginPath(); draw(G.coast); c.strokeStyle = `rgba(214,226,255,${(flat ? .22 : .06 + f * .22).toFixed(3)})`; c.lineWidth = .6; c.stroke();
-      c.beginPath(); draw(G.borders); c.strokeStyle = `rgba(255,232,200,${Math.min(.34, (flat ? .2 : .09) + st.k * .03 + f * .1).toFixed(3)})`; c.lineWidth = st.k > 4 ? .7 : .5; c.stroke();
+      const va = viewAngle();
+      c.beginPath(); draw(inView(G.cl, va)); c.strokeStyle = `rgba(214,226,255,${(flat ? .22 : .06 + f * .22).toFixed(3)})`; c.lineWidth = .6; c.stroke();
+      c.beginPath(); draw(inView(G.bl, va)); c.strokeStyle = `rgba(255,232,200,${Math.min(.34, (flat ? .2 : .09) + st.k * .03 + f * .1).toFixed(3)})`; c.lineWidth = st.k > 4 ? .7 : .5; c.stroke();
       if (st.focus) { const ft = G.feats.find(x => NUM2CODE[+(x.id as number)] === st.focus); if (ft) { c.beginPath(); draw(ft); c.fillStyle = "rgba(201,138,91,.10)"; c.fill(); c.strokeStyle = "rgba(224,168,119,.85)"; c.lineWidth = 1; c.stroke(); } }
     }
     /* scènes d'abord (positions + étiquettes sans chevauchement), puis les noms de pays autour */
@@ -168,7 +176,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     for (const sc of scenes) {
       sc._p = null; sc._lab = null; if (!visible(sc.ll)) continue; const p = proj(sc.ll) as [number, number] | null; if (!p) continue; sc._p = p;
       if (st.dim(sc)) continue;
-      const sub = sceneSub(sc), w1 = c.measureText(sc.nom.toUpperCase()).width + sc.nom.length * .6, w2 = sub.length * 6.1;
+      const sub = sceneSub(sc), w1 = mw(c, sc.nom.toUpperCase()) + sc.nom.length * .6, w2 = sub.length * 6.1;
       const lab = placeLabel(p, Math.max(w1, w2), sub, {w, h}, placed);
       if (lab) { placed.push(lab.box); sc._lab = [lab.x, lab.y, lab.sub]; }
     }
@@ -183,7 +191,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
         c.font = `600 10.5px ${SANS}`; let n = 0;
         for (const g of vis.filter(g => !dimW(g)).sort((a, b) => dc(a) - dc(b))) {
           if (n >= WORLD_LABELS_MAX) break;
-          const sub = g.ville + " · " + g.annees, tw = Math.max(c.measureText(g.nom.toUpperCase()).width + g.nom.length * .5, sub.length * 5.6);
+          const sub = g.ville + " · " + g.annees, tw = Math.max(mw(c, g.nom.toUpperCase()) + g.nom.length * .5, sub.length * 5.6);
           const lab = placeLabel(g._p!, tw, sub, {w, h}, placed, 24);
           if (lab) { placed.push(lab.box); g._lab = [lab.x, lab.y, sub]; n++; }
         }
@@ -195,7 +203,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
       for (const Lb of LABELS) {
         const isHover = st.hover === Lb.c.c; if (!isHover && (st.k < 2 || Lb.ext * Sdeg < 52)) continue;
         if (!visible(Lb.c.ll)) continue; const p = proj(Lb.c.ll); if (!p) continue;
-        const tw = c.measureText(Lb.name).width + Lb.name.length * 1.4, box: [number, number, number, number] = [p[0] - tw / 2 - 4, p[1] - 7, p[0] + tw / 2 + 4, p[1] + 7];
+        const tw = mw(c, Lb.name) + Lb.name.length * 1.4, box: [number, number, number, number] = [p[0] - tw / 2 - 4, p[1] - 7, p[0] + tw / 2 + 4, p[1] + 7];
         if (box[0] < 4 || box[2] > w - 4) continue;
         if (!isHover && placed.some(b => overlaps(box, b))) continue;
         placed.push(box); c.globalAlpha = isHover ? .95 : .62; c.fillStyle = "#e9dcc8";

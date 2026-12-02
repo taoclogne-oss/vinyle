@@ -1,6 +1,8 @@
 /* =====================================================================
    GLOBE · calculs purs (testés) : caméra, zoom, placement des étiquettes de scènes.
    ===================================================================== */
+import {geoCentroid, geoDistance} from "d3-geo";
+
 export const K_MIN = .8, K_MAX = 40;
 /* NIVEAUX DE DÉTAIL : vue globale = les scènes signées ; au zoom, les genres mondiaux apparaissent en fondu,
    puis leurs noms (seulement dans la zone visible, sans chevauchement, au plus WORLD_LABELS_MAX). */
@@ -45,3 +47,31 @@ export function placeLabel(p: [number, number], tw: number, sub: string, screen:
 export const overlaps = (a: number[], b: number[]) => !(a[2] < b[0] || a[0] > b[2] || a[3] < b[1] || a[1] > b[3]);
 /** ligne 2 d'une étiquette de scène : « Tokyo · 1975–1989 » */
 export const sceneSub = (sc: {lieu: string; annees: string}) => sc.lieu.split(" · ")[0] + " · " + sc.annees.replace(/\s/g, "");
+
+/* ---------- tracés visibles (fluidité) ----------
+   Les frontières et les côtes sont indexées une fois au chargement : chaque morceau (≤ 48 points) garde son cercle
+   englobant sur le globe. À chaque image, on ne dessine que les morceaux qui peuvent toucher l'écran — le rendu est
+   identique (rien de visible n'est retiré), mais au zoom on passe de ~62 000 segments à quelques milliers. */
+export interface Line { coords: GeoJSON.Position[]; c: [number, number]; r: number }
+export const LINE_CHUNK = 48;
+export function indexLines(ml: GeoJSON.MultiLineString, chunk = LINE_CHUNK): Line[] {
+  const parts: GeoJSON.Position[][] = [];
+  for (const cs of ml.coordinates) { if (cs.length <= chunk) { parts.push(cs); continue; } for (let i = 0; i < cs.length - 1; i += chunk - 1) parts.push(cs.slice(i, i + chunk)); }
+  return parts.map(cs => {
+    let c = geoCentroid({type: "LineString", coordinates: cs}) as [number, number];
+    if (!isFinite(c[0]) || !isFinite(c[1])) c = [cs[0][0], cs[0][1]];
+    let r = 0; for (const q of cs) r = Math.max(r, geoDistance(c, q as [number, number]));
+    return {coords: cs, c, r};
+  });
+}
+/** angle (radians, depuis le centre de la vue) au-delà duquel rien n'est à l'écran : l'hémisphère, ou moins quand on zoome */
+export function viewAngle(scale: number, w: number, h: number, cy: number) {
+  const d = Math.hypot(w / 2, Math.max(cy, h - cy));
+  return d >= scale ? Math.PI / 2 : Math.asin(d / scale);
+}
+/** les morceaux qui peuvent apparaître dans la vue (marge de sécurité de 0,03 rad) */
+export function linesInView(lines: Line[], center: [number, number], angle: number): GeoJSON.MultiLineString {
+  const out: GeoJSON.Position[][] = [];
+  for (const l of lines) if (geoDistance(center, l.c) - l.r < angle + .03) out.push(l.coords);
+  return {type: "MultiLineString", coordinates: out};
+}
