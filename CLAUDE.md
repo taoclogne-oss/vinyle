@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (188 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (192 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -33,7 +33,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
 - `features/` : `atlas/` (globe WebGL, 394 genres), `bac/`, `platine/`, `shop/` (Discogs, scanner ZXing, alertes), `collection/` (profil, grades XP, passeport, réglages, sauvegarde), `hearts/` (coups de cœur, affichés dans Collection), `community/` (avis /10 partagés par lien).
-- `tools/mondial/` : chaîne de fabrication des genres et artistes de l'Atlas (lier-local → valides.json → ecrire-liens → recolter-artistes → verifier-artistes, exclusions dans exclus.json).
+- `tools/mondial/` : chaîne de fabrication des genres et artistes de l'Atlas (lier-local → valides.json → ecrire-liens → recolter-artistes → verifier-artistes → popularite (score 0–100 de chaque genre : Wikipédia + fans Deezer), exclusions dans exclus.json).
 
 ## Pièges connus
 - PowerShell 5.1 : `Set-Content`/`Get-Content -Raw` sans encodage cassent les accents (mojibake) et un BOM casse le shebang des `.mjs` → modifier les fichiers avec l'outil Edit, Git Bash ou des scripts `node`.
