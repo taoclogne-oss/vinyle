@@ -4,16 +4,16 @@
 /* état vide : modèle commun .es (style.css) ; le cœur reste rouge */
 .hempty>svg{stroke:var(--heart)}
 .hlist{margin:0 20px}
-.hrow{display:flex;align-items:center;gap:6px;border-bottom:.5px solid var(--line)}
+.hrow{display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--line)}
 .hmain{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:10px 0;text-align:left;touch-action:manipulation}
 .hmain .cov{width:52px;flex:none;box-shadow:none}
 .hmain>div{flex:1;min-width:0;display:flex;flex-direction:column}
-.hmain b{font-size:var(--fs-md);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hmain b{font:650 var(--fs-md)/1.25 var(--disp);letter-spacing:-.015em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hmain span{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hmain i{font:500 var(--fs-xs) var(--mono);font-style:normal;color:var(--mut2);margin-top:2px}
+.hmain i{font:500 var(--fs-meta) var(--mono);font-style:normal;color:var(--mut2);margin-top:2px;letter-spacing:.08em;text-transform:uppercase}
 .hacts{display:flex;gap:2px;flex:none}
-.hb{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;touch-action:manipulation;transition:background-color 120ms ease,transform 120ms cubic-bezier(.23,1,.32,1)}
+.hb{width:38px;height:38px;display:grid;place-items:center;border-radius:0;touch-action:manipulation;transition:background-color 120ms ease,transform 120ms cubic-bezier(.23,1,.32,1)}
 .hb svg{width:19px;height:19px;fill:none;stroke:var(--mut);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.hb.play svg{fill:var(--cop2);stroke:var(--cop2);stroke-width:1}
-.hb:active{transform:scale(.92);background:rgba(255,255,255,.06)}
+.hb.play svg{fill:var(--cop);stroke:var(--cop);stroke-width:1}
+.hb:active{transform:scale(.92);background:var(--card)}
 .hmain:active{opacity:.75}

@@ -28,6 +28,8 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - MusicBrainz 1 req/s ; Wikipédia CC BY-SA cité avec lien ; Discogs 25 req/min, « Data provided by Discogs », prix < 6 h, **jamais de « prix conseillé / recommandé »**.
 - « Sélection PHØNO » réservé aux 10 scènes signées ; jamais « 100 % humain » ; mot « taxi » banni (mode « Avion »).
 - Catalogue **strict** : un bac de genre = 100 % ce genre ; dans le doute, enlever. Rien d'inventé (pas d'éditions fictives, pas de faux avis ni faux profils).
+- **Globe de l'Atlas intouchable** (forme, textures NASA, éclairage, shaders, contrôles, marqueurs) : ne jamais le styliser ni changer son rendu.
+- Direction artistique (déc. 2026) « galerie sombre × style suisse », tout dans `src/design/tokens.css` : fond #09090B, filets 1 px #262626, angles droits (seuls les objets ronds — disques, plateau, globe — restent ronds), accent unique vermillon #FF3B00 (texte noir dessus), Inter Tight serrée + JetBrains Mono en capitales 11 px (polices hébergées via `@fontsource-variable`, jamais Google Fonts). Gris des métadonnées #8A8A93 (pas #71717A : contraste insuffisant). Pas d'ombres floues, de verre ni de dégradés sur l'interface ; la platine et les disques du bac gardent leur relief.
 - Champs de saisie ≥ 16 px (iPhone). Moteur de lecture interchangeable (`setEngine`) pour MusicKit plus tard.
 
 ## Organisation du code (`src/`)

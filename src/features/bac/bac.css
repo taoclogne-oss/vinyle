@@ -3,46 +3,38 @@
    Disques 100 % opaques, tranche à la couleur de la pochette (titre + artiste), ombre portée entre chaque disque.
    Couleurs : tokens.css. Positions 3D : crate3d.ts.
    ===================================================================== */
-#v-bac{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;
-  background:radial-gradient(130% 60% at 50% 0%,#141518 0%,#08090a 62%,#040405 100%)}
+#v-bac{display:flex;flex-direction:column;overflow:hidden;padding-bottom:0;background:var(--bg)}
 body.hasmini #v-bac{padding-bottom:68px}
 
 /* ---------- en-tête compact : scène à gauche (touche = changer) ; disque du jour en petite pastille à droite.
    L'en-tête est une ligne à part : il ne recouvre jamais le bac (et le bac garantit que rien ne dépasse en haut). ---------- */
-.bac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--st) + 6px) 14px 4px 18px}
+.bac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--st) + 8px) 14px 8px 18px;border-bottom:1px solid var(--line)}
 .bac-head>div:first-child{min-width:0}
 .bac-title{display:flex;align-items:baseline;gap:7px;max-width:100%;min-height:36px;text-align:left;touch-action:manipulation;-webkit-user-select:none;user-select:none}
-.bac-title h1{font:700 var(--fs-xl)/1.1 var(--disp);letter-spacing:-.01em;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bac-title h1{font:800 var(--fs-xl)/1 var(--disp);letter-spacing:var(--track-tight);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .bac-title i{font-style:normal;font-size:var(--fs-sm);color:var(--cop2);flex:none;transition:transform .12s var(--ease)}
 .bac-title:active i{transform:translateY(2px)}
 /* pastille « disque du jour » : petite pochette ronde (comme un disque) + « Du jour », sur la ligne du titre ;
    zone tactile élargie à 44 px sans grossir la pastille */
-.daybadge{position:relative;flex:none;height:36px;padding:4px 12px 4px 4px;border-radius:var(--r-pill);display:flex;align-items:center;gap:7px;
-  background:color-mix(in srgb,var(--a) 14%,var(--card));box-shadow:inset 0 0 0 .5px var(--line2);
-  touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s var(--ease)}
+.daybadge{position:relative;flex:none;height:36px;padding:3px 12px 3px 3px;border-radius:0;display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line2);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s var(--ease)}
 .daybadge::before{content:"";position:absolute;inset:-4px -2px}
 .daybadge:active{transform:scale(.97)}
-.db-art{width:28px;height:28px;border-radius:50%;overflow:hidden;flex:none;box-shadow:0 0 0 .5px rgba(0,0,0,.6)}
-.db-art .cov{width:28px;height:28px;border-radius:50%;box-shadow:none}
+.db-art{width:28px;height:28px;border-radius:0;overflow:hidden;flex:none;box-shadow:none}
+.db-art .cov{width:28px;height:28px;border-radius:0;box-shadow:none}
 .db-art .cov.typo{padding:0}
 .db-art .cov.typo b,.db-art .cov.typo span,.db-art .cov.typo i,.db-art .cov.typo::after{display:none}
-.db-t{font:700 var(--fs-2xs)/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--cop2);white-space:nowrap}
+.db-t{font:700 var(--fs-meta)/1 var(--mono);text-transform:uppercase;color:var(--cop2);white-space:nowrap;letter-spacing:.08em}
 
 /* ---------- le bac : toute la hauteur disponible ---------- */
 .binbox{position:relative;flex:1;min-height:0}
 .bin{position:absolute;inset:0;overflow:hidden;touch-action:none;perspective:1100px;perspective-origin:50% -12%;
   -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;cursor:grab}
 .bin:active{cursor:grabbing}
-.rec{position:absolute;left:50%;bottom:18px;width:var(--w,260px);transform-origin:50% 100%;will-change:transform;
-  -webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:var(--r-sm) var(--r-sm) var(--r-sm) var(--r-sm);
-  /* ombre portée : sur le disque de derrière (au-dessus) et sur le fond du bac */
-  box-shadow:0 -12px 22px rgba(0,0,0,.55),0 22px 34px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.7)}
-.rec-top{position:relative;height:38px;padding:5px 11px;border-radius:var(--r-sm) var(--r-sm) 0 0;display:flex;flex-direction:column;justify-content:center;gap:1px;
-  background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#3a2a1e) 82%,#fff),var(--tint,#3a2a1e) 38%,color-mix(in srgb,var(--tint,#3a2a1e) 86%,#000));
-  color:var(--tint-ink,#f6f0e6);box-shadow:inset 0 1px 0 rgba(255,255,255,.25),inset 0 -1px 0 rgba(0,0,0,.35)}
-.rec-top b{font:750 var(--fs-sm)/1.15 var(--sans);letter-spacing:-.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec-top span{font:500 var(--fs-xs)/1.2 var(--sans);opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rec>.cov{width:100%;border-radius:0 0 var(--r-sm) var(--r-sm);box-shadow:none}
+.rec{position:absolute;left:50%;bottom:18px;width:var(--w,260px);transform-origin:50% 100%;will-change:transform;-webkit-backface-visibility:hidden;backface-visibility:hidden;border-radius:0;box-shadow:0 -12px 22px rgba(0,0,0,.55),0 22px 34px rgba(0,0,0,.65),0 0 0 1px rgba(0,0,0,.7)}
+.rec-top{position:relative;height:38px;padding:5px 11px;border-radius:0;display:flex;flex-direction:column;justify-content:center;gap:1px;background:var(--tint,#26262B);color:var(--tint-ink,#F4F4F5);box-shadow:inset 0 -1px 0 rgba(0,0,0,.35)}
+.rec-top b{font:750 var(--fs-sm)/1.15 var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec-top span{font:500 var(--fs-meta)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rec>.cov{width:100%;border-radius:0;box-shadow:none}
 .rec .shade{position:absolute;inset:0;border-radius:inherit;background:#000;opacity:0;pointer-events:none}
 /* liseré clair : chaque disque est nettement détouré, même sur une pochette sombre */
 .rec::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.14);pointer-events:none;z-index:2}
@@ -61,26 +53,27 @@ body.hasmini #v-bac{padding-bottom:68px}
 .rec.out{transition:translate .42s var(--ease);translate:0 -48%}
 
 /* ---------- sous le bac : pourquoi ce disque + barre fine ---------- */
-.bwhy{flex:none;display:block;width:100%;text-align:center;font:500 var(--fs-xs) var(--mono);letter-spacing:.05em;color:var(--cop2);
-  padding:4px 24px 0;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bwhy{flex:none;display:block;width:100%;text-align:center;font:500 var(--fs-meta) var(--mono);color:var(--cop2);
+  padding:4px 24px 0;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em;text-transform:uppercase}
 .bend{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:0 20px}
 .bend .lnk{font:600 var(--fs-sm) var(--sans)}
-.crow{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 20px 8px}
-.crow .big{margin:0;width:auto;flex:1;max-width:230px;min-height:50px}
-.crow .rb{width:50px;height:50px}
+.crow{flex:none;display:flex;align-items:center;justify-content:center;gap:0;padding:0;border-top:1px solid var(--line)}
+.crow .big{margin:0;width:auto;flex:1;max-width:none;min-height:56px}
+.crow .rb{width:56px;height:56px;border:0}
+.crow .rb:first-child{border-right:1px solid var(--line)}.crow .rb:last-child{border-left:1px solid var(--line)}
 
 /* ---------- disque du jour : fiche complète (badge) et Platine vide ---------- */
-.daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:var(--r-lg);background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,#1c1d20),#18191c);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}
+.daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:0;background:transparent;border:1px solid var(--line)}
 .daycard .dc-art{width:96px;flex:none}
 .daycard .dc-body{flex:1;min-width:0;display:flex;flex-direction:column}
 .daycard .kick{color:var(--cop2)}
-.daycard h3{font:700 var(--fs-lg)/1.2 var(--disp);margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.daycard h3{font:800 var(--fs-lg)/1.1 var(--disp);letter-spacing:var(--track-tight);margin-top:4px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .dc-by{font-size:var(--fs-sm);color:var(--mut);margin-top:1px}
-.dc-txt{font-size:var(--fs-sm);line-height:1.45;color:#d6cfc4;margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.dc-txt{font-size:var(--fs-sm);line-height:1.45;color:var(--ink-soft);margin-top:6px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .dc-row{display:flex;align-items:center;gap:8px;margin-top:10px}
 .dc-row .rb{width:36px;height:36px}
 .dc-row .rb svg{width:18px;height:18px}
-.daycard.full{flex-direction:column;margin:0 20px;background:none;box-shadow:none;padding:0}
+.daycard.full{flex-direction:column;margin:0 20px;background:none;border:0;padding:0}
 .daycard.full .dc-art{width:min(62vw,240px);margin:0 auto}
 .daycard.full h3{font-size:var(--fs-xl);-webkit-line-clamp:3}
 .daycard.full .dc-txt{font-size:var(--fs-md);-webkit-line-clamp:6}

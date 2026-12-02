@@ -1,52 +1,59 @@
 /* =====================================================================
    PHØNO · TOKENS DE DESIGN — la seule source des couleurs, typos, rayons, espacements, durées.
    Changer l'identité visuelle = changer ce fichier. Les écrans n'utilisent que ces variables.
-   Base actuelle : charbon #141517, cuivre #C98A5B, noir spatial #020306, Terre de nuit.
-   (Les anciens noms courts --bg, --cop, --ink… restent valables : tout le CSS v18 les utilise.)
+   Direction artistique « galerie sombre × style suisse » (déc. 2026) : noir mat, filets fins de 1 px,
+   angles droits, un seul accent vermillon, grotesque serrée + mono technique en capitales.
+   Le globe de l'Atlas (WebGL, textures, shaders) n'utilise pas ces variables : il reste tel quel.
+   (Les anciens noms courts --bg, --cop, --ink… restent valables : tout le CSS les utilise.)
    ===================================================================== */
+@import "@fontsource-variable/inter-tight/index.css";
+@import "@fontsource-variable/jetbrains-mono/index.css";
 :root{
   /* ---------- couleurs : fonds ---------- */
-  --space:#020306;            /* noir spatial (Atlas) */
-  --bg:#141517;               /* charbon */
-  --bg2:#18191C;
-  --card:#1E1F22;--card2:#26272B;--card3:#303136;
-  --line:rgba(237,231,221,.08);--line2:rgba(237,231,221,.16);
+  --space:#020306;            /* noir spatial derrière le globe (inchangé) */
+  --bg:#09090B;               /* noir profond mat */
+  --bg2:#09090B;
+  --card:#141417;             /* survol, cellule active */
+  --card2:#1B1B1F;--card3:#26262B;
+  --line:#262626;             /* filet de la grille */
+  --line2:#3F3F46;            /* filet appuyé (contours de boutons) */
 
   /* ---------- couleurs : texte ---------- */
-  --ink:#EDE7DD;--mut:#9A958C;
-  --mut2:#8A857D;             /* gris discret, mais lisible (contraste 4,5:1 sur le charbon) */
-  --ink-soft:#D9CFC2;         /* texte d'explication (un cran sous --ink) */
+  --ink:#F4F4F5;              /* blanc cassé */
+  --mut:#8A8A93;              /* gris acier, lisible en 11 px (5,8:1 sur le noir ; #71717A ne faisait que 4,1:1) */
+  --mut2:#8A8A93;
+  --ink-soft:#D4D4D8;         /* texte d'explication (un cran sous --ink) */
 
-  /* ---------- couleurs : accents ---------- */
-  --cop:#C98A5B;              /* cuivre */
-  --cop2:#E0A877;
-  --on-cop:#1B120B;           /* texte posé sur le cuivre */
-  --gold:#FFC46B;             /* lumières dorées de la Terre de nuit */
-  --a:#C98A5B;                /* accent courant (une scène peut le redéfinir) */
-  --heart:#E2685F;            /* coups de cœur */
-  --sheet:#17181B;            /* fond des fiches qui montent du bas */
+  /* ---------- couleur d'accent unique : vermillon (lecture, coups de cœur, actions clés) ---------- */
+  --cop:#FF3B00;
+  --cop2:#FF5A26;             /* le même, un cran plus clair (appui, texte) */
+  --on-cop:#09090B;           /* texte posé sur le vermillon : noir (le blanc ne fait que 3,6:1) */
+  --gold:#FF3B00;
+  --a:#FF3B00;                /* accent courant (les scènes ne recolorent plus l'interface) */
+  --heart:#FF3B00;            /* coups de cœur */
+  --sheet:#09090B;            /* fond des fiches qui montent du bas */
 
-  /* ---------- typographie : 7 tailles (+ les champs de saisie et les grands chiffres) ----------
-     Les grands titres sont légèrement resserrés, les petites capitales légèrement espacées. */
-  --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
-  --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --fs-2xs:10px;              /* surtitres en capitales, libellés minuscules */
-  --fs-xs:11.5px;             /* métadonnées, légendes */
+  /* ---------- typographie ----------
+     Titres : grotesque serrée (Inter Tight, -0,03 em). Métadonnées : JetBrains Mono, capitales, 11 px, +0,08 em.
+     Polices hébergées dans le site (aucune requête vers Google). */
+  --sans:"Inter Tight Variable",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --disp:"Inter Tight Variable",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono Variable",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --track-tight:-.03em;
+  --fs-meta:11px;             /* métadonnées en mono capitales */
+  --fs-2xs:11px;              /* surtitres en capitales, libellés minuscules */
+  --fs-xs:12px;               /* légendes */
   --fs-sm:13px;               /* texte secondaire, puces, petits boutons */
   --fs-md:15px;               /* texte courant, boutons */
-  --fs-lg:17px;               /* titres de carte et de section */
-  --fs-xl:22px;               /* titres de fiche */
-  --fs-2xl:30px;              /* titres d'écran */
+  --fs-lg:18px;               /* titres de carte et de section */
+  --fs-xl:24px;               /* titres de fiche */
+  --fs-2xl:36px;              /* titres d'écran */
   --fs-input:16px;            /* champs de saisie : en dessous, l'iPhone zoome la page */
-  --fs-num:44px;              /* grands chiffres et symboles */
+  --fs-num:48px;              /* grands chiffres et symboles */
 
-  /* ---------- espacements et rayons (4 arrondis) ---------- */
+  /* ---------- espacements et rayons : angles droits partout (seuls les objets ronds restent ronds) ---------- */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
-  --r-sm:6px;                 /* pochettes, vignettes, étiquettes */
-  --r-md:12px;                /* champs, cartes compactes, segments */
-  --r-lg:18px;                /* cartes, fiches */
-  --r-pill:999px;             /* boutons et puces */
+  --r-sm:0;--r-md:0;--r-lg:0;--r-pill:0;
 
   /* ---------- mouvement : courbes fortes (jamais d'« ease-in » sur l'interface) ---------- */
   --ease-out:cubic-bezier(.23,1,.32,1);        /* entrées, sorties, retours d'appui */
