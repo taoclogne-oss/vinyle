@@ -111,7 +111,7 @@ function render() {
   const sc = al.sc ? SC.get(al.sc) : null;
   V.style.setProperty("--a", (sc && sc.acc) || "var(--cop)");
   R.head = header("Face " + sideL(P)); V.appendChild(R.head);
-  const stage = el("div", "dk-stage"); R.deck = turntable(al, ttTheme(SET.ttTheme)); stage.appendChild(R.deck);
+  const stage = el("div", "dk-stage"); R.deck = turntable(al, ttTheme(SET.ttTheme), {onStartStop: () => toggle()}); stage.appendChild(R.deck);
   R.flip = el("div", "flipcard"); const fl = btn("big cop", null, () => { if (P.state === "flip") toggle(); }); fl.innerHTML = ICON.flip + "<span>Retourner le disque</span>";
   R.flipT = el("b", "", ""); R.flip.append(R.flipT, fl); stage.appendChild(R.flip);
   V.appendChild(stage);

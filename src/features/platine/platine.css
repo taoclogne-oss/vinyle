@@ -20,12 +20,39 @@
 .tt-bear{fill:var(--tt-metal);opacity:.85}
 .tt-rest{fill:var(--tt-base);stroke:var(--tt-ring)}
 .tt-speed{font:500 var(--fs-2xs) var(--mono);letter-spacing:1.5px;fill:var(--tt-ink)}
-.tt-armshadow{stroke:var(--tt-armshadow);stroke-width:4;stroke-linecap:round;filter:blur(2px)}
+.tt-armshadow{fill:none;stroke:var(--tt-armshadow);stroke-width:4;stroke-linecap:round;filter:blur(2px)}
 .tt-weight{fill:var(--tt-metal)}
-.tt-tube{stroke:var(--tt-arm);stroke-width:3;stroke-linecap:round}
+.tt-tube{fill:none;stroke:var(--tt-arm);stroke-width:3.2;stroke-linecap:round}
 .tt-pivot{fill:var(--tt-base);stroke:var(--tt-arm);stroke-width:1.5}
 .tt-shell{fill:var(--tt-arm)}
 .tt-cart{fill:var(--tt-accent)}
+/* platine DJ : matières, commandes, graduations */
+.tt-screw circle{fill:var(--tt-base);stroke:var(--tt-screw);stroke-width:.8}
+.tt-brand{font:800 9px var(--disp);letter-spacing:-.02em;fill:var(--tt-ink)}
+.tt-sub,.tt-lbl{font:500 4.2px var(--mono);letter-spacing:.6px;fill:var(--tt-ink)}
+.tt-dots{fill:none;stroke:var(--tt-dots)}
+.tt-knobring{fill:var(--tt-base);stroke:var(--tt-ring);stroke-width:1}
+.tt-knob{fill:var(--tt-metal);stroke:rgba(0,0,0,.35);stroke-width:.6}
+.tt-knobmark{stroke:var(--tt-led);stroke-width:1.4;stroke-linecap:round}
+.tt-key{fill:var(--tt-key);stroke:rgba(0,0,0,.5);stroke-width:.7}
+.tt-keytop{fill:var(--tt-keytop);stroke:rgba(255,255,255,.08);stroke-width:.6}
+.tt-keytxt{font:600 4.6px var(--mono);letter-spacing:.4px;fill:var(--tt-ink)}
+.tt-kled{fill:var(--tt-ring);transition:fill .2s}
+.rega[data-speed="33"] .tt-k33 .tt-kled,.rega[data-speed="45"] .tt-k45 .tt-kled{fill:var(--tt-led)}
+.rega[data-speed="45"]{--spin-33:1.333s}    /* 45 tours : 33⅓/45 × 1,8 s par tour, le son ne change pas */
+.tt-slot{fill:var(--tt-slot);stroke:rgba(255,255,255,.08);stroke-width:.6}
+.tt-grad{stroke:var(--tt-ink);stroke-width:.6}
+.tt-fader{fill:var(--tt-metal);stroke:rgba(0,0,0,.45);stroke-width:.7}
+.tt-fadermark{stroke:#111;stroke-width:1}
+.tt-target{fill:var(--tt-metal)}
+.tt-ridge{stroke:rgba(0,0,0,.35);stroke-width:.7}
+.tt-tubehi{fill:none;stroke:rgba(255,255,255,.55);stroke-width:.7;stroke-linecap:round}
+/* zones tactiles des vraies commandes (START/STOP, 33, 45), posées sur le dessin */
+.tt-hit{position:absolute;z-index:3;border-radius:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.tt-hit:active{background:rgba(255,255,255,.06)}
+.tt-hit.ss{left:1%;top:83%;width:13.5%;height:17%}
+.tt-hit.k33{left:14.5%;top:86%;width:6.7%;height:14%}
+.tt-hit.k45{left:21.2%;top:86%;width:6.7%;height:14%}
 .tt-lift{stroke:var(--tt-arm);stroke-width:2;stroke-linecap:round}
 /* Disque : deux couches pour que rien n'écrase la rotation.
    · .rg-flip  = position sur le plateau + animation « retourner le disque » ;
@@ -34,14 +61,15 @@
 .rg-flip{position:absolute;left:36.111%;top:50%;width:57.78%;aspect-ratio:1;transform:translate(-50%,-50%)}
 .rg-flip.flipping{animation:rgflip .8s var(--ease)}
 @keyframes rgflip{0%{transform:translate(-50%,-50%) rotateY(0)}50%{transform:translate(-50%,-62%) rotateY(90deg) scale(1.05)}100%{transform:translate(-50%,-50%) rotateY(180deg)}}
-.rg-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#0a0a0b 0 1px,#161618 1px 2.1px);box-shadow:0 0 0 1px #000,0 4px 10px rgba(0,0,0,.6);will-change:transform;animation:rgspin var(--spin-33) linear infinite;animation-play-state:paused}
+.rg-disc{position:absolute;inset:0;border-radius:50%;background:repeating-radial-gradient(circle,#09090a 0 .55px,#141416 .55px 1.15px);box-shadow:0 0 0 1px #000,0 4px 10px rgba(0,0,0,.6);will-change:transform;animation:rgspin var(--spin-33) linear infinite;animation-play-state:paused}
 .rega.spin .rg-disc{animation-play-state:running}
 @keyframes rgspin{from{transform:rotate(0)}to{transform:rotate(360deg)}}
 /* ombre portée sur le socle seulement : un filtre sur le conteneur figeait l'animation du disque sur iPhone */
 .rg-base{filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
 .rg-grooves{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 35.5%,rgba(255,255,255,.07) 36%,transparent 36.6%,transparent 52%,rgba(255,255,255,.05) 52.4%,transparent 53%,transparent 66%,rgba(255,255,255,.05) 66.4%,transparent 67%,transparent 80%,rgba(255,255,255,.04) 80.4%,transparent 81%,transparent 97.5%,rgba(255,255,255,.12) 98%,transparent 99%)}
 .rg-label{position:absolute;inset:33.5%;border-radius:50%;background:#3a2a1e center/cover;box-shadow:0 0 0 1.5px #070708}
-.rg-label.blank{background:conic-gradient(from 0deg,color-mix(in srgb,var(--cop) 45%,transparent) 0 7%,transparent 7% 100%),radial-gradient(circle,#2a1d14,#1a120c)}   /* repère : on voit tourner même sans pochette */
+.rg-label.blank{display:grid;place-items:center;background:radial-gradient(circle,#1c1c20 0 62%,#141417 63%);box-shadow:0 0 0 1.5px #070708,inset 0 0 0 1px rgba(255,255,255,.06)}   /* macaron PHØNO quand il n'y a pas de pochette */
+.rg-label.blank span{font:800 clamp(10px,4.4vw,17px)/1 var(--disp);transform:translateY(-62%);letter-spacing:-.02em;color:#E4E4E7}   /* le mot tourne avec le disque : on voit la rotation même sans pochette */
 .rg-label::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.25) 31%,transparent 33%)}
 .rg-spindle{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,#6b6c71,#202124);box-shadow:0 0 0 1px #000}
 .rg-sheen{position:absolute;left:36.111%;top:50%;width:57.78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:conic-gradient(from 205deg,transparent 0 8%,rgba(255,255,255,.11) 13%,transparent 20% 52%,rgba(255,255,255,.07) 58%,transparent 66%);mix-blend-mode:screen}
@@ -55,8 +83,11 @@
 .rega.cue-up .tt-armshadow{transform:translate(6px,5px);opacity:.5}
 .rg-led{fill:var(--tt-ring);transition:fill .3s}
 .rega.spin .rg-led{fill:var(--tt-led);filter:drop-shadow(0 0 3px var(--tt-led))}
-.rega .plate{position:absolute;left:66%;bottom:6.5%}
-.rega .plate .phono{display:block;width:40px;color:var(--tt-ink)}
+/* lampe stroboscopique : quand le plateau tourne, elle éclaire en rouge les points du bord */
+.tt-strobe{fill:none;stroke:var(--tt-led);stroke-width:7;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+.rega.spin .tt-strobe{opacity:.32}
+.tt-qled{fill:var(--tt-ring);transition:fill .3s}
+.rega.spin .tt-qled{fill:var(--tt-led)}
 .dk-stage.idle{opacity:.85}
 .flipcard{position:absolute;inset:-4px;border-radius:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(9,9,11,.92);border:1px solid var(--line2);opacity:0;visibility:hidden;transition:opacity .35s var(--ease);z-index:4;text-align:center;padding:0 20px}
 .flipcard.on{opacity:1;visibility:visible}

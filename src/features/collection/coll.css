@@ -76,7 +76,7 @@
 .ttth{flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;width:64px;padding:8px 0;border-radius:0;border:0;font-size:var(--fs-sm);font-weight:600;color:var(--mut);touch-action:manipulation}
 .ttth i{width:38px;height:26px;border-radius:0;box-shadow:inset 0 0 0 1px var(--line2)}
 .ttth.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--cop)}
-.tt-graphite{background:#2b2c30}.tt-bois{background:linear-gradient(135deg,#8a5a36,#6e4529 60%,#4a2c19)}.tt-noir{background:#0f1012}.tt-blanc{background:#ecebe7}.tt-rouge{background:#a8241c}
+.tt-graphite{background:#1f2023}.tt-bois{background:linear-gradient(135deg,#8a5a36,#6e4529 60%,#4a2c19)}.tt-noir{background:#0f1012}.tt-blanc{background:#ecebe7}.tt-rouge{background:#a8241c}
 
 /* bibliothèque en sections : titre + « Tout voir » à droite ; consigne courte quand une section est vide */
 .cbody .bibsec{margin-top:22px}

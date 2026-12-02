@@ -74,14 +74,16 @@
 }
 
 /* =====================================================================
-   THÈMES DE LA PLATINE (Rega minimaliste) — graphite actif ; blanc, noir, rouge prêts.
+   FINITIONS DE LA PLATINE DJ (métal brossé) — graphite par défaut ; bois, noir, blanc, rouge.
+   Les reliefs (ombres, reflets) sont permis ici : la platine est un objet, pas l'interface.
    ===================================================================== */
 .rega{
-  --tt-plinth:#2b2c30;--tt-top1:rgba(255,255,255,.07);--tt-top2:rgba(0,0,0,.18);--tt-edge:rgba(255,255,255,.12);--tt-shadow:rgba(0,0,0,.55);
-  --tt-platter:#0d0e10;--tt-rim:rgba(255,255,255,.22);--tt-glint:rgba(255,255,255,.14);
-  --tt-base:#1d1e21;--tt-ring:rgba(255,255,255,.14);--tt-metal:#cfccc6;--tt-arm:#d9d6d0;--tt-armshadow:rgba(0,0,0,.4);--tt-accent:var(--cop);--tt-ink:rgba(237,231,221,.45);
-  --tt-led:#ff7a45}           /* voyant « en marche » */
-.rega[data-theme=blanc]{--tt-plinth:#ecebe7;--tt-top1:rgba(255,255,255,.5);--tt-top2:rgba(0,0,0,.06);--tt-edge:rgba(0,0,0,.08);--tt-base:#d6d4cf;--tt-ring:rgba(0,0,0,.12);--tt-metal:#3a3b3f;--tt-arm:#2a2b2f;--tt-ink:rgba(30,30,32,.45);--tt-shadow:rgba(0,0,0,.4)}
-.rega[data-theme=bois]{--tt-plinth:#6e4529;--tt-top1:rgba(255,226,190,.12);--tt-top2:rgba(40,18,6,.25);--tt-edge:rgba(255,220,180,.18);--tt-base:#4a2c19;--tt-ring:rgba(255,226,190,.2);--tt-ink:rgba(255,236,214,.6)}
-.rega[data-theme=noir]{--tt-plinth:#0f1012;--tt-top1:rgba(255,255,255,.04);--tt-edge:rgba(255,255,255,.08);--tt-base:#08090a;--tt-metal:#9c9a95;--tt-arm:#b9b6b0}
-.rega[data-theme=rouge]{--tt-plinth:#a8241c;--tt-top1:rgba(255,255,255,.12);--tt-top2:rgba(0,0,0,.2);--tt-edge:rgba(255,255,255,.16);--tt-base:#7d1a14;--tt-ring:rgba(255,255,255,.2);--tt-ink:rgba(255,235,225,.55)}
+  --tt-plinth:#1f2023;--tt-top1:rgba(255,255,255,.06);--tt-top2:rgba(0,0,0,.18);--tt-edge:rgba(255,255,255,.14);--tt-shadow:rgba(0,0,0,.6);
+  --tt-platter:#0b0b0d;--tt-rim:rgba(255,255,255,.28);--tt-glint:rgba(255,255,255,.14);--tt-dots:rgba(232,232,238,.62);
+  --tt-base:#16171a;--tt-ring:rgba(255,255,255,.16);--tt-metal:#c9c9ce;--tt-arm:#dcdce0;--tt-armshadow:rgba(0,0,0,.45);--tt-accent:var(--cop);--tt-ink:rgba(244,244,245,.55);
+  --tt-key:#2a2b2f;--tt-keytop:#323338;--tt-slot:#060607;--tt-screw:#8d8d93;
+  --tt-led:#FF3B00}           /* voyants « en marche », lampe stroboscopique */
+.rega[data-theme=blanc]{--tt-plinth:#e9e8e4;--tt-top1:rgba(255,255,255,.55);--tt-top2:rgba(0,0,0,.06);--tt-edge:rgba(0,0,0,.1);--tt-base:#d3d1cc;--tt-ring:rgba(0,0,0,.14);--tt-metal:#3a3b3f;--tt-arm:#4a4b50;--tt-ink:rgba(30,30,32,.6);--tt-shadow:rgba(0,0,0,.4);--tt-key:#cfcdc8;--tt-keytop:#dad8d3;--tt-screw:#77767a}
+.rega[data-theme=bois]{--tt-plinth:#6e4529;--tt-top1:rgba(255,226,190,.12);--tt-top2:rgba(40,18,6,.25);--tt-edge:rgba(255,220,180,.18);--tt-base:#4a2c19;--tt-ring:rgba(255,226,190,.2);--tt-ink:rgba(255,236,214,.65);--tt-key:#3d2414;--tt-keytop:#4a2d1a}
+.rega[data-theme=noir]{--tt-plinth:#0d0e10;--tt-top1:rgba(255,255,255,.035);--tt-edge:rgba(255,255,255,.08);--tt-base:#08090a;--tt-metal:#9c9a95;--tt-arm:#b9b6b0;--tt-key:#17181b;--tt-keytop:#1d1e21}
+.rega[data-theme=rouge]{--tt-plinth:#a8241c;--tt-top1:rgba(255,255,255,.12);--tt-top2:rgba(0,0,0,.2);--tt-edge:rgba(255,255,255,.16);--tt-base:#7d1a14;--tt-ring:rgba(255,255,255,.2);--tt-ink:rgba(255,235,225,.62);--tt-key:#7a1913;--tt-keytop:#8a1d16;--tt-led:#FFD2C2}

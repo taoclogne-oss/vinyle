@@ -213,6 +213,33 @@ describe("textes de la Platine", () => {
     expect(deck.sourceBadge(FOR_YOU, true)).toBe("Écoute intégrale");
   });
 
+  it("platine DJ : START/STOP lance et arrête vraiment ; 33/45 ne changent que la rotation à l'écran", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const deck = V.querySelector<HTMLElement>(".rega")!;
+    (deck.querySelector(".tt-hit.ss") as HTMLButtonElement).click();
+    expect(deck.classList.contains("spin")).toBe(true);                     // même effet que le bouton lecture
+    vi.advanceTimersByTime(pl.ARM_SWING_MS + pl.CUE_DROP_MS);
+    expect(pl.P.state).toBe("playing");
+    (deck.querySelector(".tt-hit.ss") as HTMLButtonElement).click();
+    expect(pl.P.state).toBe("paused");
+    expect(deck.dataset.speed).toBe("33");
+    const k45 = deck.querySelector<HTMLButtonElement>(".tt-hit.k45")!; k45.click();
+    expect(deck.dataset.speed).toBe("45"); expect(k45.getAttribute("aria-pressed")).toBe("true");
+    expect(document.getElementById("toast")!.textContent).toMatch(/le son ne change pas/);   // dit honnêtement
+    (deck.querySelector(".tt-hit.k33") as HTMLButtonElement).click(); expect(deck.dataset.speed).toBe("33");
+    /* aucune marque réelle sur l'appareil, et le fader de pitch n'est pas une commande */
+    expect(deck.textContent).toContain("PHØNO");
+    expect(deck.querySelector(".tt-hit.pitch,input[type=range]")).toBeNull();
+  });
+
+  it("platine sans disque : START/STOP explique quoi faire au lieu de ne rien faire", async () => {
+    const {V} = await freshDeck();
+    (V.querySelector(".rega .tt-hit.ss") as HTMLButtonElement).click();
+    expect(document.getElementById("toast")!.textContent).toMatch(/Pose d'abord un disque/);
+    expect(V.querySelector(".rg-label.blank")!.textContent).toBe("PHØNO");
+  });
+
   it("le bras avance dans la face : repos 5°, début 31°, fin 45°", async () => {
     const tt = await import("../src/features/platine/turntable");
     expect(tt.armAngle(false, .5)).toBe(5);
