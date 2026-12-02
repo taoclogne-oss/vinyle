@@ -273,7 +273,7 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
    les boucles décoratives s'arrêtent (la platine garde sa propre règle : le disque qui tourne indique la lecture) */
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.15s!important;animation-duration:.2s!important}
-  #mini.pl .mv,.dk-sleeve .sw,.rec.skel .cov,.trk .eq{animation:none!important}
+  #mini.pl .mv,.dk-sleeve .sw,.rec.skel .cov,.trk .eq i{animation:none!important}
   .pill:active,.dchip:active,.tog:active,.seg button:active,.ib:active,.rb:active,.dbtn:active,.scbtn:active,.big:active,.acard:active{transform:none}
 }
 

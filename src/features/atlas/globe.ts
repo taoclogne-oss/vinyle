@@ -257,8 +257,9 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   }
 
   function frame(now: number) {
+    /* hors de l'Atlas, la boucle s'arrête complètement (start() la relance) : rien ne tourne pour rien, ni à 60 ni à 120 images/s */
+    if (!st.run) { raf = 0; return; }
     raf = requestAnimationFrame(frame);
-    if (!st.run) return;
     const dt = Math.min(64, now - (last || now)); last = now; let moving = false;
     if (tween) {
       const u = Math.min(1, (now - tween.t0) / tween.ms), e = ease(u);

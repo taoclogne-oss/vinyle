@@ -72,11 +72,12 @@
 .rg-label.blank span{font:800 clamp(10px,4.4vw,17px)/1 var(--disp);transform:translateY(-62%);letter-spacing:-.02em;color:#E4E4E7}   /* le mot tourne avec le disque : on voit la rotation même sans pochette */
 .rg-label::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.25) 31%,transparent 33%)}
 .rg-spindle{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,#6b6c71,#202124);box-shadow:0 0 0 1px #000}
-.rg-sheen{position:absolute;left:36.111%;top:50%;width:57.78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:conic-gradient(from 205deg,transparent 0 8%,rgba(255,255,255,.11) 13%,transparent 20% 52%,rgba(255,255,255,.07) 58%,transparent 66%);mix-blend-mode:screen}
+.rg-sheen{position:absolute;left:36.111%;top:50%;width:57.78%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:conic-gradient(from 205deg,transparent 0 8%,rgba(255,255,255,.11) 13%,transparent 20% 52%,rgba(255,255,255,.07) 58%,transparent 66%)}
 /* Bras, en deux mouvements :
    1) pivot latéral au-dessus du sillon (--arm-swing) ; bras levé (.cue-up : un peu plus grand, ombre décalée) ;
    2) descente du diamant (--cue-drop) : le bras « se pose », l'ombre rejoint le bras. Puis le son part. */
-.rg-armg{transform-box:view-box;transform-origin:300px 62px;transform:rotate(var(--arm));transition:transform var(--arm-swing) cubic-bezier(.45,0,.2,1)}
+/* rotation sur le <svg> entier : la carte graphique l'anime seule (fluide à 60 comme à 120 images/s) ; axe (300,62) = 83,333 % · 22,143 % */
+.rega>.rg-arm{transform-origin:83.333% 22.143%;transform:rotate(var(--arm));transition:transform var(--arm-swing) cubic-bezier(.45,0,.2,1);will-change:transform}
 .rg-lift{transform-box:view-box;transform-origin:300px 62px;transition:transform var(--cue-drop) cubic-bezier(.55,0,.35,1)}
 .tt-armshadow{transition:transform var(--cue-drop) cubic-bezier(.55,0,.35,1),opacity var(--cue-drop)}
 .rega.cue-up .rg-lift{transform:scale(1.03)}
@@ -84,7 +85,7 @@
 .rg-led{fill:var(--tt-ring);transition:fill .3s}
 .rega.spin .rg-led{fill:var(--tt-led);filter:drop-shadow(0 0 3px var(--tt-led))}
 /* lampe stroboscopique : quand le plateau tourne, elle éclaire en rouge les points du bord */
-.tt-strobe{fill:none;stroke:var(--tt-led);stroke-width:7;opacity:0;transition:opacity .4s;mix-blend-mode:screen}
+.tt-strobe{fill:none;stroke:var(--tt-led);stroke-width:7;opacity:0;transition:opacity .4s}
 .rega.spin .tt-strobe{opacity:.32}
 .tt-qled{fill:var(--tt-ring);transition:fill .3s}
 .rega.spin .tt-qled{fill:var(--tt-led)}
@@ -132,10 +133,15 @@
 .trk span{font:500 var(--fs-meta) var(--mono);color:var(--mut2);letter-spacing:.08em;text-transform:uppercase}
 .trk.off{opacity:.38;cursor:default}
 .trk.cur b,.trk.cur i{color:var(--cop)}
-.trk .eq{display:none;height:12px;width:14px;background:linear-gradient(var(--cop2),var(--cop2)) 0 100%/3px 40% no-repeat,linear-gradient(var(--cop2),var(--cop2)) 5px 100%/3px 80% no-repeat,linear-gradient(var(--cop2),var(--cop2)) 10px 100%/3px 55% no-repeat}
-.trk.cur .eq{display:block}
-body.playing .trk.cur .eq{animation:eq .9s ease-in-out infinite alternate}
-@keyframes eq{0%{background-size:3px 30%,3px 90%,3px 50%}50%{background-size:3px 85%,3px 35%,3px 95%}100%{background-size:3px 55%,3px 70%,3px 25%}}
+.trk .eq{display:none;height:12px;width:14px;gap:2px;align-items:flex-end}
+.trk.cur .eq{display:flex}
+.trk .eq i{flex:1;height:100%;background:var(--cop2);transform-origin:50% 100%;transform:scaleY(.4)}
+.trk .eq i:nth-child(2){transform:scaleY(.8)}.trk .eq i:nth-child(3){transform:scaleY(.55)}
+/* barres animées en transform : la carte graphique s'en charge, rien n'est repeint */
+body.playing .trk.cur .eq i{animation:eq .9s ease-in-out infinite alternate}
+body.playing .trk.cur .eq i:nth-child(2){animation-duration:.7s;animation-delay:-.3s}
+body.playing .trk.cur .eq i:nth-child(3){animation-duration:1.1s;animation-delay:-.6s}
+@keyframes eq{from{transform:scaleY(.3)}to{transform:scaleY(1)}}
 .dk-foot{display:flex;flex-wrap:wrap;gap:8px;margin:18px 20px 0}
 .dk-foot .tog{flex:1;min-width:max-content}
 
@@ -150,4 +156,4 @@ body.playing .trk.cur .eq{animation:eq .9s ease-in-out infinite alternate}
 
 /* « Réduire les animations » (iPhone) : le reste de l'app se calme, mais la platine garde son rituel
    (disque qui tourne, bras qui pivote puis se pose) : c'est l'information « ça joue ». */
-@media (prefers-reduced-motion:reduce){.rg-disc{animation-duration:var(--spin-33)!important}.rg-armg{transition-duration:var(--arm-swing)!important}.rg-lift,.tt-armshadow{transition-duration:var(--cue-drop)!important}}
+@media (prefers-reduced-motion:reduce){.rg-disc{animation-duration:var(--spin-33)!important}.rg-arm{transition-duration:var(--arm-swing)!important}.rg-lift,.tt-armshadow{transition-duration:var(--cue-drop)!important}}

@@ -155,6 +155,8 @@ function render() {
   renderTracks(); updTrack(); updState(); updTime();
 }
 
+/** égaliseur de la piste en cours : trois barres (animées en transform) */
+const eqBars = () => { const u = el("u", "eq"); u.append(el("i"), el("i"), el("i")); return u; };
 function renderTracks() {
   if (!R.list || !R.sides) return;
   R.sides.textContent = "";
@@ -164,7 +166,7 @@ function renderTracks() {
   const side = P.sides[P.side]; if (!side) { if (!P.tracks.length) R.list.appendChild(el("li", "empty sm", P.state === "loading" ? "Je sors la liste des pistes…" : (P.msg || ""))); return; }
   side.idx.forEach((i, k) => {
     const t = P.tracks[i], li = el("li", "trk" + (t.src ? "" : " off") + (i === P.i ? " cur" : "")); li.dataset.i = String(i);
-    li.append(el("i", "", side.l + (k + 1)), el("b", "", t.t), el("span", "", t.ms ? fmtTime(t.ms / 1000) : ""), el("u", "eq"));
+    li.append(el("i", "", side.l + (k + 1)), el("b", "", t.t), el("span", "", t.ms ? fmtTime(t.ms / 1000) : ""), eqBars());
     if (t.src) li.addEventListener("click", () => playTrack(i)); R.list!.appendChild(li);
   });
 }
