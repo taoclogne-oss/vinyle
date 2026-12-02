@@ -71,6 +71,15 @@ describe("écran Collection", () => {
     expect(V.querySelector(".pbio")!.textContent).toBe("Vinyles et voyages");
   });
 
+  it("photo de profil : l'aperçu du réglage la montre en entier dans sa case (aucune bande vide sur les côtés)", async () => {
+    const fs = await import("node:fs"), path = await import("node:path");
+    const css = fs.readFileSync(path.resolve("src/features/collection/coll.css"), "utf8");
+    const img = css.match(/\.avatar img\{([^}]*)\}/)![1];
+    /* l'image est posée sur toute la case, quelle que soit la taille de la case (56 px dans le profil, grande dans le réglage) */
+    expect(img).toMatch(/position:absolute/); expect(img).toMatch(/inset:0/); expect(img).toMatch(/object-fit:cover/);
+    expect(css.match(/\.avatar\{([^}]*)\}/)![1]).toMatch(/position:relative/);
+  });
+
   it("bibliothèque : coups de cœur, mis de côté, mes vinyles (édition) ; l'onglet est mémorisé", async () => {
     let {ui, st, V, calls} = await freshColl();
     st.toggleHeart(AL("For You", "Tatsuro Yamashita"), {i: 0, t: "Sparkle"});
