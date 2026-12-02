@@ -74,6 +74,29 @@
 }
 
 /* =====================================================================
+   PROTOTYPES DE COULEURS (déc. 2026) — choisis par le lien : …/next/?palette=nuit | soleil | galerie
+   Sans paramètre, rien ne change. Le globe et la platine ne sont pas concernés.
+   ===================================================================== */
+/* « Nuit » : la pochette originale (bleu nuit de Tokyo), accent orange coucher de soleil */
+html[data-pal=nuit]{
+  --bg:#0B1036;--bg2:#0B1036;--card:#141B4D;--card2:#1B2460;--card3:#26306E;
+  --line:#232C66;--line2:#3A4686;
+  --ink:#F4F4F5;--mut:#A3ABD6;--mut2:#A3ABD6;--ink-soft:#D6DAF0;
+  --cop:#FF5A1F;--cop2:#FF7A45;--on-cop:#0B1036;--a:#FF5A1F;--heart:#FF5A1F;--sheet:#0B1036;--top:#0B1036}
+/* « Coucher de soleil » : le ciel vermillon de la pochette C — noir mat, orange chaud, en-têtes orange comme le ciel */
+html[data-pal=soleil]{
+  --cop:#FF6B1F;--cop2:#FF8A4C;--on-cop:#09090B;--a:#FF6B1F;--heart:#FF6B1F;--top:#FF6B1F}
+/* « Galerie » : le blanc galerie de la pochette D — thème clair, encre noire, vermillon */
+html[data-pal=galerie]{color-scheme:light;
+  --bg:#F4F4F5;--bg2:#F4F4F5;--card:#E9E9EC;--card2:#E1E1E5;--card3:#D4D4D8;
+  --line:#D9D9DE;--line2:#B9B9C0;
+  --ink:#09090B;--mut:#5E5E66;--mut2:#5E5E66;--ink-soft:#26262B;
+  --cop:#FF3B00;--cop2:#C42D00;--on-cop:#09090B;--a:#FF3B00;--heart:#FF3B00;--sheet:#F4F4F5;--top:#F4F4F5}
+/* l'Atlas reste une nuit étoilée, même en thème clair (le globe ne change jamais) */
+html[data-pal=galerie] #v-atlas{--bg:#09090B;--card:#131316;--card2:#1A1A1F;--card3:#26262B;--line:#262626;--line2:#3F3F46;--ink:#F4F4F5;--mut:#8A8A93;--mut2:#8A8A93;--ink-soft:#D4D4D8;--cop2:#FF5A26}
+html[data-pal=galerie] body[data-view=atlas] #tabs{--bg:#09090B;--ink:#F4F4F5;--mut:#8A8A93;--line:#262626}
+
+/* =====================================================================
    FINITIONS DE LA PLATINE DJ (métal brossé) — graphite par défaut ; bois, noir, blanc, rouge.
    Les reliefs (ombres, reflets) sont permis ici : la platine est un objet, pas l'interface.
    ===================================================================== */

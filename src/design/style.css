@@ -16,7 +16,7 @@ input,textarea,select{font:inherit;color:var(--ink);-webkit-user-select:text;use
 a{color:inherit}
 svg{display:block}
 /* zone de la barre d'état (heure, batterie) : fond noir plein, le contenu qui défile passe dessous sans se mélanger à l'heure */
-body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);background:#09090B;z-index:45;pointer-events:none}
+body::before{content:"";position:fixed;left:0;right:0;top:0;height:var(--st);background:var(--top,var(--bg));z-index:45;pointer-events:none}
 body[data-view=atlas]::before{display:none}
 #app{position:fixed;left:0;right:0;top:0;bottom:0;height:100dvh;overflow:hidden;background:var(--bg)}
 /* changer d'onglet est un geste très fréquent : affichage immédiat, sans fondu (comme les apps iPhone) */
@@ -129,7 +129,7 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .lrow.big .cov{width:64px}
 
 /* ---------- onglets & mini-lecteur ---------- */
-#tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:#09090B;border-top:1px solid var(--line);z-index:40}
+#tabs{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tab) + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;background:var(--bg);border-top:1px solid var(--line);z-index:40}
 #tabs button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);transition:color .2s}
 #tabs button svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;shape-rendering:geometricPrecision}
 #tabs button span{font-size:clamp(9px,2.55vw,10px);font-weight:600;letter-spacing:0;white-space:nowrap}
@@ -301,3 +301,13 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .seg button i{font:500 var(--fs-meta) var(--mono);font-style:normal;color:var(--mut);letter-spacing:.04em}
 .seg button.on i{color:var(--cop2)}
 .seg button:last-child{border-right:0}
+
+/* prototype « Coucher de soleil » : les en-têtes prennent l'orange du ciel, comme sur la pochette */
+html[data-pal=soleil] .vhead{background:var(--cop);color:var(--on-cop);border-bottom:0}
+html[data-pal=soleil] .vhead .kick{color:#3A1405}
+html[data-pal=soleil] .vhead .ib{background:rgba(9,9,11,.14);color:var(--on-cop)}
+html[data-pal=soleil] .bac-head{background:var(--cop)}
+html[data-pal=soleil] .bac-head .kick,html[data-pal=soleil] .bac-title i{color:#3A1405}
+html[data-pal=soleil] .bac-title h1{color:var(--on-cop)}
+html[data-pal=soleil] .daybadge{background:rgba(9,9,11,.14)}
+html[data-pal=soleil] .db-t{color:var(--on-cop)}

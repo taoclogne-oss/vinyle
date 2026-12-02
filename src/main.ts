@@ -5,4 +5,6 @@
    ===================================================================== */
 import "./design/tokens.css";
 import "./design/style.css";
+import {applyPalette} from "./app/palette";
+applyPalette();   // prototypes de couleurs (?palette=…), avant le premier affichage
 import "./app/app";
