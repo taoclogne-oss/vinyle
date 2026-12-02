@@ -7,7 +7,7 @@
    · Réglages : finition de la platine, craquement, mémoire des propositions, sauvegarde (exporter / importer), mentions.
    ===================================================================== */
 import "./coll.css";
-import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec} from "../../core/dom";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
   owned, hearts, explore, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
 import {resolveItem, probe} from "../../services/data";
@@ -135,13 +135,13 @@ function drawBib(b: HTMLElement) {
   if (shelf === "hearts") { drawHearts(b); return; }
   if (shelf === "vinyls") {
     const O = owned();
-    if (!O.length) { b.appendChild(el("p", "empty", "Aucun vinyle pour l'instant.\nSur la fiche vinyle d'un disque (Shop) : « Je l'ai — cette édition »."));  return; }
+    if (!O.length) { b.appendChild(emptyState({icon: ICON.vinyl, title: "Aucun vinyle pour l'instant", text: "Sur la fiche vinyle d'un disque (Shop) : « Je l'ai — cette édition »."}));  return; }
     O.forEach(it => { const al = it as unknown as Album, ed = editionOf(it); const r = btn("lrow", null, () => NAV.shop(al)); const d = el("div"); d.append(el("b", "", al.t), el("span", "", al.a + " · " + (ed ? [ed.y, ed.c, ed.label].filter(Boolean).join(" · ") : "édition non précisée"))); r.append(cover(al), d); b.appendChild(r); });
     return;
   }
   const L = side();
-  b.appendChild(el("p", "honest", "Les pochettes et les notes restent consultables hors ligne. L'écoute, elle, demande du réseau (les extraits ne peuvent pas être stockés)."));
-  if (!L.length) { b.appendChild(el("p", "empty", "Rien de côté pour l'instant.\nTouche le marque-page à droite de « Suivant » sur la platine pour garder un disque ici.")); return; }
+  b.appendChild(infoNote("Hors ligne : pochettes et notes oui, l'écoute non.", "Les pochettes et les notes restent consultables hors ligne. L'écoute, elle, demande du réseau (les extraits ne peuvent pas être stockés)."));
+  if (!L.length) { b.appendChild(emptyState({icon: ICON.keep, title: "Rien de côté pour l'instant", text: "Touche le marque-page à droite de « Suivant » sur la platine pour garder un disque ici."})); return; }
   const g = el("div", "grid3");
   L.forEach(it => { const al = it as unknown as Album; const c = btn("acard", null, () => albumSheet(al, {ctx: {kind: "side", label: "Mis de côté"}})); c.appendChild(cover(al)); const m = el("div", "am"); m.append(el("b", "", al.t), el("span", "", al.a)); c.appendChild(m); g.appendChild(c); });
   b.appendChild(g);
@@ -237,7 +237,7 @@ function drawCrates(b: HTMLElement) {
   const f = el("form", "inrow"), inp = el("input"); inp.placeholder = "Nouveau bac (ex. Jazz dimanche matin)"; inp.maxLength = 40; inp.setAttribute("aria-label", "Nom du nouveau bac");
   const ok = btn("pill cop", "Créer"); ok.type = "submit"; f.append(inp, ok);
   f.addEventListener("submit", e => { e.preventDefault(); const n = inp.value.trim(); if (!n) return; newCrate(n); showColl(); }); b.appendChild(f);
-  if (!C.length) b.appendChild(el("p", "empty", "Un bac = une sélection à toi (une humeur, un voyage, une soirée).\nTu peux l'envoyer à un ami : il reçoit un lien."));
+  if (!C.length) b.appendChild(emptyState({icon: ICON.crate, title: "Un bac = une sélection à toi", text: "Une humeur, un voyage, une soirée… Tu peux l'envoyer à un ami : il reçoit un lien."}));
   C.forEach(c => {
     const r = btn("crt", null, () => { openId = c.id; showColl(); }), stk = el("div", "stk");
     c.items.slice(0, 4).forEach((al, i) => { const x = cover(al as unknown as Album); x.style.setProperty("--i", String(i)); stk.appendChild(x); }); if (!c.items.length) stk.appendChild(el("div", "cov empty0"));
@@ -298,7 +298,7 @@ function drawSet(b: HTMLElement) {
   row("Mémoire des propositions", "Repartir de zéro : tout pourra être reproposé.", clr);
   /* sauvegarde */
   b.appendChild(sec("", "Sauvegarde"));
-  b.appendChild(el("p", "honest", "Tes données (collection, bacs, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation."));
+  b.appendChild(infoNote("Tes données restent sur ce téléphone : pense à les exporter.", "Tes données (collection, bacs, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation."));
   row("Exporter mes données", "Un fichier « .json » à garder (Fichiers, iCloud, mail…).", btn("pill", "Exporter", () => doExport()));
   const file = el("input"); file.type = "file"; file.accept = "application/json,.json"; file.hidden = true;
   file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (f) askImport(await f.text()); });
@@ -306,7 +306,7 @@ function drawSet(b: HTMLElement) {
   b.appendChild(file);
   /* écoute & mentions (v18) */
   b.appendChild(sec("", "Écoute"));
-  b.appendChild(el("p", "honest", "Les extraits durent 30 secondes : c'est ce qu'autorisent Apple Music et Deezer sans compte. L'écoute intégrale arrivera avec MusicKit (abonnement Apple Music + compte développeur Apple). Apple est la source principale ; Deezer prend le relais si Apple ne répond pas sur ton réseau."));
+  b.appendChild(infoNote("Extraits de 30 s (Apple Music, Deezer en secours).", "Les extraits durent 30 secondes : c'est ce qu'autorisent Apple Music et Deezer sans compte. L'écoute intégrale arrivera avec MusicKit (abonnement Apple Music + compte développeur Apple). Apple est la source principale ; Deezer prend le relais si Apple ne répond pas sur ton réseau."));
   const out = el("div", "diag");
   const dg = btn("pill", "Tester la connexion", async () => { dg.disabled = true; out.textContent = "Test…"; const r = await probeNet(); out.textContent = ""; r.forEach(([k, v, ok]) => out.appendChild(el("p", ok ? "ok" : "ko", (ok ? "✓ " : "✗ ") + k + " : " + v))); dg.disabled = false; });
   b.append(dg, out);

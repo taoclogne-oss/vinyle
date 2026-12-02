@@ -6,7 +6,7 @@
    · Depuis chaque avis : écouter sur la platine, coup de cœur, fiche vinyle (Shop).
    ===================================================================== */
 import "./community.css";
-import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast} from "../../core/dom";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, infoNote, emptyState} from "../../core/dom";
 import {myReviews, receivedReviews, saveReview, deleteReview, addReceived, removeReceived, reviewLink, myReviewOf, reviewsFor, hearts, side,
   toggleHeart, isHeart, onChange, profile, SET, REVIEW_MAX, type Review, type ReviewBy} from "../../core/store";
 import {resolveItem, searchAlbumsAny} from "../../services/data";
@@ -31,7 +31,8 @@ export function showCommunity() {
   const view = V; view.textContent = "";
   const mine = myReviews(), got = receivedReviews();
   const h = el("header", "vhead"), t = el("div"); t.append(el("div", "kick", "Avis notés sur 10"), el("h1", "", "Communauté")); h.appendChild(t); view.appendChild(h);
-  view.appendChild(el("p", "honest", "Pas de serveur ni de compte : tes avis restent sur ton téléphone et voyagent par lien. Ceux que tes proches t'envoient s'ajoutent ici, avec leur grade."));
+  view.appendChild(infoNote("Sans compte : tes avis restent ici et voyagent par lien.",
+    "Pas de serveur ni de compte : tes avis restent sur ton téléphone et voyagent par lien. Ceux que tes proches t'envoient s'ajoutent ici, avec leur grade."));
   const w = btn("big cop write", null, () => pickForReview()); w.innerHTML = ICON.plus + "<span>Écrire un avis</span>"; view.appendChild(w);
   const chips = el("div", "sc-decs cm-chips");
   ([["all", "Tout", mine.length + got.length], ["mine", "Mes avis", mine.length], ["in", "Reçus", got.length]] as [typeof filter, string, number][])
@@ -39,10 +40,10 @@ export function showCommunity() {
   view.appendChild(chips);
   const list = (filter === "mine" ? mine : filter === "in" ? got : mine.concat(got)).slice().sort((x, y) => y.at - x.at);
   if (!list.length) {
-    const e = el("div", "cm-empty");
-    e.append(el("b", "", filter === "in" ? "Aucun avis reçu pour l'instant" : "Ton premier avis t'attend"),
-      el("p", "", filter === "in" ? "Quand un proche te partage un avis PHØNO, ouvre son lien : tu pourras l'ajouter ici." : "Note un disque ou un morceau sur 10, écris quelques lignes, puis partage le lien à tes proches."));
-    view.appendChild(e); return;
+    view.appendChild(emptyState({cls: "cm-empty", icon: ICON.star,
+      title: filter === "in" ? "Aucun avis reçu pour l'instant" : "Ton premier avis t'attend",
+      text: filter === "in" ? "Quand un proche te partage un avis PHØNO, ouvre son lien : tu pourras l'ajouter ici." : "Note un disque ou un morceau sur 10, écris quelques lignes, puis partage le lien à tes proches."}));
+    return;
   }
   const feed = el("div", "cm-feed"); list.forEach(r => feed.appendChild(reviewCard(r))); view.appendChild(feed);
 }

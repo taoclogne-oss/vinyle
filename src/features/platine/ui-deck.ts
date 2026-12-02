@@ -4,7 +4,7 @@
    Glisser la pochette vers le haut = notes de pochette (crédits, histoire, label, année).
    ===================================================================== */
 import "./platine.css";
-import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime} from "../../core/dom";
+import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime, emptyState} from "../../core/dom";
 import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, ARM_SWING_MS, type PlayerModel} from "./player";
 import {SET, saveSet, isHeart, toggleHeart, onChange} from "../../core/store";
 import {keepBtn, crateSheet} from "../../shared/ui-common";
@@ -102,7 +102,7 @@ function render() {
   if (!al) {
     V.appendChild(header("Aucun disque"));
     const st = el("div", "dk-stage idle"); st.appendChild(turntable(null, ttTheme(SET.ttTheme))); V.appendChild(st);
-    V.append(el("p", "empty", "La platine attend un disque.\nSors-en un du bac, ou commence par celui du jour."), dayCard("indeck"));
+    V.append(emptyState({cls: "deck-empty", title: "La platine attend un disque.", text: "Sors-en un du bac, ou commence par celui du jour."}), dayCard("indeck"));
     V.appendChild(btn("big ghost", "Ouvrir l'Atlas", () => NAV.go("atlas")));
     return;
   }

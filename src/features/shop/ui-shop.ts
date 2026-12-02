@@ -10,7 +10,7 @@
    (Moteur Discogs : services/discogs.ts)
    ===================================================================== */
 import "./shop.css";
-import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet} from "../../core/dom";
+import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet, infoNote, emptyState} from "../../core/dom";
 import {searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
 import {versions, price, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
@@ -97,7 +97,7 @@ function renderShop() {
   draw();
 }
 function drawCompare(body: HTMLElement) {
-  body.appendChild(el("p", "honest", "Prix Discogs en direct (plus bas prix, en euros, hors frais de port). Les autres enseignes ne publient pas leurs prix : PHØNO ouvre leur recherche."));
+  body.appendChild(infoNote("Prix Discogs en direct : le plus bas, hors frais de port.", "Prix Discogs en direct (plus bas prix, en euros, hors frais de port). Les autres enseignes ne publient pas leurs prix : PHØNO ouvre leur recherche."));
   const s = el("label", "search"); s.innerHTML = ICON.search;
   const inp = el("input"); inp.type = "search"; inp.placeholder = "Artiste ou album…"; inp.enterKeyHint = "search"; inp.autocomplete = "off"; inp.setAttribute("aria-label", "Chercher un disque");
   s.appendChild(inp); body.appendChild(s);
@@ -125,7 +125,7 @@ function drawCompare(body: HTMLElement) {
 const CAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
 /* ---------- Scanner : code-barres (caméra ou saisie) → l'édition exacte, « déjà à toi ? », prix, prix en rayon ---------- */
 function drawScan(body: HTMLElement) {
-  body.appendChild(el("p", "honest", "En magasin : scanne le code-barres au dos du disque (ou tape ses chiffres). PHØNO retrouve l'édition exacte sur Discogs, te dit si tu l'as déjà et compare avec le prix en rayon."));
+  body.appendChild(infoNote("En magasin : scanne le code-barres au dos du disque.", "En magasin : scanne le code-barres au dos du disque (ou tape ses chiffres). PHØNO retrouve l'édition exacte sur Discogs, te dit si tu l'as déjà et compare avec le prix en rayon."));
   const cam = btn("big cop scan-cam", null, () => openCamera(code => { inp.value = code; lookup(code, out); }));
   cam.innerHTML = CAM_ICON + "<span>Scanner avec la caméra</span>"; body.appendChild(cam);
   const form = el("form", "scan-form"); form.setAttribute("action", "#");
@@ -237,7 +237,7 @@ function drawHit(card: HTMLElement, h: BarcodeHit) {
 export const ago = (t: number, now = Date.now()) => { const m = Math.max(0, Math.round((now - t) / 60000)); return m < 1 ? "à l'instant" : m < 60 ? "il y a " + m + " min" : m < 1440 ? "il y a " + Math.round(m / 60) + " h" : "il y a " + Math.round(m / 1440) + " j"; };
 function drawWish(body: HTMLElement) {
   const W = wanted();
-  if (!W.length) { body.appendChild(el("p", "empty sm", "Vide. Sur la fiche vinyle d'un disque : « Wishlist vinyle »."));  return; }
+  if (!W.length) { body.appendChild(emptyState({cls: "shop-empty", icon: ICON.heart, title: "Ta wishlist est vide", text: "Sur la fiche vinyle d'un disque : « Wishlist vinyle »."}));  return; }
   const head = el("div", "whead");
   head.appendChild(el("p", "fine", "Alertes vérifiées à chaque ouverture de l'app (prix Discogs de l'édition choisie, moins de 6 h, hors port). Pas de notification quand l'app est fermée."));
   const now = btn("pill", "Vérifier maintenant", async () => { now.disabled = true; now.textContent = "Vérification…"; await runChecks(true); if (now.isConnected) { now.disabled = false; now.textContent = "Vérifier maintenant"; } });
@@ -314,7 +314,7 @@ async function shareBlob(blob: Blob, name: string, text: string) {
 let shelfBusy = false;
 function drawColl(body: HTMLElement) {
   const O = owned();
-  if (!O.length) { body.appendChild(el("p", "empty sm", "Aucun pour l'instant. « Je l'ai en vinyle » sur la fiche d'un disque.")); return; }
+  if (!O.length) { body.appendChild(emptyState({cls: "shop-empty", icon: ICON.vinyl, title: "Aucun vinyle pour l'instant", text: "« Je l'ai en vinyle » sur la fiche d'un disque."})); return; }
   /* combien coûterait au minimum de tout racheter aujourd'hui + top 3 */
   const box = el("div", "shelfbox"); body.appendChild(box);
   const draw = (progress?: string) => {

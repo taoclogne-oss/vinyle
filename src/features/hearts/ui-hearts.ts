@@ -4,7 +4,7 @@
    · Gardés dans ph17:heart (jamais perdus à la fermeture de l'app).
    ===================================================================== */
 import "./hearts.css";
-import {el, btn, svgBtn, ICON, cover, toast} from "../../core/dom";
+import {el, btn, svgBtn, ICON, cover, toast, emptyState} from "../../core/dom";
 import {hearts, toggleHeart, onChange, type Heart} from "../../core/store";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
@@ -32,10 +32,10 @@ export const heartsCount = (n: number) => n ? n + " morceau" + (n > 1 ? "x" : ""
 export function drawHearts(box: HTMLElement) {
   const H = hearts();
   if (!H.length) {
-    const e = el("div", "hempty"); e.innerHTML = ICON.heart;
-    e.append(el("b", "", "Ton espace coups de cœur est vide"), el("p", "", "Pendant l'écoute, touche le cœur à gauche de « Précédent » sur la platine : le morceau arrive ici, et tu pourras le relancer ou chercher son vinyle."));
-    e.appendChild(btn("big ghost", "Ouvrir la platine", () => NAV.go("deck")));
-    box.appendChild(e); return;
+    box.appendChild(emptyState({cls: "hempty", icon: ICON.heart, title: "Ton espace coups de cœur est vide",
+      text: "Pendant l'écoute, touche le cœur à gauche de « Précédent » sur la platine : le morceau arrive ici, et tu pourras le relancer ou chercher son vinyle.",
+      action: btn("big ghost", "Ouvrir la platine", () => NAV.go("deck"))}));
+    return;
   }
   const list = el("div", "hlist");
   H.forEach(it => list.appendChild(row(it)));

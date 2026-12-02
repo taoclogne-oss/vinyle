@@ -385,8 +385,13 @@ describe("écran Shop", () => {
   it("iPhone : les champs où l'on tape font au moins 16 px (sinon la page zoome)", () => {
     const shopCss = fs.readFileSync(path.resolve("src/features/shop/shop.css"), "utf8");
     const baseCss = fs.readFileSync(path.resolve("src/design/style.css"), "utf8");
-    expect(/\.tgt\{[^}]*font-size:16px/.test(shopCss)).toBe(true);
-    expect(/\.search input\{[^}]*font-size:16px/.test(baseCss)).toBe(true);
+    const tokens = fs.readFileSync(path.resolve("src/design/tokens.css"), "utf8");
+    expect(/--fs-input:\s*(1[6-9]|[2-9]\d)px/.test(tokens)).toBe(true);                 // le jeton des champs vaut au moins 16 px
+    const big = "font-size:(var\\(--fs-input\\)|1[6-9]px)";
+    expect(new RegExp("\\.tgt\\{[^}]*" + big).test(shopCss)).toBe(true);
+    expect(new RegExp("\\.scan-in\\{[^}]*" + big).test(shopCss)).toBe(true);
+    expect(new RegExp("\\.search input\\{[^}]*" + big).test(baseCss)).toBe(true);
+    expect(new RegExp("\\.inrow input\\{[^}]*" + big).test(baseCss)).toBe(true);   // « Nouveau bac »
   });
 });
 

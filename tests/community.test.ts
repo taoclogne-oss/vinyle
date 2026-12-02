@@ -59,8 +59,13 @@ describe("onglet Communauté", () => {
     const {ui, V} = await fresh();
     ui.showCommunity();
     expect(V.querySelector("h1")!.textContent).toBe("Communauté");
-    expect(V.querySelector(".honest")!.textContent).toMatch(/Pas de serveur ni de compte/);
-    expect(V.querySelector(".cm-empty")).not.toBeNull();
+    /* explication discrète : une ligne, le texte complet se déplie d'un appui */
+    const note = V.querySelector(".note")!, more = note.querySelector<HTMLElement>(".note-more")!;
+    expect(note.querySelector(".note-b")!.textContent).toMatch(/Sans compte/);
+    expect(more.hidden).toBe(true); expect(more.textContent).toMatch(/Pas de serveur ni de compte/);
+    (note.querySelector(".note-b") as HTMLButtonElement).click();
+    expect(more.hidden).toBe(false); expect(note.querySelector(".note-b")!.getAttribute("aria-expanded")).toBe("true");
+    expect(V.querySelector(".cm-empty.es")).not.toBeNull();
     expect(V.querySelectorAll(".cm-card").length).toBe(0);                               // aucun avis inventé
   });
 

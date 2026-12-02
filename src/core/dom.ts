@@ -33,8 +33,31 @@ export const ICON = {
   flip: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 13.7-5.6L20 8.5"/><path d="M20 4v4.5h-4.5M20 12a8 8 0 0 1-13.7 5.6L4 15.5"/><path d="M4 20v-4.5h4.5"/></svg>',
   crate: '<svg viewBox="0 0 24 24"><path d="M3 9h18v11H3zM3 9l2.5-5h13L21 9"/><path d="M7 9v4M10.5 9v6M14 9v4M17.5 9v5"/></svg>',
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>',
-  check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>'
+  check: '<svg viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
+  info: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.2M12 7.8v.4"/></svg>',
+  star: '<svg viewBox="0 0 24 24"><path d="m12 4 2.4 5 5.4.6-4 3.8 1.1 5.4L12 16.1l-4.9 2.7 1.1-5.4-4-3.8 5.4-.6z"/></svg>'
 };
+
+/* ---------- explication discrète : une ligne + « i » ; un appui déplie le texte complet (rien n'est caché pour de bon) ---------- */
+export function infoNote(short: string, full: string) {
+  const box = el("div", "note");
+  const b = btn("note-b", null) as HTMLButtonElement; b.setAttribute("aria-expanded", "false");
+  b.innerHTML = ICON.info; b.append(el("span", "", short), el("i", "", "▾"));
+  const more = el("p", "note-more", full); more.hidden = true;
+  b.addEventListener("click", () => { const open = more.hidden !== false; more.hidden = !open; b.setAttribute("aria-expanded", String(open)); box.classList.toggle("open", open); });
+  box.append(b, more);
+  return box;
+}
+
+/* ---------- état vide : le même modèle partout (icône au trait, titre, phrase, un bouton) ---------- */
+export function emptyState(o: {icon?: string; title?: string; text: string; action?: HTMLElement | null; cls?: string}) {
+  const e = el("div", "es" + (o.cls ? " " + o.cls : ""));
+  if (o.icon) e.innerHTML = o.icon;
+  if (o.title) e.appendChild(el("b", "", o.title));
+  e.appendChild(el("p", "", o.text));
+  if (o.action) e.appendChild(o.action);
+  return e;
+}
 
 /* ---------- LOGO PHØNO : mot-symbole monoligne. Le Ø = disque traversé par le bras de lecture. ---------- */
 const PH_PATHS = (sw: number, arm: number) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">
@@ -85,12 +108,37 @@ export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onC
   }
   s.classList.toggle("tall", !!opts.tall && !opts.half); s.classList.toggle("half", !!opts.half); s.scrollTop = 0; s.classList.add("on"); s.setAttribute("aria-hidden", "false");
   s.onscroll = opts.half ? () => { if (s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } } : null;
-  $("scrim").classList.add("on"); sheetClose = opts.onClose || null;
-  /* glisser vers le bas pour fermer */
-  let y0: number | null = null, dy = 0;
-  grab.onpointerdown = e => { y0 = e.clientY; dy = 0; grab.setPointerCapture(e.pointerId); };
-  grab.onpointermove = e => { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); s.style.transform = `translateY(${dy}px)`; };
-  grab.onpointerup = grab.onpointercancel = () => { s.style.transform = ""; if (dy > 90) closeSheet(); y0 = null; };
+  const scrim = $("scrim"); scrim.classList.add("on"); sheetClose = opts.onClose || null;
+  /* glisser vers le bas pour fermer : la fiche suit le doigt 1:1, le voile s'éclaircit au même rythme ;
+     elle se ferme si on la descend assez, OU d'un coup rapide ; vers le haut, elle résiste (élastique) */
+  let y0: number | null = null, dy = 0, t0 = 0, h = 1, pid = -1;
+  const wide = () => typeof matchMedia === "function" && matchMedia("(min-width:700px)").matches;
+  grab.onpointerdown = e => {
+    if (y0 != null) return;                                       // un 2e doigt est ignoré
+    y0 = e.clientY; dy = 0; t0 = e.timeStamp; pid = e.pointerId; h = s.getBoundingClientRect().height || innerHeight * .6 || 500;
+    try { grab.setPointerCapture(e.pointerId); } catch (x) { /* */ }
+    s.classList.add("drag"); scrim.classList.add("drag");
+  };
+  grab.onpointermove = e => {
+    if (y0 == null || e.pointerId !== pid) return;
+    dy = sheetDrag(e.clientY - y0, h);
+    s.style.transform = wide() ? `translate(-50%,${dy}px)` : `translateY(${dy}px)`;
+    scrim.style.opacity = String(Math.max(0, 1 - Math.max(0, dy) / h));
+  };
+  grab.onpointerup = grab.onpointercancel = e => {
+    if (y0 == null || e.pointerId !== pid) return; y0 = null;
+    s.classList.remove("drag"); scrim.classList.remove("drag"); scrim.style.opacity = ""; s.style.transform = "";
+    if (e.type === "pointerup" && sheetDismiss(dy, e.timeStamp - t0, h)) closeSheet();
+  };
+}
+/** déplacement de la fiche pour un glissement brut : 1:1 vers le bas, élastique vers le haut (de plus en plus dur) */
+export function sheetDrag(raw: number, h: number) {
+  if (raw >= 0) return raw;
+  const o = -raw, c = .55; return -(o * h * c) / (h + c * o) * .35;
+}
+/** on ferme si la fiche est descendue de 30 % (160 px au plus), ou d'un coup rapide (> 0,4 px/ms sur au moins 24 px) */
+export function sheetDismiss(dy: number, ms: number, h: number) {
+  return dy > Math.min(160, h * .3) || (ms > 0 && dy > 24 && dy / ms > .4);
 }
 export function closeSheet() {
   const s = $("sheet"); if (!s.classList.contains("on")) return;

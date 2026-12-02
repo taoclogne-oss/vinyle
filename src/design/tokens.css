@@ -13,27 +13,49 @@
   --line:rgba(237,231,221,.08);--line2:rgba(237,231,221,.16);
 
   /* ---------- couleurs : texte ---------- */
-  --ink:#EDE7DD;--mut:#9A958C;--mut2:#6E6A63;
+  --ink:#EDE7DD;--mut:#9A958C;
+  --mut2:#8A857D;             /* gris discret, mais lisible (contraste 4,5:1 sur le charbon) */
+  --ink-soft:#D9CFC2;         /* texte d'explication (un cran sous --ink) */
 
   /* ---------- couleurs : accents ---------- */
   --cop:#C98A5B;              /* cuivre */
   --cop2:#E0A877;
+  --on-cop:#1B120B;           /* texte posé sur le cuivre */
   --gold:#FFC46B;             /* lumières dorées de la Terre de nuit */
   --a:#C98A5B;                /* accent courant (une scène peut le redéfinir) */
+  --heart:#E2685F;            /* coups de cœur */
+  --sheet:#17181B;            /* fond des fiches qui montent du bas */
 
-  /* ---------- typographie ---------- */
+  /* ---------- typographie : 7 tailles (+ les champs de saisie et les grands chiffres) ----------
+     Les grands titres sont légèrement resserrés, les petites capitales légèrement espacées. */
   --sans:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",Arial,sans-serif;
   --disp:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  --fs-xs:10px;--fs-sm:12.5px;--fs-md:15px;--fs-lg:18px;--fs-xl:30px;
+  --fs-2xs:10px;              /* surtitres en capitales, libellés minuscules */
+  --fs-xs:11.5px;             /* métadonnées, légendes */
+  --fs-sm:13px;               /* texte secondaire, puces, petits boutons */
+  --fs-md:15px;               /* texte courant, boutons */
+  --fs-lg:17px;               /* titres de carte et de section */
+  --fs-xl:22px;               /* titres de fiche */
+  --fs-2xl:30px;              /* titres d'écran */
+  --fs-input:16px;            /* champs de saisie : en dessous, l'iPhone zoome la page */
+  --fs-num:44px;              /* grands chiffres et symboles */
 
-  /* ---------- espacements et rayons ---------- */
+  /* ---------- espacements et rayons (4 arrondis) ---------- */
   --sp-1:4px;--sp-2:8px;--sp-3:12px;--sp-4:16px;--sp-5:20px;--sp-6:24px;
-  --r-sm:10px;--r-md:12px;--r-lg:16px;--r-pill:999px;
+  --r-sm:6px;                 /* pochettes, vignettes, étiquettes */
+  --r-md:12px;                /* champs, cartes compactes, segments */
+  --r-lg:18px;                /* cartes, fiches */
+  --r-pill:999px;             /* boutons et puces */
 
-  /* ---------- mouvement ---------- */
-  --ease:cubic-bezier(.22,1,.36,1);
+  /* ---------- mouvement : courbes fortes (jamais d'« ease-in » sur l'interface) ---------- */
+  --ease-out:cubic-bezier(.23,1,.32,1);        /* entrées, sorties, retours d'appui */
+  --ease-in-out:cubic-bezier(.77,0,.175,1);    /* déplacement à l'écran */
+  --ease-drawer:cubic-bezier(.32,.72,0,1);     /* fiches qui montent du bas (courbe iOS) */
+  --ease:var(--ease-out);
+  --dur-press:.16s;           /* retour d'appui */
   --dur-fast:.2s;--dur:.28s;--dur-slow:.4s;
+  --dur-sheet:.45s;           /* fiches */
   /* lancement de la platine (alignés sur player.ts : ARM_SWING_MS, CUE_DROP_MS — vérifié par les tests) */
   --arm-swing:1s;             /* 1) le bras pivote au-dessus du sillon, le plateau tourne */
   --cue-drop:1s;              /* 2) le diamant descend sur le vinyle ; 3) la musique part */
