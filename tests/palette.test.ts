@@ -24,7 +24,8 @@ describe("prototypes de couleurs (?palette=)", () => {
 
   it("chaque palette existe dans les jetons ; en thème clair l'Atlas reste sombre (globe intact)", () => {
     const css = readFileSync("src/design/tokens.css", "utf8");
-    for (const p of ["nuit", "soleil", "galerie"]) expect(css).toContain(`html[data-pal=${p}]{`);
+    for (const p of ["nuit", "galerie"]) expect(css).toContain(`html[data-pal=${p}]{`);
+    expect(css).toMatch(/--cop:#FF6B1F;/);                                            // « Coucher de soleil » = la base
     expect(css).toMatch(/html\[data-pal=galerie\] #v-atlas\{--bg:#09090B/);
   });
 });

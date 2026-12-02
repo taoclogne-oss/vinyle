@@ -1,8 +1,9 @@
 /* =====================================================================
-   PROTOTYPES DE COULEURS : la palette se choisit par le lien (…/next/?palette=nuit | soleil | galerie).
+   PROTOTYPES DE COULEURS : la palette se choisit par le lien (…/next/?palette=nuit | galerie).
    Rien n'est enregistré (aucune clé ph17: touchée) : sans le paramètre, l'app garde ses couleurs.
    ===================================================================== */
-export const PALETTES = {nuit: ["Nuit", "#0B1036"], soleil: ["Coucher de soleil", "#FF6B1F"], galerie: ["Galerie", "#F4F4F5"]} as const;
+/* « Coucher de soleil » est devenue la palette de base : il reste deux prototypes à comparer */
+export const PALETTES = {nuit: ["Nuit", "#0B1036"], galerie: ["Galerie", "#F4F4F5"]} as const;
 export type Palette = keyof typeof PALETTES;
 
 /** lit ?palette= ; applique la palette (attribut sur <html> + couleur de la barre du navigateur) et la renvoie */

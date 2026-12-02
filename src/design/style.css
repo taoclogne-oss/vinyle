@@ -302,12 +302,13 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .seg button.on i{color:var(--cop2)}
 .seg button:last-child{border-right:0}
 
-/* prototype « Coucher de soleil » : les en-têtes prennent l'orange du ciel, comme sur la pochette */
-html[data-pal=soleil] .vhead{background:var(--cop);color:var(--on-cop);border-bottom:0}
-html[data-pal=soleil] .vhead .kick{color:#3A1405}
-html[data-pal=soleil] .vhead .ib{background:rgba(9,9,11,.14);color:var(--on-cop)}
-html[data-pal=soleil] .bac-head{background:var(--cop)}
-html[data-pal=soleil] .bac-head .kick,html[data-pal=soleil] .bac-title i{color:#3A1405}
-html[data-pal=soleil] .bac-title h1{color:var(--on-cop)}
-html[data-pal=soleil] .daybadge{background:rgba(9,9,11,.14)}
-html[data-pal=soleil] .db-t{color:var(--on-cop)}
+/* en-têtes d'écran couleur « ciel » : orange plein, encre noire (palette de base) ; les prototypes les remettent sur le fond */
+.vhead,.bac-head{background:var(--head)}
+.vhead{border-bottom:0}
+.vhead h1,.bac-title h1{color:var(--head-h1,var(--on-cop))}
+.vhead .kick,.bac-head .kick,.bac-title i{color:var(--head-ink)}
+.vhead .ib,.bac-head .daybadge{background:rgba(9,9,11,.14);color:var(--on-cop)}
+.bac-head .db-t{color:var(--on-cop)}
+html[data-pal] .vhead h1,html[data-pal] .bac-title h1{--head-h1:var(--ink)}
+html[data-pal] .vhead .ib,html[data-pal] .bac-head .daybadge{background:var(--card2);color:var(--ink)}
+html[data-pal] .bac-head .db-t{color:var(--cop2)}

@@ -25,14 +25,18 @@
   --mut2:#8A8A93;
   --ink-soft:#D4D4D8;         /* texte d'explication (un cran sous --ink) */
 
-  /* ---------- couleur d'accent unique : vermillon (lecture, coups de cœur, actions clés) ---------- */
-  --cop:#FF3B00;
-  --cop2:#FF5A26;             /* le même, un cran plus clair (appui, texte) */
+  /* ---------- couleur d'accent unique : orange « coucher de soleil » (lecture, coups de cœur, actions clés, en-têtes)
+     Palette validée par Tao le 02/12/2026 (prototype « Coucher de soleil », ciel vermillon de la pochette-icône) ---------- */
+  --cop:#FF6B1F;
+  --cop2:#FF8A4C;             /* le même, un cran plus clair (appui, texte) */
   --on-cop:#09090B;           /* texte posé sur le vermillon : noir (le blanc ne fait que 3,6:1) */
-  --gold:#FF3B00;
-  --a:#FF3B00;                /* accent courant (les scènes ne recolorent plus l'interface) */
-  --heart:#FF3B00;            /* coups de cœur */
+  --gold:#FF6B1F;
+  --a:#FF6B1F;                /* accent courant (les scènes ne recolorent plus l'interface) */
+  --heart:#FF6B1F;            /* coups de cœur */
   --sheet:#09090B;            /* fond des fiches qui montent du bas */
+  --head:var(--cop);          /* fond des en-têtes d'écran (le ciel de la pochette) */
+  --top:#FF6B1F;              /* bande sous l'heure et la batterie : l'orange des en-têtes */
+  --head-ink:#3A1405;         /* petits textes posés sur l'orange des en-têtes (5,8:1) */
 
   /* ---------- typographie ----------
      Titres : grotesque serrée (Inter Tight, -0,03 em). Métadonnées : JetBrains Mono, capitales, 11 px, +0,08 em.
@@ -74,7 +78,7 @@
 }
 
 /* =====================================================================
-   PROTOTYPES DE COULEURS (déc. 2026) — choisis par le lien : …/next/?palette=nuit | soleil | galerie
+   PROTOTYPES DE COULEURS (déc. 2026) — gardés pour comparer : …/next/?palette=nuit | galerie
    Sans paramètre, rien ne change. Le globe et la platine ne sont pas concernés.
    ===================================================================== */
 /* « Nuit » : la pochette originale (bleu nuit de Tokyo), accent orange coucher de soleil */
@@ -82,16 +86,14 @@ html[data-pal=nuit]{
   --bg:#0B1036;--bg2:#0B1036;--card:#141B4D;--card2:#1B2460;--card3:#26306E;
   --line:#232C66;--line2:#3A4686;
   --ink:#F4F4F5;--mut:#A3ABD6;--mut2:#A3ABD6;--ink-soft:#D6DAF0;
-  --cop:#FF5A1F;--cop2:#FF7A45;--on-cop:#0B1036;--a:#FF5A1F;--heart:#FF5A1F;--sheet:#0B1036;--top:#0B1036}
-/* « Coucher de soleil » : le ciel vermillon de la pochette C — noir mat, orange chaud, en-têtes orange comme le ciel */
-html[data-pal=soleil]{
-  --cop:#FF6B1F;--cop2:#FF8A4C;--on-cop:#09090B;--a:#FF6B1F;--heart:#FF6B1F;--top:#FF6B1F}
+  --cop:#FF5A1F;--cop2:#FF7A45;--on-cop:#0B1036;--a:#FF5A1F;--heart:#FF5A1F;--sheet:#0B1036;--top:#0B1036;--head:var(--bg);--head-ink:var(--mut)}
+/* « Coucher de soleil » est devenue la palette de base (:root) ; ?palette=soleil ne change donc rien. */
 /* « Galerie » : le blanc galerie de la pochette D — thème clair, encre noire, vermillon */
 html[data-pal=galerie]{color-scheme:light;
   --bg:#F4F4F5;--bg2:#F4F4F5;--card:#E9E9EC;--card2:#E1E1E5;--card3:#D4D4D8;
   --line:#D9D9DE;--line2:#B9B9C0;
   --ink:#09090B;--mut:#5E5E66;--mut2:#5E5E66;--ink-soft:#26262B;
-  --cop:#FF3B00;--cop2:#C42D00;--on-cop:#09090B;--a:#FF3B00;--heart:#FF3B00;--sheet:#F4F4F5;--top:#F4F4F5}
+  --cop:#FF3B00;--cop2:#C42D00;--on-cop:#09090B;--a:#FF3B00;--heart:#FF3B00;--sheet:#F4F4F5;--top:#F4F4F5;--head:var(--bg);--head-ink:var(--mut)}
 /* l'Atlas reste une nuit étoilée, même en thème clair (le globe ne change jamais) */
 html[data-pal=galerie] #v-atlas{--bg:#09090B;--card:#131316;--card2:#1A1A1F;--card3:#26262B;--line:#262626;--line2:#3F3F46;--ink:#F4F4F5;--mut:#8A8A93;--mut2:#8A8A93;--ink-soft:#D4D4D8;--cop2:#FF5A26}
 html[data-pal=galerie] body[data-view=atlas] #tabs{--bg:#09090B;--ink:#F4F4F5;--mut:#8A8A93;--line:#262626}
@@ -105,7 +107,7 @@ html[data-pal=galerie] body[data-view=atlas] #tabs{--bg:#09090B;--ink:#F4F4F5;--
   --tt-platter:#0b0b0d;--tt-rim:rgba(255,255,255,.28);--tt-glint:rgba(255,255,255,.14);--tt-dots:rgba(232,232,238,.62);
   --tt-base:#16171a;--tt-ring:rgba(255,255,255,.16);--tt-metal:#c9c9ce;--tt-arm:#dcdce0;--tt-armshadow:rgba(0,0,0,.45);--tt-accent:var(--cop);--tt-ink:rgba(244,244,245,.55);
   --tt-key:#2a2b2f;--tt-keytop:#323338;--tt-slot:#060607;--tt-screw:#8d8d93;
-  --tt-led:#FF3B00}           /* voyants « en marche », lampe stroboscopique */
+  --tt-led:var(--cop)}           /* voyants « en marche », lampe stroboscopique */
 .rega[data-theme=blanc]{--tt-plinth:#e9e8e4;--tt-top1:rgba(255,255,255,.55);--tt-top2:rgba(0,0,0,.06);--tt-edge:rgba(0,0,0,.1);--tt-base:#d3d1cc;--tt-ring:rgba(0,0,0,.14);--tt-metal:#3a3b3f;--tt-arm:#4a4b50;--tt-ink:rgba(30,30,32,.6);--tt-shadow:rgba(0,0,0,.4);--tt-key:#cfcdc8;--tt-keytop:#dad8d3;--tt-screw:#77767a}
 .rega[data-theme=bois]{--tt-plinth:#6e4529;--tt-top1:rgba(255,226,190,.12);--tt-top2:rgba(40,18,6,.25);--tt-edge:rgba(255,220,180,.18);--tt-base:#4a2c19;--tt-ring:rgba(255,226,190,.2);--tt-ink:rgba(255,236,214,.65);--tt-key:#3d2414;--tt-keytop:#4a2d1a}
 .rega[data-theme=noir]{--tt-plinth:#0d0e10;--tt-top1:rgba(255,255,255,.035);--tt-edge:rgba(255,255,255,.08);--tt-base:#08090a;--tt-metal:#9c9a95;--tt-arm:#b9b6b0;--tt-key:#17181b;--tt-keytop:#1d1e21}
