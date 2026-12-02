@@ -66,8 +66,8 @@ body.hasmini #v-bac{padding-bottom:68px}
 .bend{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:0 20px}
 .bend .lnk{font:600 var(--fs-sm) var(--sans)}
 .crow{flex:none;display:flex;align-items:center;justify-content:center;gap:14px;padding:6px 20px 8px}
-.crow .big{margin:0;width:auto;flex:1;max-width:230px;min-height:48px}
-.crow .rb{width:48px;height:48px}
+.crow .big{margin:0;width:auto;flex:1;max-width:230px;min-height:50px}
+.crow .rb{width:50px;height:50px}
 
 /* ---------- disque du jour : fiche complète (badge) et Platine vide ---------- */
 .daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:var(--r-lg);background:linear-gradient(135deg,color-mix(in srgb,var(--a) 14%,#1c1d20),#18191c);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.07)}

@@ -60,12 +60,19 @@ export function reviewCard(r: Review, o: {compact?: boolean} = {}) {
   const head = el("div", "cm-head"), who = el("div", "cm-who");
   const name = el("b", "", by.name + (r.by ? "" : " (toi)"));
   who.append(name, (() => { const l = el("div", "cm-line"); l.append(el("span", "gbadge g" + by.gi, by.grade), el("span", "cm-var", "variété " + by.v + "/100"), el("span", "cm-when", when(r.at))); return l; })());
-  head.append(avatarOf(r), who, el("div", "cm-note", noteText(r.note) + "/10")); c.appendChild(head);
+  /* la note en grand, à côté du disque : c'est ce qu'on lit en premier */
+  const note = el("div", "cm-note"); note.append(el("b", "", noteText(r.note)), el("span", "", "/10"));
   if (!o.compact) {
-    const disc = el("div", "cm-disc"); disc.appendChild(cover({cover: r.cover, a: r.a, t: r.t} as Album));
-    const d = el("div"); d.append(el("b", "", r.tr || r.t), el("span", "", (r.tr ? r.t + " · " : "") + r.a + (r.y ? " · " + r.y : ""))); disc.appendChild(d); c.appendChild(disc);
-  } else if (r.tr) c.appendChild(el("p", "cm-tr", "Morceau : " + r.tr));
-  if (r.text) c.appendChild(el("p", "cm-text", r.text));
+    const top = el("div", "cm-top"), disc = el("div", "cm-disc"); disc.appendChild(cover({cover: r.cover, a: r.a, t: r.t} as Album));
+    const d = el("div"); d.append(el("b", "", r.tr || r.t), el("span", "", (r.tr ? r.t + " · " : "") + r.a + (r.y ? " · " + r.y : ""))); disc.appendChild(d);
+    top.append(disc, note); c.appendChild(top);
+    if (r.text) c.appendChild(el("p", "cm-text", r.text));
+    head.append(avatarOf(r), who); c.appendChild(head);                       // qui l'a écrit : en bas, plus discret
+  } else {
+    head.append(avatarOf(r), who, note); c.appendChild(head);
+    if (r.tr) c.appendChild(el("p", "cm-tr", "Morceau : " + r.tr));
+    if (r.text) c.appendChild(el("p", "cm-text", r.text));
+  }
   if (r.by) c.appendChild(el("p", "cm-fine", "Grade et variété calculés sur le téléphone de " + by.name + "."));
   const acts = el("div", "cm-acts");
   const al = (): Album => (r.al as Album) || {t: r.t, a: r.a, year: r.y, cover: r.cover};

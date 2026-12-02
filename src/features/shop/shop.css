@@ -19,8 +19,9 @@
 .sh-album>div{flex:1;min-width:0}
 .sh-album h2{font:700 var(--fs-xl)/1.2 var(--disp)}
 .sh-album p{color:var(--mut);font-size:var(--fs-sm);margin-top:2px}
-.mine{margin-top:8px;font:500 var(--fs-xs) var(--mono);color:var(--cop2)}
-.mine:empty{display:none}
+/* « déjà à toi / dans ta wishlist » sous les boutons de la fiche vinyle (limité au paragraphe : ne touche pas les avis « .cm-card.mine ») */
+p.mine{margin-top:8px;font:500 var(--fs-xs) var(--mono);color:var(--cop2)}
+p.mine:empty{display:none}
 /* meilleur prix Discogs (toucher = fiche de l'édition) */
 .pref{display:none;width:calc(100% - 40px);margin:16px 20px 0;padding:12px 14px;border-radius:var(--r-md);background:rgba(201,138,91,.09);box-shadow:inset 0 0 0 .5px rgba(201,138,91,.35);flex-direction:column;align-items:flex-start;gap:2px;text-align:left;touch-action:manipulation}
 .pref.on{display:flex}
@@ -165,3 +166,9 @@ button.ed-row:active{background:rgba(255,255,255,.04)}
 .toprow .rank{flex:none;width:18px;font:700 var(--fs-sm) var(--mono);font-style:normal;color:var(--cop2);text-align:center}
 .wshare{display:flex;align-items:center;justify-content:center;gap:8px;width:calc(100% - 40px);margin:4px 20px 10px}
 .wshare svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+
+/* « Comparer » sans recherche : raccourcis tirés de tes listes (rangées de pochettes qui défilent) */
+.shop-quick[hidden]{display:none}
+.qrow{display:flex;gap:12px;overflow-x:auto;padding:0 20px 4px;scroll-snap-type:x proximity;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.qrow::-webkit-scrollbar{display:none}
+.qrow .acard{flex:none;width:112px;scroll-snap-align:start}

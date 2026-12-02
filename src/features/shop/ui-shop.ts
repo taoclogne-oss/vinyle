@@ -15,7 +15,7 @@ import {searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
 import {versions, price, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
-import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet,
+import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet, side, hearts,
   ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, crateLink, type VinylEdition, type Wanted} from "../../core/store";
 import {checkAlerts, unseenAlerts, markAlertsSeen} from "./alerts";
 import {shelfItems, shelfValue, missing, refreshShelf} from "./shelf";
@@ -115,11 +115,27 @@ function drawCompare(body: HTMLElement) {
     }, SEARCH_DEBOUNCE_MS);
   });
   inp.addEventListener("keydown", e => { if (e.key === "Enter") inp.blur(); });
+  /* raccourcis tirés de TES listes (rien d'inventé) : masqués pendant une recherche */
+  const quick = el("div", "shop-quick"); body.appendChild(quick);
+  inp.addEventListener("input", () => { quick.hidden = inp.value.trim().length >= 2; });
   if (P.al) {
     const al = P.al as Album;
-    body.appendChild(sec("", "Sur la platine"));
-    const r = btn("lrow big", null, () => showShop(al)); r.append(cover(al), row2(al.t, al.a + " · éditions et prix")); body.appendChild(r);
+    quick.appendChild(sec("", "Sur la platine"));
+    const r = btn("lrow big", null, () => showShop(al)); r.append(cover(al), row2(al.t, al.a + " · éditions et prix")); quick.appendChild(r);
   }
+  const shelf = (title: string, list: Album[]) => {
+    if (!list.length) return;
+    quick.appendChild(sec("", title, list.length));
+    const row = el("div", "qrow");
+    list.slice(0, 12).forEach(al => { const c = btn("acard", null, () => showShop(al)); c.append(cover(al), row2(al.t, al.a)); c.lastElementChild!.className = "am"; row.appendChild(c); });
+    quick.appendChild(row);
+  };
+  const seen = new Set<string>(), uniq = (l: Album[]) => l.filter(al => { const k = akey(al); if (seen.has(k)) return false; seen.add(k); return true; });
+  if (P.al) seen.add(akey(P.al as Album));
+  shelf("Mis de côté", uniq(side() as unknown as Album[]));
+  shelf("Tes coups de cœur", uniq(hearts() as unknown as Album[]));
+  if (!quick.childElementCount) quick.appendChild(emptyState({cls: "shop-empty", icon: ICON.search, title: "Compare les prix d'un vinyle",
+    text: "Cherche un artiste ou un album : le plus bas prix Discogs, puis la recherche des autres disquaires en un appui."}));
 }
 /* icône code-barres (traits fins, comme les autres icônes) */
 const CAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';

@@ -77,15 +77,35 @@ describe("écran Collection", () => {
     st.toggleSide(AL("Timely!!", "Anri"));
     st.setOwnedEdition(AL("Discovery", "Daft Punk"), {id: 5, y: 2014, c: "Europe", label: "Parlophone", catno: "V2940", fmt: "LP"});
     ui.showColl("bib");
-    const chips = () => [...V.querySelectorAll<HTMLButtonElement>(".bibchips .dchip")];
-    expect(chips().map(c => c.textContent)).toEqual(["Coups de cœur · 1", "Mis de côté · 1", "Mes vinyles · 1"]);
+    /* trois sections l'une sous l'autre (plus de 3e niveau de puces), chacune avec son compteur */
+    const secs = [...V.querySelectorAll<HTMLElement>(".bibsec")].map(s => s.querySelector("h2")!.textContent + " " + s.querySelector("span")!.textContent);
+    expect(secs).toEqual(["Coups de cœur 1", "Mis de côté 1", "Mes vinyles 1"]);
+    expect(V.querySelector(".bibchips")).toBeNull();
     expect(V.querySelector(".hlist .hmain > div > b")!.textContent).toBe("Sparkle");
-    chips()[1].click(); expect(V.querySelector(".grid3 .am b")!.textContent).toBe("Timely!!");
-    chips()[2].click(); expect(V.querySelector(".lrow > div > span")!.textContent).toBe("Daft Punk · 2014 · Europe · Parlophone");
+    expect(V.querySelector(".grid3 .am b")!.textContent).toBe("Timely!!");
+    expect(V.querySelector(".lrow > div > span")!.textContent).toBe("Daft Punk · 2014 · Europe · Parlophone");
     (V.querySelector(".lrow") as HTMLButtonElement).click(); expect(calls.shop[0].t).toBe("Discovery");
     [...V.querySelectorAll<HTMLButtonElement>(".seg.coll button")].find(b => b.textContent!.startsWith("Passeport"))!.click();
     ({ui, V} = await freshColl()); ui.showColl();
     expect(V.querySelector(".seg.coll button.on")!.textContent).toMatch(/^Passeport/);   // mémorisé (ph17:set)
+  });
+
+  it("bibliothèque : une longue section montre ses premiers disques, « Tout voir » la déplie sur place", async () => {
+    const {ui, st, V} = await freshColl();
+    for (let k = 0; k < 9; k++) st.toggleSide(AL("Disque " + k, "Artiste " + k));
+    ui.showColl("bib");
+    expect(V.querySelectorAll(".grid3 .acard").length).toBe(6);
+    const more = [...V.querySelectorAll<HTMLButtonElement>(".bibsec .lnk")].find(b => b.textContent === "Tout voir")!;
+    more.click();
+    expect(V.querySelectorAll(".grid3 .acard").length).toBe(9);
+    expect([...V.querySelectorAll<HTMLButtonElement>(".bibsec .lnk")].some(b => b.textContent === "Réduire")).toBe(true);
+  });
+
+  it("bibliothèque vide : un seul état vide qui explique comment la remplir", async () => {
+    const {ui, V} = await freshColl();
+    ui.showColl("bib");
+    expect(V.querySelectorAll(".cbody .es").length).toBe(1);
+    expect(V.querySelector(".cbody .es b")!.textContent).toBe("Ta bibliothèque est vide");
   });
 
   it("passeport : pays visités et genres découverts dans l'Atlas, tampons (obtenus / à gagner)", async () => {

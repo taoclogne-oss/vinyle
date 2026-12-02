@@ -12,9 +12,13 @@
 .pstatus{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pbio{font-size:var(--fs-sm);line-height:1.45;color:#d8d2c8}
 .pgrade{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.pgrade .pvar{margin-left:auto}
 .pxp,.pvar{font:600 var(--fs-xs) var(--mono);color:var(--cop2)}
 .pvar{color:var(--mut)}
-.xphow{align-self:flex-start;padding:2px 0;font-size:var(--fs-sm)}
+/* sous la barre d'XP : reste à gagner + aide, une ligne */
+.pnext{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:var(--fs-xs);color:var(--mut);margin-top:-2px}
+.pnext span{min-width:0}
+.xphow{flex:none;padding:6px 0;font-size:var(--fs-xs)}
 /* badges de grade : du plus sobre au plus lumineux */
 .gbadge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:var(--r-pill);font:700 var(--fs-xs) var(--sans);letter-spacing:.02em;white-space:nowrap;background:rgba(255,255,255,.07);color:var(--ink)}
 .gbadge.g1{background:rgba(159,214,165,.14);color:#cfeccf}
@@ -72,3 +76,10 @@
 .ttth i{width:38px;height:26px;border-radius:var(--r-sm);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18),0 3px 8px rgba(0,0,0,.35)}
 .ttth.on{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 1px var(--cop)}
 .tt-graphite{background:#2b2c30}.tt-bois{background:linear-gradient(135deg,#8a5a36,#6e4529 60%,#4a2c19)}.tt-noir{background:#0f1012}.tt-blanc{background:#ecebe7}.tt-rouge{background:#a8241c}
+
+/* bibliothèque en sections : titre + « Tout voir » à droite ; consigne courte quand une section est vide */
+.cbody .bibsec{margin-top:22px}
+.cbody .bibsec:first-child{margin-top:4px}
+.bibsec .lnk{flex:none;padding:6px 0}
+.bibhint{color:var(--mut2);padding:2px 20px 4px}
+.bibgap{height:14px}

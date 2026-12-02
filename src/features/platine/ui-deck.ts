@@ -102,8 +102,10 @@ function render() {
   if (!al) {
     V.appendChild(header("Aucun disque"));
     const st = el("div", "dk-stage idle"); st.appendChild(turntable(null, ttTheme(SET.ttTheme))); V.appendChild(st);
-    V.append(emptyState({cls: "deck-empty", title: "La platine attend un disque.", text: "Sors-en un du bac, ou commence par celui du jour."}), dayCard("indeck"));
-    V.appendChild(btn("big ghost", "Ouvrir l'Atlas", () => NAV.go("atlas")));
+    /* message + les deux chemins (bac, atlas) groupés sous le message, puis le disque du jour */
+    const ways = el("div", "deck-ways");
+    ways.append(btn("pill ghost", "Ouvrir le Bac", () => NAV.go("bac")), btn("pill ghost", "Ouvrir l'Atlas", () => NAV.go("atlas")));
+    V.append(emptyState({cls: "deck-empty", title: "La platine attend un disque.", text: "Sors-en un du bac, ou commence par celui du jour.", action: ways}), dayCard("indeck"));
     return;
   }
   const sc = al.sc ? SC.get(al.sc) : null;

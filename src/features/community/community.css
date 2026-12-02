@@ -7,7 +7,7 @@
 /* état vide : modèle commun .es (style.css) */
 .cm-empty{margin-top:36px}
 .cm-feed{display:flex;flex-direction:column;gap:12px;margin:0 20px 10px}
-.cm-card{padding:12px 14px;border-radius:var(--r-lg);background:var(--card);box-shadow:inset 0 0 0 .5px var(--line2);display:flex;flex-direction:column;gap:10px}
+.cm-card{padding:14px;border-radius:var(--r-lg);background:var(--card);box-shadow:inset 0 0 0 .5px var(--line2);display:flex;flex-direction:column;gap:12px}
 .cm-card.mine{box-shadow:inset 0 0 0 .5px rgba(201,138,91,.4)}
 .cm-card.compact{padding:10px 12px;gap:8px;background:rgba(255,255,255,.04)}
 .cm-head{display:flex;align-items:center;gap:10px}
@@ -17,17 +17,25 @@
 .cm-line{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
 .cm-line .gbadge{padding:2px 8px;font-size:var(--fs-2xs)}
 .cm-var,.cm-when{font:500 var(--fs-xs) var(--mono);color:var(--mut)}
-.cm-note{flex:none;font:750 var(--fs-xl) var(--disp);color:var(--cop2);letter-spacing:-.02em}
+/* la note : grand chiffre cuivre, « /10 » plus petit */
+.cm-note{flex:none;display:flex;align-items:baseline;gap:1px;color:var(--cop2)}
+.cm-note b{font:800 var(--fs-2xl)/1 var(--disp);letter-spacing:-.03em}
+.cm-note span{font:600 var(--fs-sm) var(--disp);color:var(--mut)}
+.cm-card.compact .cm-note b{font-size:var(--fs-xl)}
+.cm-top{display:flex;align-items:center;gap:12px}
+.cm-top .cm-disc{flex:1;min-width:0}
+.cm-card:not(.compact) .cm-head{padding-top:10px;border-top:.5px solid var(--line)}
+.cm-card:not(.compact) .avatar.sm{width:30px;height:30px;font-size:var(--fs-sm)}
 .cm-disc{display:flex;align-items:center;gap:12px}
-.cm-disc .cov{width:56px;flex:none;box-shadow:none}
+.cm-disc .cov{width:60px;flex:none;box-shadow:0 4px 12px rgba(0,0,0,.35)}
 .cm-disc>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .cm-disc b{font-size:var(--fs-md);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-disc span{font-size:var(--fs-sm);color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.cm-text{font-size:var(--fs-md);line-height:1.5;color:#e2dcd2;white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-text{font-size:var(--fs-md);line-height:1.55;color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere}
 .cm-tr{font:500 var(--fs-xs) var(--mono);color:var(--mut)}
 .cm-fine{font-size:var(--fs-xs);color:var(--mut2)}
 .cm-acts{display:flex;gap:2px;margin:-4px -6px -6px}
-.cm-acts .hb.heart.on svg{fill:#e2685f;stroke:#e2685f}
+.cm-acts .hb.heart.on svg{fill:var(--heart);stroke:var(--heart)}
 .cm-sec{margin:14px 0 4px;font:500 var(--fs-xs) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .cm-edit .cm-disc{margin-top:10px}
 .cm-big{display:flex;align-items:baseline;justify-content:center;gap:4px;margin-top:16px}

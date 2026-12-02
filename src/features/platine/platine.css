@@ -90,7 +90,7 @@
 .dk-ctl .heart svg,.dk-ctl .keep svg{width:24px;height:24px;fill:none;stroke:var(--mut);stroke-width:1.6;stroke-linejoin:round;transition:fill .18s ease,stroke .18s ease}
 .dk-ctl .heart.on svg{fill:#e2685f;stroke:#e2685f}
 .dk-ctl .keep.on svg{fill:var(--cop);stroke:var(--cop)}
-.dk-ctl .heart.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
+.dk-ctl .heart.pop svg{animation:pop .22s var(--ease-out)}
 @media (prefers-reduced-motion:reduce){.dk-ctl .heart.pop svg{animation:none}}
 .dk-msg{margin:10px 20px 0;text-align:center;color:var(--mut);font-size:var(--fs-sm);min-height:18px}
 .sides{margin:16px 20px 6px}

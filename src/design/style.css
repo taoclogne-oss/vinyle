@@ -77,8 +77,9 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .rb{width:48px;height:48px;border:.5px solid var(--line2);background:rgba(255,255,255,.03)}
 .ib svg,.rb svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .keep.on svg{fill:var(--cop);stroke:var(--cop)}
-.keep.pop svg{animation:pop .45s cubic-bezier(.3,1.6,.5,1)}
-@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.35)}100%{transform:scale(1)}}
+/* « gardé » / « aimé » : l'icône se remplit et se pose en douceur (sans rebond élastique : c'est un simple appui) */
+.keep.pop svg{animation:pop .22s var(--ease-out)}
+@keyframes pop{from{transform:scale(.8)}to{transform:scale(1)}}
 .lnk{color:var(--cop2);font-size:var(--fs-sm);font-weight:600;padding:6px 0}
 .tog{height:36px;padding:0 14px;border-radius:var(--r-pill);border:.5px solid var(--line2);font-size:var(--fs-sm);font-weight:600;color:var(--mut);background:rgba(255,255,255,.02)}
 .tog.on{color:var(--on-cop);background:var(--cop);border-color:var(--cop)}
@@ -276,6 +277,7 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 .xpcard p{font-size:var(--fs-xs);color:var(--mut)}
 
 /* états vides propres à un écran */
-.deck-empty{margin:18px 28px 14px}
+.deck-empty{margin:18px 28px 4px}
 .deck-empty b{font-size:var(--fs-md)}
+.deck-ways{display:flex;gap:8px;margin-top:6px}
 .shop-empty{margin-top:32px}

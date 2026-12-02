@@ -123,3 +123,13 @@ describe("onglet Communauté", () => {
     expect(b.querySelector(".pill")!.textContent).toBe("Modifier mon avis");
   });
 });
+
+describe("styles : un avis à toi garde la typographie des autres cartes", () => {
+  it("aucun style global « .mine » d'un autre écran ne s'applique aux cartes d'avis", async () => {
+    const fs = await import("node:fs"), path = await import("node:path");
+    for (const f of ["src/features/shop/shop.css", "src/features/collection/coll.css", "src/design/style.css"]) {
+      const css = fs.readFileSync(path.resolve(f), "utf8");
+      expect(/(^|[\s,}])\.mine[{:]/m.test(css)).toBe(false);                             // toujours limité (p.mine, .ed-row.mine…)
+    }
+  });
+});

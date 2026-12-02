@@ -29,8 +29,8 @@ export function showHearts() {
 /** « 3 morceaux aimés » */
 export const heartsCount = (n: number) => n ? n + " morceau" + (n > 1 ? "x" : "") + " aimé" + (n > 1 ? "s" : "") : "Rien pour l'instant";
 /** la liste (ou l'état vide) dans un conteneur : utilisé ici et dans Collection › Bibliothèque */
-export function drawHearts(box: HTMLElement) {
-  const H = hearts();
+export function drawHearts(box: HTMLElement, limit?: number) {
+  const H = limit ? hearts().slice(0, limit) : hearts();
   if (!H.length) {
     box.appendChild(emptyState({cls: "hempty", icon: ICON.heart, title: "Ton espace coups de cœur est vide",
       text: "Pendant l'écoute, touche le cœur à gauche de « Précédent » sur la platine : le morceau arrive ici, et tu pourras le relancer ou chercher son vinyle.",
