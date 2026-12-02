@@ -8,7 +8,7 @@ body.hasmini #v-bac{padding-bottom:68px}
 
 /* ---------- en-tête compact : scène à gauche (touche = changer) ; disque du jour en petite pastille à droite.
    L'en-tête est une ligne à part : il ne recouvre jamais le bac (et le bac garantit que rien ne dépasse en haut). ---------- */
-.bac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--st) + 8px) 14px 8px 18px;border-bottom:1px solid var(--line)}
+.bac-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:calc(var(--st) + 8px) 14px 8px 18px;border-bottom:0}
 .bac-head>div:first-child{min-width:0}
 .bac-title{display:flex;align-items:baseline;gap:7px;max-width:100%;min-height:36px;text-align:left;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 .bac-title h1{font:800 var(--fs-xl)/1 var(--disp);letter-spacing:var(--track-tight);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -16,7 +16,7 @@ body.hasmini #v-bac{padding-bottom:68px}
 .bac-title:active i{transform:translateY(2px)}
 /* pastille « disque du jour » : petite pochette ronde (comme un disque) + « Du jour », sur la ligne du titre ;
    zone tactile élargie à 44 px sans grossir la pastille */
-.daybadge{position:relative;flex:none;height:36px;padding:3px 12px 3px 3px;border-radius:0;display:flex;align-items:center;gap:8px;background:transparent;border:1px solid var(--line2);touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s var(--ease)}
+.daybadge{position:relative;flex:none;height:36px;padding:3px 12px 3px 3px;border-radius:0;display:flex;align-items:center;gap:8px;background:var(--card2);border:0;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform .12s var(--ease)}
 .daybadge::before{content:"";position:absolute;inset:-4px -2px}
 .daybadge:active{transform:scale(.97)}
 .db-art{width:28px;height:28px;border-radius:0;overflow:hidden;flex:none;box-shadow:none}
@@ -57,13 +57,13 @@ body.hasmini #v-bac{padding-bottom:68px}
   padding:4px 24px 0;min-height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em;text-transform:uppercase}
 .bend{flex:none;display:flex;flex-wrap:wrap;justify-content:center;gap:2px 12px;padding:0 20px}
 .bend .lnk{font:600 var(--fs-sm) var(--sans)}
-.crow{flex:none;display:flex;align-items:center;justify-content:center;gap:0;padding:0;border-top:1px solid var(--line)}
+.crow{flex:none;display:flex;align-items:center;justify-content:center;gap:8px;padding:8px 14px 10px;border-top:0}
 .crow .big{margin:0;width:auto;flex:1;max-width:none;min-height:56px}
-.crow .rb{width:56px;height:56px;border:0}
-.crow .rb:first-child{border-right:1px solid var(--line)}.crow .rb:last-child{border-left:1px solid var(--line)}
+.crow .rb{width:56px;height:56px;border:0;background:var(--card2)}
+
 
 /* ---------- disque du jour : fiche complète (badge) et Platine vide ---------- */
-.daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:0;background:transparent;border:1px solid var(--line)}
+.daycard{--a:var(--cop);display:flex;gap:14px;margin:0 20px;padding:12px;border-radius:0;background:var(--card);border:0}
 .daycard .dc-art{width:96px;flex:none}
 .daycard .dc-body{flex:1;min-width:0;display:flex;flex-direction:column}
 .daycard .kick{color:var(--cop2)}

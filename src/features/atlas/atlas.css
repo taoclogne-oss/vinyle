@@ -17,18 +17,18 @@ body[data-view=atlas] #tabs{background:var(--bg)}
 
 .reticle{position:absolute;left:50%;top:44%;width:70px;height:70px;transform:translate(-50%,-50%);color:rgba(244,244,245,.4);pointer-events:none;transition:color .3s,transform .3s var(--ease);z-index:1}
 .reticle.lock{color:var(--gold);transform:translate(-50%,-50%) scale(.9)}
-.aimp{position:absolute;right:12px;top:calc(44% + 46px);width:min(220px,58vw);padding:12px 14px 14px;border-radius:0;background:var(--bg);border:1px solid var(--line2);border-top:2px solid var(--cop);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);z-index:3}
+.aimp{position:absolute;right:12px;top:calc(44% + 46px);width:min(220px,58vw);padding:12px 14px 14px;border-radius:0;background:var(--card);border:0;border-top:2px solid var(--cop);opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .2s var(--ease-out),transform .2s var(--ease-out);z-index:3}
 .aimp.on{opacity:1;transform:none;pointer-events:auto}
 .aimp b{display:block;font:800 var(--fs-lg)/1.05 var(--disp);letter-spacing:var(--track-tight);margin-top:4px}
 .aimp p{font-size:var(--fs-sm);color:var(--mut);margin-top:5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .aimp .astat{display:block;font:500 var(--fs-meta) var(--mono);color:var(--cop2);margin:7px 0 0;min-height:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:.08em;text-transform:uppercase}
 .aimp .pill{margin-top:10px}
 /* zoom : une seule capsule discrète (comme Plans), « + » au-dessus, « − » dessous */
-.zctl{position:absolute;left:12px;bottom:calc(var(--tab) + var(--sb) + 128px);display:flex;flex-direction:column;border-radius:0;background:var(--bg);border:1px solid var(--line2);z-index:2}
+.zctl{position:absolute;left:12px;bottom:calc(var(--tab) + var(--sb) + 128px);display:flex;flex-direction:column;border-radius:0;background:var(--card);border:0;z-index:2}
 .zctl .glass{width:42px;height:44px;border-radius:0;background:none;box-shadow:none;font:300 var(--fs-xl)/1 var(--sans);color:var(--ink)}
-.zctl .glass+.glass{border-top:1px solid var(--line2)}
+.zctl .glass+.glass{border-top:1px solid var(--line)}
 body.hasmini .zctl{bottom:calc(var(--tab) + var(--sb) + 192px)}
-.glass{width:38px;height:38px;border-radius:0;background:var(--bg);border:1px solid var(--line2);font-size:var(--fs-lg);color:var(--ink)}
+.glass{width:38px;height:38px;border-radius:0;background:var(--card);border:0;font-size:var(--fs-lg);color:var(--ink)}
 .fchip{position:absolute;left:50%;top:calc(var(--st) + 108px);transform:translateX(-50%);display:none;align-items:center;gap:6px;padding:5px 6px 5px 12px;border-radius:0;background:var(--bg);border:1px solid var(--cop);font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;z-index:2}
 .fchip.on{display:flex}
 .fchip button{width:24px;height:24px;display:grid;place-items:center}
@@ -36,8 +36,8 @@ body.hasmini .zctl{bottom:calc(var(--tab) + var(--sb) + 192px)}
 /* dock : deux boutons en verre dépoli qui flottent sur la planète (même matière que la barre d'onglets), sans plaque sombre autour */
 .a-dock{position:absolute;left:14px;right:14px;bottom:calc(var(--tab) + var(--sb) + 14px);z-index:2;transition:bottom .3s var(--ease-out)}
 body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
-.dock-row{display:flex;gap:0;border:1px solid var(--line2);background:var(--bg)}
-.dbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:0;background:var(--bg);font-weight:650;font-size:var(--fs-md);letter-spacing:-.01em}
+.dock-row{display:flex;gap:8px;border:0;background:none}
+.dbtn{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;height:50px;border-radius:0;background:var(--card);font-weight:650;font-size:var(--fs-md);letter-spacing:-.01em}
 .dbtn svg{width:20px;height:20px;fill:none;stroke:var(--cop);stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter}
 .dbtn:active{background:var(--card)}
 
@@ -57,7 +57,7 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 .sc-acts{display:flex;gap:8px;padding:14px 20px 4px}
 .sc-acts .big{margin:0;width:auto;flex:1;font-size:var(--fs-md);min-height:48px;padding:0 12px;gap:7px;white-space:nowrap}
 .sc-acts .big.cop{flex:1.3}
-.farban{display:flex;align-items:center;gap:12px;margin:14px 20px 0;padding:10px;border-radius:0;background:transparent;border:1px solid var(--line);box-shadow:inset 3px 0 0 var(--cop)}
+.farban{display:flex;align-items:center;gap:12px;margin:14px 20px 0;padding:10px;border-radius:0;background:var(--card);border:0;box-shadow:inset 3px 0 0 var(--cop)}
 .farban .cov{width:58px;flex:none}
 .farban>div{flex:1;min-width:0;display:flex;flex-direction:column}
 .farban .kick{color:var(--cop2)}
@@ -68,7 +68,7 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 /* ---------- avion ---------- */
 .vol{padding:0 20px}
 .vol .big{width:100%;margin:12px 0 0}
-.ticket{margin-top:16px;padding:14px;border-radius:0;background:transparent;border:1px solid var(--line2)}
+.ticket{margin-top:16px;padding:14px;border-radius:0;background:var(--card);border:0}
 .route{font:500 var(--fs-meta) var(--mono);color:var(--cop2);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;line-height:1.6}
 .stop{display:flex;align-items:center;gap:12px;padding:9px 0;border-top:1px solid rgba(255,255,255,.12)}
 .stop>i{width:22px;height:22px;flex:none;display:grid;place-items:center;border-radius:0;background:var(--ink);color:var(--bg);font:700 var(--fs-meta) var(--mono);font-style:normal}
@@ -81,8 +81,8 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 /* ---------- recherche de genre (loupe en haut à droite) ---------- */
 .a-find{position:absolute;right:max(14px,env(safe-area-inset-right,0px));top:calc(var(--st) + 14px);width:44px;height:44px;display:grid;place-items:center;z-index:3;touch-action:manipulation}
 .a-find svg{width:19px;height:19px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round}
-.gs-in{width:100%;height:48px;margin-top:14px;padding:0 14px;border-radius:0;border:1px solid var(--line2);background:transparent;color:var(--ink);font-size:var(--fs-input)}
-.gs-in:focus{outline:none;border-color:var(--cop)}
+.gs-in{width:100%;height:48px;margin-top:14px;padding:0 14px;border-radius:0;border:0;background:var(--card);box-shadow:inset 0 -1px 0 var(--line2);color:var(--ink);font-size:var(--fs-input)}
+.gs-in:focus{outline:none;box-shadow:inset 0 -2px 0 var(--cop)}
 .gs-fams .dchip.on{background:var(--f,var(--ink));border-color:var(--f,var(--ink));color:var(--bg)}
 .gs-res{display:flex;flex-direction:column;margin-top:2px}
 .gs-row{display:flex;align-items:center;gap:12px;min-height:52px;padding:8px 2px;border-bottom:1px solid var(--line);text-align:left;touch-action:manipulation}
@@ -95,8 +95,8 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 
 /* ---------- fiche d'un genre mondial ---------- */
 .wg-meta{display:flex;flex-wrap:wrap;gap:6px;padding:14px 20px 0}
-.wg-fam{padding:4px 10px 4px 12px;border-radius:0;border:1px solid var(--line2);box-shadow:inset 3px 0 0 var(--f);font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
-.wg-adn{padding:4px 10px;border-radius:0;border:1px solid var(--line);font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.wg-fam{padding:4px 10px 4px 12px;border-radius:0;border:0;background:var(--card2);box-shadow:inset 3px 0 0 var(--f);font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+.wg-adn{padding:4px 10px;border-radius:0;border:0;background:var(--card2);font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 /* présentation Wikipédia, citée */
 .wg-wiki{margin:12px 20px 0;padding:12px 0 12px 14px;border-radius:0;background:transparent;border-left:1px solid var(--line2)}
 .wg-wiki .kick{margin-bottom:6px}
@@ -107,7 +107,7 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 /* artistes vérifiés : puces, albums de l'artiste choisi */
 .wg-arts{display:flex;gap:6px;overflow-x:auto;padding:10px 20px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .wg-arts::-webkit-scrollbar{display:none}
-.wg-art{flex:none;min-height:36px;padding:0 13px;border-radius:0;border:1px solid var(--line2);background:transparent;color:var(--ink);font:600 var(--fs-sm) var(--sans);white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.wg-art{flex:none;min-height:36px;padding:0 13px;border-radius:0;border:0;background:var(--card2);color:var(--ink);font:600 var(--fs-sm) var(--sans);white-space:nowrap;touch-action:manipulation;user-select:none;-webkit-user-select:none}
 .wg-art.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 .wg-albums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;padding:0}
 .wg-albums:not(:empty){border-top:1px solid var(--line)}
@@ -119,6 +119,3 @@ body.hasmini .a-dock{bottom:calc(var(--tab) + var(--sb) + 74px)}
 .wg-nb span{font:500 var(--fs-meta) var(--mono);color:var(--mut);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
 /* retour d'appui : système commun (style.css) */
 
-/* cadre du globe : un filet fin découpe la scène comme le passe-partout d'une œuvre (au-dessus du canvas, sans le toucher) */
-.atlas::after{content:"";position:absolute;left:10px;right:10px;top:calc(var(--st) + 112px);bottom:calc(var(--tab) + var(--sb) + 76px);border:1px solid var(--line);pointer-events:none;z-index:1}
-body.hasmini .atlas::after{bottom:calc(var(--tab) + var(--sb) + 136px)}

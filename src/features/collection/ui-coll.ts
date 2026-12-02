@@ -70,8 +70,13 @@ function profileCard() {
   top.append(avatar(), who, btn("pill", "Modifier", () => editProfile()));
   c.appendChild(top);
   if (p.bio) c.appendChild(el("p", "pbio", p.bio));
-  const gr = el("div", "pgrade"); gr.append(el("span", "gbadge g" + g.grade.i, g.grade.name), el("span", "pxp", g.xp.toLocaleString("fr-FR") + " XP"), el("span", "pvar", "Variété " + g.variety + "/100"));
+  const gr = el("div", "pgrade"); gr.append(el("span", "kick", "Grade"), el("span", "gbadge g" + g.grade.i, g.grade.name));
   c.appendChild(gr);
+  /* tableau de bord : chiffres géants + micro-libellés (rien d'inventé : tout vient de l'activité réelle) */
+  const stats = el("div", "pstats");
+  ([[g.xp.toLocaleString("fr-FR"), "XP"], [String(g.a.countries), "Pays"], [String(g.variety), "Variété /100"]] as const)
+    .forEach(([v, l]) => { const s = el("div", "pstat"); s.append(el("b", "", v), el("span", "", l)); stats.appendChild(s); });
+  c.appendChild(stats);
   const bar = el("div", "xpbar"), i = el("i"); i.style.width = Math.round(g.grade.pct * 100) + "%"; bar.appendChild(i); c.appendChild(bar);
   /* sous la barre : ce qu'il reste à gagner (à gauche) et le lien d'aide (à droite), sur une seule ligne */
   const next = el("div", "pnext");

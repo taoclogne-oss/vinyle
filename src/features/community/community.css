@@ -7,9 +7,9 @@
 /* état vide : modèle commun .es (style.css) */
 .cm-empty{margin-top:36px}
 .cm-feed{display:flex;flex-direction:column;gap:0;margin:0 0 10px;border-top:1px solid var(--line)}
-.cm-card{padding:16px 20px;border-radius:0;background:transparent;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:12px}
+.cm-card{padding:26px 20px 22px;border-radius:0;background:transparent;border-bottom:1px solid var(--line);display:flex;flex-direction:column;gap:14px}
 .cm-card.mine{box-shadow:inset 3px 0 0 var(--cop)}
-.cm-card.compact{padding:12px 14px;gap:8px;background:transparent;border:1px solid var(--line)}
+.cm-card.compact{padding:12px 14px;gap:8px;background:var(--card);border:0}
 .cm-head{display:flex;align-items:center;gap:10px}
 .avatar.sm{width:38px;height:38px;font-size:var(--fs-md)}
 .cm-who{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
@@ -19,19 +19,19 @@
 .cm-var,.cm-when{font:500 var(--fs-meta) var(--mono);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 /* la note : grand chiffre cuivre, « /10 » plus petit */
 .cm-note{flex:none;display:flex;align-items:baseline;gap:1px;color:var(--ink)}
-.cm-note b{font:800 var(--fs-2xl)/1 var(--disp);letter-spacing:-.04em}
+.cm-note b{font:800 var(--fs-num)/.9 var(--disp);letter-spacing:-.05em}
 .cm-note span{font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;color:var(--mut)}
 .cm-card.compact .cm-note b{font-size:var(--fs-xl)}
 .cm-top{display:flex;align-items:center;gap:12px}
 .cm-top .cm-disc{flex:1;min-width:0}
-.cm-card:not(.compact) .cm-head{padding-top:10px;border-top:1px solid var(--line)}
+.cm-card:not(.compact) .cm-head{padding-top:0;border-top:0}
 .cm-card:not(.compact) .avatar.sm{width:30px;height:30px;font-size:var(--fs-sm)}
 .cm-disc{display:flex;align-items:center;gap:12px}
-.cm-disc .cov{width:60px;flex:none;box-shadow:none}
+.cm-disc .cov{width:72px;flex:none;box-shadow:none}
 .cm-disc>div{flex:1;min-width:0;display:flex;flex-direction:column}
-.cm-disc b{font:700 var(--fs-md)/1.2 var(--disp);letter-spacing:-.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cm-disc b{font:800 var(--fs-lg)/1.1 var(--disp);letter-spacing:var(--track-tight);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cm-disc span{font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.cm-text{font-size:var(--fs-md);line-height:1.55;color:var(--ink-soft);white-space:pre-wrap;overflow-wrap:anywhere}
+.cm-text{font-size:17px;line-height:1.65;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;max-width:62ch}
 .cm-tr{font:500 var(--fs-meta) var(--mono);color:var(--mut);letter-spacing:.08em;text-transform:uppercase}
 .cm-fine{font-size:var(--fs-xs);color:var(--mut2)}
 .cm-acts{display:flex;gap:2px;margin:-4px -6px -6px}
@@ -46,9 +46,12 @@
 .cm-range::-moz-range-track{height:2px;border-radius:0;background:var(--line2)}
 .cm-range::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-10px;border-radius:0;background:var(--ink);box-shadow:none}
 .cm-range::-moz-range-thumb{width:22px;height:22px;border:0;border-radius:0;background:var(--ink)}
-.cm-ta{width:100%;margin-top:14px;padding:12px;border:1px solid var(--line2);border-radius:0;background:transparent;font:var(--fs-input)/1.5 var(--sans);color:var(--ink);outline:none;resize:none}
+.cm-ta{width:100%;margin-top:14px;padding:12px;border:0;border-radius:0;background:var(--card);box-shadow:inset 0 -1px 0 var(--line2);font:var(--fs-input)/1.5 var(--sans);color:var(--ink);outline:none;resize:none}
 .cm-count{margin-top:4px;text-align:right;font:500 var(--fs-xs) var(--mono);color:var(--mut)}
 .cm-edit .big.cop{margin-top:12px}
 /* fiche d'un disque */
 .as-reviews{display:flex;flex-direction:column;gap:8px;margin:16px 20px 0}
 .as-reviews .pill{align-self:flex-start}
+
+/* l'auteur : pastille carrée, nom en gras, badge de grade bien distinct */
+.cm-card:not(.compact) .avatar.sm{width:32px;height:32px;font-size:var(--fs-sm);background:var(--card2)}

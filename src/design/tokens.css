@@ -13,8 +13,9 @@
   --space:#020306;            /* noir spatial derrière le globe (inchangé) */
   --bg:#09090B;               /* noir profond mat */
   --bg2:#09090B;
-  --card:#141417;             /* survol, cellule active */
-  --card2:#1B1B1F;--card3:#26262B;
+  --card:#131316;             /* bloc posé sur le fond (cartes, champs) */
+  --card2:#1A1A1F;            /* filtres, boutons secondaires, survol */
+  --card3:#26262B;
   --line:#262626;             /* filet de la grille */
   --line2:#3F3F46;            /* filet appuyé (contours de boutons) */
 
