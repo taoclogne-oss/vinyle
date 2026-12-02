@@ -50,6 +50,13 @@ function gesture(target: Element, from: [number, number], to: [number, number], 
   for (let k = 1; k <= steps; k++) { ts += msPerStep; at("pointermove", from[0] + (to[0] - from[0]) * k / steps, from[1] + (to[1] - from[1]) * k / steps, ts); }
   at("pointerup", to[0], to[1], ts);
 }
+/** même geste, mais l'horloge avance entre deux mouvements (la vitesse du doigt est alors mesurable) */
+async function gestureTimed(target: Element, from: [number, number], to: [number, number], steps: number, msPerStep: number) {
+  const at = (t: string, x: number, y: number) => target.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: x, clientY: y, pointerType: "touch", pointerId: 1}));
+  at("pointerdown", from[0], from[1]);
+  for (let k = 1; k <= steps; k++) { await vi.advanceTimersByTimeAsync(msPerStep); at("pointermove", from[0] + (to[0] - from[0]) * k / steps, from[1] + (to[1] - from[1]) * k / steps); }
+  at("pointerup", to[0], to[1]);
+}
 
 /* horloge entièrement simulée, animations comprises (sinon elles tournent en temps réel et les tests deviennent aléatoires) */
 beforeEach(() => { localStorage.clear(); vi.useFakeTimers({toFake: ["setTimeout", "clearTimeout", "setInterval", "clearInterval", "setImmediate", "clearImmediate", "Date", "requestAnimationFrame", "cancelAnimationFrame", "performance"]}); });
@@ -87,9 +94,10 @@ describe("Bac plein écran", () => {
     const recs = [...V.querySelectorAll<HTMLElement>("#bin .rec")];
     expect(recs[0].classList.contains("on")).toBe(true);
     expect(recs[0].style.transform).toContain("rotateX(0.00deg)");
-    expect(recs[1].style.transform).toMatch(/rotateX\(-17/);
+    expect(recs[1].style.transform).toMatch(/rotateX\(16\.00deg\)/);         // penché vers le fond du bac
     expect(+recs[0].style.zIndex).toBeGreaterThan(+recs[1].style.zIndex);  // le devant passe devant
-    expect(recs[5].style.visibility).toBe("hidden");                         // trop loin : masqué, jamais de fondu
+    expect(recs[3].style.visibility).toBe("");                               // 3 disques lisibles derrière
+    expect(recs[4].style.visibility).toBe("hidden");                         // au-delà : caché derrière les autres, jamais de fondu
   });
 });
 
@@ -101,7 +109,7 @@ describe("feuilleter", () => {
     await vi.advanceTimersByTimeAsync(800);
     expect(activeTitle(V)).toBe(second);
     const first = V.querySelector<HTMLElement>('#bin .rec[data-i="0"]')!;
-    expect(first.style.transform).toMatch(/rotateX\(62/);                    // basculé vers l'avant
+    expect(first.style.visibility).toBe("hidden");                           // basculé à plat vers toi : il a disparu
   });
 
   it("pousser vers le haut : on revient au disque d'avant", async () => {
@@ -268,12 +276,34 @@ describe("gestes et commandes", () => {
     for (const im of imgs) { expect(im.loading).toBe("eager"); expect(im.decoding).toBe("async"); }
   });
 
-  it("un petit glissement à gauche ne fait rien", async () => {
+  it("un petit glissement lent à gauche ne fait rien", async () => {
     const {V, bac} = await freshBac();
     const al = bac.bacState.pool[0];
-    gesture(active(V).querySelector(".cov")!, [300, 400], [250, 402]);
+    await gestureTimed(active(V).querySelector(".cov")!, [300, 400], [250, 402], 8, 80);   // 50 px en 0,64 s
     await vi.advanceTimersByTimeAsync(400);
     expect(bac.bacState.pool[0]).toBe(al);
+  });
+
+  it("un coup rapide à gauche suffit pour écarter le disque", async () => {
+    const {V, bac} = await freshBac();
+    const al = bac.bacState.pool[0], next = bac.bacState.pool[1];
+    await gestureTimed(active(V).querySelector(".cov")!, [300, 400], [255, 403], 6, 16);    // 45 px en 0,1 s
+    expect(bac.bacState.pool[0]).toBe(next);
+    await vi.advanceTimersByTimeAsync(bac.EXIT_MS + 100);
+    expect(bac.bacState.pool.includes(al)).toBe(false);
+  });
+
+  it("un 2e doigt posé pendant le feuilletage est ignoré (le disque ne saute pas)", async () => {
+    const {V, bac, crate} = await freshBac();
+    const bin = V.querySelector("#bin")!;
+    const ev = (t: string, id: number, y: number) => bin.dispatchEvent(new PointerEvent(t, {bubbles: true, clientX: 200, clientY: y, pointerType: "touch", pointerId: id}));
+    ev("pointerdown", 1, 300); ev("pointermove", 1, 320); ev("pointermove", 1, 340);
+    const pos = bac.bacState.pos;
+    ev("pointerdown", 2, 100); ev("pointermove", 2, 500); ev("pointerup", 2, 500);       // 2e doigt : sans effet
+    expect(bac.bacState.pos).toBe(pos);
+    ev("pointermove", 1, 300 + crate.DRAG_PX_PER_RECORD); ev("pointerup", 1, 300 + crate.DRAG_PX_PER_RECORD);
+    await vi.advanceTimersByTimeAsync(800);
+    expect(bac.bacState.pos).toBe(1);                                                    // le 1er doigt garde la main
   });
 
   it("le bouton ✕ écarte aussi le disque du devant", async () => {

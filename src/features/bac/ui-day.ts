@@ -16,7 +16,8 @@ import type {CurItem} from "../discovery/types";
 const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
 let cache: {key: string; p: Promise<Album | null>} | null = null;
 
-/** encart compact (en haut à droite du Bac) : miniature de pochette aux coins arrondis + « Du jour » ; un appui ouvre la fiche complète */
+/** pastille compacte (en haut à droite du Bac, sur la ligne du titre) : petite pochette ronde + « Du jour » ; un appui ouvre la fiche complète.
+    Elle ne prend aucune hauteur au bac. */
 export function dayBadge(onOpen: () => void) {
   const {sc, it, key} = dayPick();
   const b = btn("daybadge", null, onOpen); b.setAttribute("aria-label", "Disque du jour : " + it.t + " · " + it.a);

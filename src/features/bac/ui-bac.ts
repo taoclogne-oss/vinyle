@@ -20,7 +20,7 @@ import {dayCard, dayBadge} from "./ui-day";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import type {Scene, CurItem} from "../discovery/types";
-import {metrics, pose, settle, resist, DRAG_PX_PER_RECORD, type CrateMetrics} from "./crate3d";
+import {metrics, pose, settle, resist, springStep, DRAG_PX_PER_RECORD, MAX_VELOCITY, type CrateMetrics} from "./crate3d";
 import {knownTint, readTint, fallbackTint, textOn} from "./tint";
 
 const SCENES10 = CUR.SCENES10 as unknown as Scene[];
@@ -30,6 +30,8 @@ const decLabel = CUR.decLabel as (d: number) => string;
 /* ---------- réglages ---------- */
 /** glisser à gauche de plus de … px = écarter le disque */
 export const DISMISS_PX = 80;
+/** … ou un coup rapide : au moins FLICK_MIN_PX vers la gauche, à plus de FLICK_SPEED px/ms (350 px/s) */
+export const FLICK_MIN_PX = 30, FLICK_SPEED = .35;
 /** un disque resté devant … ms compte comme « proposé » (anti-boucle) */
 export const SEEN_AFTER_MS = 1500;
 /** quand il reste moins de … disques derrière, on en sort d'autres */
@@ -110,7 +112,11 @@ function render() {
   const go = btn("big cop", null, () => takeOut()); go.innerHTML = ICON.vinyl + "<span>Sortir le disque</span>";
   row.append(svgBtn("rb", ICON.x, "Écarter ce disque", () => dismiss(B.i)), go, keepBtn(() => front(), "rb")); V.appendChild(row);
   initBin(bin); drawBin(); measure(); layout(); updInfo();
+  /* la place change sans redimensionner la fenêtre (mini-lecteur qui apparaît, barres de Safari) : on recalcule */
+  binRO?.disconnect();
+  if (typeof ResizeObserver !== "undefined") { binRO = new ResizeObserver(() => { measure(); layout(); }); binRO.observe(box); }
 }
+let binRO: ResizeObserver | null = null;
 const playCtx = () => ({ctx: {kind: "bac", label: "Bac " + label() + (B.dec && B.widen < 1 ? " · " + decLabel(B.dec) : "")}});
 
 /* ---------- « Changer » : quelle scène (ou tous les genres), quelle époque ---------- */
@@ -226,16 +232,18 @@ function layout() {
   if (B.pool.length && B.i > B.pool.length - REFILL_LEFT) more();
 }
 
-/* ---------- animation de calage (interruptible : un doigt posé l'arrête net) ---------- */
+/* ---------- animation de calage (interruptible : un doigt posé l'arrête net) ----------
+   Ressort amorti sans rebond, qui part de la position ET de la vitesse du doigt au lâcher (v en disques/s) :
+   pas de cassure entre le geste et l'animation. */
 let animId = 0, target = 0;
 function stopAnim() { if (animId) cancelAnimationFrame(animId); animId = 0; }
-export function goTo(t: number) {
+export function goTo(t: number, v0 = 0) {
   target = Math.max(0, Math.min(last(), t)); stopAnim();
-  let prev = performance.now();
+  let prev = performance.now(), v = Math.max(-MAX_VELOCITY, Math.min(MAX_VELOCITY, v0));
   const step = (now: number) => {
-    const dt = Math.min(64, now - prev); prev = now;
-    B.pos += (target - B.pos) * (1 - Math.exp(-dt / 75));        // approche amortie, sans rebond
-    if (Math.abs(target - B.pos) < .002) { B.pos = target; animId = 0; layout(); return; }
+    const dt = Math.min(.064, Math.max(0, now - prev) / 1000); prev = now;
+    const [x, nv] = springStep(B.pos - target, v, dt); B.pos = target + x; v = nv;
+    if (Math.abs(x) < .002 && Math.abs(v) < .05) { B.pos = target; animId = 0; layout(); return; }
     layout(); animId = requestAnimationFrame(step);
   };
   animId = requestAnimationFrame(step);
@@ -243,14 +251,15 @@ export function goTo(t: number) {
 
 /* ---------- geste ---------- */
 function initBin(b: HTMLElement) {
-  let sx = 0, sy = 0, sp = 0, down = false, mode = "", r: HTMLElement | null = null, onTop = false, t0 = 0, samples: [number, number][] = [];
+  let sx = 0, sy = 0, sp = 0, down = false, pid = -1, mode = "", r: HTMLElement | null = null, onTop = false, t0 = 0, ts0 = 0, samples: [number, number][] = [];
   b.addEventListener("pointerdown", e => {
-    stopAnim(); b.classList.remove("shift"); down = true; sx = e.clientX; sy = e.clientY; sp = B.pos; mode = ""; t0 = Date.now(); samples = [[e.timeStamp, e.clientY]];
+    if (down) return;                                // un 2e doigt pendant le geste est ignoré (sinon le disque saute)
+    stopAnim(); b.classList.remove("shift"); down = true; pid = e.pointerId; sx = e.clientX; sy = e.clientY; sp = B.pos; mode = ""; t0 = Date.now(); ts0 = e.timeStamp; samples = [[e.timeStamp, e.clientY]];
     r = (e.target as Element).closest<HTMLElement>(".rec"); onTop = !!(e.target as Element).closest(".rec-top");
     try { b.setPointerCapture(e.pointerId); } catch (x) { /* */ }
   });
   b.addEventListener("pointermove", e => {
-    if (!down) return; const dx = e.clientX - sx, dy = e.clientY - sy;
+    if (!down || e.pointerId !== pid) return; const dx = e.clientX - sx, dy = e.clientY - sy;
     if (!mode && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) mode = Math.abs(dx) > Math.abs(dy) * 1.3 && r && +(r.dataset.i || -1) === B.i ? "x" : "y";
     if (mode === "x" && r) { r.classList.add("drag"); r.style.translate = `${Math.min(0, dx)}px 0`; r.style.rotate = `${Math.min(0, dx) / 30}deg`; }
     else if (mode === "y") {
@@ -259,18 +268,20 @@ function initBin(b: HTMLElement) {
     }
   });
   const up = (e: PointerEvent, cancel = false) => {
-    if (!down) return; down = false; const dx = e.clientX - sx;
+    if (!down || e.pointerId !== pid) return; down = false; const dx = e.clientX - sx;
     if (mode === "x" && r) {
       const rr = r; rr.classList.remove("drag");
-      if (!cancel && dx < -DISMISS_PX) { dismiss(+(rr.dataset.i || 0)); return; }
-      rr.classList.add("back"); rr.style.translate = ""; rr.style.rotate = ""; setTimeout(() => rr.classList.remove("back"), 320); return;
+      /* écarter : assez loin, OU un coup rapide (vitesse moyenne du geste) */
+      const ms = e.timeStamp - ts0, flick = ms > 0 && dx < -FLICK_MIN_PX && -dx / ms > FLICK_SPEED;
+      if (!cancel && (dx < -DISMISS_PX || flick)) { dismiss(+(rr.dataset.i || 0)); return; }
+      rr.classList.add("back"); rr.style.translate = ""; rr.style.rotate = ""; setTimeout(() => rr.classList.remove("back"), 220); return;
     }
     if (mode === "y") {
       /* vitesse sur les 100 dernières ms (au moins 30 ms d'écart, sinon pas d'élan) */
       const end = samples[samples.length - 1], start = samples.find(s => end[0] - s[0] <= 100) || samples[0];
       const dt = end[0] - start[0];
-      const v = dt >= 30 ? ((end[1] - start[1]) / dt) * 1000 / DRAG_PX_PER_RECORD : 0;   // disques par seconde
-      goTo(settle(B.pos, cancel ? 0 : v, last())); return;
+      const v = cancel || dt < 30 ? 0 : ((end[1] - start[1]) / dt) * 1000 / DRAG_PX_PER_RECORD;   // disques par seconde
+      goTo(settle(B.pos, v, last()), v); return;
     }
     if (!cancel && Date.now() - t0 < 450 && r && !r.classList.contains("skel")) {
       const i = +(r.dataset.i || 0);
