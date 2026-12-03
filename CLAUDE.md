@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (239 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (252 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -35,12 +35,18 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Compte en ligne choisi par Tao le 03/12/2026 (Supabase, lot 4) : seule la clé publique (anon / publishable) va dans le code, **jamais la clé secrète / service_role** ; le jeton de session hors `ph17:` (ex. `ph17auth:session`), sinon il partirait dans la sauvegarde exportée. « Continuer sans compte » reste possible.
 
 ## Langues (fr · en · es · de · it · ja) — lot 2, 03/12/2026
-- `src/i18n/` : `i18n.ts` (t / tk / tn / lbl / countryName, formats nombre/date/prix), `lang-picker.ts` (sélecteur des Réglages, ira en haut de l'accueil), `dict/*.ts` (texte français = clé → [en, es, de, it, ja], un fichier par grand écran, réunis dans `ui.ts`, téléchargés seulement hors français), `content/` (fiches genres/scènes : lot 5).
+- `src/i18n/` : `i18n.ts` (t / tk / tn / lbl / countryName, formats nombre/date/prix), `lang-picker.ts` (sélecteur des Réglages et du haut de l'écran d'accueil), `dict/*.ts` (texte français = clé → [en, es, de, it, ja], un fichier par grand écran, réunis dans `ui.ts`, téléchargés seulement hors français), `content/` (fiches genres/scènes : lot 5).
 - Choix gardé dans `ph17:lang` ; au premier lancement, la langue du téléphone (non enregistrée). Changer de langue redessine tout sans recharger (`onLang` dans app.js) ; le globe n'est jamais redessiné.
 - Tout texte d'interface : `T("…")` (import `t as T`), `tk("…")` pour une constante (affichée avec `T(valeur)`), `tn(n, "un", "plusieurs")`, variables `{0}` / `{n}`. Étiquette rangée dans les données : `lbl(tk("…"), vars)`. Pays : `countryName(code, nomFr)` (noms fournis par le téléphone).
 - Chaque nouveau texte → ses 5 traductions dans `dict/` (jamais vides) : `tests/i18n.test.ts` scanne le code et échoue sinon.
 - Termes fixes : Bac = Crate / Cajón / Kiste / Cassa / レコード箱 ; Avion = Plane / Avión / Flugzeug / Aereo / 飛行機 ; « Sélection PHØNO » = PHØNO Selection / Selección PHØNO / PHØNO-Auswahl / Selezione PHØNO / PHØNOセレクション ; « Data provided by Discogs » jamais traduit. Tutoiement (tú, du, tu), anglais britannique.
 - Restent en français pour l'instant : fiches des genres et scènes, villes (lot 5) ; noms de pays dessinés sur le globe (globe intouchable).
+- Texte français affiché avec « » : ; ? ! dans un long paragraphe → `nb(T("…"))` (espaces insécables : pas de guillemet ni de « ? » seul en début de ligne).
+
+## Prise en main (accueil, installation, visite guidée) — lot 3, 03/12/2026
+- `src/features/onboarding/` : `welcome.ts` (écran d'accueil plein écran, **une seule fois** : langue tout en haut, PHØNO en 3 lignes, « Commencer » ; sur un téléphone, dans le navigateur → « Installer PHØNO » → tuto ou « Plus tard » ; puis fiche « On fait le tour ? » : visite ou « Passer et explorer librement », même niveau), `install.ts` (tuto iPhone / Android aux libellés exacts des téléphones ; invite Android `beforeinstallprompt` gardée pour « Installer maintenant » ; sur iPhone avec des données : l'app installée a sa propre mémoire → Exporter puis Importer), `tour.ts` (5 étapes sur la vraie interface : globe, Bac, Platine, Shop, Collection ; tant que l'élément cerclé n'est pas touché, le reste ne répond pas ; « Quitter le tuto » ou Échap à chaque étape), `onboarding.css`.
+- Mémoire `ph17:onboarding` = {seen, at, install: later|tuto, tour: done|skipped|left}. Jamais d'accueil devant un lien reçu (#bac= / #avis=) ; le globe s'arrête dessous. L'accueil est dans #app sous le toast (z 58) ; la visite au-dessus de tout (z 56, hors #app).
+- Collection › Réglages › « Prise en main » (sous la langue) : tuto d'installation, relancer la visite. Boutons « Créer un compte / Se connecter » : lot 4 seulement (pas de bouton qui ne marche pas).
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
@@ -53,6 +59,8 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Discogs : `fetch` direct (CORS ouvert) ; le JSONP échoue pour `/releases/{id}`. MusicBrainz renvoie souvent 503.
 - **Jamais d'accents graves (backticks) dans un `node -e "…"` lancé depuis Bash** : Bash les exécute comme des commandes (une fois, cela a relancé `publier-racine.sh` sans le vouloir). Utiliser un heredoc `node - <<'EOF'` ou l'outil Edit.
 - Le navigateur intégré ne peut pas installer de service worker : la logique du SW est couverte par `tests/sw.test.ts`.
+- Ne jamais réutiliser une classe générique (`big`, `on`, `cop`, `ghost`, `pill`…) comme marqueur d'un nouvel élément : elle porte des styles globaux (`.big` = grand bouton avec marges de 20 px → cadre de la visite décalé).
+- Heredoc lancé par l'outil Bash : `\\` y devient `\` (un `\\u00a0` écrit une vraie espace insécable) → échappements avec l'outil Edit ou `String.fromCharCode(92)`. Outil Edit : une chaîne qui finit par une espace la perd (une clé de traduction a été cassée ainsi).
 
 ## Suite prévue
-Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas) et lot 2 (langues) faits → lot 3 accueil (sélecteur de langue en haut, compte ou « Continuer sans compte », installation iOS/Android, visite guidée, entrées dans Réglages) → lot 4 compte Supabase (attend l'URL du projet et la clé publique de Tao) → lot 5 fiches traduites. Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.
+Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas), lot 2 (langues) et lot 3 (accueil, installation, visite guidée) faits → lot 4 compte Supabase (attend l'URL du projet et la clé publique de Tao ; ajoutera « Créer un compte / Se connecter » à l'accueil et « Compte » dans Réglages) → lot 5 fiches traduites. Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.

@@ -16,6 +16,8 @@ import {mountCommunity, showCommunity, importReview} from "../features/community
 import {readCrateLink, readReviewLink, SET} from "../core/store";
 import {quickProbe} from "../services/data";
 import {t as T, tk, onLang} from "../i18n/i18n";
+import {listenInstall} from "../features/onboarding/install";
+import {needsWelcome, showWelcome} from "../features/onboarding/welcome";
 
 let view = "", back = "atlas";
 const VIEWS = ["atlas", "bac", "deck", "shop", "comm", "coll"];
@@ -103,6 +105,10 @@ export function start() {
   if (sharedRev) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importReview(sharedRev), 400); }
   const shared = readCrateLink(location.hash);
   if (shared) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importCrate(shared), 400); }
+  /* premier lancement : écran d'accueil (langue, installation, visite guidée), une seule fois ; jamais devant un lien reçu.
+     Le globe s'arrête dessous (rien ne tourne pour rien) et repart à la fermeture. */
+  listenInstall();
+  if (needsWelcome() && !sharedRev && !shared) { stopGlobe(); showWelcome({onClose: () => { if (view === "atlas") startGlobe(); }}); }
   window.addEventListener("hashchange", () => { const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
   window.addEventListener("online", () => toast(T("De retour en ligne")));

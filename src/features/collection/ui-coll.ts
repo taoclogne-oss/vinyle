@@ -24,6 +24,8 @@ import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, lbl, countryName, fmtDate, locale} from "../../i18n/i18n";
 import {langPicker} from "../../i18n/lang-picker";
+import {isStandalone, openInstall} from "../onboarding/install";
+import {startTour} from "../onboarding/tour";
 
 type Tab = "bib" | "pass" | "crates" | "set";
 type Shelf = "hearts" | "side" | "vinyls";
@@ -320,6 +322,11 @@ function drawSet(b: HTMLElement) {
   const sw = (on: boolean, fn: (v: boolean) => void) => { const s = btn("sw" + (on ? " on" : ""), null, () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); s.setAttribute("aria-pressed", String(v)); fn(v); }); s.setAttribute("aria-pressed", String(on)); s.appendChild(el("i")); return s; };
   b.appendChild(sec("", T("Langue")));
   b.appendChild(langPicker());
+  /* prise en main : installer l'app, relancer la visite guidée (le compte en ligne viendra ici au lot 4) */
+  b.appendChild(sec("", T("Prise en main")));
+  if (isStandalone()) { const ok = el("i", "srow-ok"); ok.innerHTML = ICON.check; ok.setAttribute("role", "img"); ok.setAttribute("aria-label", T("Installée")); row(T("Installer l'app sur l'écran d'accueil"), T("C'est fait : PHØNO s'ouvre depuis ton écran d'accueil."), ok); }
+  else row(T("Installer l'app sur l'écran d'accueil"), T("Plein écran, comme une vraie application."), btn("pill", T("Voir le tuto"), () => openInstall()));
+  row(T("Relancer la visite guidée"), T("Les écrans de PHØNO en une minute, sur la vraie interface."), btn("pill ghost", T("Lancer"), () => startTour()));
   b.appendChild(sec("", T("Platine")));
   const th = el("div", "ttthemes"), cur = ttTheme(SET.ttTheme);
   TT_THEMES.forEach(([id, name]) => { const t = btn("ttth" + (id === cur ? " on" : ""), null, () => { SET.ttTheme = id; saveSet(); document.querySelectorAll<HTMLElement>(".rega").forEach(r => { r.dataset.theme = id; }); showColl(); toast(T("Finition « {0} »", {0: T(name)})); }); t.setAttribute("aria-pressed", String(id === cur)); t.append(el("i", "tt-" + id), el("span", "", T(name))); th.appendChild(t); });

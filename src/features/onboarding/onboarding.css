@@ -1,0 +1,69 @@
+/* =====================================================================
+   PRISE EN MAIN : écran d'accueil (une fois), tuto d'installation, visite guidée.
+   Couches : l'accueil est dans #app sous le toast (58 < 60) ; la visite est au-dessus de tout (bande de l'heure comprise).
+   ===================================================================== */
+
+/* ---------- écran d'accueil : plein écran, affiché tout de suite (pas d'entrée animée), il s'efface en fondu ---------- */
+.welcome{position:fixed;inset:0;z-index:58;display:flex;flex-direction:column;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:var(--bg);padding-bottom:calc(var(--sb) + 18px)}
+.welcome.out{opacity:0;pointer-events:none;transition:opacity .24s var(--ease-out)}
+.welcome .vhead{flex:none;margin-bottom:20px}
+.w-lab{margin:0 20px 8px;font:500 var(--fs-meta)/1.3 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.w-hero{display:flex;align-items:center;gap:16px;margin:18px 20px 0}
+.w-hero img{flex:none;width:72px;height:72px}
+.w-tag{font:750 var(--fs-lg)/1.25 var(--disp);letter-spacing:-.02em}
+.w-list{list-style:none;margin:16px 20px 0;border-top:1px solid var(--line)}
+.w-list li{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);color:var(--ink-soft)}
+.w-list li i{flex:none;width:20px;font:500 var(--fs-meta)/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--cop2)}
+.w-foot{margin-top:auto;padding-top:22px}
+.w-fine{margin:10px 20px 0;text-align:center;font-size:var(--fs-xs);color:var(--mut)}
+.w-q{margin:4px 20px 0;font:750 var(--fs-xl)/1.15 var(--disp);letter-spacing:var(--track-tight)}
+.w-sub{margin:10px 20px 0;color:var(--ink-soft)}
+.w-two .big{margin-top:10px}
+.tour-offer .inst-lead{margin-bottom:6px}
+
+/* ---------- tuto d'installation (accueil et Collection › Réglages) ---------- */
+.inst{margin:0 20px}
+.sh-pad .inst{margin:0}
+.inst-lead{margin:10px 0 14px;color:var(--ink-soft)}
+.inst-seg{margin:0;padding:0}
+.inst-steps{list-style:none}
+.inst-steps li{display:grid;grid-template-columns:22px 40px minmax(0,1fr);align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.inst-steps li>i{font:500 var(--fs-meta)/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--cop2)}
+.inst-ic{display:grid;place-items:center;width:40px;height:40px;background:var(--card2)}
+.inst-ic svg{width:22px;height:22px;fill:none;stroke:var(--ink);stroke-width:1.6}
+.inst-steps p{line-height:1.4;color:var(--ink-soft)}
+.inst-more .big{width:100%;margin:14px 0 0}
+.inst-more .note{margin:14px 0 0}
+.inst-ok{padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);color:var(--ink-soft)}
+
+/* ---------- visite guidée : l'élément à toucher est cerclé d'orange, le reste voilé ; une bulle explique ---------- */
+.tour{position:fixed;inset:0;z-index:56;pointer-events:none}
+.tour-ring{position:fixed;left:0;top:0;width:0;height:0;border:2px solid var(--cop);box-shadow:0 0 0 200vmax rgba(9,9,11,.72);transition:opacity .2s var(--ease-out)}
+.tour-ring.off{opacity:0}
+/* pulsation douce autour d'un onglet (pas autour du globe : il occupe tout l'écran) */
+.tour-ring::after{content:"";position:absolute;inset:-2px;border:2px solid var(--cop);animation:tour-pulse 1.6s var(--ease-out) infinite}
+.tour-ring.full{border-color:transparent}
+.tour-ring.full::after,.tour-ring.off::after{display:none}
+@keyframes tour-pulse{from{opacity:.8;transform:scale(1)}to{opacity:0;transform:scale(1.14)}}
+.tour-card{position:fixed;left:12px;right:12px;bottom:calc(var(--tab) + var(--sb) + 14px);padding:12px 16px 10px;background:var(--card);border:1px solid var(--line2);border-top:2px solid var(--cop);pointer-events:auto;animation:tour-in .24s var(--ease-out)}
+.tour-card.top{top:calc(var(--st) + 12px);bottom:auto}
+body.hasmini .tour-card:not(.top){bottom:calc(var(--tab) + var(--sb) + 74px)}
+@keyframes tour-in{from{opacity:0;transform:translateY(8px)}}
+/* consigne : « Touche … » à gauche, « Quitter le tuto » à droite ; petite flèche vers l'onglet */
+.tour-card.tap{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:center}
+.tour-card.tap .kick{grid-column:1/-1}
+.tour-card.tap:not(.top)::after{content:"";position:absolute;left:clamp(14px,var(--ax,50%),calc(100% - 14px));bottom:-7px;width:12px;height:12px;margin-left:-6px;background:var(--card);border-right:1px solid var(--line2);border-bottom:1px solid var(--line2);transform:rotate(45deg)}
+.tour-h{display:block;margin-top:6px;font:750 var(--fs-lg)/1.2 var(--disp);letter-spacing:-.02em}
+.tour-card p{margin-top:6px;color:var(--ink-soft)}
+.tour-nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}
+.tour-quit{min-height:44px;padding:0 2px;font-size:var(--fs-sm);color:var(--mut);text-decoration:underline;text-underline-offset:3px}
+.tour-card.tap .tour-quit{margin-top:2px}
+
+@media (prefers-reduced-motion:reduce){
+  .tour-ring::after{display:none}
+  .tour-card{animation:none}
+}
+
+/* ---------- Réglages : « installée » (coche orange à la place du bouton) ---------- */
+.srow-ok{flex:none;display:grid;place-items:center;width:36px;height:36px;color:var(--cop2)}
+.srow-ok svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}

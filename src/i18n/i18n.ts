@@ -38,6 +38,8 @@ export function t(fr: string, vars?: Record<string, string | number | null | und
   if (vars) s = s.replace(/\{(\w+)\}/g, (m, k: string) => (k in vars && vars[k] != null ? String(vars[k]) : m));
   return s;
 }
+/** typographie française à l'écran : pas de retour à la ligne juste après « ni juste avant » : ; ? ! (espace insécable) */
+export const nb = (s: string) => s.replace(/« /g, "«\u00a0").replace(/ ([»:;?!])/g, "\u00a0$1");
 /** marque un texte de constante (traduit plus tard avec t) ; ne change rien */
 export const tk = <T extends string>(fr: T) => fr;
 /** pluriel simple : une forme pour 1 (ou 0), une forme pour plusieurs */

@@ -266,6 +266,13 @@ export function saveProfile(p: Partial<Profile> & {name?: string}) {
   return sv("profile", PROFILE);
 }
 
+/* ---------- premier lancement : écran d'accueil, installation, visite guidée (clé ph17:onboarding) ---------- */
+export interface Onboarding { seen: boolean; at: number; install: "later" | "tuto" | null; tour: "done" | "skipped" | "left" | null }
+export const ONB: Onboarding = Object.assign({seen: false, at: 0, install: null, tour: null}, ld<Partial<Onboarding>>("onboarding", {}));
+export function saveOnb(p: Partial<Onboarding>) { Object.assign(ONB, p); return sv("onboarding", ONB); }
+/** ce téléphone a-t-il déjà des disques à toi ? (sur iPhone, l'app installée démarre avec sa propre mémoire : on prévient) */
+export const hasUserData = () => HEARTS.length + SIDE.length + OW.length + WA.length + CR.length + REVIEWS.length + LOG.length > 0;
+
 /* ---------- sauvegarde : exporter / importer toutes tes données (clés « ph17: » seulement) ---------- */
 export const BACKUP_KIND = "phono-sauvegarde";
 export function exportData() {
