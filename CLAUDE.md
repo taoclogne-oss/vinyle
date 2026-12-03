@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (252 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (269 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -46,7 +46,15 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Prise en main (accueil, installation, visite guidée) — lot 3, 03/12/2026
 - `src/features/onboarding/` : `welcome.ts` (écran d'accueil plein écran, **une seule fois** : langue tout en haut, PHØNO en 3 lignes, « Commencer » ; sur un téléphone, dans le navigateur → « Installer PHØNO » → tuto ou « Plus tard » ; puis fiche « On fait le tour ? » : visite ou « Passer et explorer librement », même niveau), `install.ts` (tuto iPhone / Android aux libellés exacts des téléphones ; invite Android `beforeinstallprompt` gardée pour « Installer maintenant » ; sur iPhone avec des données : l'app installée a sa propre mémoire → Exporter puis Importer), `tour.ts` (5 étapes sur la vraie interface : globe, Bac, Platine, Shop, Collection ; tant que l'élément cerclé n'est pas touché, le reste ne répond pas ; « Quitter le tuto » ou Échap à chaque étape), `onboarding.css`.
 - Mémoire `ph17:onboarding` = {seen, at, install: later|tuto, tour: done|skipped|left}. Jamais d'accueil devant un lien reçu (#bac= / #avis=) ; le globe s'arrête dessous. L'accueil est dans #app sous le toast (z 58) ; la visite au-dessus de tout (z 56, hors #app).
-- Collection › Réglages › « Prise en main » (sous la langue) : tuto d'installation, relancer la visite. Boutons « Créer un compte / Se connecter » : lot 4 seulement (pas de bouton qui ne marche pas).
+- Collection › Réglages › « Prise en main » (sous la langue) : tuto d'installation, relancer la visite.
+
+## Compte en ligne (Supabase) — lot 4, 03/12/2026
+- `src/features/account/` : `config.ts` (adresse du projet + clé **publique** `sb_publishable_…` ; **vides = aucun bouton de compte, l'app est exactement comme avant**), `account.ts` (connexion, réglages du compte, copie, conflits), `ui-account.ts` (formulaire, Réglages › Compte, fiches de choix et de suppression), `account.css`. Base : `tools/supabase/schema.sql` (tables + règles RLS + `delete_my_account()`) et `GUIDE.md` (les 4 étapes de Tao).
+- E-mail + mot de passe, « Confirm email » coupé (l'envoi d'e-mails gratuit ne marche que pour l'équipe), pas encore de « mot de passe oublié ». Accueil : « Créer un compte » / « Se connecter » / « Continuer sans compte ». La bibliothèque Supabase (morceau à part, ~57 ko gzip, mis en cache par le service worker comme le reste) ne se lance que si une session existe ou à l'envoi du formulaire : sans compte, aucune requête vers Supabase.
+- Table `profiles` (langue, pressage, is_first_login, tutorial_seen) : envoyée aussitôt à chaque changement ; appliquée à la connexion sur un autre appareil (ph17:lang mis à jour) ; une visite déjà vue n'est pas reproposée.
+- Table `backups` : copie des clés `ph17:` comme « Exporter », **sauf** lang, vinyl-style, onboarding, resume ; `seen` voyage mais ne déclenche pas d'envoi seul. Envoi 15 s après le dernier changement (max 2 min), et à la mise en arrière-plan. Numérotée (`rev`) : un envoi refusé (autre appareil passé avant) → fiche « Quelle collection garder ? » ; rien n'est écrasé sans réponse. Copie plus récente ailleurs → récupérée seule si ce téléphone n'a rien à perdre (l'app se recharge), sinon on demande. Un lien reçu à l'ouverture n'est jamais recouvert.
+- Clés hors `ph17:` (jamais exportées) : `ph17auth:session` (jeton), `ph17auth:sync` ({uid, rev, dirty, at, prof}) ; `sessionStorage` `ph17auth:restored` (message après récupération).
+- Projet gratuit mis en pause après 7 jours sans visite (Restore project) : l'app marche, le compte affiche « hors ligne ». Tests : `tests/account.test.ts` avec le faux serveur `tests/fixtures/fake-supabase.ts` (mêmes règles : chacun ne touche que sa ligne).
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
@@ -63,4 +71,4 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Heredoc lancé par l'outil Bash : `\\` y devient `\` (un `\\u00a0` écrit une vraie espace insécable) → échappements avec l'outil Edit ou `String.fromCharCode(92)`. Outil Edit : une chaîne qui finit par une espace la perd (une clé de traduction a été cassée ainsi).
 
 ## Suite prévue
-Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas), lot 2 (langues) et lot 3 (accueil, installation, visite guidée) faits → lot 4 compte Supabase (attend l'URL du projet et la clé publique de Tao ; ajoutera « Créer un compte / Se connecter » à l'accueil et « Compte » dans Réglages) → lot 5 fiches traduites. Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.
+Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas), lot 2 (langues) et lot 3 (accueil, installation, visite guidée) faits → lot 4 compte Supabase : code et tests faits (03/12), **s'allume quand Tao envoie l'URL du projet + la clé `sb_publishable_…`** (à mettre dans `config.ts`, refuser toute clé secrète), puis test iPhone sur /next/ → lot 5 fiches traduites. Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.

@@ -3,8 +3,9 @@
    1) la langue tout en haut, PHØNO en trois lignes, « Commencer » ;
    2) sur un téléphone, dans le navigateur : « Installer PHØNO ? » → tuto pas à pas, ou « Plus tard » ;
    3) puis une fiche non bloquante : « Faire la visite guidée » ou « Passer et explorer librement ».
-   Mémoire : ph17:onboarding. Le compte en ligne (créer / se connecter) arrive au lot 4 :
-   d'ici là, rien n'est demandé et tout reste sur le téléphone.
+   Compte en ligne (lot 4, si configuré) : « Créer un compte », « Se connecter » ou « Continuer sans compte »
+   dès la première page ; une connexion qui retrouve une visite déjà vue ne la repropose pas.
+   Mémoire : ph17:onboarding.
    ===================================================================== */
 import "./onboarding.css";
 import {el, btn, openSheet, closeSheet} from "../../core/dom";
@@ -15,6 +16,8 @@ import {t as T, nb, getLang, setLang} from "../../i18n/i18n";
 import {langPicker} from "../../i18n/lang-picker";
 import {canOfferInstall, installView} from "./install";
 import {startTour} from "./tour";
+import {accountReady, accountUser, settle} from "../account/account";
+import {authForm} from "../account/ui-account";
 
 /** l'accueil n'a encore jamais été passé sur cet appareil */
 export const needsWelcome = () => !ONB.seen;
@@ -29,11 +32,14 @@ export function showWelcome(o: {onClose?: () => void} = {}) {
   (document.getElementById("app") || document.body).appendChild(w); layer = w; document.body.classList.add("welcoming");
   const under = ["views", "mini", "tabs"].map(id => document.getElementById(id)).filter((n): n is HTMLElement => !!n);
   under.forEach(n => { n.inert = true; });
-  let page: "hello" | "install" | "tuto" = "hello";
+  let page: "hello" | "install" | "tuto" | "signup" | "login" = "hello", tutSeen = false;
 
   const head = (kick: string, title: string) => { const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", kick), el("h1", "", title)); h.appendChild(tt); w.appendChild(h); };
   const foot = (...kids: HTMLElement[]) => { const f = el("div", "w-foot"); f.append(...kids); w.appendChild(f); };
   const later = () => { saveOnb({install: "later"}); finish(); };
+  /* on quitte la première page : la langue affichée devient la tienne (ph17:lang), l'accueil est passé */
+  const leave = () => { setLang(getLang(), {quiet: true}); saveOnb({seen: true, at: Date.now()}); };
+  const next = () => { if (canOfferInstall()) { page = "install"; draw(); } else finish(); };
 
   const hello = () => {
     head(T("Bienvenue"), "PHØNO");
@@ -46,11 +52,18 @@ export function showWelcome(o: {onClose?: () => void} = {}) {
     [T("Un globe : {0} scènes signées et {1} genres du monde entier.", {0: SCENES10.length, 1: WORLD.length}), T("Un bac à feuilleter et une platine : extraits de 30 s."), T("Un shop : les prix vinyle de Discogs, en direct.")]
       .forEach((s, k) => { const li = el("li"); li.append(el("i", "", String(k + 1).padStart(2, "0")), el("span", "", nb(s))); ol.appendChild(li); });
     w.appendChild(ol);
-    foot(btn("big cop", T("Commencer"), () => {
-      setLang(getLang(), {quiet: true});                 // la langue affichée devient la tienne (ph17:lang)
-      saveOnb({seen: true, at: Date.now()});
-      if (canOfferInstall()) { page = "install"; draw(); } else finish();
-    }), el("p", "w-fine", nb(T("Sans compte : tout reste sur ce téléphone."))));
+    if (accountReady()) foot(btn("big cop", T("Créer un compte"), () => { page = "signup"; draw(); }), btn("big ghost", T("Se connecter"), () => { page = "login"; draw(); }),
+      btn("w-skip", T("Continuer sans compte"), () => { leave(); next(); }), el("p", "w-fine", nb(T("Sans compte : tout reste sur ce téléphone."))));
+    else foot(btn("big cop", T("Commencer"), () => { leave(); next(); }), el("p", "w-fine", nb(T("Sans compte : tout reste sur ce téléphone."))));
+  };
+  /* créer un compte / se connecter : même formulaire que dans Réglages */
+  const auth = (mode: "signup" | "login") => {
+    head(T("Compte PHØNO"), mode === "signup" ? T("Créer un compte") : T("Se connecter"));
+    w.appendChild(el("p", "w-sub", nb(T("Tes réglages et une copie de ta collection te suivent sur tous tes appareils."))));
+    const box = el("div", "w-acc");
+    box.appendChild(authForm(mode, {onSwitch: m => { page = m; draw(); }, onDone: r => { tutSeen = r.tutorialSeen; leave(); next(); }}));
+    w.appendChild(box);
+    foot(btn("big ghost", T("Retour"), () => { page = "hello"; draw(); }));
   };
   const install = () => {
     head(T("Écran d'accueil"), T("Installer PHØNO"));
@@ -65,7 +78,7 @@ export function showWelcome(o: {onClose?: () => void} = {}) {
   };
   function draw() {
     w.textContent = ""; w.setAttribute("aria-label", T("Bienvenue"));
-    if (page === "hello") hello(); else if (page === "install") install(); else tuto();
+    if (page === "hello") hello(); else if (page === "install") install(); else if (page === "tuto") tuto(); else auth(page);
     w.scrollTop = 0;
   }
   function finish() {
@@ -73,7 +86,9 @@ export function showWelcome(o: {onClose?: () => void} = {}) {
     layer = null; document.body.classList.remove("welcoming"); under.forEach(n => { n.inert = false; });
     w.classList.add("out"); setTimeout(() => w.remove(), 240);
     if (o.onClose) o.onClose();
-    setTimeout(() => { if (!layer) offerTour(); }, 280);
+    const tour = () => { if (!tutSeen) setTimeout(() => { if (!layer) offerTour(); }, 280); };
+    /* compte : envoyer la copie, ou récupérer celle du compte (l'app se recharge), ou te demander ; puis la visite */
+    if (accountUser()) void settle("auto").then(r => { if (r !== "reload") tour(); }); else tour();
   }
   draw();
   try { w.focus({preventScroll: true}); } catch (e) { /* */ }

@@ -16,6 +16,7 @@
 .w-list li i{flex:none;width:20px;font:500 var(--fs-meta)/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--cop2)}
 .w-foot{margin-top:auto;padding-top:22px}
 .w-fine{margin:10px 20px 0;text-align:center;font-size:var(--fs-xs);color:var(--mut)}
+.w-skip{display:block;min-height:44px;margin:8px auto 0;padding:0 14px;border:0;background:none;color:var(--ink);font-size:var(--fs-sm);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .w-q{margin:4px 20px 0;font:750 var(--fs-xl)/1.15 var(--disp);letter-spacing:var(--track-tight)}
 .w-sub{margin:10px 20px 0;color:var(--ink-soft)}
 .w-two .big{margin-top:10px}

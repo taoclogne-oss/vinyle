@@ -7,5 +7,6 @@ import {PLATINE} from "./dict/platine";
 import {COMMUNITY} from "./dict/community";
 import {COLLECTION} from "./dict/collection";
 import {SHOP} from "./dict/shop"; import {ONBOARDING} from "./dict/onboarding";
-export const PARTS: Record<string, Dict> = {GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING};
-export const UI: Dict = Object.assign({}, GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING);
+import {ACCOUNT} from "./dict/account";
+export const PARTS: Record<string, Dict> = {GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT};
+export const UI: Dict = Object.assign({}, GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT);

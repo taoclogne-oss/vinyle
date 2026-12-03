@@ -1,10 +1,11 @@
 /* =====================================================================
-   ÉCRAN COLLECTION : ton espace, sur cet appareil (aucun compte, rien n'est envoyé).
+   ÉCRAN COLLECTION : ton espace, sur cet appareil (avec un compte en ligne, une copie suit tes appareils).
    · Profil : photo, pseudo (= signature des bacs partagés), bio, statut ; grade de collectionneur, XP, variété musicale.
    · Bibliothèque : coups de cœur · mis de côté (consultables hors ligne) · mes vinyles (« Je l'ai »).
    · Passeport PHØNO : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
    · Bacs : tes sélections (créer, écouter, partager par lien, recevoir).
-   · Réglages : finition de la platine, craquement, mémoire des propositions, sauvegarde (exporter / importer), mentions.
+   · Réglages : compte (lot 4), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
+     sauvegarde (exporter / importer), mentions.
    ===================================================================== */
 import "./coll.css";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
@@ -26,6 +27,8 @@ import {t as T, tk, tn, lbl, countryName, fmtDate, locale} from "../../i18n/i18n
 import {langPicker} from "../../i18n/lang-picker";
 import {isStandalone, openInstall} from "../onboarding/install";
 import {startTour} from "../onboarding/tour";
+import {accountReady, accountUser, onAccount} from "../account/account";
+import {drawAccount} from "../account/ui-account";
 
 type Tab = "bib" | "pass" | "crates" | "set";
 type Shelf = "hearts" | "side" | "vinyls";
@@ -40,7 +43,10 @@ export const cname = (c: string) => countryName(c, CNAME[c] || c);
 let V: HTMLElement | null = null, openId: string | null = null;
 let tab: Tab = (["bib", "pass", "crates", "set"].includes(String(SET.collTab)) ? SET.collTab : "bib") as Tab;
 let shelf: Shelf = "hearts";
-export function mountColl(view: HTMLElement) { V = view; onChange(() => { if (NAV.view() === "coll") showColl(); }); }
+export function mountColl(view: HTMLElement) {
+  V = view; onChange(() => { if (NAV.view() === "coll") showColl(); });
+  onAccount(() => { if (NAV.view() === "coll" && tab === "set") showColl(); });     // connexion, envoi de la copie…
+}
 /** ouvre Collection (t : onglet ; les anciens noms « side » et « hearts » ouvrent la Bibliothèque) */
 export function showColl(t?: string) {
   if (!V) return;
@@ -50,7 +56,7 @@ export function showColl(t?: string) {
     openId = null; SET.collTab = tab; saveSet();
   }
   const view = V, st0 = view.scrollTop; view.textContent = "";
-  const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", T("PHØNO · sur cet appareil")), el("h1", "", T("Collection"))); h.appendChild(tt); view.appendChild(h);
+  const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", accountUser() ? T("PHØNO · avec ton compte") : T("PHØNO · sur cet appareil")), el("h1", "", T("Collection"))); h.appendChild(tt); view.appendChild(h);
   view.appendChild(profileCard());
   const seg = el("div", "seg coll");
   const n: Partial<Record<Tab, number>> = {bib: hearts().length + side().length + owned().length, crates: crates().length};
@@ -119,7 +125,7 @@ export function squarePhoto(file: Blob, size = 256): Promise<string> {
 }
 function editProfile() {
   const p = profile(), root = el("div", "sh-pad pedit");
-  root.append(el("div", "kick", T("Profil · sur cet appareil")), el("h2", "sh-h", T("Modifier mon profil")));
+  root.append(el("div", "kick", accountUser() ? T("Profil") : T("Profil · sur cet appareil")), el("h2", "sh-h", T("Modifier mon profil")));
   const ph = el("div", "pphoto"), av = el("div"); av.appendChild(avatar("avatar big")); ph.appendChild(av);
   const file = el("input"); file.type = "file"; file.accept = "image/*"; file.hidden = true;
   let photo: string | null | undefined;
@@ -130,7 +136,8 @@ function editProfile() {
   const nm = el("input"); nm.value = SET.name || ""; nm.maxLength = 30; nm.placeholder = T("Ton pseudo"); nm.setAttribute("autocomplete", "nickname"); field(T("Pseudo (signe aussi tes bacs partagés)"), nm);
   const stt = el("input"); stt.value = p.status; stt.maxLength = 60; stt.placeholder = T("Ex. En train de digger la City Pop"); field(T("Statut"), stt);
   const bio = el("textarea"); bio.value = p.bio; bio.maxLength = 160; bio.rows = 3; bio.placeholder = T("Quelques mots sur tes goûts"); field("Bio", bio);
-  root.appendChild(el("p", "fine", T("Tout reste sur ton téléphone. Ton pseudo et ta photo ne quittent l'appareil que si tu partages quelque chose (bac, passeport).")));
+  root.appendChild(el("p", "fine", accountUser() ? T("Avec ton compte, une copie de ton profil est gardée en ligne, pour toi seul. Ton pseudo et ta photo ne sont montrés que si tu partages quelque chose (bac, passeport).")
+    : T("Tout reste sur ton téléphone. Ton pseudo et ta photo ne quittent l'appareil que si tu partages quelque chose (bac, passeport).")));
   root.appendChild(btn("big cop", T("Enregistrer"), () => {
     const ok = saveProfile({name: nm.value, status: stt.value, bio: bio.value, ...(photo !== undefined ? {photo} : {})});
     if (!ok) { toast(T("Pas assez de place pour la photo sur ce téléphone")); return; }
@@ -320,9 +327,10 @@ export function importCrate(d: SharedCrate) {
 function drawSet(b: HTMLElement) {
   const row = (title: string, sub: string, control: HTMLElement) => { const r = el("div", "srow"); const d = el("div"); d.append(el("b", "", title), el("span", "", sub)); r.append(d, control); b.appendChild(r); };
   const sw = (on: boolean, fn: (v: boolean) => void) => { const s = btn("sw" + (on ? " on" : ""), null, () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); s.setAttribute("aria-pressed", String(v)); fn(v); }); s.setAttribute("aria-pressed", String(on)); s.appendChild(el("i")); return s; };
+  drawAccount(b);                                     // compte en ligne (seulement s'il est configuré)
   b.appendChild(sec("", T("Langue")));
   b.appendChild(langPicker());
-  /* prise en main : installer l'app, relancer la visite guidée (le compte en ligne viendra ici au lot 4) */
+  /* prise en main : installer l'app, relancer la visite guidée */
   b.appendChild(sec("", T("Prise en main")));
   if (isStandalone()) { const ok = el("i", "srow-ok"); ok.innerHTML = ICON.check; ok.setAttribute("role", "img"); ok.setAttribute("aria-label", T("Installée")); row(T("Installer l'app sur l'écran d'accueil"), T("C'est fait : PHØNO s'ouvre depuis ton écran d'accueil."), ok); }
   else row(T("Installer l'app sur l'écran d'accueil"), T("Plein écran, comme une vraie application."), btn("pill", T("Voir le tuto"), () => openInstall()));
@@ -339,7 +347,8 @@ function drawSet(b: HTMLElement) {
   row(T("Mémoire des propositions"), T("Repartir de zéro : tout pourra être reproposé."), clr);
   /* sauvegarde */
   b.appendChild(sec("", T("Sauvegarde")));
-  b.appendChild(infoNote(T("Tes données restent sur ce téléphone : pense à les exporter."), T("Tes données (collection, bacs, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation.")));
+  if (accountUser()) b.appendChild(infoNote(T("Ton compte garde aussi une copie à jour de tes données."), T("Avec ton compte, une copie de tes données (collection, bacs, coups de cœur, passeport, profil…) est gardée en ligne et te suit sur tes appareils. Le fichier exporté reste une sécurité de plus, rien qu'à toi.")));
+  else b.appendChild(infoNote(T("Tes données restent sur ce téléphone : pense à les exporter."), T("Tes données (collection, bacs, coups de cœur, passeport, profil…) vivent sur ce téléphone. Exporte-les de temps en temps : le fichier permet de tout retrouver sur un autre appareil ou après une réinstallation.")));
   row(T("Exporter mes données"), T("Un fichier « .json » à garder (Fichiers, iCloud, mail…)."), btn("pill", T("Exporter"), () => doExport()));
   const file = el("input"); file.type = "file"; file.accept = "application/json,.json"; file.hidden = true;
   file.addEventListener("change", async () => { const f = file.files && file.files[0]; file.value = ""; if (f) askImport(await f.text()); });
@@ -362,7 +371,8 @@ function drawSet(b: HTMLElement) {
     [tk("Images de la Terre"), tk("NASA Visible Earth : The Blue Marble et Earth's City Lights (domaine public). Contours : Natural Earth via world-atlas.")],
     [tk("Photos des scènes"), tk("Unsplash (licence Unsplash).")],
     [tk("Sélections"), tk("Sélection PHØNO : albums de référence documentés pour chaque scène, puis accès au catalogue Apple Music / Deezer.")],
-    [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
+    accountReady() ? [tk("Vie privée"), tk("Sans compte, tout reste sur ton téléphone. Avec un compte, ton e-mail, tes réglages et une copie de tes données sont gardés en ligne chez Supabase, pour toi seul. Aucun pistage publicitaire.")]
+      : [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
   M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", T(k)), el("span", "", T(v))); b.appendChild(p); });
   b.appendChild(el("p", "fine", T("PHØNO · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));
 }

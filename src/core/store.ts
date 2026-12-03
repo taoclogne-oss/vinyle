@@ -15,7 +15,11 @@ import type {Album} from "./types";
 export const KEY_PREFIX = "ph17:";
 const P = KEY_PREFIX;
 export const ld = <T>(k: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(P + k) || "null"); return v == null ? d : v; } catch (e) { return d; } };
-export const sv = (k: string, v: unknown): boolean => { try { localStorage.setItem(P + k, JSON.stringify(v)); return true; } catch (e) { return false; } };
+/* le compte en ligne (lot 4) suit les écritures pour garder sa copie à jour ; il ne bloque jamais une écriture */
+let writeHook: ((k: string) => void) | null = null;
+export const onWrite = (f: ((k: string) => void) | null) => { writeHook = f; };
+const wrote = (k: string) => { if (writeHook) { try { writeHook(k); } catch (e) { /* */ } } };
+export const sv = (k: string, v: unknown): boolean => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (e) { return false; } wrote(k); return true; };
 const raw = <T>(key: string, d: T): T => { try { const v = JSON.parse(localStorage.getItem(key) || "null"); return v == null ? d : v; } catch (e) { return d; } };
 
 /* clé stable d'un album, quelle que soit la source (Apple, Deezer, curation) */
@@ -293,6 +297,7 @@ export function importData(x: unknown): number {
   const c = checkBackup(x); if (!c.ok) throw new Error(c.why);
   const data = (x as {data: Record<string, unknown>}).data;
   c.keys.forEach(k => localStorage.setItem(k, JSON.stringify(data[k])));
+  wrote("*");
   return c.keys.length;
 }
 

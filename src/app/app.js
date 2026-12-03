@@ -18,6 +18,7 @@ import {quickProbe} from "../services/data";
 import {t as T, tk, onLang} from "../i18n/i18n";
 import {listenInstall} from "../features/onboarding/install";
 import {needsWelcome, showWelcome} from "../features/onboarding/welcome";
+import {initAccount} from "../features/account/account";
 
 let view = "", back = "atlas";
 const VIEWS = ["atlas", "bac", "deck", "shop", "comm", "coll"];
@@ -109,6 +110,8 @@ export function start() {
      Le globe s'arrête dessous (rien ne tourne pour rien) et repart à la fermeture. */
   listenInstall();
   if (needsWelcome() && !sharedRev && !shared) { stopGlobe(); showWelcome({onClose: () => { if (view === "atlas") startGlobe(); }}); }
+  /* compte en ligne (lot 4) : seulement si une session existe ; un lien reçu n'est jamais recouvert */
+  initAccount({quiet: !!(sharedRev || shared)});
   window.addEventListener("hashchange", () => { const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
   if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
   window.addEventListener("online", () => toast(T("De retour en ligne")));
