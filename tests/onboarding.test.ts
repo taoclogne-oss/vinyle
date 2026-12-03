@@ -1,4 +1,6 @@
 import {describe, it, expect, beforeEach, afterEach, vi} from "vitest";
+/* sans compte configuré (le compte en ligne a ses propres tests : account.test.ts) */
+vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));
 
 /* l'écran d'accueil (une fois), le tuto d'installation, la visite guidée */
 const SHELL = `<div id="app"><main id="views"><section class="view on" id="v-atlas"><div class="gholder"></div></section><section class="view" id="v-bac"></section></main>

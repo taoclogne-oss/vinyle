@@ -5,5 +5,5 @@
    · JAMAIS la clé secrète (sb_secret_… / service_role) ici, ni le mot de passe de la base.
    · Vides = pas de compte : l'app marche comme avant, sans aucun bouton de compte.
    ===================================================================== */
-export const SUPABASE_URL: string = "";
-export const SUPABASE_KEY: string = "";
+export const SUPABASE_URL: string = "https://aodmbhveepqoltepigtr.supabase.co";
+export const SUPABASE_KEY: string = "sb_publishable_v-DLG3DJ7rvTA1aixEmJNg_JUEOqMju";

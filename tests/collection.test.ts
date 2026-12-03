@@ -1,4 +1,6 @@
 import {describe, it, expect, beforeEach, vi} from "vitest";
+/* sans compte configuré (le compte en ligne a ses propres tests : account.test.ts) */
+vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));
 import type {Album} from "../src/core/types";
 
 vi.mock("../src/services/data", () => ({resolveItem: async () => null, probe: async () => [], loadArtist: async () => [], resolvedSync: () => false, dzRelated: async () => [], srcOf: () => "apple", itunesDown: () => false}));
