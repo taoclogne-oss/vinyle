@@ -247,4 +247,57 @@ describe("textes de la Platine", () => {
     expect(tt.armAngle(true, 1)).toBe(45);
     expect(tt.armAngle(true, 3)).toBe(45);
   });
+
+  it("« Écouter en entier » : 4 plateformes, lien direct si connu, et l'extrait se met en pause avant d'ouvrir", async () => {
+    TRACKS["1"] = mkTracks(3).map((t, i) => ({...t, url: i === 0 ? "https://music.apple.com/fr/album/for-you/1?i=11" : null}));
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    const b = V.querySelector<HTMLButtonElement>(".lbtn")!;
+    expect(b.textContent).toBe("Écouter en entier");
+    (V.querySelector(".tt-hit.ss") as HTMLButtonElement).click(); vi.advanceTimersByTime(pl.ARM_SWING_MS + pl.CUE_DROP_MS);
+    expect(pl.P.state).toBe("playing");
+    b.click();
+    const rows = [...document.querySelectorAll<HTMLAnchorElement>("#lpop .lrow")];
+    expect(rows.map(r => r.textContent!.replace("↗", ""))).toEqual(["Deezer", "Spotify", "Apple Music", "YouTube Music"]);
+    expect(b.getAttribute("aria-expanded")).toBe("true");
+    expect(rows[2].href).toBe("https://music.apple.com/fr/album/for-you/1?i=11");             // lien direct de la piste
+    expect(rows[1].href).toBe("https://open.spotify.com/search/Tatsuro%20Yamashita%20Piste%201");
+    const open = vi.spyOn(window, "open").mockImplementation(() => null);
+    rows[1].click();
+    expect(open).toHaveBeenCalledWith("https://open.spotify.com/search/Tatsuro%20Yamashita%20Piste%201", "_blank", "noopener,noreferrer");
+    expect(pl.P.state).toBe("paused");                                                        // jamais deux sons en même temps
+    expect(b.getAttribute("aria-expanded")).toBe("false");
+    /* Échap referme */
+    b.click(); expect(document.querySelector("#lpop.on, #lpop:not(.out)")).not.toBeNull();
+    document.dispatchEvent(new KeyboardEvent("keydown", {key: "Escape"}));
+    expect(b.getAttribute("aria-expanded")).toBe("false");
+    open.mockRestore();
+  });
+
+  it("« Pressage » : le tiroir change la matière du disque en direct et la garde (ph17:vinyl-style)", async () => {
+    const {pl, V} = await freshDeck();
+    await pl.load(FOR_YOU);
+    (V.querySelector(".dk-press") as HTMLButtonElement).click();
+    const sh = document.getElementById("sheet")!;
+    expect(sh.classList.contains("on")).toBe(true);
+    expect(document.getElementById("scrim")!.classList.contains("clear")).toBe(true);         // pas de voile : on voit le disque
+    const tabs = [...sh.querySelectorAll<HTMLButtonElement>(".vyp-fin button")];
+    expect(tabs.map(t => t.textContent)).toEqual(["Noir", "Opaque", "Cristal", "Marbré", "Splatter"]);
+    tabs[2].click();
+    expect(document.documentElement.dataset.vy).toBe("crystal");
+    expect(document.documentElement.style.getPropertyValue("--vy-base")).toMatch(/^rgba\(.+,0\.3\)$/);
+    expect(JSON.parse(localStorage.getItem("ph17:vinyl-style")!)).toMatchObject({finish: "crystal", opacity: .3});
+    expect(sh.querySelectorAll(".vyp-chip").length).toBe(4);
+    tabs[1].click();
+    const chips = [...sh.querySelectorAll<HTMLButtonElement>(".vyp-chip")];
+    expect(chips.length).toBe(6);
+    chips[2].click();                                                                          // bleu cobalt
+    expect(JSON.parse(localStorage.getItem("ph17:vinyl-style")!)).toMatchObject({finish: "opaque", primaryColor: "#1D46A8", opacity: 1});
+    expect(chips[2].getAttribute("aria-pressed")).toBe("true");
+    expect((sh.querySelector(".vyp-op") as HTMLElement).hidden).toBe(true);                  // pas d'opacité sur un disque opaque
+    (sh.querySelector(".vyp-reset") as HTMLButtonElement).click();
+    expect(document.documentElement.dataset.vy).toBeUndefined();                             // noir classique : rendu d'origine
+    expect(JSON.parse(localStorage.getItem("ph17:vinyl-style")!).finish).toBe("classic");
+    expect(V.querySelector(".rg-disc .rg-press")).not.toBeNull();
+  });
 });

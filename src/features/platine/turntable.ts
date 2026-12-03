@@ -71,7 +71,7 @@ export function turntable(al: Album | null, theme: TurntableTheme = "graphite", 
 <circle class="tt-qled" cx="354" cy="205" r="1.6"/>
 <text class="tt-lbl" x="340" y="271" text-anchor="middle">PITCH</text>
 </svg>
-<div class="rg-flip"><div class="rg-disc"><div class="rg-grooves"></div><div class="rg-label"></div><i class="rg-spindle"></i></div></div>
+<div class="rg-flip"><div class="rg-disc"><div class="rg-press"></div><div class="rg-fine"></div><div class="rg-grooves"></div><div class="rg-label"></div><i class="rg-spindle"></i></div></div>
 <div class="rg-sheen"></div>
 <svg class="rg-arm" viewBox="0 0 360 280" aria-hidden="true"><g class="rg-armg">
 <path class="tt-armshadow" d="M304 66 L304 152 C304 184 296 192 296 210 C296 221 300 226 304 236"/>

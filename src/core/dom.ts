@@ -59,15 +59,12 @@ export function emptyState(o: {icon?: string; title?: string; text: string; acti
   return e;
 }
 
-/* ---------- LOGO PHØNO : mot-symbole monoligne. Le Ø = disque traversé par le bras de lecture. ---------- */
-const PH_PATHS = (sw: number, arm: number) => `<g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="${sw}">
-<path d="M3 50V10h15.5a10 10 0 0 1 0 20H3"/><path d="M54 10v40M80 10v40M54 30h26"/><circle cx="125" cy="30" r="20"/><path d="M170 50V10l26 40V10"/><circle cx="238" cy="30" r="20"/></g>
-<circle cx="125" cy="30" r="1.9" fill="#C98A5B"/>
-<g stroke-linecap="round"><path d="M151 2.5 112.5 45" stroke-width="${arm}" fill="none"/><path d="M110.2 43.2l4.6 4.2-3 3.2-4.6-4.2z" fill="#C98A5B" stroke="none"/><circle cx="151" cy="2.5" r="2.2" fill="currentColor" stroke="none"/></g>`;
+/* ---------- LOGO PHØNO : l'icône de l'app (la pochette « Nuit à Tokyo », version sans texte pour la petite taille)
+   + le mot PHØNO dans la typo des titres de l'app. Même logo que l'écran d'accueil du téléphone. ---------- */
 export function phono(cls?: string) {
-  const s = el("span", "phono " + (cls || "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "PHØNO");
-  const xs = /\bxs\b/.test(cls || "");
-  s.innerHTML = `<svg viewBox="0 0 262 54" xmlns="http://www.w3.org/2000/svg"><g stroke="currentColor" color="currentColor">${PH_PATHS(xs ? 4 : 2.6, xs ? 2.4 : 1.3)}</g></svg>`;
+  const s = el("span", "phono" + (cls ? " " + cls : "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "PHØNO");
+  const im = new Image(); im.src = "favicon.svg"; im.alt = ""; im.width = im.height = 30; im.decoding = "async"; im.draggable = false;
+  s.append(im, el("b", "", "PHØNO"));
   return s;
 }
 
@@ -96,7 +93,7 @@ export function cover(al: CoverLike | null | undefined, big?: boolean, cls?: str
 
 /* ---------- feuille (panneau qui monte du bas) ---------- */
 let sheetClose: (() => void) | null = null;
-export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onClose?: () => void; closeButton?: boolean} = {}) {
+export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onClose?: () => void; closeButton?: boolean; clear?: boolean} = {}) {
   const s = $("sheet"), inner = $("sheetin"); inner.textContent = "";
   const grab = el("div", "grab"); inner.append(grab, node);
   /* bouton « refermer » (chevron bas) en haut à droite : reste visible pendant le défilement ;
@@ -108,7 +105,8 @@ export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onC
   }
   s.classList.toggle("tall", !!opts.tall && !opts.half); s.classList.toggle("half", !!opts.half); s.scrollTop = 0; s.classList.add("on"); s.setAttribute("aria-hidden", "false");
   s.onscroll = opts.half ? () => { if (s.scrollTop > 30 && s.classList.contains("half")) { s.classList.remove("half"); s.classList.add("tall"); } } : null;
-  const scrim = $("scrim"); scrim.classList.add("on"); sheetClose = opts.onClose || null;
+  /* clear : pas de voile sombre (réglage à voir en direct derrière la fiche, ex. le pressage du disque) */
+  const scrim = $("scrim"); scrim.classList.toggle("clear", !!opts.clear); scrim.classList.add("on"); sheetClose = opts.onClose || null;
   /* glisser vers le bas pour fermer : la fiche suit le doigt 1:1, le voile s'éclaircit au même rythme ;
      elle se ferme si on la descend assez, OU d'un coup rapide ; vers le haut, elle résiste (élastique) */
   let y0: number | null = null, dy = 0, t0 = 0, h = 1, pid = -1;

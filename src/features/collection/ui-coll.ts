@@ -17,6 +17,7 @@ import {worldById, familyOf} from "../../data/mondial";
 import {albumSheet, typoSleeve} from "../../shared/ui-common";
 import {setCrackle} from "../platine/player";
 import {TT_THEMES, ttTheme} from "../platine/turntable";
+import {openPressage} from "../platine/vinyl-panel";
 import {drawHearts} from "../hearts/ui-hearts";
 import {myProgress, XP_RULES, GRADES} from "./progress";
 import {NAV} from "../../app/nav";
@@ -319,6 +320,7 @@ function drawSet(b: HTMLElement) {
   const th = el("div", "ttthemes"), cur = ttTheme(SET.ttTheme);
   TT_THEMES.forEach(([id, name]) => { const t = btn("ttth" + (id === cur ? " on" : ""), null, () => { SET.ttTheme = id; saveSet(); document.querySelectorAll<HTMLElement>(".rega").forEach(r => { r.dataset.theme = id; }); showColl(); toast("Finition « " + name + " »"); }); t.setAttribute("aria-pressed", String(id === cur)); t.append(el("i", "tt-" + id), el("span", "", name)); th.appendChild(t); });
   b.appendChild(th);
+  row("Pressage du vinyle", "Noir, couleur, cristal, marbré ou splatter : à voir en direct sur la platine.", btn("pill", "Régler", () => { NAV.go("deck"); openPressage(); }));
   row("Craquement du vinyle", "Un léger souffle superposé, jamais mélangé au son.", sw(!!SET.crackle, v => { SET.crackle = v; saveSet(); (setCrackle as (v: boolean) => void)(v); }));
   b.appendChild(sec("", "Découverte"));
   row("Revoir les disques déjà proposés", seenCount() + " disques mémorisés · d'habitude, ils ne reviennent jamais.", sw(!!SET.showSeen, v => { SET.showSeen = v; saveSet(); }));

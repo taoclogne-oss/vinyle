@@ -10,7 +10,9 @@ body[data-view=atlas] #tabs{background:var(--bg)}
 .gholder.tex .g-earth{opacity:1}
 .gholder .g-stars,.gholder .g-earth{pointer-events:none}
 .a-top{position:absolute;left:18px;top:calc(var(--st) + 14px);pointer-events:none;z-index:2}
-.brand .phono{display:block;width:104px;color:var(--ink)}
+.brand .phono{display:flex;align-items:center;gap:9px;color:var(--ink)}
+.brand .phono img{display:block;width:30px;height:30px;flex:none}
+.brand .phono b{font:800 23px/1 var(--disp);letter-spacing:var(--track-tight)}
 .brand .kick{margin-top:6px;color:var(--mut)}
 .a-decs{position:absolute;left:0;right:0;top:calc(var(--st) + 66px);display:flex;gap:6px;overflow-x:auto;padding:6px 16px;scrollbar-width:none;z-index:2}
 .a-decs::-webkit-scrollbar{display:none}

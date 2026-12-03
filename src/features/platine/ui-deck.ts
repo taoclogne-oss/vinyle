@@ -6,6 +6,8 @@
 import "./platine.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime, emptyState} from "../../core/dom";
 import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, ARM_SWING_MS, type PlayerModel} from "./player";
+import {openListen, closeListen, ICON_LISTEN} from "./listen-out";
+import {openPressage} from "./vinyl-panel";
 import {SET, saveSet, isHeart, toggleHeart, onChange} from "../../core/store";
 import {keepBtn, crateSheet} from "../../shared/ui-common";
 import {dayCard} from "../bac/ui-day";
@@ -79,7 +81,21 @@ export function mountDeck(view: HTMLElement) {
 function header(sub: string) {
   const h = el("header", "vhead dk-head"), t = el("div");
   t.append(el("div", "kick", sub), el("h1", "", "Platine"));
-  const x = svgBtn("ib", ICON.down, "Réduire", () => NAV.go(NAV.back || "atlas")); h.append(t, x); return h;
+  /* « Pressage » : la matière du disque, réglée en direct (on remonte pour voir la platine au-dessus du tiroir) */
+  const vy = svgBtn("ib dk-press", ICON.vinyl, "Pressage du vinyle", () => openPressage());
+  const x = svgBtn("ib", ICON.down, "Réduire", () => NAV.go(NAV.back || "atlas"));
+  const acts = el("div", "dk-acts"); acts.append(vy, x); h.append(t, acts); return h;
+}
+/** « Écouter en entier » : le morceau en cours (ou le disque) sur Deezer, Spotify, Apple Music ou YouTube Music */
+function listenBtn(al: Album) {
+  const b = btn("pill lbtn", null) as HTMLButtonElement; b.innerHTML = ICON_LISTEN + "<span>Écouter en entier</span>";
+  b.setAttribute("aria-haspopup", "menu"); b.setAttribute("aria-expanded", "false");
+  b.addEventListener("click", () => {
+    const t = current();
+    openListen(b, {a: (t && t.a) || al.a, t: t ? t.t : al.t, url: t ? t.url : null},
+      () => { if (P.state === "playing" || P.state === "starting") toggle(); });   // jamais deux sons en même temps
+  });
+  return b;
 }
 
 /** pochette : toucher ou glisser vers le haut = notes de pochette */
@@ -96,7 +112,7 @@ function sleeve(al: Album) {
 
 let lastId: string | null | undefined = null;
 function render() {
-  if (!V) return; V.textContent = ""; R = {};
+  if (!V) return; closeListen(); V.textContent = ""; R = {};
   if ((P.al && P.al.id) !== lastId) { lastId = P.al && P.al.id; V.scrollTop = 0; }
   const al = P.al;
   if (!al) {
@@ -122,7 +138,7 @@ function render() {
   const srcl = el("div", "srcline");
   srcl.appendChild(el("span", "badge", sourceBadge(al, engineInfo().full)));
   if (al.url) srcl.appendChild(link("srclink", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", al.url));
-  m.appendChild(srcl); now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
+  m.append(srcl, listenBtn(al)); now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
   R.ctx = el("p", "dk-ctx", ""); V.appendChild(R.ctx);
 
   /* progression + commandes */

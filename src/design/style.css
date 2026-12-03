@@ -178,7 +178,7 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 #toast{position:fixed;left:50%;top:calc(var(--st) + 12px);transform:translate(-50%,calc(-100% - var(--st) - 24px));visibility:hidden;max-width:calc(100% - 32px);padding:10px 16px;border-radius:0;background:var(--ink);color:var(--bg);font-size:var(--fs-sm);font-weight:650;transition:transform .38s var(--ease),visibility 0s .38s;z-index:60;text-align:center}
 #toast.on{transform:translate(-50%,0);visibility:visible;transition:transform .38s var(--ease)}
 
-.phono svg{width:100%;height:auto;overflow:visible}
+.phono img{display:block}
 
 .sc-decs{display:flex;gap:6px;overflow-x:auto;padding:12px 20px 14px;scrollbar-width:none}
 .sc-decs::-webkit-scrollbar{display:none}

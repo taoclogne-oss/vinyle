@@ -157,3 +157,59 @@ body.playing .trk.cur .eq i:nth-child(3){animation-duration:1.1s;animation-delay
 /* « Réduire les animations » (iPhone) : le reste de l'app se calme, mais la platine garde son rituel
    (disque qui tourne, bras qui pivote puis se pose) : c'est l'information « ça joue ». */
 @media (prefers-reduced-motion:reduce){.rg-disc{animation-duration:var(--spin-33)!important}.rg-arm{transition-duration:var(--arm-swing)!important}.rg-lift,.tt-armshadow{transition-duration:var(--cue-drop)!important}}
+
+/* ---------- pressage du vinyle (ph17:vinyl-style) : le noir classique garde le rendu d'origine ----------
+   .rg-press = seconde couleur (marbré, splatter) à travers un masque fabriqué une fois ; .rg-fine = microsillons par-dessus la couleur.
+   Tout est dans .rg-disc : le disque tourne en bloc (carte graphique), rien n'est redessiné pendant la rotation. */
+.rg-press,.rg-fine{position:absolute;inset:0;border-radius:50%;pointer-events:none;display:none}
+html[data-vy] .rg-disc{background:var(--vy-base)}
+html[data-vy] .rg-fine{display:block;background:repeating-radial-gradient(circle,rgba(0,0,0,.2) 0 .55px,rgba(255,255,255,.035) .55px 1.15px),radial-gradient(circle,transparent 0 36%,rgba(0,0,0,.14) 74%,rgba(0,0,0,.24) 100%)}
+html[data-vy=crystal] .rg-fine{background:repeating-radial-gradient(circle,rgba(255,255,255,.07) 0 .55px,rgba(0,0,0,.06) .55px 1.15px),radial-gradient(circle,transparent 0 62%,rgba(255,255,255,.08) 100%)}
+html[data-vy=marble] .rg-press,html[data-vy=splatter] .rg-press{display:block;background:var(--vy-c2);-webkit-mask:var(--vy-mask) center/100% 100% no-repeat;mask:var(--vy-mask) center/100% 100% no-repeat}
+html.vy-nomask .rg-press{display:none}
+/* en-tête : Pressage + Réduire */
+.dk-acts{display:flex;gap:6px}
+/* « Écouter en entier » */
+.lbtn{margin-top:10px;background:var(--ink);color:var(--bg)}
+.lbtn svg{stroke-width:1.8}
+.lpop{position:fixed;z-index:70;padding:12px 0 4px;background:var(--card2);border:1px solid var(--line2);opacity:0;transform:scale(.96);transform-origin:var(--o,0 0);transition:opacity .16s var(--ease-out),transform .16s var(--ease-out)}
+.lpop.on{opacity:1;transform:none}
+.lpop.out{transition-duration:.12s;pointer-events:none}
+.lpop .kick{padding:0 16px 10px}
+.lrow{display:flex;align-items:center;gap:12px;min-height:50px;padding:0 16px;color:var(--ink);text-decoration:none;font-size:var(--fs-md);font-weight:600;border-top:1px solid var(--line);-webkit-touch-callout:none}
+.lrow svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.lrow svg .f{fill:currentColor;stroke:none}
+.lrow span{flex:1}
+.lrow i{font-style:normal;color:var(--mut)}
+.lrow:active{background:var(--card3)}
+.lrow:focus-visible{outline:2px solid var(--cop);outline-offset:-2px}
+@media (hover:hover) and (pointer:fine){.lrow:hover{background:var(--card3)}}
+@media (prefers-reduced-motion:reduce){.lpop{transform:none!important}}
+/* tiroir « Pressage » : sans voile, la platine reste visible au-dessus */
+#scrim.clear{background:transparent}
+.vyp{padding-bottom:calc(18px + var(--sb,0px))}
+.vyp [hidden]{display:none!important}
+.vyp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
+.vyp-reset{flex:none}
+.vyp-fin{margin:14px -20px 0}
+.vyp-desc{font-size:var(--fs-sm);color:var(--mut);margin-top:12px;line-height:1.45}
+.vyp-chips{display:flex;gap:12px;overflow-x:auto;margin:14px -20px 0;padding:2px 20px 4px;scrollbar-width:none}
+.vyp-chips::-webkit-scrollbar{display:none}
+.vyp-chip{flex:none;display:flex;flex-direction:column;align-items:center;gap:7px;width:68px;padding:0;background:none;border:0;color:var(--mut);touch-action:manipulation}
+.vyp-chip i{position:relative;width:46px;height:46px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.vyp-chip i::after{content:"";position:absolute;inset:36%;border-radius:50%;background:var(--card3);box-shadow:0 0 0 1px rgba(0,0,0,.45)}
+.vyp-chip span{font:500 10px/1.25 var(--mono);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.vyp-chip.on{color:var(--ink)}
+.vyp-chip.on i{box-shadow:0 0 0 2px var(--sheet,var(--bg)),0 0 0 3.5px var(--cop)}
+.vyp-ctl{display:grid;gap:14px;margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.vyp-colors{display:flex;flex-wrap:wrap;gap:12px 20px}
+.vyp-color{display:flex;align-items:center;gap:10px;font-size:var(--fs-sm);font-weight:600}
+.vyp-color input{width:44px;height:44px;padding:0;border:1px solid var(--line2);border-radius:0;background:none;cursor:pointer}
+.vyp-color input::-webkit-color-swatch-wrapper{padding:3px}
+.vyp-color input::-webkit-color-swatch{border:0;border-radius:0}
+.vyp-color input::-moz-color-swatch{border:0;border-radius:0}
+.vyp-op{display:grid;gap:6px}
+.vyp-oph{display:flex;justify-content:space-between;align-items:baseline;font-size:var(--fs-sm);font-weight:600}
+.vyp-oph span+span{font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;color:var(--mut)}
+.vyp-op input{width:100%;height:30px;margin:0;accent-color:var(--cop)}
+@media (hover:hover) and (pointer:fine){.vyp-chip:hover{color:var(--ink)}}

@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (213 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (221 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -24,12 +24,13 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Contraintes absolues
 - Clés localStorage **`ph17:` jamais renommées** (données à conserver). Les caches ont d'autres préfixes (ph17ad2:, ph17dp:…).
-- Audio : extraits 30 s Apple, Deezer en secours (iTunes 403 sur le réseau de Tao) ; afficher « Extrait 30 s » ; pas de traitement du flux, pas d'audio hors ligne, jamais d'audio dans le cache du service worker. Spotify exclu. Aucun pistage, aucun compte.
+- Audio : extraits 30 s Apple, Deezer en secours (iTunes 403 sur le réseau de Tao) ; afficher « Extrait 30 s » ; pas de traitement du flux, pas d'audio hors ligne, jamais d'audio dans le cache du service worker. Spotify exclu comme source audio ; seul un lien de recherche sortant est permis (bouton « Écouter en entier », accord de Tao le 03/12/2026). Aucun pistage.
 - MusicBrainz 1 req/s ; Wikipédia CC BY-SA cité avec lien ; Discogs 25 req/min, « Data provided by Discogs », prix < 6 h, **jamais de « prix conseillé / recommandé »**.
 - « Sélection PHØNO » réservé aux 10 scènes signées ; jamais « 100 % humain » ; mot « taxi » banni (mode « Avion »).
 - Catalogue **strict** : un bac de genre = 100 % ce genre ; dans le doute, enlever. Rien d'inventé (pas d'éditions fictives, pas de faux avis ni faux profils).
 - **Globe de l'Atlas intouchable** (forme, textures NASA, éclairage, shaders, contrôles, marqueurs) : ne jamais le styliser ni changer son rendu.
 - Direction artistique (déc. 2026) « galerie sombre × style suisse », tout dans `src/design/tokens.css` : fond #09090B, filets 1 px #262626, angles droits (seuls les objets ronds — disques, plateau, globe — restent ronds), accent unique orange « coucher de soleil » #FF6B1F (texte noir dessus), en-têtes d'écran orange pleins (palette validée par Tao le 02/12/2026 ; prototypes ?palette=nuit|galerie gardés pour comparer), icône = pochette city pop « Nuit à Tokyo » ciel orange (dossier ../logo-phono, build-final.cjs), Inter Tight serrée + JetBrains Mono en capitales 11 px (polices hébergées via `@fontsource-variable`, jamais Google Fonts). Gris des métadonnées #8A8A93 (pas #71717A : contraste insuffisant). Pas d'ombres floues, de verre ni de dégradés sur l'interface ; la platine et les disques du bac gardent leur relief.
+- Pressage du disque : clé `ph17:vinyl-style` (noir classique = rendu d'origine, aucune variable posée). Logo de l'Atlas = icône de l'app (favicon.svg) + mot PHØNO.
 - Champs de saisie ≥ 16 px (iPhone). Moteur de lecture interchangeable (`setEngine`) pour MusicKit plus tard.
 
 ## Organisation du code (`src/`)
