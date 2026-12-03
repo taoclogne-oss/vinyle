@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (221 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (239 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -32,6 +32,15 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Direction artistique (déc. 2026) « galerie sombre × style suisse », tout dans `src/design/tokens.css` : fond #09090B, filets 1 px #262626, angles droits (seuls les objets ronds — disques, plateau, globe — restent ronds), accent unique orange « coucher de soleil » #FF6B1F (texte noir dessus), en-têtes d'écran orange pleins (palette validée par Tao le 02/12/2026 ; prototypes ?palette=nuit|galerie gardés pour comparer), icône = pochette city pop « Nuit à Tokyo » ciel orange (dossier ../logo-phono, build-final.cjs), Inter Tight serrée + JetBrains Mono en capitales 11 px (polices hébergées via `@fontsource-variable`, jamais Google Fonts). Gris des métadonnées #8A8A93 (pas #71717A : contraste insuffisant). Pas d'ombres floues, de verre ni de dégradés sur l'interface ; la platine et les disques du bac gardent leur relief.
 - Pressage du disque : clé `ph17:vinyl-style` (noir classique = rendu d'origine, aucune variable posée). Logo de l'Atlas = icône de l'app (favicon.svg) + mot PHØNO.
 - Champs de saisie ≥ 16 px (iPhone). Moteur de lecture interchangeable (`setEngine`) pour MusicKit plus tard.
+- Compte en ligne choisi par Tao le 03/12/2026 (Supabase, lot 4) : seule la clé publique (anon / publishable) va dans le code, **jamais la clé secrète / service_role** ; le jeton de session hors `ph17:` (ex. `ph17auth:session`), sinon il partirait dans la sauvegarde exportée. « Continuer sans compte » reste possible.
+
+## Langues (fr · en · es · de · it · ja) — lot 2, 03/12/2026
+- `src/i18n/` : `i18n.ts` (t / tk / tn / lbl / countryName, formats nombre/date/prix), `lang-picker.ts` (sélecteur des Réglages, ira en haut de l'accueil), `dict/*.ts` (texte français = clé → [en, es, de, it, ja], un fichier par grand écran, réunis dans `ui.ts`, téléchargés seulement hors français), `content/` (fiches genres/scènes : lot 5).
+- Choix gardé dans `ph17:lang` ; au premier lancement, la langue du téléphone (non enregistrée). Changer de langue redessine tout sans recharger (`onLang` dans app.js) ; le globe n'est jamais redessiné.
+- Tout texte d'interface : `T("…")` (import `t as T`), `tk("…")` pour une constante (affichée avec `T(valeur)`), `tn(n, "un", "plusieurs")`, variables `{0}` / `{n}`. Étiquette rangée dans les données : `lbl(tk("…"), vars)`. Pays : `countryName(code, nomFr)` (noms fournis par le téléphone).
+- Chaque nouveau texte → ses 5 traductions dans `dict/` (jamais vides) : `tests/i18n.test.ts` scanne le code et échoue sinon.
+- Termes fixes : Bac = Crate / Cajón / Kiste / Cassa / レコード箱 ; Avion = Plane / Avión / Flugzeug / Aereo / 飛行機 ; « Sélection PHØNO » = PHØNO Selection / Selección PHØNO / PHØNO-Auswahl / Selezione PHØNO / PHØNOセレクション ; « Data provided by Discogs » jamais traduit. Tutoiement (tú, du, tu), anglais britannique.
+- Restent en français pour l'instant : fiches des genres et scènes, villes (lot 5) ; noms de pays dessinés sur le globe (globe intouchable).
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
@@ -46,4 +55,4 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Le navigateur intégré ne peut pas installer de service worker : la logique du SW est couverte par `tests/sw.test.ts`.
 
 ## Suite prévue
-Communauté, Shop « Ma collection » et bascule faites → filtres de précision → MusicKit / Capacitor.
+Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas) et lot 2 (langues) faits → lot 3 accueil (sélecteur de langue en haut, compte ou « Continuer sans compte », installation iOS/Android, visite guidée, entrées dans Réglages) → lot 4 compte Supabase (attend l'URL du projet et la clé publique de Tao) → lot 5 fiches traduites. Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.

@@ -8,6 +8,7 @@
 /* réglages réseau (anciennement config.js) · ajoute ?mock à l'adresse pour le mode démo hors réseau */
 const CONFIG = {source: typeof location !== "undefined" && new URLSearchParams(location.search).has("mock") ? "mock" : "itunes", cacheDays: 7, timeoutMs: 6000};
 import {rng, hashStr, wait, norm, ukey} from "../core/util";
+import {t as T} from "../i18n/i18n";
 
 const PAIRS = [["#c8553d","#f2b36b"],["#2f6f73","#9fd6c4"],["#6a4c93","#f28fad"],["#1d3557","#a8c7e7"],["#b8860b","#f6e27a"],
   ["#3b6e3b","#d4e79e"],["#0f4c5c","#e36414"],["#9a031e","#fb8b24"],["#5f0f40","#e9b44c"],["#264653","#e9c46a"],["#7b2d26","#f0d9b5"],["#2b2d42","#ef8354"]];
@@ -26,9 +27,9 @@ function jsonp(url) {
     const cb = "vb_" + Math.random().toString(36).slice(2);
     const s = document.createElement("script");
     const finish = (fn, v) => { clearTimeout(timer); delete window[cb]; s.remove(); fn(v); };
-    const timer = setTimeout(() => finish(reject, new Error("délai dépassé")), CONFIG.timeoutMs);
+    const timer = setTimeout(() => finish(reject, new Error(T("délai dépassé"))), CONFIG.timeoutMs);
     window[cb] = d => finish(resolve, d);
-    s.onerror = () => finish(reject, new Error("réseau"));
+    s.onerror = () => finish(reject, new Error(T("réseau")));
     s.src = url + (url.includes("?") ? "&" : "?") + "callback=" + cb;
     document.head.appendChild(s);
   });
@@ -73,12 +74,12 @@ async function getJSON(url) {
 export async function probe() {
   const url = "https://itunes.apple.com/search?term=jack+johnson&media=music&entity=song&limit=1&country=FR", out = [];
   let t = performance.now();
-  try { const d = await jsonp(url); out.push(["JSONP", "ok (" + (d.resultCount || 0) + " résultat, " + Math.round(performance.now() - t) + " ms)", true]); } catch (e) { out.push(["JSONP", "échec : " + (e && e.message), false]); }
+  try { const d = await jsonp(url); out.push(["JSONP", T("ok ({0} résultat, {1} ms)", {0: d.resultCount || 0, 1: Math.round(performance.now() - t)}), true]); } catch (e) { out.push(["JSONP", T("échec : {0}", {0: e && e.message}), false]); }
   t = performance.now();
-  try { const r = await fetch(url, {mode: "cors"}); const d = await r.json(); out.push(["fetch", r.ok ? "ok (" + Math.round(performance.now() - t) + " ms)" : "http " + r.status, r.ok]); } catch (e) { out.push(["fetch", "échec : " + (e && e.message), false]); }
+  try { const r = await fetch(url, {mode: "cors"}); const d = await r.json(); out.push(["fetch", r.ok ? "ok (" + Math.round(performance.now() - t) + " ms)" : "http " + r.status, r.ok]); } catch (e) { out.push(["fetch", T("échec : {0}", {0: e && e.message}), false]); }
   t = performance.now();
-  try { const d = await jsonp("https://api.deezer.com/search?q=daft%20punk&limit=1&output=jsonp"); out.push(["Deezer (JSONP)", "ok (" + (d && d.data ? d.data.length : 0) + " résultat, " + Math.round(performance.now() - t) + " ms)", true]); } catch (e) { out.push(["Deezer (JSONP)", "échec : " + (e && e.message), false]); }
-  try { const r = await fetch("https://is1-ssl.mzstatic.com/image/thumb/Music/v4/00/00/00/00000000-0000-0000-0000-000000000000/x.jpg", {mode: "no-cors"}); out.push(["images Apple", "joignables", true]); } catch (e) { out.push(["images Apple", "échec : " + (e && e.message), false]); }
+  try { const d = await jsonp("https://api.deezer.com/search?q=daft%20punk&limit=1&output=jsonp"); out.push(["Deezer (JSONP)", T("ok ({0} résultat, {1} ms)", {0: d && d.data ? d.data.length : 0, 1: Math.round(performance.now() - t)}), true]); } catch (e) { out.push(["Deezer (JSONP)", T("échec : {0}", {0: e && e.message}), false]); }
+  try { const r = await fetch("https://is1-ssl.mzstatic.com/image/thumb/Music/v4/00/00/00/00000000-0000-0000-0000-000000000000/x.jpg", {mode: "no-cors"}); out.push([T("images Apple"), T("joignables"), true]); } catch (e) { out.push([T("images Apple"), T("échec : {0}", {0: e && e.message}), false]); }
   return out;
 }
 async function searchArtist(term, country, prio, tag) {

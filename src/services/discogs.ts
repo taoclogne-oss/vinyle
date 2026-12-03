@@ -8,6 +8,7 @@
 import {jsonp as jsonpJS} from "./data";
 import {ukey} from "../core/util";
 import {akey} from "../core/store";
+import {tk} from "../i18n/i18n";
 
 type Json = Record<string, unknown> & {[k: string]: any};   // eslint-disable-line @typescript-eslint/no-explicit-any
 const jsonp = jsonpJS as unknown as (url: string) => Promise<{meta?: {status?: number}; data?: Json} | null>;
@@ -85,17 +86,17 @@ export function pressTags(r: {formats?: Json[]; notes?: string; country?: string
   const notes = String(r.notes || ""), all = fmt + " " + notes, out: string[] = [];
   const add = (cond: boolean, t: string) => { if (cond && !out.includes(t)) out.push(t); };
   const g = /\b(1[4-9]0|2[0-2]0)\s*(?:g\b|gr\b|gram)/i.exec(fmt); add(!!g, g ? g[1] + " g" : "");
-  add(/gatefold/i.test(fmt), "Gatefold");
-  add(/picture disc/i.test(fmt), "Picture disc");
-  add(/\b(red|blue|green|yellow|white|clear|transparent|translucent|marbled|splatter|colou?red|orange|purple|pink|gold|silver|smoke|swirl)\b/i.test(fmt) && !/picture disc/i.test(fmt), "Couleur");
-  add(/japan/i.test(r.country || ""), "Japon");
-  add(/\bobi\b/i.test(all), "OBI");
-  add(/half[- ]speed/i.test(all), "Half-speed");
-  add(/\bmono\b/i.test(fmt), "Mono");
-  add(/remaster/i.test(fmt), "Remasterisé");
-  add(/limited/i.test(fmt), "Édition limitée");
-  add(/numbered/i.test(fmt), "Numérotée");
-  add(/unofficial/i.test(fmt), "Non officielle");
+  add(/gatefold/i.test(fmt), tk("Gatefold"));
+  add(/picture disc/i.test(fmt), tk("Picture disc"));
+  add(/\b(red|blue|green|yellow|white|clear|transparent|translucent|marbled|splatter|colou?red|orange|purple|pink|gold|silver|smoke|swirl)\b/i.test(fmt) && !/picture disc/i.test(fmt), tk("Couleur"));
+  add(/japan/i.test(r.country || ""), tk("Japon"));
+  add(/\bobi\b/i.test(all), tk("OBI"));
+  add(/half[- ]speed/i.test(all), tk("Half-speed"));
+  add(/\bmono\b/i.test(fmt), tk("Mono"));
+  add(/remaster/i.test(fmt), tk("Remasterisé"));
+  add(/limited/i.test(fmt), tk("Édition limitée"));
+  add(/numbered/i.test(fmt), tk("Numérotée"));
+  add(/unofficial/i.test(fmt), tk("Non officielle"));
   return out.filter(Boolean);
 }
 /** fiche d'une édition (cache 7 jours) */
@@ -181,7 +182,7 @@ export function classify(list: Edition[]): ClassedEdition[] {
   });
 }
 /** catégories, dans l'ordre d'affichage : [id, nom, description] */
-export const CAT: [Cat, string, string][] = [["orig", "Originaux", "Pressages d'époque"], ["reis", "Rééditions", "Rééditions et remasters"], ["coll", "Collector & couleur", "Éditions limitées, couleur, picture disc"], ["live", "Live", "Éditions live"]];
+export const CAT: [Cat, string, string][] = [["orig", tk("Originaux"), tk("Pressages d'époque")], ["reis", tk("Rééditions"), tk("Rééditions et remasters")], ["coll", tk("Collector & couleur"), tk("Éditions limitées, couleur, picture disc")], ["live", tk("Live"), tk("Éditions live")]];
 
 const q8 = (s: string) => encodeURIComponent(s);
 /** enseignes : elles ne publient pas leurs prix → PHØNO ouvre leur recherche */
@@ -193,9 +194,9 @@ export const SHOPS: [string, (t: string) => string][] = [
   ["leboncoin", t => `https://www.leboncoin.fr/recherche?text=${q8(t + " vinyle")}`],
   ["Vinted", t => `https://www.vinted.fr/catalog?search_text=${q8(t + " vinyle")}`],
   ["iMusic", t => `https://www.google.com/search?q=${q8("site:imusic.fr " + t + " vinyle")}`],
-  ["Disquaires proches", () => `https://www.google.com/maps/search/${q8("disquaire vinyle")}`]
+  [tk("Disquaires proches"), () => `https://www.google.com/maps/search/${q8("disquaire vinyle")}`]
 ];
 /** type d'enseigne, pour le filtre Neuf / Occasion / Disquaire */
 export type ShopKind = "neuf" | "occasion" | "local";
 export const SHOP_KIND: Record<string, ShopKind> = {"Discogs": "occasion", "Fnac": "neuf", "Cultura": "neuf", "E.Leclerc": "neuf", "leboncoin": "occasion", "Vinted": "occasion", "iMusic": "neuf", "Disquaires proches": "local"};
-export const SHOP_SUB: Record<string, string> = {"Discogs": "neuf & occasion · toutes les annonces", "leboncoin": "occasion · annonces", "Vinted": "occasion · annonces", "Disquaires proches": "carte autour de toi"};
+export const SHOP_SUB: Record<string, string> = {"Discogs": tk("neuf & occasion · toutes les annonces"), "leboncoin": tk("occasion · annonces"), "Vinted": tk("occasion · annonces"), "Disquaires proches": tk("carte autour de toi")};

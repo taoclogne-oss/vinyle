@@ -8,10 +8,11 @@
    ===================================================================== */
 import {el, toast} from "../../core/dom";
 import type {Album} from "../../core/types";
+import {t as T, tk} from "../../i18n/i18n";
 
 export type TurntableTheme = "graphite" | "bois" | "blanc" | "noir" | "rouge";
 /** finitions proposées dans Collection › Réglages : [id, nom] */
-export const TT_THEMES: [TurntableTheme, string][] = [["graphite", "Graphite"], ["bois", "Bois"], ["noir", "Noir"], ["blanc", "Blanc"], ["rouge", "Rouge"]];
+export const TT_THEMES: [TurntableTheme, string][] = [["graphite", tk("Graphite")], ["bois", tk("Bois")], ["noir", tk("Noir")], ["blanc", tk("Blanc")], ["rouge", tk("Rouge")]];
 export const ttTheme = (v: unknown): TurntableTheme => (TT_THEMES.some(x => x[0] === v) ? v : "graphite") as TurntableTheme;
 export const ARM = {rest: 5, start: 31, sweep: 14} as const;
 
@@ -90,11 +91,11 @@ export function turntable(al: Album | null, theme: TurntableTheme = "graphite", 
   if (al && al.cover) lab.style.backgroundImage = `url("${al.cover}")`; else { lab.classList.add("blank"); lab.appendChild(el("span", "", "PHØNO")); }
   /* vraies commandes, posées sur le dessin (zones tactiles généreuses) */
   const hit = (cls: string, label: string, fn: () => void) => { const h = el("button", "tt-hit " + cls); h.type = "button"; h.setAttribute("aria-label", label); h.addEventListener("click", fn); w.appendChild(h); return h; };
-  hit("ss", "Démarrer / arrêter la lecture", () => { if (opts.onStartStop) opts.onStartStop(); else toast("Pose d'abord un disque : ouvre le Bac ou l'Atlas"); });
+  hit("ss", T("Démarrer / arrêter la lecture"), () => { if (opts.onStartStop) opts.onStartStop(); else toast(T("Pose d'abord un disque : ouvre le Bac ou l'Atlas")); });
   ([33, 45] as const).forEach(n => {
-    const h = hit("k" + n, n + " tours", () => {
+    const h = hit("k" + n, T("{0} tours", {0: n}), () => {
       setTurntableSpeed(n);
-      if (n === 45 && !speedTold) { speedTold = true; toast("45 tours : le disque tourne plus vite à l'écran, le son ne change pas"); }
+      if (n === 45 && !speedTold) { speedTold = true; toast(T("45 tours : le disque tourne plus vite à l'écran, le son ne change pas")); }
     });
     h.setAttribute("aria-pressed", String(speed === n));
   });

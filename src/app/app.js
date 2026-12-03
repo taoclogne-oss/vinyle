@@ -7,14 +7,15 @@
 import {$, el, btn, svgBtn, ICON, cover, closeSheet, sheetIsOpen, toast} from "../core/dom";
 import {NAV} from "./nav";
 import {P, on, load, toggle, restore, time, current} from "../features/platine/player";
-import {mountAtlas, startGlobe, stopGlobe, openScene, atlasGlobe} from "../features/atlas/ui-atlas";
-import {mountBac, showBac, bacSet} from "../features/bac/ui-bac";
-import {mountDeck} from "../features/platine/ui-deck";
+import {mountAtlas, startGlobe, stopGlobe, openScene, atlasGlobe, relabelAtlas} from "../features/atlas/ui-atlas";
+import {mountBac, showBac, bacSet, refreshBac} from "../features/bac/ui-bac";
+import {mountDeck, refreshDeck} from "../features/platine/ui-deck";
 import {mountShop, showShop} from "../features/shop/ui-shop";
 import {mountColl, showColl, importCrate} from "../features/collection/ui-coll";
 import {mountCommunity, showCommunity, importReview} from "../features/community/ui-community";
 import {readCrateLink, readReviewLink, SET} from "../core/store";
 import {quickProbe} from "../services/data";
+import {t as T, tk, onLang} from "../i18n/i18n";
 
 let view = "", back = "atlas";
 const VIEWS = ["atlas", "bac", "deck", "shop", "comm", "coll"];
@@ -52,7 +53,7 @@ function mini() {
     M.__al = P.al; M.textContent = "";
     const c = cover(P.al); c.classList.add("mv");
     const d = el("div", "mt"); d.append(el("b", "", P.al.t), el("span", "", P.al.a));
-    const pp = svgBtn("mp", ICON.play, "Lecture / pause", e => { e.stopPropagation(); toggle(); });
+    const pp = svgBtn("mp", ICON.play, T("Lecture / pause"), e => { e.stopPropagation(); toggle(); });
     const bar = el("div", "mbar"); bar.appendChild(el("i"));
     M.append(c, d, pp, bar);
   }
@@ -73,18 +74,38 @@ document.querySelectorAll("#tabs button").forEach(b => b.addEventListener("click
 $("scrim").addEventListener("click", () => closeSheet());
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetIsOpen()) closeSheet(); });
 
-/* ---------- démarrage ---------- */
-mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountCommunity($("v-comm")); mountColl($("v-coll"));
-quickProbe();
-go("atlas");
-restore().then(ok => { if (ok) mini(); }).catch(() => {});
-/* liens reçus : un bac (#bac=…) ou un avis (#avis=…) */
-const sharedRev = readReviewLink(location.hash);
-if (sharedRev) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importReview(sharedRev), 400); }
-const shared = readCrateLink(location.hash);
-if (shared) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importCrate(shared), 400); }
-window.addEventListener("hashchange", () => { const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
-if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
-window.addEventListener("online", () => toast("De retour en ligne"));
-window.addEventListener("offline", () => toast("Hors ligne · ta sélection reste consultable"));
-window.__app = {P, go, NAV, get view() { return view; }, SET, globe: () => atlasGlobe()};
+/* ---------- langue : textes fixes de la page, et changement en direct (sans recharger) ---------- */
+const TAB_NAMES = {atlas: tk("Atlas"), bac: tk("Bac"), deck: tk("Platine"), shop: tk("Shop"), comm: tk("Communauté"), coll: tk("Collection")};
+function relabel() {
+  document.title = T("PHØNO · Atlas musical");
+  document.querySelector('meta[name="description"]')?.setAttribute("content", T("Découvrir la musique du monde, lieu par lieu, époque par époque, disque par disque."));
+  document.querySelectorAll("#tabs button").forEach(b => { const s = b.querySelector("span"); if (s && TAB_NAMES[b.dataset.v]) s.textContent = T(TAB_NAMES[b.dataset.v]); });
+  document.querySelectorAll(".view").forEach(s => { const k = TAB_NAMES[s.id.slice(2)]; if (k) s.setAttribute("aria-label", T(k)); });
+  M.setAttribute("aria-label", T("Ouvrir la platine"));
+}
+onLang(() => {
+  closeSheet(); relabel(); relabelAtlas(); refreshDeck(); refreshBac();
+  if (view === "shop") showShop(); else if (view === "coll") showColl(); else if (view === "comm") showCommunity();
+  M.__al = null; mini();
+});
+
+/* ---------- démarrage (appelé par main.ts, une fois la langue prête) ---------- */
+let started = false;
+export function start() {
+  if (started) return; started = true;
+  relabel();
+  mountAtlas($("v-atlas")); mountBac($("v-bac")); mountDeck($("v-deck")); mountShop($("v-shop")); mountCommunity($("v-comm")); mountColl($("v-coll"));
+  quickProbe();
+  go("atlas");
+  restore().then(ok => { if (ok) mini(); }).catch(() => {});
+  /* liens reçus : un bac (#bac=…) ou un avis (#avis=…) */
+  const sharedRev = readReviewLink(location.hash);
+  if (sharedRev) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importReview(sharedRev), 400); }
+  const shared = readCrateLink(location.hash);
+  if (shared) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } setTimeout(() => importCrate(shared), 400); }
+  window.addEventListener("hashchange", () => { const rv = readReviewLink(location.hash); if (rv) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importReview(rv); return; } const d = readCrateLink(location.hash); if (d) { try { history.replaceState(null, "", location.pathname + location.search); } catch (e) { /* */ } importCrate(d); } });
+  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol) && !/localhost|127\.0\.0\.1/.test(location.hostname)) navigator.serviceWorker.register("sw.js").catch(() => {});
+  window.addEventListener("online", () => toast(T("De retour en ligne")));
+  window.addEventListener("offline", () => toast(T("Hors ligne · ta sélection reste consultable")));
+  window.__app = {P, go, NAV, get view() { return view; }, SET, globe: () => atlasGlobe()};
+}

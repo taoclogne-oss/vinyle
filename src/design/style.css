@@ -316,3 +316,14 @@ body.hasmini .view:not(#v-atlas){padding-bottom:92px}
 html[data-pal] .vhead h1,html[data-pal] .bac-title h1{--head-h1:var(--ink)}
 html[data-pal] .vhead .ib,html[data-pal] .bac-head .daybadge{background:var(--card2);color:var(--ink)}
 html[data-pal] .bac-head .db-t{color:var(--cop2)}
+
+/* ---------- sélecteur de langue (Réglages, accueil) : grille suisse 3 × 2, filets 1 px ---------- */
+.langs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 20px 8px;background:var(--line);border:1px solid var(--line)}
+.lang{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:58px;padding:10px 12px;border:0;border-radius:0;background:var(--bg);color:var(--mut);text-align:left;touch-action:manipulation;-webkit-user-select:none;user-select:none;transition:transform var(--dur-press) var(--ease-out),background-color .2s,color .2s}
+.lang b{font-size:var(--fs-md);font-weight:600;color:inherit;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang i{font:500 var(--fs-meta)/1 var(--mono);font-style:normal;letter-spacing:.08em;color:var(--mut)}
+.lang.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 -2px 0 var(--cop)}
+.lang.on i{color:var(--cop2)}
+.lang:active{transform:scale(.97)}
+.langs.busy{opacity:.6;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.lang{transition:background-color .2s,color .2s}.lang:active{transform:none}}

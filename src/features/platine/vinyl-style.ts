@@ -7,6 +7,7 @@
      changer de couleur est instantané.
    ===================================================================== */
 import {ld, sv} from "../../core/store";
+import {tk} from "../../i18n/i18n";
 
 export type Finish = "classic" | "opaque" | "crystal" | "marble" | "splatter";
 export interface VinylStyle { finish: Finish; primaryColor: string; secondaryColor: string; opacity: number }
@@ -15,32 +16,32 @@ export const VINYL_KEY = "vinyl-style";
 export const VINYL_DEFAULT: VinylStyle = {finish: "classic", primaryColor: "#0E0E10", secondaryColor: "#F4F4F5", opacity: 1};
 /** [id, onglet, nom complet, description] */
 export const FINISHES: [Finish, string, string, string][] = [
-  ["classic", "Noir", "Noir classique 180 g", "Noir profond satiné, reflets de vinyle épais."],
-  ["opaque", "Opaque", "Coloré opaque", "Une teinte unie, satinée."],
-  ["crystal", "Cristal", "Translucide", "On devine le plateau à travers le disque."],
-  ["marble", "Marbré", "Marbré", "Deux couleurs mêlées comme une fumée."],
-  ["splatter", "Splatter", "Splatter", "Des éclaboussures d'une seconde couleur."]
+  ["classic", tk("Noir"), tk("Noir classique 180 g"), tk("Noir profond satiné, reflets de vinyle épais.")],
+  ["opaque", tk("Opaque"), tk("Coloré opaque"), tk("Une teinte unie, satinée.")],
+  ["crystal", tk("Cristal"), tk("Translucide"), tk("On devine le plateau à travers le disque.")],
+  ["marble", tk("Marbré"), tk("Marbré"), tk("Deux couleurs mêlées comme une fumée.")],
+  ["splatter", tk("Splatter"), tk("Splatter"), tk("Des éclaboussures d'une seconde couleur.")]
 ];
 export interface Preset { name: string; s: Partial<VinylStyle> }
 /** pastilles en un geste (couleurs mates, rien de doré ni d'argenté) */
 export const PRESETS: Record<Finish, Preset[]> = {
   classic: [],
   opaque: [
-    {name: "Blanc cassé", s: {primaryColor: "#E9E3D5"}}, {name: "Bordeaux", s: {primaryColor: "#6B1626"}},
-    {name: "Bleu cobalt", s: {primaryColor: "#1D46A8"}}, {name: "Vert forêt", s: {primaryColor: "#1E4A2C"}},
-    {name: "Terracotta", s: {primaryColor: "#B95A3A"}}, {name: "Jaune moutarde", s: {primaryColor: "#C99A26"}}
+    {name: tk("Blanc cassé"), s: {primaryColor: "#E9E3D5"}}, {name: tk("Bordeaux"), s: {primaryColor: "#6B1626"}},
+    {name: tk("Bleu cobalt"), s: {primaryColor: "#1D46A8"}}, {name: tk("Vert forêt"), s: {primaryColor: "#1E4A2C"}},
+    {name: tk("Terracotta"), s: {primaryColor: "#B95A3A"}}, {name: tk("Jaune moutarde"), s: {primaryColor: "#C99A26"}}
   ],
   crystal: [
-    {name: "Cristal clair", s: {primaryColor: "#DCE5EB", opacity: .3}}, {name: "Ambre fumé", s: {primaryColor: "#A5611D", opacity: .6}},
-    {name: "Bleu glacier", s: {primaryColor: "#8CC2DC", opacity: .45}}, {name: "Vert émeraude", s: {primaryColor: "#14774B", opacity: .6}}
+    {name: tk("Cristal clair"), s: {primaryColor: "#DCE5EB", opacity: .3}}, {name: tk("Ambre fumé"), s: {primaryColor: "#A5611D", opacity: .6}},
+    {name: tk("Bleu glacier"), s: {primaryColor: "#8CC2DC", opacity: .45}}, {name: tk("Vert émeraude"), s: {primaryColor: "#14774B", opacity: .6}}
   ],
   marble: [
-    {name: "Crème et noir", s: {primaryColor: "#E6DECB", secondaryColor: "#141416"}}, {name: "Cobalt et blanc", s: {primaryColor: "#1D46A8", secondaryColor: "#ECECEC"}},
-    {name: "Orange et noir", s: {primaryColor: "#FF6B1F", secondaryColor: "#141416"}}, {name: "Bordeaux et rose", s: {primaryColor: "#6B1626", secondaryColor: "#E3A3A8"}}
+    {name: tk("Crème et noir"), s: {primaryColor: "#E6DECB", secondaryColor: "#141416"}}, {name: tk("Cobalt et blanc"), s: {primaryColor: "#1D46A8", secondaryColor: "#ECECEC"}},
+    {name: tk("Orange et noir"), s: {primaryColor: "#FF6B1F", secondaryColor: "#141416"}}, {name: tk("Bordeaux et rose"), s: {primaryColor: "#6B1626", secondaryColor: "#E3A3A8"}}
   ],
   splatter: [
-    {name: "Crème et orange", s: {primaryColor: "#E6DECB", secondaryColor: "#FF6B1F", opacity: 1}}, {name: "Noir et blanc", s: {primaryColor: "#141416", secondaryColor: "#ECE6D8", opacity: 1}},
-    {name: "Cristal et rouge", s: {primaryColor: "#DCE5EB", secondaryColor: "#C21F2B", opacity: .4}}, {name: "Vert et noir", s: {primaryColor: "#1E4A2C", secondaryColor: "#0E0E10", opacity: 1}}
+    {name: tk("Crème et orange"), s: {primaryColor: "#E6DECB", secondaryColor: "#FF6B1F", opacity: 1}}, {name: tk("Noir et blanc"), s: {primaryColor: "#141416", secondaryColor: "#ECE6D8", opacity: 1}},
+    {name: tk("Cristal et rouge"), s: {primaryColor: "#DCE5EB", secondaryColor: "#C21F2B", opacity: .4}}, {name: tk("Vert et noir"), s: {primaryColor: "#1E4A2C", secondaryColor: "#0E0E10", opacity: 1}}
   ]
 };
 /** l'opacité ne concerne que les matières qui peuvent laisser passer la lumière */

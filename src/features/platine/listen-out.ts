@@ -5,6 +5,7 @@
    · L'extrait de PHØNO se met en pause avant d'ouvrir la plateforme (jamais deux sons en même temps).
    ===================================================================== */
 import {el} from "../../core/dom";
+import {t as T} from "../../i18n/i18n";
 
 export type Platform = "deezer" | "spotify" | "apple" | "ytmusic";
 /** ce qu'on sait du morceau : artiste, titre, et son lien direct s'il existe */
@@ -49,7 +50,7 @@ export function closeListen(focusBack = false) {
 export function openListen(anchor: HTMLElement, x: ListenTarget, before?: () => void) {
   if (cur) { const same = cur.anchor === anchor; closeListen(); if (same) return; }
   const pop = el("div", "lpop"); pop.setAttribute("role", "menu"); pop.id = "lpop";
-  pop.appendChild(el("div", "kick", "Écouter en entier sur"));
+  pop.appendChild(el("div", "kick", T("Écouter en entier sur")));
   PLATFORMS.forEach(([id, name, icon]) => {
     const a = el("a", "lrow"); a.href = listenUrl(id, x); a.target = "_blank"; a.rel = "noopener noreferrer"; a.setAttribute("role", "menuitem"); a.dataset.p = id;
     a.innerHTML = icon; a.append(el("span", "", name), el("i", "", "↗"));

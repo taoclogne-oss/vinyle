@@ -1,6 +1,7 @@
 /* Petits outils d'interface partagés : éléments, icônes, logo, pochettes, feuille, toast. */
 import {hashStr} from "./util";
 import type {Album} from "./types";
+import {t as T, fmtEur} from "../i18n/i18n";
 
 export const $ = (id: string) => document.getElementById(id)!;
 export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string | null, txt?: string | null): HTMLElementTagNameMap[K] {
@@ -99,7 +100,7 @@ export function openSheet(node: Node, opts: {tall?: boolean; half?: boolean; onC
   /* bouton « refermer » (chevron bas) en haut à droite : reste visible pendant le défilement ;
      le glissement vers le bas reste possible */
   if (opts.closeButton) {
-    const x = svgBtn("sheet-x", ICON.down, "Fermer", () => closeSheet());
+    const x = svgBtn("sheet-x", ICON.down, T("Fermer"), () => closeSheet());
     x.addEventListener("pointerdown", e => e.stopPropagation());   // ne pas déclencher le glissement de la poignée
     grab.appendChild(x);
   }
@@ -150,4 +151,4 @@ export function sec(num: string | null, title: string, count?: number | string |
   const h = el("div", "sec"); if (num) h.appendChild(el("i", "", num)); h.appendChild(el("h2", "", title)); if (count != null) h.appendChild(el("span", "", String(count))); return h;
 }
 export const fmtTime = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
-export const eur = (n: number) => n.toFixed(2).replace(".", ",") + " €";
+export const eur = (n: number) => fmtEur(n);

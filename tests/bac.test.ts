@@ -225,7 +225,7 @@ describe("gestes et commandes", () => {
     expect(active(V).classList.contains("out")).toBe(true);
     await vi.advanceTimersByTimeAsync(420);
     expect(played[0].al.t).toBe(al.t);
-    expect(played[0].o).toEqual({ctx: {kind: "bac", label: "Bac City Pop"}});
+    expect(played[0].o).toEqual({ctx: {kind: "bac", label: "Bac City Pop", lk: "Bac {0}", lv: {0: "City Pop"}}});   // lk/lv : pour retraduire l'étiquette si la langue change
     expect(st.isSeen(al)).toBe(true);
   });
 

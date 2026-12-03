@@ -8,13 +8,14 @@
    ===================================================================== */
 import {ukey} from "../core/util";
 import {akey} from "../core/store";
+import {tk} from "../i18n/i18n";
 import type {Album} from "../core/types";
 
 type AlbumRef = Pick<Album, "a" | "t">;
 const sleep = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 const rd = <T>(k: string, days: number): {at: number; v: T} | null => { try { const c = JSON.parse(localStorage.getItem(k) || "null"); if (c && Date.now() - c.at < days * 864e5) return c; } catch (e) { /* */ } return null; };
 const wr = (k: string, v: unknown) => { try { localStorage.setItem(k, JSON.stringify({at: Date.now(), v})); } catch (e) { /* plein */ } };
-const tk = (s: unknown) => ukey(String(s || "").replace(/\s*[([].*?[)\]]/g, ""));
+const titleKey = (s: unknown) => ukey(String(s || "").replace(/\s*[([].*?[)\]]/g, ""));
 const MOCK = typeof location !== "undefined" && new URLSearchParams(location.search).has("mock");
 
 /* ---------- MusicBrainz : une requête par seconde, pas plus ---------- */
@@ -47,9 +48,9 @@ export function mbAlbum(al: AlbumRef): Promise<MbAlbum | null> {
   const p = (async (): Promise<MbAlbum | null> => {
     if (MOCK) return null;
     const s = await mbGet(`release-group/?query=${encodeURIComponent(`releasegroup:"${q(al.t)}" AND artist:"${q(al.a)}"`)}&limit=6`);
-    const groups: Json[] = (s && s["release-groups"]) || [], want = tk(al.t);
+    const groups: Json[] = (s && s["release-groups"]) || [], want = titleKey(al.t);
     const artistOk = (g: Json) => (g["artist-credit"] || []).some((x: Json) => { const n = ukey(x.name || (x.artist && x.artist.name) || ""), w = ukey(al.a); return n && w && (w.includes(n) || n.includes(w) || String(al.a).split(/\s+/).map(ukey).some(p => p.length > 3 && n.includes(p))); });
-    const rg = groups.find(g => g.score >= 70 && tk(g.title) === want && artistOk(g)) || groups.find(g => g.score >= 85 && (tk(g.title).includes(want) || want.includes(tk(g.title))) && artistOk(g));
+    const rg = groups.find(g => g.score >= 70 && titleKey(g.title) === want && artistOk(g)) || groups.find(g => g.score >= 85 && (titleKey(g.title).includes(want) || want.includes(titleKey(g.title))) && artistOk(g));
     if (!rg) return null;
     const d = await mbGet(`release-group/${rg.id}?inc=url-rels+releases`);
     const rels: Json[] = (d && d.relations) || [];
@@ -67,17 +68,17 @@ export function mbAlbum(al: AlbumRef): Promise<MbAlbum | null> {
 }
 
 /* ---------- crédits d'un pressage (release MusicBrainz) ---------- */
-const ROLE: Record<string, string> = {producer: "Production", engineer: "Ingénierie du son", "audio": "Ingénierie du son", mix: "Mixage", recording: "Enregistrement", mastering: "Mastering", arranger: "Arrangements", orchestrator: "Orchestration",
-  conductor: "Direction", "design/illustration": "Pochette", design: "Pochette", illustration: "Illustration", photography: "Photographie", "art direction": "Direction artistique", "liner notes": "Texte de pochette",
-  composer: "Composition", lyricist: "Paroles", writer: "Écriture", "vocal": "Chant", "programming": "Programmation", "remixer": "Remix", "performer": "Interprétation", "chorus master": "Chœurs"};
-const INSTR: Record<string, string> = {piano: "Piano", guitar: "Guitare", "electric guitar": "Guitare électrique", "acoustic guitar": "Guitare acoustique", "bass guitar": "Basse", "electric bass guitar": "Basse", bass: "Basse", "double bass": "Contrebasse", drums: "Batterie", "drum set": "Batterie",
-  percussion: "Percussions", saxophone: "Saxophone", "tenor saxophone": "Saxophone ténor", "alto saxophone": "Saxophone alto", "baritone saxophone": "Saxophone baryton", trumpet: "Trompette", trombone: "Trombone", flute: "Flûte",
-  keyboard: "Claviers", synthesizer: "Synthétiseur", organ: "Orgue", "hammond organ": "Orgue Hammond", "electric piano": "Piano électrique", "rhodes piano": "Fender Rhodes", violin: "Violon", cello: "Violoncelle", strings: "Cordes",
-  vibraphone: "Vibraphone", clarinet: "Clarinette", "bass clarinet": "Clarinette basse", horn: "Cor", harp: "Harpe", congas: "Congas", "lead vocals": "Chant", "background vocals": "Chœurs", vocals: "Chant"};
+const ROLE: Record<string, string> = {producer: tk("Production"), engineer: tk("Ingénierie du son"), "audio": tk("Ingénierie du son"), mix: tk("Mixage"), recording: tk("Enregistrement"), mastering: tk("Mastering"), arranger: tk("Arrangements"), orchestrator: tk("Orchestration"),
+  conductor: tk("Direction"), "design/illustration": tk("Pochette"), design: tk("Pochette"), illustration: tk("Illustration"), photography: tk("Photographie"), "art direction": tk("Direction artistique"), "liner notes": tk("Texte de pochette"),
+  composer: tk("Composition"), lyricist: tk("Paroles"), writer: tk("Écriture"), "vocal": tk("Chant"), "programming": tk("Programmation"), "remixer": tk("Remix"), "performer": tk("Interprétation"), "chorus master": tk("Chœurs")};
+const INSTR: Record<string, string> = {piano: tk("Piano"), guitar: tk("Guitare"), "electric guitar": tk("Guitare électrique"), "acoustic guitar": tk("Guitare acoustique"), "bass guitar": tk("Basse"), "electric bass guitar": tk("Basse"), bass: tk("Basse"), "double bass": tk("Contrebasse"), drums: tk("Batterie"), "drum set": tk("Batterie"),
+  percussion: tk("Percussions"), saxophone: tk("Saxophone"), "tenor saxophone": tk("Saxophone ténor"), "alto saxophone": tk("Saxophone alto"), "baritone saxophone": tk("Saxophone baryton"), trumpet: tk("Trompette"), trombone: tk("Trombone"), flute: tk("Flûte"),
+  keyboard: tk("Claviers"), synthesizer: tk("Synthétiseur"), organ: tk("Orgue"), "hammond organ": tk("Orgue Hammond"), "electric piano": tk("Piano électrique"), "rhodes piano": tk("Fender Rhodes"), violin: tk("Violon"), cello: tk("Violoncelle"), strings: tk("Cordes"),
+  vibraphone: tk("Vibraphone"), clarinet: tk("Clarinette"), "bass clarinet": tk("Clarinette basse"), horn: tk("Cor"), harp: tk("Harpe"), congas: tk("Congas"), "lead vocals": tk("Chant"), "background vocals": tk("Chœurs"), vocals: tk("Chant")};
 export const roleOf = (r: {type?: string; attributes?: unknown[]}): string | null => {
   const at = (r.attributes || []).map(x => String(x).toLowerCase());
-  if (r.type === "instrument") return at.length ? at.map(a => INSTR[a] || a.charAt(0).toUpperCase() + a.slice(1)).join(", ") : "Instruments";
-  if (r.type === "vocal") { const v = at.find(a => INSTR[a]); return v ? INSTR[v] : "Chant"; }
+  if (r.type === "instrument") return at.length ? at.map(a => INSTR[a] || a.charAt(0).toUpperCase() + a.slice(1)).join(", ") : tk("Instruments");
+  if (r.type === "vocal") { const v = at.find(a => INSTR[a]); return v ? INSTR[v] : tk("Chant"); }
   return ROLE[r.type || ""] || null;
 };
 export interface Credits { mb: MbAlbum; label?: string | null; catno?: string | null; country?: string | null; date?: string | null; format?: string | null; credits?: {role: string; names: string[]}[]; url?: string }
@@ -152,12 +153,12 @@ export function history(al: AlbumRef): Promise<History | null> {
       }
     } catch (e) { /* on tente la recherche */ }
     /* 2) recherche plein texte, en vérifiant que l'article parle bien de ce disque */
-    const tt = tk(al.t), ar = String(al.a).split(/\s+/).map(ukey).filter(x => x.length > 1);
+    const tt = titleKey(al.t), ar = String(al.a).split(/\s+/).map(ukey).filter(x => x.length > 1);
     for (const lang of ["fr", "en"]) {
       try {
         const s = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(al.t + " " + al.a + " album")}&srlimit=5&format=json&origin=*`)).json();
         for (const r of (s.query && s.query.search) || []) {
-          if (!tk(r.title).includes(tt)) continue;
+          if (!titleKey(r.title).includes(tt)) continue;
           const sm = await wpSummary(lang, r.title); if (!sm) continue;
           const ex = ukey(sm.text); if (!ar.some(w => ex.includes(w))) continue;
           return sm;

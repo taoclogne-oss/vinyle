@@ -4,6 +4,7 @@
    ===================================================================== */
 import {el, btn, openSheet, toast} from "../../core/dom";
 import {FINISHES, PRESETS, VINYL_DEFAULT, OPACITY_MIN, loadVinyl, saveVinyl, applyVinyl, withFinish, withPreset, hasOpacity, hasSecond, rgba, type VinylStyle, type Preset} from "./vinyl-style";
+import {t as T} from "../../i18n/i18n";
 
 /** aperçu d'une pastille : un petit disque de la matière (pur CSS, pas de motif à fabriquer) */
 export function chipBg(s: VinylStyle): string {
@@ -24,13 +25,13 @@ export function vinylPanel() {
   let s = loadVinyl(), saveT: ReturnType<typeof setTimeout> | undefined;
   const root = el("div", "sh-pad vyp");
   const head = el("div", "vyp-head"), ttl = el("div");
-  ttl.append(el("div", "kick", "Pressage du vinyle"), el("h2", "sh-h", "Style du disque"));
-  const reset = btn("lnk vyp-reset", "Réinitialiser", () => { set({...VINYL_DEFAULT}); toast("Retour au noir classique"); });
+  ttl.append(el("div", "kick", T("Pressage du vinyle")), el("h2", "sh-h", T("Style du disque")));
+  const reset = btn("lnk vyp-reset", T("Réinitialiser"), () => { set({...VINYL_DEFAULT}); toast(T("Retour au noir classique")); });
   head.append(ttl, reset); root.appendChild(head);
 
   /* les 5 matières */
-  const fins = el("div", "seg vyp-fin"); fins.setAttribute("role", "group"); fins.setAttribute("aria-label", "Matière");
-  FINISHES.forEach(([id, tab]) => { const b = btn("", tab, () => { if (s.finish !== id) set(withFinish(s, id)); }); b.dataset.f = id; fins.appendChild(b); });
+  const fins = el("div", "seg vyp-fin"); fins.setAttribute("role", "group"); fins.setAttribute("aria-label", T("Matière"));
+  FINISHES.forEach(([id, tab]) => { const b = btn("", T(tab), () => { if (s.finish !== id) set(withFinish(s, id)); }); b.dataset.f = id; fins.appendChild(b); });
   const desc = el("p", "vyp-desc");
   const chips = el("div", "vyp-chips");
 
@@ -41,11 +42,11 @@ export function vinylPanel() {
     inp.addEventListener("input", () => set({...s, [key]: inp.value.toUpperCase()}, true));
     lab.append(inp, el("span", "", label)); return {lab, inp};
   };
-  const c1 = colorRow("Couleur", "primaryColor"), c2 = colorRow("Seconde couleur", "secondaryColor");
+  const c1 = colorRow(T("Couleur"), "primaryColor"), c2 = colorRow(T("Seconde couleur"), "secondaryColor");
   const opBox = el("label", "vyp-op"), opTxt = el("span", "", ""), op = el("input");
   op.type = "range"; op.min = String(OPACITY_MIN * 100); op.max = "100"; op.step = "1";
   op.addEventListener("input", () => set({...s, opacity: +op.value / 100}, true));
-  const opHead = el("span", "vyp-oph"); opHead.append(el("span", "", "Opacité"), opTxt);
+  const opHead = el("span", "vyp-oph"); opHead.append(el("span", "", T("Opacité")), opTxt);
   opBox.append(opHead, op);
   const colors = el("div", "vyp-colors"); colors.append(c1.lab, c2.lab);
   ctl.append(colors, opBox);
@@ -57,9 +58,9 @@ export function vinylPanel() {
     if (chipsFor !== s.finish) {
       chipsFor = s.finish; chips.textContent = "";
       list.forEach(p => {
-        const b = btn("vyp-chip", null, () => set(withPreset(s, p))); b.setAttribute("aria-label", p.name);
+        const b = btn("vyp-chip", null, () => set(withPreset(s, p))); b.setAttribute("aria-label", T(p.name));
         const disc = el("i"); disc.style.background = chipBg({...s, ...p.s, finish: s.finish} as VinylStyle);
-        b.append(disc, el("span", "", p.name)); chips.appendChild(b);
+        b.append(disc, el("span", "", T(p.name))); chips.appendChild(b);
       });
       chips.hidden = !list.length;
     }
@@ -69,7 +70,7 @@ export function vinylPanel() {
   function draw() {
     fins.querySelectorAll<HTMLButtonElement>("button").forEach(b => { const on = b.dataset.f === s.finish; b.classList.toggle("on", on); b.setAttribute("aria-pressed", String(on)); });
     const f = FINISHES.find(x => x[0] === s.finish)!;
-    desc.textContent = f[2] + " · " + f[3];
+    desc.textContent = T(f[2]) + " · " + T(f[3]);
     drawChips();
     ctl.hidden = s.finish === "classic";
     c2.lab.hidden = !hasSecond(s.finish); opBox.hidden = !hasOpacity(s.finish);

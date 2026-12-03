@@ -8,14 +8,15 @@ import {log, explore, owned, crates, side, hearts, reviewCount, type LogEntry, t
 import {worldById} from "../../data/mondial";
 import {WORLD_ARTISTS} from "../../data/mondial-artistes";
 import {SCENE_ORDER} from "../../data/genres";
+import {tk} from "../../i18n/i18n";
 
 /** les 7 grades et l'XP qu'il faut pour les atteindre */
-export const GRADES: [string, number][] = [["Débutant", 0], ["Initié", 150], ["Amateur éclairé", 400], ["Confirmé", 900], ["Digger", 1800], ["Expert", 3500], ["Audiophile Légendaire", 6000]];
+export const GRADES: [string, number][] = [[tk("Débutant"), 0], [tk("Initié"), 150], [tk("Amateur éclairé"), 400], [tk("Confirmé"), 900], [tk("Digger"), 1800], [tk("Expert"), 3500], [tk("Audiophile Légendaire"), 6000]];
 /** ce que rapporte chaque action (affiché tel quel dans l'app) */
 export const XP_RULES: [keyof Activity, number, string][] = [
-  ["albums", 10, "disque écouté"], ["countries", 25, "nouveau pays"], ["decades", 15, "nouvelle décennie"], ["genres", 20, "nouveau genre"],
-  ["vinyls", 15, "vinyle « Je l'ai »"], ["flights", 20, "vol en Avion"], ["crates", 10, "bac créé"], ["reviews", 25, "avis écrit"],
-  ["kept", 3, "disque mis de côté"], ["hearts", 3, "coup de cœur"]];
+  ["albums", 10, tk("disque écouté")], ["countries", 25, tk("nouveau pays")], ["decades", 15, tk("nouvelle décennie")], ["genres", 20, tk("nouveau genre")],
+  ["vinyls", 15, tk("vinyle « Je l'ai »")], ["flights", 20, tk("vol en Avion")], ["crates", 10, tk("bac créé")], ["reviews", 25, tk("avis écrit")],
+  ["kept", 3, tk("disque mis de côté")], ["hearts", 3, tk("coup de cœur")]];
 
 export interface Activity { albums: number; countries: number; decades: number; genres: number; families: number; vinyls: number; flights: number; crates: number; reviews: number; kept: number; hearts: number; rareHeard: number; signedHeard: number }
 export interface Sources { log: LogEntry[]; explore: Explore; vinyls: number; crates: number; reviews: number; kept: number; hearts: number }
@@ -52,18 +53,18 @@ export function variety(a: Activity) {
 export interface Stamp { id: string; name: string; how: string; got: boolean }
 export function stamps(a: Activity): Stamp[] {
   const S: [string, string, string, boolean][] = [
-    ["first", "Premier sillon", "Écouter un premier disque sur la platine", a.albums >= 1],
-    ["pilot", "Pilote", "Faire un premier vol en mode Avion", a.flights >= 1],
-    ["longhaul", "Long-courrier", "Faire 10 vols en mode Avion", a.flights >= 10],
-    ["globe", "Globe-trotter", "Visiter 10 pays dans l'Atlas", a.countries >= 10],
-    ["world", "Tour du monde", "Visiter 30 pays", a.countries >= 30],
-    ["decades", "Machine à remonter le temps", "Écouter des disques de 5 décennies", a.decades >= 5],
-    ["families", "Six familles", "Explorer des genres de 6 familles différentes", a.families >= 6],
-    ["rare", "Oreille rare", "Écouter un micro-genre rare (3 artistes vérifiés ou moins)", a.rareHeard >= 1],
-    ["collector", "Collectionneur", "Avoir 10 vinyles « Je l'ai »", a.vinyls >= 10],
-    ["curator", "Curateur", "Créer 3 bacs", a.crates >= 3],
-    ["critic", "Plume", "Écrire 5 avis", a.reviews >= 5],
-    ["signed", "Les dix scènes", "Écouter un disque de chacune des 10 scènes signées", a.signedHeard >= SCENE_ORDER.length]];
+    ["first", tk("Premier sillon"), tk("Écouter un premier disque sur la platine"), a.albums >= 1],
+    ["pilot", tk("Pilote"), tk("Faire un premier vol en mode Avion"), a.flights >= 1],
+    ["longhaul", tk("Long-courrier"), tk("Faire 10 vols en mode Avion"), a.flights >= 10],
+    ["globe", tk("Globe-trotter"), tk("Visiter 10 pays dans l'Atlas"), a.countries >= 10],
+    ["world", tk("Tour du monde"), tk("Visiter 30 pays"), a.countries >= 30],
+    ["decades", tk("Machine à remonter le temps"), tk("Écouter des disques de 5 décennies"), a.decades >= 5],
+    ["families", tk("Six familles"), tk("Explorer des genres de 6 familles différentes"), a.families >= 6],
+    ["rare", tk("Oreille rare"), tk("Écouter un micro-genre rare (3 artistes vérifiés ou moins)"), a.rareHeard >= 1],
+    ["collector", tk("Collectionneur"), tk("Avoir 10 vinyles « Je l'ai »"), a.vinyls >= 10],
+    ["curator", tk("Curateur"), tk("Créer 3 bacs"), a.crates >= 3],
+    ["critic", tk("Plume"), tk("Écrire 5 avis"), a.reviews >= 5],
+    ["signed", tk("Les dix scènes"), tk("Écouter un disque de chacune des 10 scènes signées"), a.signedHeard >= SCENE_ORDER.length]];
   return S.map(([id, name, how, got]) => ({id, name, how, got}));
 }
 

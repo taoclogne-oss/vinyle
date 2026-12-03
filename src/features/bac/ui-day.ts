@@ -12,6 +12,7 @@ import {typoSleeve, keepBtn} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import type {CurItem} from "../discovery/types";
+import {t as T, tk, lbl, locale} from "../../i18n/i18n";
 
 const resolve = resolveItem as unknown as (it: CurItem, prio?: number) => Promise<Album | null>;
 let cache: {key: string; p: Promise<Album | null>} | null = null;
@@ -20,9 +21,9 @@ let cache: {key: string; p: Promise<Album | null>} | null = null;
     Elle ne prend aucune hauteur au bac. */
 export function dayBadge(onOpen: () => void) {
   const {sc, it, key} = dayPick();
-  const b = btn("daybadge", null, onOpen); b.setAttribute("aria-label", "Disque du jour : " + it.t + " · " + it.a);
+  const b = btn("daybadge", null, onOpen); b.setAttribute("aria-label", T("Disque du jour : {0} · {1}", {0: it.t, 1: it.a}));
   b.style.setProperty("--a", sc.acc);
-  const art = el("span", "db-art"); art.appendChild(typoSleeve(it, sc)); b.append(art, el("span", "db-t", "Du jour"));
+  const art = el("span", "db-art"); art.appendChild(typoSleeve(it, sc)); b.append(art, el("span", "db-t", T("Du jour")));
   const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolve(it, -5)}).p;
   p.then(al => { if (al && al.cover) { art.textContent = ""; art.appendChild(cover(al)); } });
   return b;
@@ -35,18 +36,18 @@ export function dayCard(cls?: DayFormat) {
   const art = el("div", "dc-art"); art.appendChild(typoSleeve(it, sc)); card.appendChild(art);
   const body = el("div", "dc-body");
   const d = new Date();
-  body.append(el("div", "kick", "Disque du jour · " + d.toLocaleDateString("fr-FR", {day: "numeric", month: "long"})), el("h3", "", it.t), el("p", "dc-by", it.a + " · " + it.y + " · " + sc.lieu.split(" · ")[0]));
+  body.append(el("div", "kick", T("Disque du jour · {0}", {0: d.toLocaleDateString(locale(), {day: "numeric", month: "long"})})), el("h3", "", it.t), el("p", "dc-by", it.a + " · " + it.y + " · " + sc.lieu.split(" · ")[0]));
   const txt = el("p", "dc-txt", sc.histoire[0]); body.appendChild(txt);
-  const row = el("div", "dc-row"); const play = btn("pill cop", null); play.innerHTML = ICON.vinyl + "<span>Sortir le disque</span>"; play.disabled = true;
+  const row = el("div", "dc-row"); const play = btn("pill cop", null); play.innerHTML = ICON.vinyl + "<span>" + T("Sortir le disque") + "</span>"; play.disabled = true;
   row.appendChild(play); body.appendChild(row); card.appendChild(body);
   /* une seule recherche par jour, partagée entre les cartes */
   const p = cache && cache.key === key ? cache.p : (cache = {key, p: resolve(it, -5)}).p;
   p.then(al => {
     if (!card.isConnected && !card.parentNode) return;
-    if (!al) { play.textContent = "Introuvable en écoute"; return; }
-    const full: Album = {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: "Disque du jour"};
+    if (!al) { play.textContent = T("Introuvable en écoute"); return; }
+    const full: Album = {...al, y0: it.y, year: it.y, sc: sc.id, cc2: sc.pays, why: T("Disque du jour")};
     art.textContent = ""; art.appendChild(cover(full, true)); play.disabled = false;
-    play.onclick = () => { markSeen(full); NAV.play(full, {ctx: {kind: "day", label: "Disque du jour"}}); };
+    play.onclick = () => { markSeen(full); NAV.play(full, {ctx: {kind: "day", ...lbl(tk("Disque du jour"))}}); };
     row.appendChild(keepBtn(() => full, "rb"));
     historyText(full, 260).then(h => { if (h && txt.isConnected) { txt.textContent = h.text; txt.classList.add("wk"); } }).catch(() => {});
   });

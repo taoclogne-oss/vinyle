@@ -10,6 +10,7 @@ import {SET, saveResume, loadResume, clearResume, logPlay, markSeen, slim} from 
 import type {Album, Side, Track} from "../../core/types";
 import {sidesOf} from "./sides";
 import {createPreviewEngine, type Engine} from "./engine";
+import {t as T} from "../../i18n/i18n";
 
 export {sidesOf};
 /* Lancement en trois temps (durées alignées sur tokens.css : --arm-swing, --cue-drop) :
@@ -74,8 +75,8 @@ export async function load(al: Album, opts: LoadOpts = {}) {
   try { tr = await albumTracks(al); } catch (e) { tr = []; }
   if (tok !== loadTok) return false;
   P.tracks = tr; P.sides = sidesOf(tr);
-  if (!tr.length) { setState("ready", "Liste des pistes introuvable pour ce disque."); emit("load", al); return false; }
-  if (!tr.some(t => t.src)) { setState("ready", "Aucun extrait disponible pour ce disque."); emit("load", al); return false; }
+  if (!tr.length) { setState("ready", T("Liste des pistes introuvable pour ce disque.")); emit("load", al); return false; }
+  if (!tr.some(t => t.src)) { setState("ready", T("Aucun extrait disponible pour ce disque.")); emit("load", al); return false; }
   const at = opts.at;
   if (at && P.tracks[at.i]) { P.i = at.i; P.side = Math.max(0, sideOfTrack(at.i)); P.pendingSeek = at.t || 0; P.started = true; }
   else { P.side = 0; P.i = firstPlayable(0); }
@@ -101,7 +102,7 @@ function startTrack(i: number, at: number | null) {
   const tr = P.tracks[i]; if (!tr) return;
   P.i = i; P.side = Math.max(0, sideOfTrack(i)); P.pendingSeek = at || null; confirmSeek = null; needsReload = false;
   engine.load(tr, at || 0); watch();
-  const p = engine.play(); if (p && p.catch) p.catch((err: {name?: string}) => { if (err && err.name === "NotAllowedError") { setState("paused", "Touche lecture pour lancer le son."); } });
+  const p = engine.play(); if (p && p.catch) p.catch((err: {name?: string}) => { if (err && err.name === "NotAllowedError") { setState("paused", T("Touche lecture pour lancer le son.")); } });
   if (!P.started && P.al) { P.started = true; logPlay(P.al, {y: P.al.y0 || P.al.year, c: P.al.cc2 || null, sc: P.al.sc || null, g: P.al.genre || null}); markSeen(P.al); }
   setState("playing", ""); emit("track", tr); save();
 }
@@ -117,7 +118,7 @@ function stalled(tok: number, attempt: number) {
   if (attempt === 1) { const p = engine.retry(); if (p && p.catch) p.catch(() => {}); stallT = setTimeout(() => stalled(tok, 2), STALL_MS); return; }
   const keep = P.pendingSeek ?? confirmSeek ?? (engine.t > 0 ? engine.t : null);
   engine.pause(); needsReload = true; P.pendingSeek = keep; confirmSeek = null;
-  const m = "Le son ne démarre pas (réseau ?). Touche lecture pour réessayer.";
+  const m = T("Le son ne démarre pas (réseau ?). Touche lecture pour réessayer.");
   setState("paused", m); emit("error", m); save();
 }
 export function toggle() {
@@ -147,10 +148,10 @@ export function prev() {
 }
 function endOfSide() {
   engine.pause();
-  if (P.side < P.sides.length - 1 && P.sides.slice(P.side + 1).some((_s, k) => firstPlayable(P.side + 1 + k) >= 0)) { setState("flip", "Fin de la face " + P.sides[P.side].l); save(); return; }
+  if (P.side < P.sides.length - 1 && P.sides.slice(P.side + 1).some((_s, k) => firstPlayable(P.side + 1 + k) >= 0)) { setState("flip", T("Fin de la face {0}", {0: P.sides[P.side].l})); save(); return; }
   /* fin du disque */
   if (P.queue.length) { const nx = P.queue.shift()!; emit("advance", nx); load(nx, {autoplay: true}); return; }
-  setState("end", "Fin du disque"); clearResume();
+  setState("end", T("Fin du disque")); clearResume();
 }
 /** retourner le disque : face suivante */
 export function flip() {
@@ -185,7 +186,7 @@ const events = {
   async error() {
     if (!P.al) return; const tr = current(); if (!tr) return;
     if (errTries < 1) { errTries++; const u = await refreshTrack(tr); if (u) { tr.src = u; startTrack(P.i, 0); return; } forgetTracks(P.al); }
-    errTries = 0; emit("error", "Extrait indisponible"); next();
+    errTries = 0; emit("error", T("Extrait indisponible")); next();
   },
   time() {
     emit("time", time());

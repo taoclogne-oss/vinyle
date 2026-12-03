@@ -9,6 +9,7 @@
    ⚠ Les clés « ph17:… » ne changent JAMAIS : tes données doivent survivre à toutes les versions.
    ===================================================================== */
 import {ukey} from "./util";
+import {t as T} from "../i18n/i18n";
 import type {Album} from "./types";
 
 export const KEY_PREFIX = "ph17:";
@@ -122,7 +123,7 @@ export function readReviewLink(hash: string | null | undefined): Review | null {
     const d = JSON.parse(ub64u(m[1])); if (!d || typeof d.a !== "string" || typeof d.t !== "string" || !d.a || !d.t) return null;
     const s = (v: unknown, n: number) => String(v == null ? "" : v).slice(0, n), b = d.b || {};
     return {id: s(d.i, 40) || "x" + Date.now().toString(36), a: s(d.a, 80), t: s(d.t, 120), tr: d.r ? s(d.r, 120) : null, y: +d.y || null, cover: null, al: null,
-      note: clampNote(d.n), text: s(d.x, REVIEW_MAX), at: Date.now(), by: {name: s(b.n, 30) || "Anonyme", grade: s(b.g, 30) || "Débutant", gi: Math.max(0, Math.min(6, Math.round(+b.k || 0))), v: Math.max(0, Math.min(100, Math.round(+b.v || 0)))}};
+      note: clampNote(d.n), text: s(d.x, REVIEW_MAX), at: Date.now(), by: {name: s(b.n, 30) || T("Anonyme"), grade: s(b.g, 30) || "Débutant", gi: Math.max(0, Math.min(6, Math.round(+b.k || 0))), v: Math.max(0, Math.min(100, Math.round(+b.v || 0)))}};
   } catch (e) { return null; }
 }
 
@@ -147,7 +148,7 @@ export function crateLink(c: Pick<Crate, "name" | "by" | "items">) {
 export function readCrateLink(hash: string | null | undefined): SharedCrate | null {
   const m = /#bac=([A-Za-z0-9_-]+)/.exec(hash || ""); if (!m) return null;
   try { const d = JSON.parse(ub64u(m[1])); if (!d || !Array.isArray(d.i)) return null;
-    return {name: String(d.n || "Bac partagé").slice(0, 40), by: String(d.b || "").slice(0, 30), items: (d.i as unknown[]).slice(0, 40).filter((x): x is unknown[] => Array.isArray(x) && !!x[0] && !!x[1]).map(x => ({a: String(x[0]).slice(0, 80), t: String(x[1]).slice(0, 80), y0: +(x[2] as number) || null, year: +(x[2] as number) || null}))};
+    return {name: String(d.n || T("Bac partagé")).slice(0, 40), by: String(d.b || "").slice(0, 30), items: (d.i as unknown[]).slice(0, 40).filter((x): x is unknown[] => Array.isArray(x) && !!x[0] && !!x[1]).map(x => ({a: String(x[0]).slice(0, 80), t: String(x[1]).slice(0, 80), y0: +(x[2] as number) || null, year: +(x[2] as number) || null}))};
   } catch (e) { return null; }
 }
 
@@ -275,9 +276,9 @@ export function exportData() {
 /** vérifie une sauvegarde (rien n'est écrit) : nombre de clés valides, ou une erreur lisible */
 export function checkBackup(x: unknown): {ok: true; keys: string[]} | {ok: false; why: string} {
   const b = x as {kind?: string; data?: Record<string, unknown>};
-  if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: "Ce fichier n'est pas une sauvegarde PHØNO."};
+  if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: T("Ce fichier n'est pas une sauvegarde PHØNO.")};
   const keys = Object.keys(b.data).filter(k => k.startsWith(P));
-  if (!keys.length) return {ok: false, why: "La sauvegarde est vide."};
+  if (!keys.length) return {ok: false, why: T("La sauvegarde est vide.")};
   return {ok: true, keys};
 }
 /** remplace tes données par celles de la sauvegarde (clés ph17: seulement) ; l'app se recharge ensuite */

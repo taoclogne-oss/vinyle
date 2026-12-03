@@ -14,6 +14,7 @@ import {ukey as norm} from "../../core/util";
 import type {Album} from "../../core/types";
 import type {CurItem, Scene, Artist} from "./types";
 import {worldById} from "../../data/mondial";
+import {t as T} from "../../i18n/i18n";
 import {WORLD_ARTISTS} from "../../data/mondial-artistes";
 
 /* données de curation encore en JavaScript : on leur donne ici leur forme */
@@ -94,7 +95,7 @@ export function makeStream(o: StreamOpts): Stream {
   const queue = shuffle(its.filter(it => resolvedSync(it))).concat(shuffle(its.filter(it => !resolvedSync(it))));
   let ci = 0;
   const cur: Source = {name: "cur", dead: false,
-    async pull() { while (ci < queue.length) { const it = queue[ci++]; if (!st.seenOk && isSeen(it)) continue; const al = await resolve(it, -8); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, sc, "Sélection " + sc.nom); } this.dead = true; return null; }};
+    async pull() { while (ci < queue.length) { const it = queue[ci++]; if (!st.seenOk && isSeen(it)) continue; const al = await resolve(it, -8); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, sc, T("Sélection {0}", {0: sc.nom})); } this.dead = true; return null; }};
   const arts = shuffle(sceneArtists(sc));
   let ai = 0; const abuf: Album[] = [];
   /* genre mondial (pas de Sélection) : on fait tourner les artistes, un disque chacun à son tour, au lieu d'enchaîner
@@ -121,7 +122,7 @@ export function makeStream(o: StreamOpts): Stream {
         if (strict && a.sel) continue;   // genre strict : seuls les artistes de la liste vérifiée apportent leur discographie
         try { albums = await artistAlbums(a, -2); } catch (e) { albums = []; }
         /* strict : tous les albums de l'artiste (le réservoir du genre est fini, on le prend en entier) ; sinon 2 */
-        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al)) && (!strict || inArtistEra(al, a))).slice(0, strict ? 99 : 2).forEach(al => abuf.push(withSc(al, sc, "Même scène · " + a.n)));
+        shuffle(albums).filter(al => okAl(al) && (st.adv > .55 || inDec(al)) && (!strict || inArtistEra(al, a))).slice(0, strict ? 99 : 2).forEach(al => abuf.push(withSc(al, sc, T("Même scène · {0}", {0: a.n}))));
       }
       return null;
     }};
@@ -140,7 +141,7 @@ export function makeStream(o: StreamOpts): Stream {
         const r = rq.shift()!; let albums: Album[] = [];
         try { albums = await artistAlbums({n: r.n, ja: null, dec: [], c: "", tier: 2, m: []}, -2); } catch (e) { albums = []; }
         const al = shuffle(albums).find(x => okAl(x) && (st.adv > .7 || inDec(x)));
-        if (al) return withSc(al, sc, "Voisin de " + r.from);
+        if (al) return withSc(al, sc, T("Voisin de {0}", {0: r.from}));
       }
       return null;
     }};
@@ -148,7 +149,7 @@ export function makeStream(o: StreamOpts): Stream {
     async pull() {
       const pick = farScene(sc.id, []); if (!pick) { this.dead = true; return null; }
       const items = shuffle(itemsFor(pick.sc, pick.dec)).filter(it => st.seenOk || !isSeen(it));
-      for (const it of items.slice(0, 4)) { const al = await resolve(it, -7); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, pick.sc, "Ailleurs · " + pick.sc.lieu + " " + it.y); }
+      for (const it of items.slice(0, 4)) { const al = await resolve(it, -7); if (al && okAl(al)) return withSc({...al, y0: it.y, year: it.y}, pick.sc, T("Ailleurs · {0} {1}", {0: pick.sc.lieu, 1: it.y})); }
       return null;
     }};
   const SRC = [cur, art, rel, far];
@@ -225,7 +226,7 @@ export async function flightRoute(fromId: string | null): Promise<Stop[]> {
       const dec = decs.length ? decs[Math.floor(Math.random() * decs.length)] : pick.dec;
       for (const it of shuffle(itemsFor(pick.sc, dec)).filter(it => !isSeen(it)).sort((a, b) => +resolvedSync(b) - +resolvedSync(a)).slice(0, 3)) {
         const al = await resolve(it, -7);
-        if (al) { found = {sc: pick.sc, dec, y: it.y, al: withSc({...al, y0: it.y, year: it.y}, pick.sc, "Vol · escale " + (k + 1))}; break; }
+        if (al) { found = {sc: pick.sc, dec, y: it.y, al: withSc({...al, y0: it.y, year: it.y}, pick.sc, T("Vol · escale {0}", {0: k + 1}))}; break; }
       }
       if (!found && itunesDown() && tries > 1) break;
     }

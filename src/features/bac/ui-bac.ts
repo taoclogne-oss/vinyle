@@ -22,6 +22,7 @@ import type {Album} from "../../core/types";
 import type {Scene, CurItem} from "../discovery/types";
 import {metrics, pose, settle, resist, springStep, DRAG_PX_PER_RECORD, MAX_VELOCITY, type CrateMetrics} from "./crate3d";
 import {knownTint, readTint, fallbackTint, textOn} from "./tint";
+import {t as T, tk, lbl} from "../../i18n/i18n";
 
 const SCENES10 = CUR.SCENES10 as unknown as Scene[];
 const itemsFor = CUR.itemsFor as unknown as (sc: Scene, dec: number | null) => CurItem[];
@@ -39,7 +40,7 @@ export const REFILL_LEFT = 8;
 /** disques sortis d'affilée quand le bac se remplit */
 export const BATCH = 6;
 /** nom du bac global (toutes les scènes mélangées, sur choix explicite) */
-export const ALL_LABEL = "Tous les genres";
+export const ALL_LABEL = tk("Tous les genres");
 
 /* ---------- état ---------- */
 interface BacState {
@@ -56,7 +57,7 @@ const B: BacState = {sc: null, dec: null, st: null, pool: [], all: false, pos: 0
 let V: HTMLElement | null = null, M: CrateMetrics = metrics(0, 0);
 const front = () => B.pool[B.i] || null;
 const scene = () => B.sc as Scene;
-const label = () => B.all ? ALL_LABEL : scene().nom;
+const label = () => B.all ? T(ALL_LABEL) : scene().nom;
 const allDecs = () => [...new Set(SCENES10.flatMap(s => s.decs))].sort();
 const hasDec = (dec: number | null) => !!dec && (B.all ? SCENES10.some(s => itemsFor(s, dec).length) : itemsFor(scene(), dec).length > 0);
 const last = () => Math.max(0, B.pool.length - 1);
@@ -80,6 +81,8 @@ export function showBac() {
   } else if (V && !V.firstChild) render();
   requestAnimationFrame(() => { measure(); layout(); });
 }
+/** langue changée : on redessine l'écran (le contenu du bac reste le même) */
+export function refreshBac() { if (V && V.firstChild) { stopAnim(); render(); } }
 function newStream() {
   const o = {dec: B.widen >= 1 ? null : B.dec, seenOk: !!SET.showSeen, exclude: B.pool.map(akey)};
   B.st = B.all ? makeMixStream(o) : makeStream({...o, sc: scene().id, strict: true});
@@ -94,13 +97,13 @@ function restart() {
 
 /* ---------- écran ---------- */
 function kickText() {
-  return B.dec && B.widen < 1 ? decLabel(B.dec) : "Toutes époques";
+  return B.dec && B.widen < 1 ? decLabel(B.dec) : T("Toutes époques");
 }
 function render() {
   if (!V) return; V.textContent = "";
   const h = el("header", "vhead bac-head"), t = el("div");
   /* le nom de la scène est le bouton « Changer » (scène + époque) */
-  const title = btn("bac-title", null, () => chooser()); title.setAttribute("aria-label", "Changer de scène ou d'époque · " + label());
+  const title = btn("bac-title", null, () => chooser()); title.setAttribute("aria-label", T("Changer de scène ou d'époque · {0}", {0: label()}));
   title.append(el("h1", "", label()), el("i", "", "▾"));
   t.append(el("div", "kick", kickText()), title);
   h.append(t, dayBadge(() => openSheet(dayCard("full"), {closeButton: true}))); V.appendChild(h);
@@ -109,20 +112,20 @@ function render() {
   V.appendChild(why);
   const end = el("div", "bend"); end.id = "bend"; V.appendChild(end);
   const row = el("div", "crow");
-  const go = btn("big cop", null, () => takeOut()); go.innerHTML = ICON.vinyl + "<span>Sortir le disque</span>";
-  row.append(svgBtn("rb", ICON.x, "Écarter ce disque", () => dismiss(B.i)), go, keepBtn(() => front(), "rb")); V.appendChild(row);
+  const go = btn("big cop", null, () => takeOut()); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir le disque") + "</span>";
+  row.append(svgBtn("rb", ICON.x, T("Écarter ce disque"), () => dismiss(B.i)), go, keepBtn(() => front(), "rb")); V.appendChild(row);
   initBin(bin); drawBin(); measure(); layout(); updInfo();
   /* la place change sans redimensionner la fenêtre (mini-lecteur qui apparaît, barres de Safari) : on recalcule */
   binRO?.disconnect();
   if (typeof ResizeObserver !== "undefined") { binRO = new ResizeObserver(() => { measure(); layout(); }); binRO.observe(box); }
 }
 let binRO: ResizeObserver | null = null;
-const playCtx = () => ({ctx: {kind: "bac", label: "Bac " + label() + (B.dec && B.widen < 1 ? " · " + decLabel(B.dec) : "")}});
+const playCtx = () => ({ctx: {kind: "bac", ...lbl(tk("Bac {0}"), {0: label() + (B.dec && B.widen < 1 ? " · " + decLabel(B.dec) : "")})}});
 
 /* ---------- « Changer » : quelle scène (ou tous les genres), quelle époque ---------- */
 function chooser() {
   const root = el("div", "sh-pad");
-  root.append(el("div", "kick", "Remplir le bac"), el("h2", "sh-h", "Quel genre, quelle époque ?"));
+  root.append(el("div", "kick", T("Remplir le bac")), el("h2", "sh-h", T("Quel genre, quelle époque ?")));
   const g = el("div", "scgrid"); root.appendChild(g);
   /* sc = null → « Tous les genres » */
   let sc: Scene | null = B.all ? null : scene(), dec = B.dec;
@@ -132,17 +135,17 @@ function chooser() {
   const draw = () => {
     allBtn.textContent = "";
     const a = btn("scbtn wide" + (sc === null ? " on" : ""), null, () => { sc = null; draw(); });
-    a.append(el("b", "", ALL_LABEL), el("span", "", "Découverte libre · toutes les scènes mélangées")); allBtn.appendChild(a);
+    a.append(el("b", "", T(ALL_LABEL)), el("span", "", T("Découverte libre · toutes les scènes mélangées"))); allBtn.appendChild(a);
     g.textContent = "";
     SCENES10.forEach(s => {
       const b = btn("scbtn" + (s === sc ? " on" : ""), null, () => { sc = s; if (dec && !itemsFor(s, dec).length) dec = null; draw(); });
       b.style.setProperty("--a", s.acc); b.append(el("b", "", s.nom), el("span", "", s.lieu.split(" · ")[0] + " · " + s.annees.replace(/\s/g, ""))); g.appendChild(b);
     });
     decs.textContent = "";
-    [null, ...decsOf(sc)].forEach(d => decs.appendChild(btn("dchip" + (dec === d ? " on" : ""), d ? decLabel(d) : "Toutes", () => { dec = d; draw(); })));
+    [null, ...decsOf(sc)].forEach(d => decs.appendChild(btn("dchip" + (dec === d ? " on" : ""), d ? decLabel(d) : T("Toutes"), () => { dec = d; draw(); })));
   };
   draw();
-  root.appendChild(btn("big cop", "Remplir le bac", () => { closeSheet(); B.all = sc === null; if (sc) B.sc = sc; B.dec = dec; restart(); }));
+  root.appendChild(btn("big cop", T("Remplir le bac"), () => { closeSheet(); B.all = sc === null; if (sc) B.sc = sc; B.dec = dec; restart(); }));
   openSheet(root, {tall: true, closeButton: true});
 }
 
@@ -164,7 +167,7 @@ async function more(): Promise<void> {
   if (!got) {
     /* époque choisie épuisée : on continue sur toutes les époques, MÊME genre */
     if (B.widen === 0 && B.dec) {
-      toast("Plus rien d'inédit en " + decLabel(B.dec) + " · le bac continue sur toutes les époques (" + label() + ")");
+      toast(T("Plus rien d'inédit en {0} · le bac continue sur toutes les époques ({1})", {0: decLabel(B.dec), 1: label()}));
       B.widen = 1; newStream();
       const k = V?.querySelector(".bac-head .kick"); if (k) k.textContent = kickText();
       return more();
@@ -331,22 +334,22 @@ function takeOut(r?: HTMLElement | null) {
   if (r) { const rr = r; rr.classList.add("out"); setTimeout(() => rr.classList.remove("out"), 900); }
   setTimeout(() => NAV.play(al, playCtx()), r ? 420 : 0);
 }
-const endText = () => B.all ? "Tout le catalogue t'a été proposé." : "Tout le " + label() + " disponible t'a été proposé.";
+const endText = () => B.all ? T("Tout le catalogue t'a été proposé.") : T("Tout le {0} disponible t'a été proposé.", {0: label()});
 /** au bout : proposer « Tous les genres » (choix explicite), une autre scène, ou revoir */
 function endChoices(end: HTMLElement) {
-  if (!B.all) end.appendChild(btn("lnk", ALL_LABEL, () => { B.all = true; B.dec = null; restart(); }));
-  end.append(btn("lnk", "Changer de scène", () => chooser()), btn("lnk", "Revoir les déjà proposés", () => { SET.showSeen = true; saveSet(); restart(); }));
+  if (!B.all) end.appendChild(btn("lnk", T(ALL_LABEL), () => { B.all = true; B.dec = null; restart(); }));
+  end.append(btn("lnk", T("Changer de scène"), () => chooser()), btn("lnk", T("Revoir les déjà proposés"), () => { SET.showSeen = true; saveSet(); restart(); }));
 }
 function updInfo() {
   const w = $id("bwhy"), end = $id("bend"); if (!w || !end) return;
   clearTimeout(B.seenT); end.textContent = "";
   const al = front();
   if (!al) {
-    w.textContent = B.done ? endText() : "Je sors le bac…";
+    w.textContent = B.done ? endText() : T("Je sors le bac…");
     if (B.done) endChoices(end);
     return;
   }
-  w.textContent = al.why ? "Pourquoi ce disque : " + al.why : "";
+  w.textContent = al.why ? T("Pourquoi ce disque : {0}", {0: al.why}) : "";
   if (B.done && B.i >= last()) { w.textContent = endText(); endChoices(end); }
   /* resté devant assez longtemps = proposé (ne reviendra plus) */
   B.seenT = setTimeout(() => { if (front() === al) markSeen(al); }, SEEN_AFTER_MS);
