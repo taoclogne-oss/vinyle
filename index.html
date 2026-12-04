@@ -14,9 +14,27 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PHØNO">
+<!-- fond noir dès la première image : PHØNO n'est jamais blanc, même pendant le chargement ou un redémarrage -->
+<style>html,body{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#09090b}#rescue{z-index:99;color:#f4f4f5;text-align:center;background:#09090b;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#rescue button{color:#09090b;background:#ff6b1f;border:0;border-radius:0;min-height:48px;padding:14px 22px;font:600 16px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}</style>
+<script>
+/* FILET DE SÉCURITÉ (sans dépendance, marche même si le reste de l'app n'a pas pu se charger) :
+   si PHØNO n'a pas démarré au bout de 10 s, on affiche « Relancer » au lieu d'un écran vide.
+   L'app retire ce message dès qu'elle est prête (src/app/rescue.ts). Textes dans la langue choisie (ph17:lang). */
+(function(){
+  var W={fr:["PHØNO n'a pas pu s'ouvrir.","Relancer PHØNO"],en:["PHØNO couldn't open.","Restart PHØNO"],es:["PHØNO no ha podido abrirse.","Reiniciar PHØNO"],de:["PHØNO konnte nicht geöffnet werden.","PHØNO neu starten"],it:["Non è stato possibile aprire PHØNO.","Riavvia PHØNO"],ja:["PHØNOを開けませんでした。","PHØNOを再起動"]};
+  window.__phonoRescue=function(){
+    if(window.__phonoOK||document.getElementById("rescue")||!document.body)return;
+    var l="fr";try{l=JSON.parse(localStorage.getItem("ph17:lang")||"null")||(navigator.language||"fr").slice(0,2)}catch(e){}
+    var w=W[l]||W.fr,d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("button");
+    d.id="rescue";p.textContent=w[0];b.type="button";b.textContent=w[1];b.onclick=function(){location.reload()};
+    d.appendChild(p);d.appendChild(b);document.body.appendChild(d);
+  };
+  setTimeout(window.__phonoRescue,10000);
+})();
+</script>
 <link rel="preload" href="./tex/earth-night.jpg" as="image">
-  <script type="module" crossorigin src="./assets/index-DZ_k1pIS.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-DgB6gPJE.css">
+  <script type="module" crossorigin src="./assets/index-sXVtIbq8.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C0NRujE-.css">
 </head>
 <body data-view="atlas">
 <div id="app">
