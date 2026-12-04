@@ -104,6 +104,8 @@ button.ed-row:active{background:var(--card)}
 .edprice b{font:800 var(--fs-xl)/1.1 var(--disp);letter-spacing:var(--track-tight);color:var(--ink)}
 .edprice span:last-child{font-size:var(--fs-sm);color:var(--mut)}
 .edacts{display:flex;flex-direction:column;gap:8px;margin-top:16px}
+.eddgs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.eddgs .pill.on{color:var(--a)}
 .edacts .big{margin:0;width:100%}
 .edacts .big.on{opacity:.75}
 .edsheet .attr{margin:10px 0 0}

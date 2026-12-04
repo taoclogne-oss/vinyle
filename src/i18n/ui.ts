@@ -9,5 +9,6 @@ import {COLLECTION} from "./dict/collection";
 import {SHOP} from "./dict/shop"; import {ONBOARDING} from "./dict/onboarding";
 import {ACCOUNT} from "./dict/account";
 import {PUBLIC} from "./dict/public";
-export const PARTS: Record<string, Dict> = {GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT, PUBLIC};
-export const UI: Dict = Object.assign({}, GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT, PUBLIC);
+import {DISCOGS} from "./dict/discogs";
+export const PARTS: Record<string, Dict> = {GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT, PUBLIC, DISCOGS};
+export const UI: Dict = Object.assign({}, GENERAL, PLATINE, COMMUNITY, COLLECTION, SHOP, ONBOARDING, ACCOUNT, PUBLIC, DISCOGS);

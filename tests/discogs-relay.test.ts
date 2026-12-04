@@ -44,13 +44,63 @@ describe("relais Discogs (fonction Supabase)", () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 
-  it("clé refusée dans l'en-tête : un seul 2e essai avec la clé dans l'adresse, jamais renvoyée au site", async () => {
-    const f = vi.fn(async (u: string) => new Response(u.includes("secret=") ? '{"title":"OK"}' : '{"message":"You must authenticate"}', {status: u.includes("secret=") ? 200 : 401}));
-    const r = await handle(req("releases/9"), ENV, f as unknown as typeof fetch);
-    expect(r.status).toBe(200);
-    expect(f).toHaveBeenCalledTimes(2);
-    expect((f.mock.calls[1] as unknown as [string])[0]).toBe("https://api.discogs.com/releases/9?key=K&secret=S");
-    expect(await r.text()).not.toMatch(/secret|key=/);
+  it("liaison du compte : Discogs → retour → l'appli récupère son pass chiffré, une seule fois", async () => {
+    const E2 = {...ENV, sbUrl: "https://sb.test", sbKey: "sb_secret_x"};
+    const rows = new Map<string, Record<string, unknown>>();
+    const auths: string[] = [];
+    const f = vi.fn(async (u: string, init: RequestInit = {}) => {
+      const h = (init.headers || {}) as Record<string, string>, m = init.method || "GET";
+      if (h.Authorization) auths.push(u.replace(/\?.*/, "") + " " + h.Authorization);
+      if (u.startsWith("https://sb.test/rest/v1/dgs_pending")) {
+        expect(h.apikey).toBe("sb_secret_x");
+        const n = decodeURIComponent((/n=eq\.([^&]+)/.exec(u) || [])[1] || "");
+        if (m === "POST") { const b = JSON.parse(String(init.body)); rows.set(b.n, b); return new Response(null, {status: 201}); }
+        if (m === "PATCH") { rows.set(n, {...rows.get(n), ...JSON.parse(String(init.body))}); return new Response(null, {status: 204}); }
+        if (m === "DELETE") { if (n) rows.delete(n); return new Response(null, {status: 204}); }
+        const r = rows.get(n); return new Response(JSON.stringify(r && (!u.includes("blob=not.is.null") || r.blob) ? [r] : []), {status: 200});
+      }
+      if (u.endsWith("oauth/request_token")) return new Response("oauth_token=RT&oauth_token_secret=RTS&oauth_callback_confirmed=true");
+      if (u.endsWith("oauth/access_token")) return new Response("oauth_token=AT&oauth_token_secret=ATS");
+      if (u.endsWith("oauth/identity")) return new Response('{"username":"Tao"}');
+      return new Response('{"wants":[]}', {status: 200});
+    });
+    const ff = f as unknown as typeof fetch;
+    const at = (path: string, origin = "", method = "GET", extra: Record<string, string> = {}) =>
+      ({method, url: "https://x.supabase.co/functions/v1/clever-api" + path,
+        headers: {get: (k: string) => (k.toLowerCase() === "origin" ? origin || null : extra[k.toLowerCase()] || null)}}) as unknown as Request;
+    const N = "abcdefghijklmnopqrstuvwxyz012345";
+    /* 1) départ : jeton provisoire demandé avec la clé de l'appli, puis envoi sur Discogs */
+    const s1 = await handle(at("/oauth/start?n=" + N + "&back=" + encodeURIComponent("https://taoclogne-oss.github.io/vinyle/next/")), E2, ff);
+    expect(s1.status).toBe(302);
+    expect(s1.headers.get("location")).toBe("https://www.discogs.com/oauth/authorize?oauth_token=RT");
+    expect(auths[0]).toMatch(/oauth_signature="S&"/);
+    const cb = decodeURIComponent((/oauth_callback="([^"]+)"/.exec(auths[0]) || [])[1]);
+    expect(cb).toMatch(/^https:\/\/sb\.test\/functions\/v1\/clever-api\/oauth\/callback\?st=/);
+    expect(JSON.stringify(rows.get(N))).not.toMatch(/RTS/);                          // secret provisoire chiffré
+    /* 2) retour de Discogs : jeton définitif, nom du compte, pass chiffré rangé */
+    const s2 = await handle(at(cb.replace("https://sb.test/functions/v1/clever-api", "") + "&oauth_token=RT&oauth_verifier=V"), E2, ff);
+    expect(s2.headers.get("location")).toBe("https://taoclogne-oss.github.io/vinyle/next/?dgs=ok");
+    expect(auths.find(a => a.includes("access_token"))).toMatch(/oauth_signature="S&RTS"/);
+    expect(String(rows.get(N)!.blob)).not.toMatch(/AT|ATS/);
+    /* 3) l'appli récupère le pass (depuis le site seulement), une seule fois */
+    expect((await handle(at("/oauth/claim?n=" + N), E2, ff)).status).toBe(403);
+    const c = await handle(at("/oauth/claim?n=" + N, "https://taoclogne-oss.github.io"), E2, ff);
+    const j = await c.json() as {pass: string; user: string};
+    expect(j.user).toBe("Tao");
+    expect((await handle(at("/oauth/claim?n=" + N, "https://taoclogne-oss.github.io"), E2, ff)).status).toBe(404);
+    /* 4) au nom de la personne : seulement SON compte, signé avec son jeton */
+    const O = "https://taoclogne-oss.github.io";
+    const u = (p: string, m = "GET") => handle(at("?p=" + encodeURIComponent(p), O, m, {"x-dgs": j.pass}), E2, ff);
+    expect((await u("users/tao/wants?per_page=100")).status).toBe(200);
+    expect(auths[auths.length - 1]).toMatch(/oauth_token="AT".*oauth_signature="S&ATS"|oauth_signature="S&ATS".*oauth_token="AT"/);
+    expect((await u("users/tao/collection/folders/1/releases/9", "POST")).status).toBe(200);
+    expect((await u("users/tao/wants/9", "PUT")).status).toBe(200);
+    expect((await u("users/quelquun/wants")).status).toBe(400);
+    expect((await u("users/tao/collection/folders/1/releases/9", "DELETE")).status).toBe(400);
+    expect((await handle(at("?p=releases%2F9", O, "GET", {"x-dgs": "faux"}), E2, ff)).status).toBe(401);
+    /* refus ou retour mal formé : on revient sur le site sans rien lier */
+    expect((await handle(at("/oauth/callback?st=nimporte&oauth_token=RT&oauth_verifier=V"), E2, ff)).headers.get("location")).toBe("https://taoclogne-oss.github.io/vinyle/?dgs=no");
+    expect((await handle(at("/oauth/start?n=court"), E2, ff)).status).toBe(400);
   });
 
   it("répond au contrôle préalable du navigateur et dit clairement quand la clé manque", async () => {
@@ -139,6 +189,55 @@ describe("l'appli passe par le relais", () => {
     expect(urls).toEqual(["database/search?type=release&catno=MOON-1&per_page=100"]);   // on ne redemande plus la fiche refusée
     const p3 = d.release(99).then(() => "ok", (e: Error) => e.message); await settle();
     expect(await p3).toMatch(/401/);                                                      // sans indice : l'erreur est dite, rien d'inventé
+  });
+
+  it("compte lié : pass récupéré, synchro (ajouts seulement, wantlist sans les disques possédés), envoi vers Discogs", async () => {
+    vi.resetModules(); localStorage.clear(); vi.useFakeTimers();
+    const calls: string[] = [];
+    const item = (id: number, a: string, t: string, extra: Record<string, unknown> = {}) => ({id, date_added: "2026-11-0" + (id % 9 + 1) + "T10:00:00-08:00",
+      basic_information: {id, title: t, year: 1982, artists: [{name: a + " (2)", join: ""}], labels: [{name: "Moon (3)", catno: "MOON-" + id}],
+        formats: [{name: "Vinyl", descriptions: ["LP", "Album"]}], cover_image: "https://i.discogs.com/" + id + ".jpg", genres: ["Pop"], ...extra}});
+    vi.stubGlobal("fetch", vi.fn(async (u: string, init: RequestInit = {}) => {
+      const H = {headers: {"x-phono-relay": "1"}};
+      const p = decodeURIComponent(u.split("?p=")[1] || u);
+      calls.push((init.method || "GET") + " " + p + ((init.headers as Record<string, string> || {})["x-dgs"] ? " +pass" : ""));
+      if (u.includes("/oauth/claim")) return new Response('{"pass":"PASS","user":"Tao"}', {status: 200});
+      if (p.startsWith("users/Tao/collection/folders/0/releases")) return new Response(JSON.stringify({pagination: {pages: 1},
+        releases: [item(1, "Tatsuro Yamashita", "For You"), item(2, "Mariya Takeuchi", "Variety")]}), {status: 200, ...H});
+      if (p.startsWith("users/Tao/wants?")) return new Response(JSON.stringify({pagination: {pages: 1},
+        wants: [item(3, "Anri", "Timely!!"), item(1, "Tatsuro Yamashita", "For You")]}), {status: 200, ...H});
+      if (p.startsWith("users/Tao/collection/releases/9")) return new Response('{"releases":[{"instance_id":1}]}', {status: 200, ...H});
+      if (p.startsWith("users/Tao/collection/releases/")) return new Response('{"message":"not found"}', {status: 404, ...H});
+      return new Response("{}", {status: 201, ...H});
+    }));
+    const st = await import("../src/core/store");
+    st.toggleOwned({id: "x", a: "Tatsuro Yamashita", t: "For You"} as never);              // déjà là, sans édition
+    st.toggleWanted({id: "y", a: "Mariya Takeuchi", t: "Variety"} as never);                // recherché, et en fait possédé sur Discogs
+    const u = await import("../src/services/discogs-user");
+    expect(u.dgsReady()).toBe(true);
+    const url = u.dgsStartUrl("https://taoclogne-oss.github.io/vinyle/");
+    expect(url).toMatch(/^https:\/\/proj\.supabase\.co\/functions\/v1\/clever-api\/oauth\/start\?n=[A-Za-z0-9_-]{24}&back=https%3A%2F%2Ftaoclogne/);
+    expect(u.dgsPending()).toBe(true);
+    expect(await u.dgsClaim()).toBe(true);
+    expect(u.dgsLink()).toMatchObject({pass: "PASS", user: "Tao"});
+    expect(localStorage.getItem("ph17auth:discogs")).toMatch(/PASS/);
+    expect(Object.keys(localStorage).filter(k => k.startsWith("ph17:")).join(" ")).not.toMatch(/discogs|dgs/);   // jamais dans la sauvegarde
+    const p = u.dgsSync(); await settle(); const r = await p;
+    expect(r).toEqual({own: 1, want: 1, seen: 4});
+    const own = st.owned(), want = st.wanted();
+    expect(own.map(x => x.a + " — " + x.t).sort()).toEqual(["Mariya Takeuchi — Variety", "Tatsuro Yamashita — For You"]);
+    expect(st.editionOf(own.find(x => x.t === "For You"))).toMatchObject({id: 1, label: "Moon", catno: "MOON-1", fmt: "Vinyl, LP, Album"});
+    expect(want.map(x => x.t)).toEqual(["Timely!!"]);                                       // possédé → plus dans la wishlist
+    expect(calls.filter(c => c.includes("users/")).every(c => c.endsWith("+pass"))).toBe(true);
+    /* envoyer une édition */
+    const a1 = u.dgsAdd("coll", 9); await settle(); expect(await a1).toBe("already");
+    const a2 = u.dgsAdd("coll", 10); await settle(); expect(await a2).toBe("added");
+    expect(calls).toContain("POST users/Tao/collection/folders/1/releases/10 +pass");
+    const a3 = u.dgsAdd("want", 11); await settle(); expect(await a3).toBe("added");
+    expect(calls).toContain("PUT users/Tao/wants/11 +pass");
+    u.dgsUnlink();
+    expect(u.dgsLink()).toBeNull();
+    expect(st.owned()).toHaveLength(2);                                                   // délier ne retire rien
   });
 
   it("une erreur venue du relais (limite atteinte) est dite, sans repasser en direct", async () => {

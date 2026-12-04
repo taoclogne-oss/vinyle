@@ -24,6 +24,7 @@ import {albumSheet} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
 import type {Album} from "../../core/types";
 import {t as T, tk, tn, lbl, fmtNum} from "../../i18n/i18n";
+import {dgsLink, dgsAdd} from "../../services/discogs-user";
 
 const MOCK = typeof location !== "undefined" && new URLSearchParams(location.search).has("mock");
 const searchAny = searchAlbumsAny as unknown as (q: string) => Promise<Album[]>;
@@ -498,6 +499,21 @@ async function openEdition(al: Album, v: ClassedEdition, p0: Price | null, after
   const facts = el("div", "edfacts"); facts.appendChild(el("p", "muted", T("Je lis la fiche Discogs…"))); root.appendChild(facts);
   const pr = el("div", "edprice"); root.appendChild(pr);
   const acts = el("div", "edacts"); root.appendChild(acts);
+  /* compte Discogs lié : envoyer cette édition dans sa collection ou sa wantlist Discogs */
+  if (dgsLink()) {
+    const dg = el("div", "eddgs");
+    const send = (b: HTMLButtonElement, kind: "coll" | "want") => async () => {
+      if (b.disabled) return; b.disabled = true;
+      try {
+        const r = await dgsAdd(kind, v.id);
+        toast(kind === "want" ? T("Ajouté à ta wantlist Discogs") : r === "already" ? T("Déjà dans ta collection Discogs") : T("Ajouté à ta collection Discogs"));
+        b.classList.add("on"); b.textContent = "✓ " + b.textContent!.replace(/^\+\s*/, "");
+      } catch (e) { b.disabled = false; toast(T("Discogs ne répond pas pour l'instant. Réessaie dans un moment.")); }
+    };
+    const bc = btn("pill ghost", T("+ Ma collection Discogs")), bw = btn("pill ghost", T("+ Ma wantlist Discogs"));
+    bc.onclick = send(bc, "coll"); bw.onclick = send(bw, "want");
+    dg.append(bc, bw); root.appendChild(dg);
+  }
   root.appendChild(link("srcbtn", T("Voir cette édition sur Discogs ↗"), "https://www.discogs.com/release/" + v.id));
   root.appendChild(el("p", "attr", T("Data provided by Discogs.")));
   const tagsOf = (list: string[]) => { tags.textContent = ""; list.forEach(x => tags.appendChild(el("span", "edtag", T(x)))); if (!list.length) tags.remove(); };

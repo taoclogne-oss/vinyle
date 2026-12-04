@@ -4,7 +4,7 @@
    · Bibliothèque : coups de cœur · mis de côté (consultables hors ligne) · mes vinyles (« Je l'ai »).
    · Passeport PHØNO : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
    · Bacs : tes sélections (créer, écouter, partager par lien, recevoir).
-   · Réglages : compte (lot 4), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
+   · Réglages : compte (lot 4), compte Discogs (lier, synchroniser), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
      sauvegarde (exporter / importer), mentions.
    ===================================================================== */
 import "./coll.css";
@@ -29,6 +29,7 @@ import {isStandalone, openInstall} from "../onboarding/install";
 import {startTour} from "../onboarding/tour";
 import {accountReady, accountUser, onAccount} from "../account/account";
 import {drawAccount} from "../account/ui-account";
+import {drawDiscogs, initDiscogs} from "./ui-discogs";
 
 type Tab = "bib" | "pass" | "crates" | "set";
 type Shelf = "hearts" | "side" | "vinyls";
@@ -46,6 +47,7 @@ let shelf: Shelf = "hearts";
 export function mountColl(view: HTMLElement) {
   V = view; onChange(() => { if (NAV.view() === "coll") showColl(); });
   onAccount(() => { if (NAV.view() === "coll" && tab === "set") showColl(); });     // connexion, envoi de la copie…
+  initDiscogs(() => { if (NAV.view() === "coll" && tab === "set") showColl(); });   // compte Discogs lié : retour de Discogs, synchro
 }
 /** ouvre Collection (t : onglet ; les anciens noms « side » et « hearts » ouvrent la Bibliothèque) */
 export function showColl(t?: string) {
@@ -328,6 +330,7 @@ function drawSet(b: HTMLElement) {
   const row = (title: string, sub: string, control: HTMLElement) => { const r = el("div", "srow"); const d = el("div"); d.append(el("b", "", title), el("span", "", sub)); r.append(d, control); b.appendChild(r); };
   const sw = (on: boolean, fn: (v: boolean) => void) => { const s = btn("sw" + (on ? " on" : ""), null, () => { const v = !s.classList.contains("on"); s.classList.toggle("on", v); s.setAttribute("aria-pressed", String(v)); fn(v); }); s.setAttribute("aria-pressed", String(on)); s.appendChild(el("i")); return s; };
   drawAccount(b);                                     // compte en ligne (seulement s'il est configuré)
+  drawDiscogs(b, () => { if (NAV.view() === "coll" && tab === "set") showColl(); });   // compte Discogs (seulement si le relais existe)
   b.appendChild(sec("", T("Langue")));
   b.appendChild(langPicker());
   /* prise en main : installer l'app, relancer la visite guidée */

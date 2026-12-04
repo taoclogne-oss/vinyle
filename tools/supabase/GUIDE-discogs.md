@@ -30,6 +30,12 @@ Environ 10 minutes, sur l'ordinateur. Personne d'autre que toi ne voit la clé :
 5. Dans la fonction → onglet **Settings** : désactive **Verify JWT** (« Enforce JWT verification ») → Save.
    Sans ça, les visiteurs sans compte seraient refusés.
 
+## 4. Liaison des comptes Discogs (bouton « Lier » dans Réglages)
+1. **SQL Editor** → « + New query » → colle **tout** `tools/supabase/discogs.sql` → **Run** (« Success »).
+2. Remplace le code de **clever-api** (voir ci-dessous) par la dernière version.
+3. Sur discogs.com/settings/developers → appli PHØNO → **Callback URL** :
+   `https://aodmbhveepqoltepigtr.supabase.co/functions/v1/clever-api/oauth/callback` → enregistre.
+
 ## Mettre à jour le code plus tard
 Fonction **clever-api** → onglet **Code** → Ctrl+A, Suppr, coller le nouveau code → **Deploy**.
 
@@ -37,6 +43,7 @@ Fonction **clever-api** → onglet **Code** → Ctrl+A, Suppr, coller le nouveau
 Dis-le à Claude : il vérifie que le relais répond et que le Shop retrouve éditions et prix.
 
 ## Bon à savoir
-- Le relais ne fait que **lire** des données publiques (fiche d'édition, éditions, prix, recherche), seulement pour le site PHØNO.
+- Sans compte lié, le relais ne fait que **lire** des données publiques (éditions, prix, recherche), seulement pour le site PHØNO.
+- Compte lié : le jeton Discogs de la personne reste **chiffré** (le téléphone ne peut rien en faire seul) ; le relais n'agit que sur SON compte (collection, wantlist).
 - Limite Discogs : 60 demandes par minute pour toute l'appli. Le relais garde les réponses en mémoire (prix 30 min, le reste 6 h).
 - Pour changer la clé un jour : Discogs → regénère le secret → remplace `DISCOGS_SECRET` dans Supabase.

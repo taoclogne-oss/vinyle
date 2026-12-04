@@ -206,6 +206,27 @@ export function setWantedEdition(al: Album, ed: VinylEdition) {
   if (it) it.ed = ed; else WA.unshift({...slim(al), target: null, ed, at: Date.now()});
   sv("want", WA); emit("vinyl");
 }
+/** import (Discogs) : ajoute ce qui manque, ne supprime jamais rien ; complète l'édition si elle n'était pas précisée.
+ *  Un disque possédé sort de la wishlist (comme « Je l'ai ») ; un disque déjà possédé n'entre pas dans la wishlist. */
+export function mergeVinyl(own: Owned[], want: Wanted[]): {own: number; want: number} {
+  let o = 0, w = 0;
+  own.forEach(it => {
+    const k = akey(it), cur = OW.find(x => akey(x) === k);
+    if (cur) { if (!editionOf(cur) && it.ed) cur.ed = it.ed; }
+    else { OW.push(it); o++; }
+    const j = WA.findIndex(x => akey(x) === k); if (j >= 0) WA.splice(j, 1);
+  });
+  want.forEach(it => {
+    const k = akey(it);
+    if (OW.some(x => akey(x) === k)) return;
+    const cur = WA.find(x => akey(x) === k);
+    if (cur) { if (!editionOf(cur) && it.ed) cur.ed = it.ed; }
+    else { WA.push(it); w++; }
+  });
+  OW.sort((a, b) => (b.at || 0) - (a.at || 0)); WA.sort((a, b) => (b.at || 0) - (a.at || 0));
+  sv("own", OW); sv("want", WA); emit("vinyl");
+  return {own: o, want: w};
+}
 /** met à jour les infos d'alerte d'un disque de la wishlist (prévenir si remis en vente, dernier prix vu, alerte) */
 export function patchWanted(al: Pick<Album, "a" | "t">, patch: Partial<Pick<Wanted, "restock" | "last" | "hit">>, quiet = false) {
   const it = WA.find(x => akey(x) === akey(al)); if (!it) return;

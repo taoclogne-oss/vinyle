@@ -13,7 +13,7 @@ import {tk} from "../i18n/i18n";
 import {SUPABASE_URL} from "../features/account/config";
 
 type Json = Record<string, unknown> & {[k: string]: any};   // eslint-disable-line @typescript-eslint/no-explicit-any
-const jsonp = jsonpJS as unknown as (url: string) => Promise<{meta?: {status?: number}; data?: Json} | null>;
+const jsonp = (url: string) => (jsonpJS as unknown as (url: string) => Promise<{meta?: {status?: number}; data?: Json} | null>)(url);
 
 /** écart minimal entre deux requêtes Discogs (25 / minute sans compte) */
 export const DISCOGS_GAP_MS = 2600;
@@ -25,11 +25,16 @@ const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
  *  gardée secrète côté serveur. Relais absent ou injoignable → null (on tente alors Discogs en direct, comme avant). */
 /** nom de la fonction dans Supabase (choisi par Supabase au déploiement : on le garde) */
 export const DISCOGS_FN = "clever-api";
-const RELAY = SUPABASE_URL ? SUPABASE_URL + "/functions/v1/" + DISCOGS_FN + "?p=" : "";
-async function viaRelay(path: string): Promise<Response | null> {
+/** adresse du relais (vide sans Supabase configuré) */
+export const RELAY_FN = SUPABASE_URL ? SUPABASE_URL + "/functions/v1/" + DISCOGS_FN : "";
+const RELAY = RELAY_FN ? RELAY_FN + "?p=" : "";
+/** options d'une requête : méthode, et « pass » Discogs de la personne (compte lié) pour agir en son nom */
+export interface DOpts { method?: "GET" | "POST" | "PUT" | "DELETE"; pass?: string }
+async function viaRelay(path: string, o?: DOpts): Promise<Response | null> {
   if (!RELAY) return null;
   try {
-    const r = await fetch(RELAY + encodeURIComponent(path));
+    const r = o && o.pass ? await fetch(RELAY + encodeURIComponent(path), {method: o.method || "GET", headers: {"x-dgs": o.pass}})
+      : await fetch(RELAY + encodeURIComponent(path));
     return r.headers.get("x-phono-relay") ? r : null;   // la réponse vient bien du relais (pas d'une page d'erreur Supabase)
   } catch (e) { return null; }
 }
@@ -37,15 +42,18 @@ let dLast = 0, dChain: Promise<unknown> = Promise.resolve();
 /** une requête Discogs, dans la file d'attente (jamais deux à moins de 2,6 s).
  *  Requête directe (Discogs l'autorise depuis une page web) ; l'ancienne méthode JSONP reste en secours
  *  (elle ne marche pas pour la fiche d'une édition, d'où le changement). */
-export function dGet(path: string): Promise<Json> {
+export function dGet(path: string, o?: DOpts): Promise<Json> {
   const run = async () => {
     const w = Math.max(0, dLast + DISCOGS_GAP_MS - Date.now()); if (w) await sleep(w); dLast = Date.now();
     const url = "https://api.discogs.com/" + path;
-    let res: Response | null = await viaRelay(path);
+    let res: Response | null = await viaRelay(path, o);
+    if (!res && o && o.pass) throw new Error("discogs relay");                 // au nom de la personne : seulement par le relais
     if (!res) { try { res = await fetch(url); } catch (e) { res = null; } }   // réseau ou blocage : on tente le secours
     if (res) {
       if (!res.ok) throw new Error("discogs " + res.status);
-      return await res.json() as Json;
+      if (res.status === 204) return {} as Json;
+      const txt = await res.text();
+      return (txt ? JSON.parse(txt) : {}) as Json;
     }
     const r = await jsonp(url);
     if (!r || !r.meta || (r.meta.status || 0) >= 400) throw new Error("discogs " + (r && r.meta && r.meta.status));
@@ -115,7 +123,9 @@ export function pressTags(r: {formats?: Json[]; notes?: string; country?: string
 }
 /** ce qu'on sait déjà d'une édition (liste des éditions) : sert à la retrouver par la recherche */
 export interface ReleaseHint { catno?: string; label?: string; t?: string; y?: number | null }
-let releaseLocked = false;
+let releaseLocked = false, userPass: string | null = null;
+/** pass Discogs de la personne (compte lié) : la fiche complète d'une édition redevient lisible (note comprise) */
+export function setDiscogsPass(p: string | null) { userPass = p; if (p) releaseLocked = false; }
 /** fiche d'une édition reconstituée depuis la recherche Discogs (même édition : même numéro), sans la note Discogs */
 async function releaseBySearch(id: number, h: ReleaseHint): Promise<ReleaseInfo> {
   const e = encodeURIComponent, cat = String(h.catno || "").split(",")[0].trim();   // « 1J 066, 1 J 066 » → le premier numéro
@@ -144,12 +154,12 @@ async function releaseBySearch(id: number, h: ReleaseHint): Promise<ReleaseInfo>
 export async function release(id: number, hint?: ReleaseHint): Promise<ReleaseInfo> {
   const k = "ph17dr:" + id, c = rd<ReleaseInfo>(k, VERSIONS_TTL_H); if (c) return c;
   let d: Json;
-  if (releaseLocked && hint) { const v = await releaseBySearch(id, hint); wr(k, v); return v; }
-  try { d = await dGet(`releases/${id}`); }
+  if (releaseLocked && hint && !userPass) { const v = await releaseBySearch(id, hint); wr(k, v); return v; }
+  try { d = await dGet(`releases/${id}`, userPass ? {pass: userPass} : undefined); }
   catch (e) {
     /* depuis décembre 2026, la fiche d'une édition exige le compte d'un utilisateur : on la retrouve par la recherche */
-    if (!hint || !/401/.test(String((e as Error).message))) throw e;
-    releaseLocked = true;
+    if (!hint || !/401|relay/.test(String((e as Error).message))) throw e;
+    if (!userPass) releaseLocked = true;
     const v = await releaseBySearch(id, hint); wr(k, v); return v;
   }
   const cm = (d && d.community) || {};

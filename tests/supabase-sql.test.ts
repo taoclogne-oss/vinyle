@@ -37,6 +37,7 @@ beforeAll(async () => {
   await db.exec(SQL("schema.sql"));
   await db.exec(SQL("communaute.sql"));
   await db.exec(SQL("communaute.sql")); /* se relance sans danger */
+  await db.exec(SQL("discogs.sql")); await db.exec(SQL("discogs.sql"));
   for (const [u, p] of [[A, "Tao"], [B, "Bea"], [C, "Cleo"], [D, "Dani"], [M, "Modo"]]) await as(u, "insert into public.pub_profiles (pseudo) values ($1)", [p]);
 }, 60000);
 
@@ -140,5 +141,12 @@ describe("Communauté publique : règles de la base (communaute.sql)", () => {
     await as(C, "select public.delete_my_account()");
     expect((await db.query("select 1 from public.pub_profiles where id = $1", [C])).rows.length).toBe(0);
     expect((await db.query("select 1 from public.pub_reviews where user_id = $1", [C])).rows.length).toBe(0);
+  });
+  it("liaison Discogs : la salle d'attente est fermée aux visiteurs et aux comptes", async () => {
+    await db.query("insert into public.dgs_pending (n, blob, username) values ($1, $2, $3)", ["abcdefghijklmnopqrstuvwxyz", "secret", "tao"]);
+    await fails(as(null, "select * from public.dgs_pending"));
+    await fails(as(A, "select * from public.dgs_pending"));
+    await fails(as(A, "insert into public.dgs_pending (n) values ('zzzzzzzzzzzzzzzzzzzzzz')"));
+    await fails(db.query("insert into public.dgs_pending (n) values ('court')"));
   });
 });
