@@ -16,6 +16,7 @@ import {EARTH_VS, EARTH_FS, SUN} from "./earth-shader";
 import {makeStars, drawStars, type StarLayer} from "./stars";
 import {K_MIN, K_MAX, K_HI, ease, clampK, clampLat, lonDelta, vectorFade, focusLat, placeLabel, overlaps, sceneSub, worldAlpha, worldDotR, K_WORLD_LABELS, WORLD_LABELS_MAX, indexLines, linesInView, viewAngle as viewAngleOf, type Line} from "./globe-math";
 import type {WorldGenre} from "../../data/mondial";
+import {countryName, onLang} from "../../i18n/i18n";
 
 interface Country { c: string; n: number; name: string; r: string; ll: [number, number]; k: number }
 const COUNTRIES = COUNTRIES_JS as unknown as Country[];
@@ -67,7 +68,10 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   let tween: {t0: number; ms: number; a: {lon: number; lat: number; k: number}; b: {lat: number; k: number}; dl: number; done?: () => void; arc: number} | null = null;
   let inertia: {vx: number; vy: number} | null = null;
   const geo: {lo: Geo | null; hi: Geo | null} = {lo: null, hi: null}; let loadingHi = false;
-  const LABELS = COUNTRIES.filter(c => c.k < 30).sort((a, b) => a.k - b.k).map(c => ({c, name: c.name.toUpperCase(), ext: 90 / c.k}));
+  const LABELS = COUNTRIES.filter(c => c.k < 30).sort((a, b) => a.k - b.k).map(c => ({c, name: "", ext: 90 / c.k}));
+  /* noms des pays dans la langue choisie (seul le texte change : dessin, position et taille des étiquettes identiques) */
+  const nameLabels = () => { for (const Lb of LABELS) Lb.name = countryName(Lb.c.c, Lb.c.name).toUpperCase(); dirty = true; };
+  nameLabels(); onLang(nameLabels);
 
   /* ---------- contours (fichiers statiques, hors du code de l'app) ---------- */
   /* fichier TopoJSON brut (world-atlas), lu tel quel */
