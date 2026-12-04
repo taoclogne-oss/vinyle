@@ -3,6 +3,8 @@ import type {Album} from "../src/core/types";
 
 const net = vi.hoisted(() => ({resolved: null as Album | null}));
 vi.mock("../src/services/data", () => ({resolveItem: async () => net.resolved, searchAlbumsAny: async () => [], loadArtist: async () => [], resolvedSync: () => false, dzRelated: async () => [], srcOf: () => "apple", itunesDown: () => false}));
+/* ici : l'appli sans compte en ligne (config vide) ; la Communauté publique est testée dans public.test.ts */
+vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));
 vi.mock("../src/features/platine/player", () => ({P: {al: null}, current: () => null}));
 
 const SHELL = `<div id="app"><main id="views"><section class="view" id="v-comm"></section></main>

@@ -61,6 +61,11 @@ export const onAccount = (fn: () => void) => { subs.add(fn); return () => { subs
 const changed = () => subs.forEach(fn => { try { fn(); } catch (e) { /* un écran en erreur ne bloque pas le compte */ } });
 const set = (s: Status) => { if (status !== s) { status = s; changed(); } };
 export const accountUser = () => user;
+/** jeton de la session (rafraîchi si besoin) pour la Communauté publique ; null sans compte (la bibliothèque n'est pas chargée) */
+export async function accessToken(): Promise<string | null> {
+  if (!user || !accountReady()) return null;
+  try { const c = await sb(); const {data} = await c.auth.getSession(); return data.session ? data.session.access_token : null; } catch (e) { return null; }
+}
 export const accountState = () => ({status, at: S ? S.at : 0});
 export const bindAccountUI = (x: AccountUI) => { ui = x; };
 /** recharger l'app après une récupération (remplacé dans les tests) */
@@ -377,6 +382,8 @@ export async function signOut(): Promise<void> {
 export async function deleteAccount(): Promise<{ok: true} | {ok: false; why: string}> {
   try {
     const c = await sb();
+    /* photo de profil publique (Communauté) : le fichier n'est pas effacé par la base, on l'enlève d'abord */
+    if (user) { try { await c.storage.from("avatars").remove([user.id + ".jpg"]); } catch (e) { /* pas de photo */ } }
     const {error} = await c.rpc("delete_my_account");
     if (error) return {ok: false, why: why(error)};
     try { await c.auth.signOut({scope: "local"}); } catch (e) { /* le compte n'existe plus */ }

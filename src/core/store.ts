@@ -88,10 +88,11 @@ export function toggleHeart(al: Album, tr: HeartTrack | null) {
 /** auteur d'un avis reçu : pseudo, grade et variété calculés sur SON téléphone (non vérifiables) */
 export interface ReviewBy { name: string; grade: string; gi: number; v: number }
 /** un avis sur un album (tr = null) ou sur un morceau ; by = null → c'est le mien */
-export interface Review { id: string; a: string; t: string; tr: string | null; y: number | null; cover: string | null; al: Slim | null; note: number; text: string; at: number; by: ReviewBy | null }
+export interface Review { id: string; a: string; t: string; tr: string | null; y: number | null; cover: string | null; al: Slim | null; note: number; text: string; at: number; by: ReviewBy | null; pub?: boolean }
 export const REVIEW_MAX = 600;
 const REVIEWS: Review[] = ld<Review[]>("reviews", []), RECEIVED: Review[] = ld<Review[]>("revin", []);
-const rkey = (x: Pick<Review, "a" | "t" | "tr">) => akey(x) + "#" + ukey(x.tr || "");
+/** clé d'un avis : disque (artiste + titre) + morceau ; sert aussi d'identifiant dans la Communauté publique */
+export const rkey = (x: Pick<Review, "a" | "t" | "tr">) => akey(x) + "#" + ukey(x.tr || "");
 /** note ramenée entre 0 et 10, au demi-point */
 export const clampNote = (n: unknown) => { const v = Math.round(Number(n) * 2) / 2; return isFinite(v) ? Math.max(0, Math.min(10, v)) : 0; };
 export const myReviews = () => REVIEWS;
@@ -105,9 +106,12 @@ export function saveReview(al: Album, tr: string | null, note: number, text: str
   const old = myReviewOf(al, tr);
   const r: Review = {id: old ? old.id : "r" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6), a: al.a, t: al.t, tr: tr || null, y: Number(al.y0 || al.year) || null,
     cover: al.cover || null, al: slim(al), note: clampNote(note), text: String(text || "").trim().slice(0, REVIEW_MAX), at: Date.now(), by: null};
+  if (old && old.pub) r.pub = true;
   if (old) REVIEWS.splice(REVIEWS.indexOf(old), 1);
   REVIEWS.unshift(r); sv("reviews", REVIEWS); emit("review"); return r;
 }
+/** publié (ou non) dans la Communauté publique */
+export function setReviewPub(id: string, on: boolean) { const r = REVIEWS.find(x => x.id === id); if (r && !!r.pub !== on) { if (on) r.pub = true; else delete r.pub; sv("reviews", REVIEWS); emit("review"); } }
 export function deleteReview(id: string) { const i = REVIEWS.findIndex(x => x.id === id); if (i >= 0) { REVIEWS.splice(i, 1); sv("reviews", REVIEWS); emit("review"); } }
 /** ajoute un avis reçu par lien à mon fil (false s'il y était déjà) */
 export function addReceived(r: Review): boolean {

@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (297 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (320 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -57,6 +57,12 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Table `backups` : copie des clés `ph17:` comme « Exporter », **sauf** lang, vinyl-style, onboarding, resume ; `seen` voyage mais ne déclenche pas d'envoi seul. Envoi 15 s après le dernier changement (max 2 min), et à la mise en arrière-plan. Numérotée (`rev`) : un envoi refusé (autre appareil passé avant) → fiche « Quelle collection garder ? » ; rien n'est écrasé sans réponse. Copie plus récente ailleurs → récupérée seule si ce téléphone n'a rien à perdre (l'app se recharge), sinon on demande. Un lien reçu à l'ouverture n'est jamais recouvert.
 - Clés hors `ph17:` (jamais exportées) : `ph17auth:session` (jeton), `ph17auth:sync` ({uid, rev, dirty, at, prof}) ; `sessionStorage` `ph17auth:restored` (message après récupération).
 - Projet gratuit mis en pause après 7 jours sans visite (Restore project) : l'app marche, le compte affiche « hors ligne ». **Réveil** (accord de Tao, 04/12) : `.github/workflows/reveil-supabase.yml` sur la branche **`main`** (les tâches programmées ne tournent que sur la branche par défaut), lundi et jeudi, clé publique seulement ; échoue (e-mail GitHub) si le projet ne répond plus. GitHub coupe les tâches programmées d'un dépôt public sans aucun commit pendant 60 jours. Tests : `tests/account.test.ts` avec le faux serveur `tests/fixtures/fake-supabase.ts` (mêmes règles : chacun ne touche que sa ligne).
+
+## Communauté publique (Supabase) — 04/12/2026
+- Choix de Tao : lecture ouverte à tous (même sans compte) ; publier, signaler, bloquer = compte ; v1 = avis + fil + profils (pas de j'aime / suivre / commentaires) ; photo de profil publique ; masqué automatiquement après 3 signalements de personnes différentes ; Tao modère. Les avis par lien (#avis=) restent.
+- Base : `tools/supabase/communaute.sql` (installé par Tao) — tables `pub_profiles`, `pub_reviews`, `pub_reports`, `pub_blocks`, `pub_admins`, RPC `mod_queue` / `mod_set_hidden` / `mod_delete_review`, dossier Storage `avatars` (<id>.jpg, 300 Ko). Testée sur un vrai Postgres : `tests/supabase-sql.test.ts` (PGlite). Droits par colonne : pas d'« upsert » PostgREST sur les avis → on cherche puis PATCH ou POST.
+- Appli : `src/features/community/public.ts` (requêtes REST directes ; lecture avec la clé publique seulement, sans charger la bibliothèque Supabase ; jeton via `accessToken()` d'account.ts quand on est connecté), `ui-public.ts` (fil « Tout le monde », profils, signaler, bloquer, création du profil public avec les **règles de la Communauté**, écran Modération visible seulement si `pub_admins` contient le compte). `ui-community.ts` : puce « Tout le monde » par défaut quand le compte est configuré ; interrupteur « Publier dans la Communauté » dans l'éditeur ; drapeau `pub` sur l'avis local (clé `ph17:reviews`). Config vide = Communauté d'avant, inchangée.
+- « Supprimer mon compte » enlève d'abord la photo (Storage), puis la base efface profil public et avis. Tests : `tests/public.test.ts` (fetch simulé).
 
 ## Jamais d'écran vide (04/12/2026)
 - `index.html` : fond noir en ligne dès la première image + petit script autonome : si l'app n'est pas prête après 10 s, message « Relancer PHØNO » (6 langues, lit `ph17:lang`). `src/app/rescue.ts` (`guardBoot` dans main.ts) : marque l'app prête (`window.__phonoOK`) et retire ce message ; au retour au premier plan, écran vide → relance, au plus une fois par minute (sessionStorage `phono-rescue`).

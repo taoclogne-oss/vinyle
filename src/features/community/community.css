@@ -55,3 +55,43 @@
 
 /* l'auteur : pastille carrée, nom en gras, badge de grade bien distinct */
 .cm-card:not(.compact) .avatar.sm{width:32px;height:32px;font-size:var(--fs-sm);background:var(--card2)}
+
+/* ---------- Communauté publique (ui-public.ts) ---------- */
+.cm-me{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:0 20px 12px}
+.cm-meb{display:flex;align-items:center;gap:10px;min-height:44px;padding:0;background:none;border:0;color:var(--ink);font:600 var(--fs-md) var(--sans);text-align:left}
+.cm-meb .avatar.sm{width:32px;height:32px;font-size:var(--fs-sm)}
+.cm-name{display:block;max-width:100%;padding:0;background:none;border:0;color:var(--ink);font-size:var(--fs-md);font-weight:650;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-decoration:underline;text-decoration-color:var(--line2);text-underline-offset:3px}
+.cm-pub{font:500 var(--fs-meta) var(--mono);color:var(--cop);letter-spacing:.08em;text-transform:uppercase}
+.cm-hidden{padding:10px 12px;background:var(--card);box-shadow:inset 3px 0 0 var(--cop);font-size:var(--fs-sm);color:var(--ink)}
+.cm-acts .hb.globe.on svg{stroke:var(--cop)}
+.cm-wait{margin:28px 20px;text-align:center;font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cm-more{display:block;margin:16px auto 24px}
+/* fiche « ⋯ », signaler : une ligne par choix */
+.cm-menu{display:flex;flex-direction:column}
+.cm-mrow{display:flex;align-items:center;width:100%;min-height:52px;padding:0 2px;background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 var(--fs-md) var(--sans);text-align:left}
+.cm-mrow.warn{color:var(--cop)}
+.cm-menu .sh-sub{margin-bottom:8px}
+.cm-brow{display:flex;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid var(--line)}
+.cm-brow b{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* profil public */
+.cm-ptop{display:flex;align-items:center;gap:16px;margin-top:8px}
+.cm-ptop .avatar.big{width:96px;height:96px;font-size:var(--fs-xl)}
+.cm-pid{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.cm-pid .sh-h{margin:0;overflow-wrap:anywhere}
+.cm-prof .cm-feed{margin:18px -20px 0}
+.cm-pempty{margin-top:18px}
+/* créer / modifier mon profil public */
+.cm-err{min-height:1.2em;margin-top:6px;font-size:var(--fs-sm);color:var(--cop)}
+.cm-rules{margin-top:12px;padding:14px;background:var(--card)}
+.cm-rules b{font:500 var(--fs-meta) var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.cm-rules ul{margin:8px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:6px;font-size:var(--fs-sm);line-height:1.45;color:var(--ink)}
+.cm-setup .big.cop{margin-top:14px}
+.big.cop.busy{opacity:.6;pointer-events:none}
+/* éditeur : interrupteur « Publier dans la Communauté » */
+.cm-pubrow{display:flex;align-items:center;gap:14px;margin-top:16px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cm-pubrow>div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.cm-pubrow b{font-size:var(--fs-md);font-weight:650}
+.cm-pubrow span{font-size:var(--fs-xs);color:var(--mut)}
+/* modération */
+.cm-mitem{display:flex;flex-direction:column;gap:8px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cm-mitem .togs{margin-top:4px}
