@@ -43,7 +43,7 @@ export function initDiscogs(redraw: () => void) {
   if (!dgsReady()) return;
   onDgs(redraw);
   const sp = new URLSearchParams(location.search), mark = sp.get("dgs");
-  if (mark) { sp.delete("dgs"); try { history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : "") + location.hash); } catch (e) { /* */ } }
+  if (mark) { sp.delete("dgs"); sp.delete("why"); sp.delete("msg"); try { history.replaceState(null, "", location.pathname + (sp.toString() ? "?" + sp : "") + location.hash); } catch (e) { /* */ } }
   const claim = async (fromMark: boolean) => {
     if (!dgsPending()) {
       /* page ouverte par Discogs dans une fenêtre à part (iPhone) : la liaison se termine dans l'app */

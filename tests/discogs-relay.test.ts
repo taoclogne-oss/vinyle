@@ -1,7 +1,7 @@
 import {describe, it, expect, beforeEach, afterEach, vi} from "vitest";
 import fs from "node:fs";
 import path from "node:path";
-import {handle, _resetMemo} from "../tools/supabase/functions/discogs/index";
+import {handle, _resetMemo, hmacSig} from "../tools/supabase/functions/discogs/index";
 
 /* ---------- la fonction Supabase (côté serveur) ---------- */
 const ENV = {key: "K", secret: "S"};
@@ -10,7 +10,21 @@ const req = (p: string, origin = "https://taoclogne-oss.github.io", method = "GE
   ({method, url: "https://x.supabase.co/functions/v1/discogs?p=" + encodeURIComponent(p),
     headers: {get: (k: string) => (k.toLowerCase() === "origin" && origin ? origin : null)}}) as unknown as Request;
 
+/** revérifie une signature HMAC-SHA1 envoyée à Discogs (secret de l'appli « S » + secret du jeton) */
+async function verify(x: {u: string; m: string; h: string}, ts: string) {
+  const p: Record<string, string> = {};
+  x.h.replace(/^OAuth /, "").split(", ").forEach(kv => { const i = kv.indexOf("="); p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 2, -1)); });
+  const sig = p.oauth_signature; delete p.oauth_signature;
+  return p.oauth_signature_method === "HMAC-SHA1" && sig === await hmacSig(x.m, x.u, p, "S", ts);
+}
+
 describe("relais Discogs (fonction Supabase)", () => {
+  it("signature HMAC-SHA1 conforme à l'exemple officiel d'OAuth (RFC 5849)", async () => {
+    const sig = await hmacSig("GET", "http://photos.example.net/photos?file=vacation.jpg&size=original", {oauth_consumer_key: "dpf43f3p2l4k3l03", oauth_token: "nnch734d00sl2jdk",
+      oauth_signature_method: "HMAC-SHA1", oauth_timestamp: "1191242096", oauth_nonce: "kllo9940pd9333jh", oauth_version: "1.0"}, "kd94hf93k423kf44", "pfkkdhi9sl3r4s00");
+    expect(sig).toBe("tR3+Ty81lMeYAr/Fid0kMTYa/WM=");
+  });
+
   beforeEach(() => _resetMemo());
 
   it("ajoute la clé de l'appli côté serveur et renvoie la réponse Discogs, lisible par le site", async () => {
@@ -47,9 +61,10 @@ describe("relais Discogs (fonction Supabase)", () => {
   it("liaison du compte : Discogs → retour → l'appli récupère son pass chiffré, une seule fois", async () => {
     const E2 = {...ENV, sbUrl: "https://sb.test", sbKey: "sb_secret_x"};
     const rows = new Map<string, Record<string, unknown>>();
-    const auths: string[] = [];
+    const auths: string[] = [], signed: {u: string; m: string; h: string}[] = [];
     const f = vi.fn(async (u: string, init: RequestInit = {}) => {
       const h = (init.headers || {}) as Record<string, string>, m = init.method || "GET";
+      if (h.Authorization && h.Authorization.startsWith("OAuth")) signed.push({u, m, h: h.Authorization});
       if (h.Authorization) auths.push(u.replace(/\?.*/, "") + " " + h.Authorization);
       if (u.startsWith("https://sb.test/rest/v1/dgs_pending")) {
         expect(h.apikey).toBe("sb_secret_x");
@@ -73,14 +88,15 @@ describe("relais Discogs (fonction Supabase)", () => {
     const s1 = await handle(at("/oauth/start?n=" + N + "&back=" + encodeURIComponent("https://taoclogne-oss.github.io/vinyle/next/")), E2, ff);
     expect(s1.status).toBe(302);
     expect(s1.headers.get("location")).toBe("https://www.discogs.com/oauth/authorize?oauth_token=RT");
-    expect(auths[0]).toMatch(/oauth_signature="S&"/);
+    expect(await verify(signed[0], "")).toBe(true);
     const cb = decodeURIComponent((/oauth_callback="([^"]+)"/.exec(auths[0]) || [])[1]);
     expect(cb).toMatch(/^https:\/\/sb\.test\/functions\/v1\/clever-api\/oauth\/callback\?st=/);
     expect(JSON.stringify(rows.get(N))).not.toMatch(/RTS/);                          // secret provisoire chiffré
     /* 2) retour de Discogs : jeton définitif, nom du compte, pass chiffré rangé */
     const s2 = await handle(at(cb.replace("https://sb.test/functions/v1/clever-api", "") + "&oauth_token=RT&oauth_verifier=V"), E2, ff);
     expect(s2.headers.get("location")).toBe("https://taoclogne-oss.github.io/vinyle/next/?dgs=ok");
-    expect(auths.find(a => a.includes("access_token"))).toMatch(/oauth_signature="S&RTS"/);
+    expect(await verify(signed.find(x => x.u.includes("access_token"))!, "RTS")).toBe(true);
+    expect(await verify(signed.find(x => x.u.includes("access_token"))!, "faux")).toBe(false);
     expect(String(rows.get(N)!.blob)).not.toMatch(/AT|ATS/);
     /* 3) l'appli récupère le pass (depuis le site seulement), une seule fois */
     expect((await handle(at("/oauth/claim?n=" + N), E2, ff)).status).toBe(403);
@@ -92,7 +108,8 @@ describe("relais Discogs (fonction Supabase)", () => {
     const O = "https://taoclogne-oss.github.io";
     const u = (p: string, m = "GET") => handle(at("?p=" + encodeURIComponent(p), O, m, {"x-dgs": j.pass}), E2, ff);
     expect((await u("users/tao/wants?per_page=100")).status).toBe(200);
-    expect(auths[auths.length - 1]).toMatch(/oauth_token="AT".*oauth_signature="S&ATS"|oauth_signature="S&ATS".*oauth_token="AT"/);
+    expect(signed[signed.length - 1].h).toMatch(/oauth_token="AT"/);
+    expect(await verify(signed[signed.length - 1], "ATS")).toBe(true);
     expect((await u("users/tao/collection/folders/1/releases/9", "POST")).status).toBe(200);
     expect((await u("users/tao/wants/9", "PUT")).status).toBe(200);
     expect((await u("users/quelquun/wants")).status).toBe(400);

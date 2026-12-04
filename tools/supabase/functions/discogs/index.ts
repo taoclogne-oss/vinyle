@@ -7,7 +7,7 @@
    1) Lectures publiques (sans compte Discogs) : éditions d'un master, prix, recherche.
       Petite mémoire (prix 30 min, le reste 6 h) pour ménager la limite Discogs (60 / minute).
       Adresse : …/functions/v1/clever-api?p=<chemin Discogs encodé>
-   2) Liaison du compte Discogs de la personne (OAuth 1.0a, signature PLAINTEXT sur HTTPS) :
+   2) Liaison du compte Discogs de la personne (OAuth 1.0a, signature HMAC-SHA1) :
       …/oauth/start?n=<code>&back=<site>  → Discogs demande « autoriser PHØNO ? »
       …/oauth/callback                      → jeton rangé quelques minutes dans la table dgs_pending
       …/oauth/claim?n=<code>                → l'appli récupère son « pass » (une seule fois)
@@ -58,14 +58,28 @@ export async function unseal<T>(secret: string, s: string): Promise<T | null> {
   } catch (e) { return null; }
 }
 
-/* ---------- OAuth 1.0a, signature PLAINTEXT (permise par Discogs, toujours en HTTPS) ---------- */
+/* ---------- OAuth 1.0a, signature HMAC-SHA1 (RFC 5849) ---------- */
 type Pass = {t: string; s: string; u: string};
 const q = (v: string) => encodeURIComponent(v);
-function oauth(env: Env, extra: Record<string, string>, tokenSecret = "") {
-  const o: Record<string, string> = {oauth_consumer_key: env.key!, oauth_nonce: crypto.randomUUID().replace(/-/g, ""),
-    oauth_signature: env.secret + "&" + tokenSecret, oauth_signature_method: "PLAINTEXT", oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_version: "1.0", ...extra};
-  return "OAuth " + Object.entries(o).map(([k, v]) => `${k}="${k === "oauth_signature" ? v : q(v)}"`).join(", ");
+/** encodage RFC 3986 exigé par OAuth (encodeURIComponent laisse passer ! ' ( ) *) */
+const pct = (v: string) => encodeURIComponent(v).replace(/[!'()*]/g, c => "%" + c.charCodeAt(0).toString(16).toUpperCase());
+/** signature HMAC-SHA1 d'une demande : méthode, adresse (paramètres de l'adresse compris), paramètres oauth */
+export async function hmacSig(method: string, url: string, params: Record<string, string>, cs: string, ts: string): Promise<string> {
+  const u = new URL(url), all: [string, string][] = Object.entries(params);
+  u.searchParams.forEach((v, k) => all.push([k, v]));
+  const norm = all.map(([k, v]) => [pct(k), pct(v)]).sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : a[1] > b[1] ? 1 : 0).map(([k, v]) => k + "=" + v).join("&");
+  const bs = method.toUpperCase() + "&" + pct(u.origin + u.pathname) + "&" + pct(norm);
+  const key = await crypto.subtle.importKey("raw", enc.encode(pct(cs) + "&" + pct(ts)), {name: "HMAC", hash: "SHA-1"}, false, ["sign"]);
+  return btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.sign("HMAC", key, enc.encode(bs)))));
 }
+async function oauth(env: Env, method: string, url: string, extra: Record<string, string>, tokenSecret = ""): Promise<string> {
+  const o: Record<string, string> = {oauth_consumer_key: env.key!, oauth_nonce: crypto.randomUUID().replace(/-/g, ""),
+    oauth_signature_method: "HMAC-SHA1", oauth_timestamp: String(Math.floor(Date.now() / 1000)), oauth_version: "1.0", ...extra};
+  o.oauth_signature = await hmacSig(method, url, o, env.secret!, tokenSecret);
+  return "OAuth " + Object.entries(o).map(([k, v]) => `${k}="${pct(v)}"`).join(", ");
+}
+/** message d'erreur de Discogs, nettoyé (pour comprendre un refus ; jamais de secret dedans) */
+const why = async (r: Response) => { try { return q((await r.text()).replace(/[^\w .,:'-]/g, "").slice(0, 80)); } catch (e) { return ""; } };
 const form = (s: string) => Object.fromEntries(new URLSearchParams(s));
 
 /* ---------- table dgs_pending (le pass attend que l'appli vienne le chercher) ---------- */
@@ -86,6 +100,7 @@ function safeBack(b: string | null) {
 }
 const redirect = (to: string) => new Response(null, {status: 302, headers: {"Location": to, "Cache-Control": "no-store"}});
 const withMark = (back: string, v: string) => back + (back.includes("?") ? "&" : "?") + "dgs=" + v;
+/* « why » : où ça a bloqué (rt = jeton provisoire Discogs, sb = table, at = jeton définitif, id = nom du compte, ex = imprévu) — jamais de secret */
 
 async function oauthRoute(step: string, url: URL, env: Env, f: typeof fetch, out: (s: number, b: string) => Response, err: (s: number, m: string) => Response): Promise<Response> {
   const base = {"User-Agent": UA};
@@ -94,14 +109,14 @@ async function oauthRoute(step: string, url: URL, env: Env, f: typeof fetch, out
     if (!NONCE.test(n)) return err(400, "nonce");
     const st = await seal(env.secret!, {n, back, at: Date.now()});
     const cb = selfUrl(env, url) + "/oauth/callback?st=" + st;
-    const r = await f(API + "oauth/request_token", {headers: {...base, "Content-Type": "application/x-www-form-urlencoded", "Authorization": oauth(env, {oauth_callback: cb})}});
-    if (!r.ok) return redirect(withMark(back, "err"));
+    const r = await f(API + "oauth/request_token", {headers: {...base, "Content-Type": "application/x-www-form-urlencoded", "Authorization": await oauth(env, "GET", API + "oauth/request_token", {oauth_callback: cb})}});
+    if (!r.ok) return redirect(withMark(back, "err&why=rt" + r.status + "&msg=" + await why(r)));
     const t = form(await r.text());
-    if (!t.oauth_token || !t.oauth_token_secret) return redirect(withMark(back, "err"));
+    if (!t.oauth_token || !t.oauth_token_secret) return redirect(withMark(back, "err&why=rt0"));
     /* le secret provisoire attend le retour de Discogs dans la table (chiffré lui aussi) */
     const sv = await f(env.sbUrl + "/rest/v1/dgs_pending", {method: "POST", headers: {...sbHead(env), "Prefer": "resolution=merge-duplicates,return=minimal"},
       body: JSON.stringify({n, rts: await seal(env.secret!, t.oauth_token_secret), blob: null, username: null})});
-    if (!sv.ok) return redirect(withMark(back, "err"));
+    if (!sv.ok) return redirect(withMark(back, "err&why=sb" + sv.status));
     return redirect("https://www.discogs.com/oauth/authorize?oauth_token=" + q(t.oauth_token));
   }
   if (step === "callback") {
@@ -114,13 +129,13 @@ async function oauthRoute(step: string, url: URL, env: Env, f: typeof fetch, out
     const rows = row.ok ? await row.json() as {rts: string | null}[] : [];
     const rts = rows.length && rows[0].rts ? await unseal<string>(env.secret!, rows[0].rts) : null;
     if (!rts) return redirect(withMark(back, "no"));
-    const r = await f(API + "oauth/access_token", {method: "POST", headers: {...base, "Content-Type": "application/x-www-form-urlencoded", "Authorization": oauth(env, {oauth_token: tok, oauth_verifier: ver}, rts)}});
-    if (!r.ok) return redirect(withMark(back, "err"));
+    const r = await f(API + "oauth/access_token", {method: "POST", headers: {...base, "Content-Type": "application/x-www-form-urlencoded", "Authorization": await oauth(env, "POST", API + "oauth/access_token", {oauth_token: tok, oauth_verifier: ver}, rts)}});
+    if (!r.ok) return redirect(withMark(back, "err&why=at" + r.status + "&msg=" + await why(r)));
     const a = form(await r.text());
-    if (!a.oauth_token || !a.oauth_token_secret) return redirect(withMark(back, "err"));
-    const id = await f(API + "oauth/identity", {headers: {...base, "Authorization": oauth(env, {oauth_token: a.oauth_token}, a.oauth_token_secret)}});
+    if (!a.oauth_token || !a.oauth_token_secret) return redirect(withMark(back, "err&why=at0"));
+    const id = await f(API + "oauth/identity", {headers: {...base, "Authorization": await oauth(env, "GET", API + "oauth/identity", {oauth_token: a.oauth_token}, a.oauth_token_secret)}});
     const who = id.ok ? await id.json() as {username?: string} : {};
-    if (!who.username) return redirect(withMark(back, "err"));
+    if (!who.username) return redirect(withMark(back, "err&why=id" + id.status));
     const pass = await seal(env.secret!, {t: a.oauth_token, s: a.oauth_token_secret, u: who.username} as Pass);
     const sv = await f(tbl, {method: "PATCH", headers: {...sbHead(env), "Prefer": "return=minimal"}, body: JSON.stringify({blob: pass, username: who.username, rts: null})});
     return redirect(withMark(back, sv.ok ? "ok" : "err"));
@@ -172,7 +187,7 @@ export async function handle(req: Request, env: Env, f: typeof fetch = fetch): P
   if (oa) {
     if (oa[1] === "claim" && !okOrigin) return err(403, "origin");
     if (!env.sbUrl || !env.sbKey) return err(503, "not configured");
-    try { return await oauthRoute(oa[1], url, env, f, out, err); } catch (e) { return oa[1] === "claim" ? err(502, "discogs unreachable") : redirect(withMark(HOME, "err")); }
+    try { return await oauthRoute(oa[1], url, env, f, out, err); } catch (e) { return oa[1] === "claim" ? err(502, "discogs unreachable") : redirect(withMark(HOME, "err&why=ex")); }
   }
 
   if (!okOrigin) return err(403, "origin");
@@ -192,7 +207,7 @@ export async function handle(req: Request, env: Env, f: typeof fetch = fetch): P
     if (!pass) return err(401, "pass");
     if (!userAllowed(req.method, path, pass.u)) return err(400, "path");
     let r: Response;
-    try { r = await f(target, {method: req.method, headers: {...base, "Authorization": oauth(env, {oauth_token: pass.t}, pass.s), ...(req.method === "GET" ? {} : {"Content-Length": "0"})}}); }
+    try { r = await f(target, {method: req.method, headers: {...base, "Authorization": await oauth(env, req.method, target, {oauth_token: pass.t}, pass.s), ...(req.method === "GET" ? {} : {"Content-Length": "0"})}}); }
     catch (e) { return err(502, "discogs unreachable"); }
     return out(r.status, await r.text());
   }
