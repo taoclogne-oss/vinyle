@@ -1,6 +1,8 @@
 import {describe, it, expect, beforeEach} from "vitest";
 import {WORLD, familyOf} from "../src/data/mondial";
-import {genreKeys, loadContent} from "../src/i18n/content/index";
+import {genreKeys, sceneKeys, loadContent} from "../src/i18n/content/index";
+import {SCENES10} from "../src/features/discovery/curation";
+import {genreById, SCENE_ORDER} from "../src/data/genres";
 import {setLang, ORDER, _resetLang} from "../src/i18n/i18n";
 import * as en from "../src/i18n/content/en"; import * as es from "../src/i18n/content/es"; import * as de from "../src/i18n/content/de";
 import * as itl from "../src/i18n/content/it"; import * as ja from "../src/i18n/content/ja";
@@ -38,5 +40,35 @@ describe("fiches des genres traduites (lot 5)", () => {
   it("lecture des lignes : un champ vide garde le français", async () => {
     expect(genreKeys(["x|Nom||a · b|Texte"])).toEqual({"g:x:n": "Nom", "g:x:a": "a · b", "g:x:o": "Texte"});
     expect(Object.keys((await loadContent("en"))!).length).toBeGreaterThan(300);
+  });
+});
+
+describe("scènes signées traduites (lot 5)", () => {
+  beforeEach(() => { localStorage.clear(); _resetLang(); });
+  for (const l of ORDER) {
+    it(`${l} : les 10 scènes ont nom, lieu et les 3 paragraphes d'histoire`, () => {
+      const lines = PACKS[l].scenes.split("\n").filter(x => x.trim());
+      expect(lines.map(x => x.split("|")[0]).sort()).toEqual([...SCENE_ORDER].sort());
+      for (const line of lines) {
+        const f = line.split("|"), sc = genreById.get(f[0])!.scene!;
+        expect(f.length, `${l} : ${f[0]}`).toBe(3 + sc.histoire.length);
+        expect(f.every(Boolean), `${l} : champ vide pour ${f[0]}`).toBe(true);
+        expect(f[2].split(" · ").length, `${l} : lieu de ${f[0]}`).toBe(sc.lieu.split(" · ").length);
+      }
+    });
+  }
+  it("la scène suit la langue choisie, et revient en français", async () => {
+    const s = SCENES10.find(x => x.id === "usjazz")!;
+    expect(s.nom).toBe("Jazz new-yorkais");
+    await setLang("en", {save: false, quiet: true});
+    expect(s.nom).toBe("New York jazz"); expect(s.histoire).toHaveLength(3); expect(s.histoire[2]).toContain("Kind of Blue");
+    await setLang("ja", {save: false, quiet: true});
+    expect(s.lieu).toBe("ニューヨーク");
+    await setLang("fr", {save: false, quiet: true});
+    expect(s.nom).toBe("Jazz new-yorkais"); expect(s.histoire[0]).toMatch(/^Dans les clubs de Harlem/);
+  });
+  it("lecture des lignes de scènes", () => {
+    expect(sceneKeys("x|Nom||a|b")).toEqual({"sc:x:n": "Nom", "sc:x:h0": "a", "sc:x:h1": "b"});
+    expect(sceneKeys()).toEqual({});
   });
 });

@@ -4,13 +4,20 @@
    Pour modifier une scène : sa fiche genre. Pour l'ordre sur l'Atlas : SCENE_ORDER (src/data/genres/index.ts).
    ===================================================================== */
 import {genreById, SCENE_ORDER} from "../../data/genres";
+import {tc} from "../../i18n/i18n";
 
 export const CURATEUR = {nom: "Tao", valide: false};
 
 export const SCENES10 = SCENE_ORDER.map(id => {
   const sc = genreById.get(id).scene;
-  return {id, nom: sc.nom, lieu: sc.lieu, pays: sc.pays, ll: sc.ll, annees: sc.annees, acc: sc.acc, photo: sc.photo,
+  const o = {id, nom: sc.nom, lieu: sc.lieu, pays: sc.pays, ll: sc.ll, annees: sc.annees, acc: sc.acc, photo: sc.photo,
     ...(sc.ja !== undefined ? {ja: sc.ja} : {}), histoire: sc.histoire, disques: sc.selection};
+  /* nom, lieu et histoire dans la langue choisie (lus à l'affichage ; français d'origine sinon) */
+  return Object.defineProperties(o, {
+    nom: {get: () => tc(`sc:${id}:n`, sc.nom), enumerable: true},
+    lieu: {get: () => tc(`sc:${id}:l`, sc.lieu), enumerable: true},
+    histoire: {get: () => sc.histoire.map((h, i) => tc(`sc:${id}:h${i}`, h)), enumerable: true}
+  });
 });
 
 /* ---------- accès pratiques ---------- */

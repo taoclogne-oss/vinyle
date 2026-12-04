@@ -68,6 +68,8 @@ export function worldScene(id: string): Scene | null {
   const sc: Scene = {id, nom: g.nom, lieu: g.ville + " · " + g.pays, pays: g.pays, ll: g.ll, annees: g.annees, acc: g.acc, photo: g.photo,
     histoire: [g.origine], items: [], decs: [], world: true,
     arts: arts.map(a => ({n: a.n, ja: null, c: g.pays, dec: a.dec, tier: 2, m: [], dz: a.dz, am: a.am, anyEra: !a.dec.length}))};
+  /* textes relus à chaque affichage : ils suivent la langue choisie */
+  Object.defineProperties(sc, {nom: {get: () => g.nom, enumerable: true}, lieu: {get: () => g.ville + " · " + g.pays, enumerable: true}, histoire: {get: () => [g.origine], enumerable: true}});
   WSC.set(id, sc); return sc;
 }
 /** une scène signée, ou un genre mondial vérifié */
