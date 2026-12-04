@@ -19,5 +19,7 @@ create table if not exists public.dgs_pending (
 alter table public.dgs_pending enable row level security;
 -- aucune règle d'accès : la table est fermée à tout le monde sauf au relais (clé serveur)
 revoke all on public.dgs_pending from anon, authenticated;
+-- le relais passe par la clé serveur (rôle service_role) : il lui faut ce droit explicite
+grant select, insert, update, delete on public.dgs_pending to service_role;
 
 commit;

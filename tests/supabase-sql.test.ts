@@ -8,7 +8,7 @@ import {PGlite} from "@electric-sql/pglite";
 const ROOT = join(__dirname, "..");
 const SQL = (f: string) => readFileSync(join(ROOT, "tools/supabase", f), "utf8");
 const MOCK = `
-create role anon nologin; create role authenticated nologin;
+create role anon nologin; create role authenticated nologin; create role service_role nologin bypassrls;
 create schema auth; create schema storage;
 create table auth.users (id uuid primary key, email text);
 create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
