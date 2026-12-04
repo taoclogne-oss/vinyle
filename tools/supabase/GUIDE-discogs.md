@@ -10,7 +10,7 @@ Environ 10 minutes, sur l'ordinateur. Personne d'autre que toi ne voit la clé :
 2. **Create an Application** :
    - Application Name : `PHØNO`
    - Description : `Atlas musical et collection vinyle, usage non commercial`
-   - Callback URL : `https://aodmbhveepqoltepigtr.supabase.co/functions/v1/discogs/callback`
+   - Callback URL : `https://aodmbhveepqoltepigtr.supabase.co/functions/v1/clever-api/callback`
 3. Enregistre. Garde la page ouverte : elle affiche **Consumer Key** et **Consumer Secret**.
 
 ## 2. Ranger la clé dans Supabase
@@ -23,12 +23,15 @@ Environ 10 minutes, sur l'ordinateur. Personne d'autre que toi ne voit la clé :
 ## 3. Créer la fonction
 ⚠ **Coupe la traduction automatique** de la page avant de coller le code (sinon elle le traduit et le casse).
 1. **Edge Functions** → **Deploy a new function** → **Via Editor**.
-2. Nom de la fonction : `discogs` (exactement).
+2. Nom de la fonction : Supabase en a choisi un au hasard, **clever-api** ; l'appli utilise ce nom (DISCOGS_FN dans src/services/discogs.ts).
 3. Efface le code d'exemple, colle **tout** le fichier `tools/supabase/functions/discogs/index.ts`
    (en ligne : https://raw.githubusercontent.com/taoclogne-oss/vinyle/sources/tools/supabase/functions/discogs/index.ts).
 4. **Deploy function**.
-5. Dans la fonction `discogs` → **Details** (ou Settings) : désactive **Verify JWT** (« Enforce JWT verification ») → Save.
+5. Dans la fonction → onglet **Settings** : désactive **Verify JWT** (« Enforce JWT verification ») → Save.
    Sans ça, les visiteurs sans compte seraient refusés.
+
+## Mettre à jour le code plus tard
+Fonction **clever-api** → onglet **Code** → Ctrl+A, Suppr, coller le nouveau code → **Deploy**.
 
 ## Vérifier
 Dis-le à Claude : il vérifie que le relais répond et que le Shop retrouve éditions et prix.

@@ -54,8 +54,14 @@ export async function handle(req: Request, env: {key?: string; secret?: string},
   if (m && Date.now() - m.at < ttl(path)) return out(m.status, m.body);
 
   let r: Response;
+  const base = {"User-Agent": UA, "Accept": "application/vnd.discogs.v2.discogs+json"};
   try {
-    r = await f(target, {headers: {"Authorization": `Discogs key=${env.key}, secret=${env.secret}`, "User-Agent": UA, "Accept": "application/vnd.discogs.v2.discogs+json"}});
+    r = await f(target, {headers: {...base, "Authorization": `Discogs key=${env.key}, secret=${env.secret}`}});
+    /* certaines fiches refusent la clé dans l'en-tête : 2e essai, la clé dans l'adresse (autre forme admise par Discogs) */
+    if (r.status === 401) {
+      const e = encodeURIComponent;
+      r = await f(target + (qs ? "&" : "?") + "key=" + e(env.key) + "&secret=" + e(env.secret), {headers: base});
+    }
   } catch (e) {
     return err(502, "discogs unreachable");
   }

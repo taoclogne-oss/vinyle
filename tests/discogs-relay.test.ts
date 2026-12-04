@@ -44,6 +44,15 @@ describe("relais Discogs (fonction Supabase)", () => {
     expect(f).toHaveBeenCalledTimes(1);
   });
 
+  it("clé refusée dans l'en-tête : un seul 2e essai avec la clé dans l'adresse, jamais renvoyée au site", async () => {
+    const f = vi.fn(async (u: string) => new Response(u.includes("secret=") ? '{"title":"OK"}' : '{"message":"You must authenticate"}', {status: u.includes("secret=") ? 200 : 401}));
+    const r = await handle(req("releases/9"), ENV, f as unknown as typeof fetch);
+    expect(r.status).toBe(200);
+    expect(f).toHaveBeenCalledTimes(2);
+    expect((f.mock.calls[1] as unknown as [string])[0]).toBe("https://api.discogs.com/releases/9?key=K&secret=S");
+    expect(await r.text()).not.toMatch(/secret|key=/);
+  });
+
   it("répond au contrôle préalable du navigateur et dit clairement quand la clé manque", async () => {
     const o = await handle(req("releases/9", "https://taoclogne-oss.github.io", "OPTIONS"), ENV);
     expect(o.status).toBe(204);
@@ -95,7 +104,7 @@ describe("l'appli passe par le relais", () => {
     }));
     const d = await import("../src/services/discogs");
     const p = d.release(9); await settle(); expect((await p).y).toBe(1990);
-    expect(urls).toEqual(["https://proj.supabase.co/functions/v1/discogs?p=releases%2F9"]);
+    expect(urls).toEqual(["https://proj.supabase.co/functions/v1/clever-api?p=releases%2F9"]);
 
     urls.length = 0;
     vi.stubGlobal("fetch", vi.fn(async (u: string) => {
@@ -104,7 +113,7 @@ describe("l'appli passe par le relais", () => {
       return new Response('{"title":"Y","year":1991}', {status: 200});
     }));
     const p2 = d.release(10); await settle(); expect((await p2).y).toBe(1991);
-    expect(urls).toEqual(["https://proj.supabase.co/functions/v1/discogs?p=releases%2F10", "https://api.discogs.com/releases/10"]);
+    expect(urls).toEqual(["https://proj.supabase.co/functions/v1/clever-api?p=releases%2F10", "https://api.discogs.com/releases/10"]);
   });
 
   it("une erreur venue du relais (limite atteinte) est dite, sans repasser en direct", async () => {

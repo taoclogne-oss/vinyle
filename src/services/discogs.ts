@@ -23,7 +23,9 @@ export const VERSIONS_TTL_H = 168, PRICE_TTL_H = 6;
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 /** relais Discogs sur Supabase (tools/supabase/functions/discogs) : depuis décembre 2026, Discogs exige une clé,
  *  gardée secrète côté serveur. Relais absent ou injoignable → null (on tente alors Discogs en direct, comme avant). */
-const RELAY = SUPABASE_URL ? SUPABASE_URL + "/functions/v1/discogs?p=" : "";
+/** nom de la fonction dans Supabase (choisi par Supabase au déploiement : on le garde) */
+export const DISCOGS_FN = "clever-api";
+const RELAY = SUPABASE_URL ? SUPABASE_URL + "/functions/v1/" + DISCOGS_FN + "?p=" : "";
 async function viaRelay(path: string): Promise<Response | null> {
   if (!RELAY) return null;
   try {
