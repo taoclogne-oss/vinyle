@@ -1,0 +1,32 @@
+# RÉVEIL DU COMPTE EN LIGNE (Supabase gratuit) — ajouté avec l'accord de Tao le 04/12/2026.
+# Un projet Supabase gratuit se met en pause après 7 jours sans activité. Deux fois par semaine,
+# cette tâche envoie une petite requête (sans lire ni écrire aucune donnée : la base refuse l'accès anonyme).
+# Seule la clé PUBLIQUE est utilisée (la même que dans l'app). Si le projet ne répond plus (pause, panne),
+# la tâche échoue et GitHub prévient par e-mail : ouvrir Supabase → « Restore project ».
+name: Réveil Supabase
+
+on:
+  schedule:
+    - cron: "17 6 * * 1,4"   # lundi et jeudi, 6 h 17 (UTC)
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [".github/workflows/reveil-supabase.yml"]
+
+permissions: {}
+
+jobs:
+  reveil:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Petite requête vers le projet
+        env:
+          URL: https://aodmbhveepqoltepigtr.supabase.co
+          KEY: sb_publishable_v-DLG3DJ7rvTA1aixEmJNg_JUEOqMju
+        run: |
+          ok=1
+          a=$(curl -sS -m 30 -o /dev/null -w "%{http_code}" "$URL/auth/v1/settings" -H "apikey: $KEY" || echo 000)
+          b=$(curl -sS -m 30 -o /dev/null -w "%{http_code}" "$URL/rest/v1/profiles?select=id&limit=1" -H "apikey: $KEY" || echo 000)
+          echo "connexion : $a · base : $b"
+          for c in $a $b; do if [ "$c" = "000" ] || [ "$c" -ge 500 ]; then ok=0; fi; done
+          [ $ok = 1 ] || { echo "Le projet Supabase ne répond pas (pause ?) : ouvrir Supabase → Restore project."; exit 1; }
