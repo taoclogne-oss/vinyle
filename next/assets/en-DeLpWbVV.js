@@ -1,4 +1,4 @@
-var e=[`
+var e=`
 jjazz|Japanese jazz|Tokyo|Hard bop · modal · jazz kissa cafés|Jazz from the kissa, listened to with reverence on huge speakers.
 enka|Enka|Tokyo|Kobushi vibrato · strings · melancholy|The sentimental ballad of post-war Japan.
 ymo|Japanese techno-pop|Tokyo|Sequencers · synths · humour|Three session musicians invent Japanese electronic pop.
@@ -99,7 +99,7 @@ italia|Italy: cinema & cantautori|Rome|Orchestra · groovy bass · choirs|The Ci
 canzone|Canzone d'autore|Genoa|Guitar · lyrics · orchestra|The singer-songwriters of the Genoese school.
 progit|Italian progressive rock|Milan|Mellotron · keyboards · suites|Italy, prog's second homeland.
 italodisco|Italo disco|Milan|Vocoder · arpeggios · approximate English|Italy's synthetic disco.
-`,`
+`,t=`
 napoli|Neapolitan song|Naples|Mandolin · operatic voice|From O sole mio to Neapolitan blues.
 tarantella|Tarantella|Lecce|Tambourine · 6/8 · trance|The trance dance of Apulia.
 flamenco|Flamenco & Spanish pop|Seville|Guitar · palmas · cante jondo|Modern flamenco, from Seville to the world.
@@ -200,7 +200,7 @@ merengue|Merengue|Santo Domingo|Tambora · güira · accordion|The Dominican nat
 bachata|Bachata|Santiago de los Caballeros|Requinto guitar · romance|The guitar of working-class neighbourhoods.
 reggaeton|Reggaeton|San Juan|Dembow · 808 · flow|The perreo of San Juan.
 calypso|Calypso|Port of Spain|Steelpan · social commentary|The Trinidad carnival.
-`,`
+`,n=`
 soca|Soca|Port of Spain|Sped-up calypso · synths|The soul of calypso, only faster.
 cumbia|Cumbia & the Caribbean|Barranquilla|Accordion · gaita · guacharaca|Colombia's Caribbean coast.
 champeta|Champeta|Cartagena|Soukous guitars · picó sound systems|Africa in the picós of Cartagena.
@@ -301,7 +301,7 @@ indopop|Indonesian pop|Jakarta|Ballads · rock · orchestra|From the Indonesian 
 jaipong|Jaipongan|Bandung|Kendang · rebab · Sundanese gamelan|The Sundanese dance of Bandung.
 pinoyhiphop|Filipino hip-hop|Manila|Tagalog rap · boom bap|Rap in Tagalog.
 indianindie|Indian indie|Bangalore|Guitars · folk · English/Hindi|The independent scene of India's big cities.
-`,`
+`,r=`
 punjabipop|Punjabi pop|Chandigarh|Dhol · trap · vocals|Bhangra turned global pop.
 ghazal|Ghazal|Lucknow|Harmonium · tabla · Urdu poetry|Love poetry, sung.
 kollywood|Kollywood|Chennai|Orchestra · percussion · synths|The soundtracks of Tamil cinema.
@@ -396,4 +396,15 @@ funana|Funaná|Praia|Gaita (accordion) · ferrinho|The fast dance of Santiago is
 burgerhl|Burger highlife|Kumasi|Synths · highlife · disco|The highlife of Ghanaians in Germany.
 ozelectro|Australian electronic|Sydney|Samples · synths|From Since I Left You to Flume.
 wellington|Wellington dub|Wellington|Dub · soul · horns|New Zealand dub-soul.
-`],t={};export{t as extra,e as genres};
+`,i=`
+citypop|City Pop|Tokyo|Born in the mid-70s around Sugar Babe and Haruomi Hosono, city pop blends American soft rock, funk and jazz fusion with Japanese melody.|It became the soundtrack of bubble-era Tokyo: Walkmans, night-time motorways, glass towers.|Forgotten in the 90s, it was reborn online in the 2010s, carried by Mariya Takeuchi's “Plastic Love”.
+shibuya|Shibuya-kei|Tokyo · Shibuya|The name comes from the big record shops of the Shibuya district, where these records sold by the pile.|Vinyl obsessives (Flipper's Guitar, Pizzicato Five, Cornelius) glued French pop, bossa, easy listening and samples into an ironic, joyful pop.|The movement peaked in the mid-90s, then dissolved into electronic music.
+afrobeat|Afrobeat & highlife|Lagos|Ghanaian highlife brought the horns and guitars; in Lagos, Fela Kuti added James Brown's funk, jazz and Yoruba rhythms, with drummer Tony Allen.|Afrobeat was born in the late 60s: fifteen-minute tracks, vocals in Pidgin, lyrics against the military dictatorship.|In 1977, the army burned down the Kalakuta Republic, Fela's commune.
+bossa|Bossa nova & MPB|Rio de Janeiro|In 1958, João Gilberto's guitar and Antônio Carlos Jobim's chords invented a whispered samba in Rio: bossa nova.|“Getz/Gilberto” (1964) took it all over the world.|Under the military dictatorship, Chico Buarque, Milton Nascimento and Elis Regina carried the legacy on under the name MPB.
+ethiopiques|Ethio-jazz|Addis Ababa|In the Addis Ababa of the 60s and 70s, the bands of the army, the police and the grand hotels played until dawn: this was “Swinging Addis”.|Mulatu Astatke, trained in London, New York and Boston, married jazz with Ethiopian pentatonic scales.|The Derg regime (1974) put out the lights of Addis's nights; the “Éthiopiques” record series, launched in 1997, brought this treasure back to light.
+reggae|Reggae & dub|Kingston|After ska and rocksteady, Kingston slowed the tempo around 1968: reggae was born, carried by the sound systems and the Rastafari faith.|Bob Marley & The Wailers made it known worldwide with “Catch a Fire” (1973).|In their studios, King Tubby and Lee “Scratch” Perry invented dub: the mixing desk became an instrument.
+krautrock|Krautrock|Düsseldorf · Cologne · Berlin|In the late 60s, young Germans wanted to turn the page on the post-war years and on Anglo-American pop.|In Cologne (Can), Düsseldorf (Kraftwerk, Neu!) and Berlin (Tangerine Dream), they invented the “motorik” beat, long improvisations and machines.|The British called it “krautrock”; Bowie, new wave and techno would all come out of it.
+frenchtouch|French Touch|Paris|In the mid-90s, Parisian producers sampled disco and funk, then ran them through filters and compressors.|Daft Punk's “Homework” (1997) and Air's “Moon Safari” (1998) put the French Touch on the world map.|A second wave, around the Ed Banger label and Justice, made it more distorted in the mid-2000s.
+usjazz|New York jazz|New York|In the clubs of Harlem, 52nd Street and then Greenwich Village, jazz moved from bebop to hard bop, modal jazz and free jazz.|Blue Note, Prestige, Riverside and Impulse! recorded this golden age, often in Rudy Van Gelder's studio.|“Kind of Blue” (1959) is often cited as the best-selling jazz album of all time.
+anatolia|Anatolian rock|Istanbul|In the late 60s, Turkish musicians electrified the folk songs of Anatolia: the saz met fuzz and the organ.|Erkin Koray, Barış Manço, Cem Karaca and Selda Bağcan turned it into a committed psychedelic rock, often censored after the 1980 coup.|Since the 2010s, bands like Altın Gün have put it back on the turntables.
+`,a=[e,t,n,r],o=i,s={};export{s as extra,a as genres,o as scenes};

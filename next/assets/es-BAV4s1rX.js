@@ -1,4 +1,4 @@
-var e=[`
+var e=`
 jjazz|Jazz japonés|Tokio|Hard bop · modal · cafés de jazz kissa|El jazz de los kissa, escuchado con devoción en grandes altavoces.
 enka|Enka|Tokio|Vibrato kobushi · cuerdas · melancolía|La balada sentimental del Japón de posguerra.
 ymo|Tecnopop japonés|Tokio|Secuenciadores · sintetizadores · humor|Tres músicos de estudio inventan el pop electrónico japonés.
@@ -99,7 +99,7 @@ italia|Italia: cine y cantautores|Roma|Orquesta · bajo con groove · coros|Los 
 canzone|Canzone d'autore|Génova|Guitarra · letra · orquesta|Los cantautores de la escuela genovesa.
 progit|Rock progresivo italiano|Milán|Mellotron · teclados · suites|Italia, segunda patria del rock progresivo.
 italodisco|Italo disco|Milán|Vocoder · arpegios · inglés aproximado|La música disco sintética italiana.
-`,`
+`,t=`
 napoli|Canción napolitana|Nápoles|Mandolina · voz lírica|De O sole mio al blues napolitano.
 tarantella|Tarantela|Lecce|Pandereta · 6/8 · trance|La danza-trance de Apulia.
 flamenco|Flamenco y pop español|Sevilla|Guitarra · palmas · cante jondo|El flamenco moderno, de Sevilla al mundo.
@@ -200,7 +200,7 @@ merengue|Merengue|Santo Domingo|Tambora · güira · acordeón|El ritmo nacional
 bachata|Bachata|Santiago de los Caballeros|Guitarra requinto · romance|La guitarra de los barrios populares.
 reggaeton|Reguetón|San Juan|Dembow · 808 · flow|El perreo de San Juan.
 calypso|Calipso|Puerto España|Steelpan · crítica social|El carnaval de Trinidad.
-`,`
+`,n=`
 soca|Soca|Puerto España|Calipso acelerado · sintetizadores|El alma del calipso, más rápida.
 cumbia|Cumbia y Caribe|Barranquilla|Acordeón · gaita · guacharaca|La costa caribeña colombiana.
 champeta|Champeta|Cartagena|Guitarras soukous · picós|África en los picós de Cartagena.
@@ -301,7 +301,7 @@ indopop|Pop indonesio|Yakarta|Baladas · rock · orquesta|De los Beatles indones
 jaipong|Jaipongan|Bandung|Kendang · rebab · gamelán sundanés|La danza sundanesa de Bandung.
 pinoyhiphop|Hip-hop filipino|Manila|Rap en tagalo · boom bap|El rap en tagalo.
 indianindie|Indie indio|Bangalore|Guitarras · folk · inglés/hindi|La escena independiente de las grandes ciudades indias.
-`,`
+`,r=`
 punjabipop|Pop punyabí|Chandigarh|Dhol · trap · voz|El bhangra convertido en pop mundial.
 ghazal|Ghazal|Lucknow|Armonio · tabla · poesía urdu|La poesía amorosa cantada.
 kollywood|Kollywood|Chennai|Orquesta · percusiones · sintetizadores|Las bandas sonoras del cine tamil.
@@ -396,4 +396,15 @@ funana|Funaná|Praia|Gaita (acordeón) · ferrinho|El baile rápido de la isla d
 burgerhl|Burger highlife|Kumasi|Sintetizadores · highlife · disco|El highlife de los ghaneses de Alemania.
 ozelectro|Electrónica australiana|Sídney|Samples · sintetizadores|De Since I Left You a Flume.
 wellington|Dub de Wellington|Wellington|Dub · soul · metales|El dub-soul neozelandés.
-`],t={};export{t as extra,e as genres};
+`,i=`
+citypop|City Pop|Tokio|Nacido a mediados de los 70 en torno a Sugar Babe y Haruomi Hosono, el city pop mezcla soft rock, funk y jazz fusión estadounidenses con la melodía japonesa.|Se convierte en la banda sonora del Tokio de la burbuja económica: walkmans, autopistas de noche, torres de cristal.|Olvidado en los 90, renace en internet en los años 2010, impulsado por «Plastic Love» de Mariya Takeuchi.
+shibuya|Shibuya-kei|Tokio · Shibuya|El nombre viene de las grandes tiendas de discos del barrio de Shibuya, donde estos discos se vendían a montones.|Locos del vinilo (Flipper's Guitar, Pizzicato Five, Cornelius) pegan pop francés, bossa, easy listening y samples en un pop irónico y alegre.|El movimiento alcanza su cima a mediados de los 90 y luego se disuelve en la electrónica.
+afrobeat|Afrobeat y highlife|Lagos|El highlife ghanés aporta los metales y las guitarras; en Lagos, Fela Kuti le añade el funk de James Brown, el jazz y los ritmos yoruba, con el batería Tony Allen.|El afrobeat nace a finales de los 60: temas de quince minutos, canto en pidgin, letras contra la dictadura militar.|En 1977, el ejército incendia la Kalakuta Republic, la casa-comuna de Fela.
+bossa|Bossa nova y MPB|Río de Janeiro|En 1958, la guitarra de João Gilberto y los acordes de Antônio Carlos Jobim inventan en Río una samba susurrada: la bossa nova.|«Getz/Gilberto» (1964) la lleva al mundo entero.|Bajo la dictadura militar, Chico Buarque, Milton Nascimento o Elis Regina prolongan el legado con el nombre de MPB.
+ethiopiques|Etio-jazz|Adís Abeba|En la Adís Abeba de los años 60 y 70, las orquestas del ejército, de la policía y de los grandes hoteles tocan hasta el amanecer: es el «Swinging Addis».|Mulatu Astatke, formado en Londres, Nueva York y Boston, une allí el jazz y las escalas pentatónicas etíopes.|El régimen del Derg (1974) apaga las noches de Adís; la serie de discos «Éthiopiques», iniciada en 1997, hace redescubrir este tesoro.
+reggae|Reggae y dub|Kingston|Tras el ska y el rocksteady, Kingston baja el tempo hacia 1968: nace el reggae, impulsado por los sound systems y la fe rastafari.|Bob Marley & The Wailers lo dan a conocer al mundo con «Catch a Fire» (1973).|En sus estudios, King Tubby y Lee «Scratch» Perry inventan el dub: la mesa de mezclas se convierte en un instrumento.
+krautrock|Krautrock|Düsseldorf · Colonia · Berlín|A finales de los 60, una juventud alemana quiere pasar página a la posguerra y al pop angloamericano.|En Colonia (Can), Düsseldorf (Kraftwerk, Neu!) y Berlín (Tangerine Dream) se inventan el ritmo «motorik», las largas improvisaciones y las máquinas.|Los británicos lo llaman «krautrock»; de él saldrán Bowie, la new wave y el techno.
+frenchtouch|French Touch|París|A mediados de los 90, productores parisinos samplean disco y funk y los pasan por filtros y compresores.|«Homework» de Daft Punk (1997) y «Moon Safari» de Air (1998) imponen esta French Touch en el mundo.|Una segunda ola, en torno al sello Ed Banger y Justice, la vuelve más saturada a mediados de los 2000.
+usjazz|Jazz de Nueva York|Nueva York|En los clubes de Harlem, de la calle 52 y luego de Greenwich Village, el jazz pasa del bebop al hard bop, al jazz modal y al free.|Blue Note, Prestige, Riverside e Impulse! graban esta edad de oro, a menudo en el estudio de Rudy Van Gelder.|«Kind of Blue» (1959) suele citarse como el disco de jazz más vendido de la historia.
+anatolia|Rock anatolio|Estambul|A finales de los 60, músicos turcos electrifican las canciones populares de Anatolia: el saz se encuentra con el fuzz y el órgano.|Erkin Koray, Barış Manço, Cem Karaca o Selda Bağcan lo convierten en un rock psicodélico comprometido, a menudo censurado tras el golpe de Estado de 1980.|Desde los años 2010, grupos como Altın Gün lo vuelven a poner en los platos.
+`,a=[e,t,n,r],o=i,s={};export{s as extra,a as genres,o as scenes};
