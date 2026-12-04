@@ -55,3 +55,15 @@ describe("briques communes", () => {
     expect(e.querySelector("p")!.textContent).toBe("Phrase"); expect(e.querySelector(".big")!.textContent).toBe("Action");
   });
 });
+
+describe("sécurité des liens (audit 04/12/2026)", () => {
+  it("un lien n'accepte que https/http : jamais javascript: ni data:", async () => {
+    const {link, safeHref} = await import("../src/core/dom");
+    expect(link("", "ok", "https://fr.wikipedia.org/wiki/Jazz").getAttribute("href")).toBe("https://fr.wikipedia.org/wiki/Jazz");
+    for (const bad of ["javascript:alert(1)", " JavaScript:alert(1)", "data:text/html,<b>x</b>", "vbscript:x", "//evil.example", ""]) {
+      expect(link("", "x", bad).hasAttribute("href"), bad).toBe(false);
+      expect(safeHref(bad)).toBeNull();
+    }
+    expect(link("", "x", "https://a.b/c").rel).toContain("noopener");
+  });
+});

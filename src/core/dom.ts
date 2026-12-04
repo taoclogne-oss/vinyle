@@ -9,7 +9,9 @@ export function el<K extends keyof HTMLElementTagNameMap>(tag: K, cls?: string |
 }
 export const btn = (cls: string | null, txt: string | null, fn?: (e: MouseEvent) => void) => { const b = el("button", cls, txt); b.type = "button"; if (fn) b.addEventListener("click", fn); return b; };
 export const svgBtn = (cls: string, icon: string, label: string | null, fn?: (e: MouseEvent) => void) => { const b = btn(cls, null, fn); b.innerHTML = icon; if (label) b.setAttribute("aria-label", label); return b; };
-export const link = (cls: string, txt: string, href: string) => { const a = el("a", cls, txt); a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
+/** adresse web sûre pour un lien (https/http seulement) : jamais « javascript: » ni « data: », même venue d'une sauvegarde importée */
+export const safeHref = (href: unknown): string | null => typeof href === "string" && /^https?:\/\/[^\s"'<>\\]+$/i.test(href) ? href : null;
+export const link = (cls: string, txt: string, href: string) => { const a = el("a", cls, txt), h = safeHref(href); if (h) a.href = h; a.target = "_blank"; a.rel = "noopener"; return a; };
 
 export const ICON = {
   play: '<svg viewBox="0 0 24 24"><path d="M8 5.2v13.6a1 1 0 0 0 1.5.86l11-6.8a1 1 0 0 0 0-1.72l-11-6.8A1 1 0 0 0 8 5.2z"/></svg>',

@@ -4,7 +4,7 @@
    · Viseur central : une scène dans l'anneau → encart + extrait discret
    ===================================================================== */
 import "./atlas.css";
-import {el, btn, svgBtn, ICON, phono, cover, openSheet, closeSheet, sheetIsOpen, toast} from "../../core/dom";
+import {el, btn, svgBtn, link, ICON, phono, cover, openSheet, closeSheet, sheetIsOpen, toast} from "../../core/dom";
 import * as CUR from "../discovery/curation";
 import {createGlobe, type Globe} from "./globe";
 import {resolveItem, albumTracks, loadArtist} from "../../services/data";
@@ -260,7 +260,7 @@ async function worldAlbums(a: Artist): Promise<Album[]> {
   return list.filter(al => inArtistEra(al, a) && !COMP_T.test(al.t));
 }
 const COMP_T = /best of|greatest|collection|essential|anthology|hits|karaoke/i;
-const link_ = (href: string, txt: string) => { const a = el("a", "", txt) as HTMLAnchorElement; a.href = href; a.target = "_blank"; a.rel = "noopener"; return a; };
+const link_ = (href: string, txt: string) => link("", txt, href);
 
 /* ---------- recherche de genre + filtre par famille ---------- */
 function searchSheet() {
