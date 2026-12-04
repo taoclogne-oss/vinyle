@@ -113,10 +113,45 @@ export function pressTags(r: {formats?: Json[]; notes?: string; country?: string
   add(/unofficial/i.test(fmt), tk("Non officielle"));
   return out.filter(Boolean);
 }
+/** ce qu'on sait déjà d'une édition (liste des éditions) : sert à la retrouver par la recherche */
+export interface ReleaseHint { catno?: string; label?: string; t?: string; y?: number | null }
+let releaseLocked = false;
+/** fiche d'une édition reconstituée depuis la recherche Discogs (même édition : même numéro), sans la note Discogs */
+async function releaseBySearch(id: number, h: ReleaseHint): Promise<ReleaseInfo> {
+  const e = encodeURIComponent, cat = String(h.catno || "").split(",")[0].trim();   // « 1J 066, 1 J 066 » → le premier numéro
+  const byText = [h.t ? `release_title=${e(h.t)}` : "", h.label ? `label=${e(h.label)}` : "", h.y ? `year=${h.y}` : ""].filter(Boolean);
+  const tries = [cat && !/^none$/i.test(cat) ? `catno=${e(cat)}` : "", byText.length > 1 ? byText.join("&") : ""].filter(Boolean);
+  let x: Json | undefined;
+  for (const q of tries) {
+    const d = await dGet(`database/search?type=release&${q}&per_page=100`);
+    x = ((d && d.results) || []).find((r: Json) => r.id === id);
+    if (x) break;
+  }
+  if (!x) throw new Error("discogs 401");
+  const cm = x.community || {};
+  return {
+    id, title: splitTitle(x.title || "").t, y: +String(x.year || "").slice(0, 4) || null, country: x.country || "",
+    labels: [...new Set(((x.label || []) as string[]).map(l => String(l).replace(/\s*\(\d+\)$/, "")).filter(Boolean))].slice(0, 3),
+    catnos: x.catno && x.catno !== "none" ? [String(x.catno)] : [],
+    formats: ((x.formats || []) as Json[]).map(f => [f.qty && +f.qty > 1 ? f.qty + " × " + f.name : f.name, (f.descriptions || []).join(", "), f.text || ""].filter(Boolean).join(" · ")),
+    tags: pressTags({formats: x.formats || [], country: x.country || ""}),
+    have: +cm.have || 0, want: +cm.want || 0, rating: null, votes: 0,
+    barcodes: [...new Set(((x.barcode || []) as string[]).filter(b => /^\d[\d ]{6,}\d$/.test(String(b).trim())).map(b => String(b).replace(/\D/g, "")))],
+    master: x.master_id || null
+  };
+}
 /** fiche d'une édition (cache 7 jours) */
-export async function release(id: number): Promise<ReleaseInfo> {
+export async function release(id: number, hint?: ReleaseHint): Promise<ReleaseInfo> {
   const k = "ph17dr:" + id, c = rd<ReleaseInfo>(k, VERSIONS_TTL_H); if (c) return c;
-  const d = await dGet(`releases/${id}`);
+  let d: Json;
+  if (releaseLocked && hint) { const v = await releaseBySearch(id, hint); wr(k, v); return v; }
+  try { d = await dGet(`releases/${id}`); }
+  catch (e) {
+    /* depuis décembre 2026, la fiche d'une édition exige le compte d'un utilisateur : on la retrouve par la recherche */
+    if (!hint || !/401/.test(String((e as Error).message))) throw e;
+    releaseLocked = true;
+    const v = await releaseBySearch(id, hint); wr(k, v); return v;
+  }
   const cm = (d && d.community) || {};
   const v: ReleaseInfo = {
     id, title: d.title || "", y: +String(d.released || d.year || "").slice(0, 4) || null, country: d.country || "",

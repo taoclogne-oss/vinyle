@@ -411,7 +411,9 @@ async function renderAlbum(al: Album) {
   if (!box.isConnected) return;
   let master: number | null = m0 && m0.discogsMaster ? m0.discogsMaster : null, list: ClassedEdition[] = [], down = false;
   if (master) { try { list = classify(await versions(master)); } catch (e) { down = true; } }
-  else {
+  /* lien MusicBrainz vers le mauvais disque (ex. un single du même nom, sans vinyle) : on cherche directement sur Discogs */
+  if (!master || (!list.length && !down)) {
+    master = null;
     box.textContent = ""; box.appendChild(el("p", "muted", T("Je cherche « {0} » directement sur Discogs…", {0: al.t})));
     try { const r = await searchEditions(al.a, al.t); master = r.master; list = classify(r.list); } catch (e) { down = true; }
   }
@@ -520,7 +522,7 @@ async function openEdition(al: Album, v: ClassedEdition, p0: Price | null, after
   if (p0) showPrice(p0);
   openSheet(root, {tall: true, closeButton: true});
   try {
-    const r = await release(v.id);
+    const r = await release(v.id, {catno: v.catno, label: v.label, t: v.t, y: v.y});
     if (!root.isConnected) return;
     curTags = r.tags; tagsOf(r.tags);
     facts.textContent = "";

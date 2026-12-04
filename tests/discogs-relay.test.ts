@@ -116,6 +116,31 @@ describe("l'appli passe par le relais", () => {
     expect(urls).toEqual(["https://proj.supabase.co/functions/v1/clever-api?p=releases%2F10", "https://api.discogs.com/releases/10"]);
   });
 
+  it("fiche d'une édition refusée (compte exigé) : retrouvée par la recherche, sans note inventée, puis plus redemandée", async () => {
+    vi.resetModules(); localStorage.clear(); vi.useFakeTimers();
+    const urls: string[] = [];
+    const H = {headers: {"x-phono-relay": "1"}};
+    vi.stubGlobal("fetch", vi.fn(async (u: string) => {
+      urls.push(decodeURIComponent(u.split("?p=")[1] || u));
+      if (u.includes("releases%2F")) return new Response('{"message":"You must authenticate"}', {status: 401, ...H});
+      return new Response(JSON.stringify({results: [
+        {id: 8, title: "Autre", catno: "MOON-1"},
+        {id: 7, title: "Tatsuro Yamashita (2) - For You", year: "1982", country: "Japan", label: ["Moon Records (2)", "Moon Records (2)"], catno: "MOON-28008", master_id: 42,
+          barcode: ["4 988014 123456", "JASRAC", "4988014123456-A"], community: {have: 812, want: 1540},
+          formats: [{name: "Vinyl", qty: "1", descriptions: ["LP", "Album"], text: "Gatefold"}]}]}), {status: 200, ...H});
+    }));
+    const d = await import("../src/services/discogs");
+    const p = d.release(7, {catno: "MOON-28008", label: "Moon", t: "For You", y: 1982}); await settle(); const r = await p;
+    expect(r).toMatchObject({id: 7, title: "For You", y: 1982, country: "Japan", labels: ["Moon Records"], catnos: ["MOON-28008"], have: 812, want: 1540, rating: null, votes: 0, barcodes: ["4988014123456"], master: 42});
+    expect(r.tags).toEqual(["Gatefold", "Japon"]);
+    expect(urls).toEqual(["releases/7", "database/search?type=release&catno=MOON-28008&per_page=100"]);
+    urls.length = 0;
+    const p2 = d.release(8, {catno: "MOON-1"}); await settle(); await p2;
+    expect(urls).toEqual(["database/search?type=release&catno=MOON-1&per_page=100"]);   // on ne redemande plus la fiche refusée
+    const p3 = d.release(99).then(() => "ok", (e: Error) => e.message); await settle();
+    expect(await p3).toMatch(/401/);                                                      // sans indice : l'erreur est dite, rien d'inventé
+  });
+
   it("une erreur venue du relais (limite atteinte) est dite, sans repasser en direct", async () => {
     vi.resetModules(); localStorage.clear(); vi.useFakeTimers();
     const urls: string[] = [];

@@ -33,7 +33,7 @@ export async function refreshShelf(onStep: (done: number, total: number) => void
   const todo = missing(shelfItems()); let k = 0;
   for (const x of todo) {
     if (!stillWanted()) break;
-    try { if (!x.p) await price(x.ed!.id); if (!x.r) await release(x.ed!.id); } catch (e) { /* Discogs muet : on passe au suivant */ }
+    try { if (!x.p) await price(x.ed!.id); if (!x.r) await release(x.ed!.id, {catno: x.ed!.catno, label: x.ed!.label, y: x.ed!.y}); } catch (e) { /* Discogs muet : on passe au suivant */ }
     onStep(++k, todo.length);
   }
   return k;
