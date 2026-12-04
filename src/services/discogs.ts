@@ -1,6 +1,6 @@
 /* =====================================================================
    DISCOGS — éditions et prix du vinyle (moteur du Shop, sans interface).
-   · Éditions (versions d'un master) : données CC0 → cache 7 jours (clé ph17dv:).
+   · Éditions (versions d'un master) : cache 5 h 30 (clé ph17dv:) — conditions Discogs : rien d'affiché de plus de 6 h (relais compris).
    · Prix (plus bas prix en euros + nombre en vente) : données « restreintes » → jamais plus vieilles que 6 h (clé ph17dp:),
      toujours affichées avec « Data provided by Discogs », usage non commercial, aucun « prix conseillé » calculé.
    · Depuis décembre 2026, Discogs exige une clé : on passe par le relais Supabase (tools/supabase/functions/discogs),
@@ -17,8 +17,9 @@ const jsonp = (url: string) => (jsonpJS as unknown as (url: string) => Promise<{
 
 /** écart minimal entre deux requêtes Discogs (25 / minute sans compte) */
 export const DISCOGS_GAP_MS = 2600;
-/** durée de vie des caches : éditions 7 jours, prix 6 heures (limite des conditions Discogs) */
-export const VERSIONS_TTL_H = 168, PRICE_TTL_H = 6;
+/** durée de vie des caches sur le téléphone. Conditions Discogs : aucune donnée affichée plus vieille que 6 h.
+ *  5 h 30 ici + au plus 30 min dans le relais (tools/supabase/functions/discogs) = 6 h au total. */
+export const VERSIONS_TTL_H = 5.5, PRICE_TTL_H = 5.5;
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
 /** relais Discogs sur Supabase (tools/supabase/functions/discogs) : depuis décembre 2026, Discogs exige une clé,
@@ -70,7 +71,7 @@ export interface ClassedEdition extends Edition { cat: Cat; jp: boolean; unoff: 
 export interface Price { low: number | null; cur?: string; n: number; blocked?: boolean }
 export type Cat = "orig" | "reis" | "coll" | "live";
 
-/** éditions vinyle d'un master (cache 7 jours) */
+/** éditions vinyle d'un master (cache 5 h 30) */
 export async function versions(master: number): Promise<Edition[]> {
   const k = "ph17dv:" + master, c = rd<Edition[]>(k, VERSIONS_TTL_H); if (c) return c;
   const d = await dGet(`masters/${master}/versions?per_page=100&sort=released&sort_order=asc`);
@@ -78,9 +79,9 @@ export async function versions(master: number): Promise<Edition[]> {
     .map((x: Json) => ({id: x.id, y: +String(x.released || "").slice(0, 4) || null, c: x.country || "", label: x.label || "", catno: x.catno || "", fmt: x.format || "", t: x.title || ""}));
   wr(k, v); return v;
 }
-/** prix déjà en mémoire (moins de 6 h), sans requête ; undefined sinon */
+/** prix déjà en mémoire (moins de 5 h 30), sans requête ; undefined sinon */
 export const priceCached = (id: number) => rd<Price>("ph17dp:" + id, PRICE_TTL_H);
-/** fiche d'édition déjà en mémoire (moins de 7 jours), sans requête */
+/** fiche d'édition déjà en mémoire (moins de 5 h 30), sans requête */
 export const releaseCached = (id: number) => rd<ReleaseInfo>("ph17dr:" + id, VERSIONS_TTL_H);
 /** plus bas prix en euros et nombre d'exemplaires en vente (cache 6 h maximum) */
 export async function price(id: number): Promise<Price> {
@@ -93,7 +94,7 @@ export async function price(id: number): Promise<Price> {
 }
 
 /* ---------- fiche d'une édition (pressage) ---------- */
-/** ce qu'on garde d'une édition Discogs (données de catalogue, CC0 → cache 7 jours ; jamais le prix, voir price()) */
+/** ce qu'on garde d'une édition Discogs (données de catalogue → cache 5 h 30 ; jamais le prix, voir price()) */
 export interface ReleaseInfo {
   id: number; title: string; y: number | null; country: string; labels: string[]; catnos: string[];
   /** formats tels que Discogs les décrit (« Vinyl · LP, Album, Reissue · Gatefold ») */
@@ -150,7 +151,7 @@ async function releaseBySearch(id: number, h: ReleaseHint): Promise<ReleaseInfo>
     master: x.master_id || null
   };
 }
-/** fiche d'une édition (cache 7 jours) */
+/** fiche d'une édition (cache 5 h 30) */
 export async function release(id: number, hint?: ReleaseHint): Promise<ReleaseInfo> {
   const k = "ph17dr:" + id, c = rd<ReleaseInfo>(k, VERSIONS_TTL_H); if (c) return c;
   let d: Json;
@@ -185,7 +186,7 @@ export function splitTitle(s: string): {a: string; t: string} {
   const i = String(s || "").indexOf(" - ");
   return i < 0 ? {a: "", t: clean(s)} : {a: clean(s.slice(0, i)), t: clean(s.slice(i + 3))};
 }
-/** éditions Discogs qui portent ce code-barres, vinyles d'abord (cache 7 jours) */
+/** éditions Discogs qui portent ce code-barres, vinyles d'abord (cache 5 h 30) */
 export async function byBarcode(ean: string): Promise<BarcodeHit[]> {
   const k = "ph17db:" + ean, c = rd<BarcodeHit[]>(k, VERSIONS_TTL_H); if (c) return c;
   const d = await dGet(`database/search?barcode=${encodeURIComponent(ean)}&type=release&per_page=25`);
@@ -206,7 +207,7 @@ export function sameAlbum(a: string, t: string, discogsTitle: string): boolean {
   return nArtist(s.a) === nArtist(a) && nTitle(s.t) === nTitle(t);
 }
 /** éditions vinyle trouvées en cherchant l'artiste + le titre sur Discogs (master d'abord, puis pressages vinyle) ;
- *  rien de « deviné » : seulement ce qui correspond exactement. Cache 7 jours. */
+ *  rien de « deviné » : seulement ce qui correspond exactement. Cache 5 h 30. */
 export async function searchEditions(a: string, t: string): Promise<{master: number | null; list: Edition[]}> {
   const k = "ph17ds:" + nArtist(a) + "|" + nTitle(t), c = rd<{master: number | null; list: Edition[]}>(k, VERSIONS_TTL_H); if (c) return c;
   const e = encodeURIComponent;

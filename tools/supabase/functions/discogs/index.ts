@@ -33,7 +33,9 @@ export interface Env { key?: string; secret?: string; sbUrl?: string; sbKey?: st
 type Memo = {at: number; status: number; body: string};
 const memo = new Map<string, Memo>();
 /** durée de mémoire : un prix jamais plus de 30 min (règle Discogs : moins de 6 h), le catalogue 6 h */
-const ttl = (path: string) => (path.startsWith("marketplace/") ? 30 : 360) * 60e3;
+/** mémoire du relais : 15 min pour les prix, 30 min pour le catalogue. Avec les 5 h 30 du téléphone,
+ *  rien n'est affiché plus de 6 h après Discogs (conditions de l'API Discogs). */
+const ttl = (path: string) => (path.startsWith("marketplace/") ? 15 : 30) * 60e3;
 export function _resetMemo() { memo.clear(); }
 
 /* ---------- chiffrement du pass (AES-GCM) ---------- */

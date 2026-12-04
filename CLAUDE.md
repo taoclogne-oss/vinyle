@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (332 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (333 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -25,7 +25,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Contraintes absolues
 - Clés localStorage **`ph17:` jamais renommées** (données à conserver). Les caches ont d'autres préfixes (ph17ad2:, ph17dp:…).
 - Audio : extraits 30 s Apple, Deezer en secours (iTunes 403 sur le réseau de Tao) ; afficher « Extrait 30 s » ; pas de traitement du flux, pas d'audio hors ligne, jamais d'audio dans le cache du service worker. Spotify exclu comme source audio ; seul un lien de recherche sortant est permis (bouton « Écouter en entier », accord de Tao le 03/12/2026). Aucun pistage.
-- MusicBrainz 1 req/s ; Wikipédia CC BY-SA cité avec lien ; Discogs 25 req/min, « Data provided by Discogs », prix < 6 h, **jamais de « prix conseillé / recommandé »**.
+- MusicBrainz 1 req/s ; Wikipédia CC BY-SA cité avec lien ; Discogs 25 req/min, « Data provided by Discogs » **en lien vers la page Discogs des données** (helper `withDgsLink` dans ui-shop.ts), **toute donnée Discogs < 6 h** (5 h 30 sur le téléphone + 30 min max dans le relais ; Wishlist : montant masqué au-delà), **jamais de « prix conseillé / recommandé »**.
 - « Sélection PHØNO » réservé aux 10 scènes signées ; jamais « 100 % humain » ; mot « taxi » banni (mode « Avion »).
 - Catalogue **strict** : un bac de genre = 100 % ce genre ; dans le doute, enlever. Rien d'inventé (pas d'éditions fictives, pas de faux avis ni faux profils).
 - **Globe de l'Atlas intouchable** (forme, textures NASA, éclairage, shaders, contrôles, marqueurs) : ne jamais le styliser ni changer son rendu.
@@ -86,6 +86,11 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Le navigateur intégré ne peut pas installer de service worker : la logique du SW est couverte par `tests/sw.test.ts`.
 - Ne jamais réutiliser une classe générique (`big`, `on`, `cop`, `ghost`, `pill`…) comme marqueur d'un nouvel élément : elle porte des styles globaux (`.big` = grand bouton avec marges de 20 px → cadre de la visite décalé).
 - Heredoc lancé par l'outil Bash : `\\` y devient `\` (un `\\u00a0` écrit une vraie espace insécable) → échappements avec l'outil Edit ou `String.fromCharCode(92)`. Outil Edit : une chaîne qui finit par une espace la perd (une clé de traduction a été cassée ainsi).
+
+## Conditions des API (lues le 04/12/2026, avant monétisation)
+- Deezer : non commercial seulement sans accord écrit ; extraits normalement via leur widget ; pas de copie locale → à régler avant tout revenu (accord ou Apple seul).
+- Discogs : ne pas faire payer une fonction à base de données Discogs sans accord écrit ; prix, images, collection = non commercial.
+- Apple : extraits pour la promotion, près d'un lien vers le magasin. MusicBrainz : abonnement si commercial. Wikipédia / NASA / Unsplash / ZXing : OK avec mention.
 
 ## Suite prévue
 Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas), lot 2 (langues) et lot 3 (accueil, installation, visite guidée) faits → lot 4 compte Supabase : **en ligne sur le site principal le 04/12** (avec le correctif de l'écran blanc et le réveil Supabase) → suite : liste de la prochaine séance (traductions partout y compris les pays du globe, Discogs, Communauté publique, prix des enseignes, lancement public). Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.

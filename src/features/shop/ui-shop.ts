@@ -13,7 +13,7 @@ import "./shop.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet, infoNote, emptyState} from "../../core/dom";
 import {searchAlbumsAny} from "../../services/data";
 import {mbAlbum} from "../../services/liner";
-import {versions, price, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
+import {versions, price, priceCached, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
 import {isOwned, toggleOwned, isWanted, toggleWanted, wanted, owned, setTarget, onChange, akey, SET, saveSet, side, hearts,
   ownedEntry, wantedEntry, editionOf, setOwnedEdition, setWantedEdition, patchWanted, crateLink, type VinylEdition, type Wanted} from "../../core/store";
@@ -35,6 +35,15 @@ export const ROWS_PER_CAT = 8, PRICED_PER_CAT = 3, MAX_PRICED = 8;
 /** sous-onglets de l'accueil (mémorisés dans les réglages ph17:set) */
 export const TABS: [string, string][] = [["compare", tk("Comparer")], ["scan", tk("Scanner")], ["wish", tk("Wishlist")], ["coll", tk("Collection")]];
 const CAT_NAME = (c: Cat) => T((CAT.find(x => x[0] === c) || ["", ""])[1]);
+/** conditions de l'API Discogs : « Data provided by Discogs. » à côté des données, en lien vers la page Discogs qui les porte */
+const DGS_ATTR = "Data provided by Discogs";
+const dgsAttrLink = (href: string, dot = true) => link("dgsattr", DGS_ATTR + (dot ? "." : ""), href);
+/** texte traduit qui finit par « Data provided by Discogs » : le début en texte, la mention en lien */
+const withDgsLink = (box: HTMLElement, txt: string, href: string) => {
+  const i = txt.lastIndexOf(DGS_ATTR);
+  box.append(document.createTextNode(i >= 0 ? txt.slice(0, i) : txt + " "), dgsAttrLink(href, i < 0 || txt.slice(i + DGS_ATTR.length).startsWith(".")));
+  return box;
+};
 
 let V: HTMLElement | null = null, curAl: Album | null = null;
 /** première vérification des alertes, un peu après l'ouverture (laisse l'app démarrer tranquillement) */
@@ -231,7 +240,7 @@ function drawHit(card: HTMLElement, h: BarcodeHit) {
     const has = p.low != null && p.n > 0; low = has ? p.low : null;
     pr.textContent = "";
     pr.append(el("span", "kick", T("Prix Discogs · cette édition")), el("b", "", has ? T("dès {0}", {0: eur(p.low!)}) : p.blocked ? T("Vente bloquée") : T("Aucune en vente")),
-      el("span", "", (has ? T("{0} en vente · + frais de port selon le vendeur · ", {0: p.n}) : "") + T("Data provided by Discogs")));
+      withDgsLink(el("span"), (has ? T("{0} en vente · + frais de port selon le vendeur · ", {0: p.n}) : "") + T("Data provided by Discogs"), sellUrl(h.id)));
     compare();
   }, () => { pr.textContent = ""; pr.append(el("span", "kick", T("Prix Discogs")), el("b", "", T("Indisponible")), el("span", "", T("Discogs ne répond pas pour l'instant"))); });
   /* actions */
@@ -274,7 +283,9 @@ function drawWish(body: HTMLElement) {
     if (!ed) st.appendChild(btn("lnk", T("Choisis l'édition pour activer les alertes ›"), () => showShop(al)));
     else {
       if (hit) st.appendChild(el("span", "wchip " + hit.kind, hit.kind === "price" ? T("Sous ton prix visé") + (hit.seen ? "" : T(" · nouveau")) : T("De nouveau en vente") + (hit.seen ? "" : T(" · nouveau"))));
-      st.appendChild(el("span", "wprice", last ? (last.low != null ? T("dès {0} · {1} en vente", {0: eur(last.low), 1: last.n}) : T("aucune en vente")) + " · " + ago(last.at) : T("prix pas encore vérifié")));
+      /* prix Discogs de moins de 6 h seulement (conditions Discogs) : plus vieux, on n'affiche plus le montant */
+      const pc = priceCached(ed.id);
+      st.appendChild(el("span", "wprice", pc ? (pc.low != null && pc.n > 0 ? T("dès {0} · {1} en vente", {0: eur(pc.low), 1: pc.n}) : T("aucune en vente")) : last ? T("prix à revérifier") : T("prix pas encore vérifié")));
       const rs = btn("wrs" + (it.restock ? " on" : ""), it.restock ? T("✓ Prévenir si remis en vente") : T("Prévenir si remis en vente"), () => {
         const on = !it.restock; patchWanted(it, {restock: on}, true); rs.classList.toggle("on", on); rs.textContent = on ? T("✓ Prévenir si remis en vente") : T("Prévenir si remis en vente");
       });
@@ -282,7 +293,7 @@ function drawWish(body: HTMLElement) {
     }
     body.appendChild(st);
   });
-  body.appendChild(el("p", "attr", T("Prix : Data provided by Discogs.")));
+  body.appendChild(withDgsLink(el("p", "attr"), T("Prix : Data provided by Discogs."), "https://www.discogs.com/"));
   /* elles sont affichées : elles ne sont plus « nouvelles » (l'étiquette reste jusqu'au prochain affichage) */
   markAlertsSeen(); updateBadges();
 }
@@ -345,7 +356,7 @@ function drawColl(body: HTMLElement) {
     if (v.unknown) parts.push(T("{0} prix à vérifier", {0: v.unknown}));
     if (v.noEdition) parts.push(T("{0} sans édition précisée", {0: v.noEdition}));
     card.appendChild(el("span", "", parts.join(" · ")));
-    card.appendChild(el("p", "fine", T("Ce n'est pas une cote : c'est la somme du moins cher des exemplaires en vente de chacune de tes éditions, hors frais de port (prix de moins de 6 h). Data provided by Discogs.")));
+    card.appendChild(withDgsLink(el("p", "fine"), T("Ce n'est pas une cote : c'est la somme du moins cher des exemplaires en vente de chacune de tes éditions, hors frais de port (prix de moins de 6 h). Data provided by Discogs."), "https://www.discogs.com/"));
     if (progress) card.appendChild(el("p", "valprog", progress));
     else if (todo) {
       const up = btn("pill", T("Mettre à jour les prix (≈ {0} min)", {0: Math.ceil(todo * 5.2 / 60)}), async () => {
@@ -456,7 +467,7 @@ async function renderAlbum(al: Album) {
     if (arr.length > ROWS_PER_CAT) s.appendChild(link("lnk", T("Les {0} éditions sur Discogs ↗", {0: arr.length}), masterUrl));
     box.appendChild(s);
   });
-  const attr = el("p", "attr"); attr.append(document.createTextNode("Data provided by "), link("", "Discogs", masterUrl), document.createTextNode(T(" · données fournies par Discogs."))); box.appendChild(attr);
+  const attr = el("p", "attr"); attr.append(dgsAttrLink(masterUrl, false), document.createTextNode(T(" · données fournies par Discogs."))); box.appendChild(attr);
   refresh();   // surligne l'édition possédée / recherchée
   /* édition choisie d'office tout de suite (la tienne, sinon un original), puis la moins chère disponible quand les prix arrivent */
   const mineE = editionOf(ownedEntry(al)) || editionOf(wantedEntry(al));
@@ -515,7 +526,7 @@ async function openEdition(al: Album, v: ClassedEdition, p0: Price | null, after
     dg.append(bc, bw); root.appendChild(dg);
   }
   root.appendChild(link("srcbtn", T("Voir cette édition sur Discogs ↗"), "https://www.discogs.com/release/" + v.id));
-  root.appendChild(el("p", "attr", T("Data provided by Discogs.")));
+  root.appendChild(withDgsLink(el("p", "attr"), T("Data provided by Discogs."), "https://www.discogs.com/release/" + v.id));
   const tagsOf = (list: string[]) => { tags.textContent = ""; list.forEach(x => tags.appendChild(el("span", "edtag", T(x)))); if (!list.length) tags.remove(); };
   tagsOf(v.jp ? [tk("Japon")] : []);
   const ed = (extra: string[] = []): VinylEdition => ({id: v.id, y: v.y, c: v.c, label: v.label, catno: v.catno, fmt: v.fmt, tags: extra});
@@ -569,7 +580,7 @@ function drawRetail(view: HTMLElement, term: string): RetailSync {
       let href = f(term), sub = SHOP_SUB[n] ? T(SHOP_SUB[n]) : T("neuf · prix sur leur site"), cls = "rt", badge = "";
       if (n === "Discogs" && ed) {
         const has = !!pr && pr.low != null && pr.n > 0;
-        if (has) { href = sellUrl(ed.id); cls += " here"; badge = T("Dispo ici"); sub = tn(pr!.n, "{n} exemplaire dès {0} (+ port) · édition {1}", "{n} exemplaires dès {0} (+ port) · édition {1}", {0: eur(pr!.low!), 1: editionLine(ed)}); }
+        if (has) { href = sellUrl(ed.id); cls += " here"; badge = T("Dispo ici"); sub = tn(pr!.n, "{n} exemplaire dès {0} (+ port) · édition {1}", "{n} exemplaires dès {0} (+ port) · édition {1}", {0: eur(pr!.low!), 1: editionLine(ed)}) + " · " + T("Data provided by Discogs"); }   // la ligne entière est un lien vers la page Discogs
         else if (pr) { href = "https://www.discogs.com/release/" + ed.id; cls += " none"; sub = T("Aucun exemplaire en vente pour l'édition {0}", {0: editionLine(ed)}); }
         else sub = failed ? T("prix indisponible pour l'instant · édition {0}", {0: editionLine(ed)}) : T("je regarde les annonces de l'édition {0}…", {0: editionLine(ed)});
       } else if (ed && n !== "Discogs") sub = SHOP_KIND[n] === "local" ? T("carte autour de toi · stock non communiqué") : T("prix et stock non communiqués · recherche chez eux");

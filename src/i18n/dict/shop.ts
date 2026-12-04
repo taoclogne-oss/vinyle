@@ -169,6 +169,7 @@ export const SHOP: Dict = {
   "{0} · édition Discogs": ["{0} · Discogs edition", "{0} · edición de Discogs", "{0} · Discogs-Pressung", "{0} · edizione Discogs", "{0} · Discogsのエディション"],
   "Pays inconnu": ["Unknown country", "País desconocido", "Unbekanntes Land", "Paese sconosciuto", "国不明"],
   "Je lis la fiche Discogs…": ["Reading the Discogs page…", "Leyendo la ficha de Discogs…", "Ich lese die Discogs-Seite…", "Leggo la scheda Discogs…", "Discogsの情報を読み込み中…"],
+  "prix à revérifier": ["price to be rechecked", "precio por volver a comprobar", "Preis neu zu prüfen", "prezzo da ricontrollare", "価格は再確認が必要"],
   "Data provided by Discogs.": [DPD + ".", DPD + ".", DPD + ".", DPD + ".", DPD + "."],
   "Japon": ["Japan", "Japón", "Japan", "Giappone", "日本"],
   "✓ C'est mon édition": ["✓ It's my edition", "✓ Es mi edición", "✓ Das ist meine Pressung", "✓ È la mia edizione", "✓ 自分のエディション"],

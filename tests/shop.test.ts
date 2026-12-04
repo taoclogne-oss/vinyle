@@ -76,7 +76,7 @@ describe("moteur Discogs", () => {
     expect(at[1] - at[0]).toBeGreaterThanOrEqual(d.DISCOGS_GAP_MS); expect(at[2] - at[1]).toBeGreaterThanOrEqual(d.DISCOGS_GAP_MS);
   });
 
-  it("prix : gardé 6 h au plus (conditions Discogs), puis redemandé ; éditions gardées 7 jours", async () => {
+  it("prix et éditions : gardés 5 h 30 au plus (6 h avec le relais, conditions Discogs), puis redemandés", async () => {
     vi.resetModules();
     const d = await import("../src/services/discogs");
     let p = d.price(7); await settle(5000); expect((await p).low).toBe(17);
@@ -89,6 +89,11 @@ describe("moteur Discogs", () => {
     const v = d.versions(42); await settle(5000);
     expect((await v).length).toBe(4);                                               // la cassette est écartée
     expect(localStorage.getItem("ph17dv:42")).not.toBeNull();
+    const nv = () => net.calls.filter(c => c.url.includes("masters/42/versions")).length;
+    const v1 = nv(); await d.versions(42); expect(nv()).toBe(v1);                    // en cache
+    vi.setSystemTime(Date.now() + 5.5 * 3600e3 + 1000);
+    const v2 = d.versions(42); await settle(5000); await v2;
+    expect(nv()).toBe(v1 + 1);                                                      // > 5 h 30 : redemandé
   });
 
   it("étiquettes de pressage : seulement ce que Discogs écrit (180 g, Gatefold, OBI, Japon, couleur…)", async () => {
@@ -101,7 +106,7 @@ describe("moteur Discogs", () => {
     expect(pressTags({country: "US", formats: [{name: "Vinyl", descriptions: ["LP", "Album"]}]})).toEqual([]);   // rien d'inventé
   });
 
-  it("fiche d'une édition : catalogue et communauté gardés 7 jours, JAMAIS le prix (6 h, à part)", async () => {
+  it("fiche d'une édition : catalogue et communauté gardés à part, JAMAIS le prix (cache séparé)", async () => {
     vi.resetModules();
     const d = await import("../src/services/discogs");
     const p = d.release(1); await settle(5000); const r = await p;
@@ -178,7 +183,7 @@ describe("Wishlist : alertes prix et remise en vente", () => {
     [...V.querySelectorAll<HTMLButtonElement>(".shtab")].find(b => b.textContent!.startsWith("Wishlist"))!.click();
     const chips = [...V.querySelectorAll(".wchip")].map(c => c.textContent);
     expect(chips).toEqual(["Sous ton prix visé · nouveau"]);
-    expect(V.querySelector(".wprice")!.textContent).toMatch(/^dès 11,00 € · 3 en vente · à l'instant$/);
+    expect(V.querySelector(".wprice")!.textContent).toMatch(/^dès 11,00 € · 3 en vente$/);   // prix de moins de 5 h 30 seulement (conditions Discogs)
     expect(V.textContent).toMatch(/Choisis l'édition pour activer les alertes/);
     expect(V.textContent).toMatch(/Pas de notification quand l'app est fermée/);
     expect(document.querySelector("#tabs .tabdot")).toBeNull();                         // vue : la pastille disparaît
@@ -348,7 +353,7 @@ describe("écran Shop", () => {
     const dg = V.querySelector<HTMLAnchorElement>(".retail .rt")!;
     expect(dg.classList.contains("here")).toBe(true);
     expect(dg.querySelector(".rtbadge")!.textContent).toBe("Dispo ici");
-    expect(dg.querySelector("span")!.textContent).toBe("3 exemplaires dès 11,00 € (+ port) · édition 1982 · Japan · Moon · MOON-28008");
+    expect(dg.querySelector("span")!.textContent).toBe("3 exemplaires dès 11,00 € (+ port) · édition 1982 · Japan · Moon · MOON-28008 · Data provided by Discogs");
     expect(dg.href).toBe("https://www.discogs.com/sell/release/1");
     const fnac = [...V.querySelectorAll(".retail .rt")].find(r => r.querySelector("b")!.textContent === "Fnac")!;
     expect(fnac.querySelector("span")!.textContent).toBe("prix et stock non communiqués · recherche chez eux");   // jamais « sans stock »
