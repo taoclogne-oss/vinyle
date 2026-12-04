@@ -29,6 +29,7 @@ vi.mock("../src/services/data", () => ({
   },
   searchAlbumsAny: async (q: string) => [{id: "s1", t: "For You", a: "Tatsuro Yamashita", year: 1982, q}]
 }));
+vi.mock("../src/features/account/config", () => ({SUPABASE_URL: "", SUPABASE_KEY: ""}));   // sans relais : Discogs en direct (le relais a ses propres tests)
 vi.mock("../src/services/liner", () => ({mbAlbum: async () => { if (net.mbFail) throw new Error("mb"); return net.master ? {discogsMaster: net.master} : {discogsMaster: null}; }}));
 vi.mock("../src/features/platine/player", () => ({P: {al: null}}));
 vi.mock("../src/shared/ui-common", () => ({albumSheet: () => {}}));

@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (320 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (328 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -81,7 +81,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Pièges connus
 - PowerShell 5.1 : `Set-Content`/`Get-Content -Raw` sans encodage cassent les accents (mojibake) et un BOM casse le shebang des `.mjs` → modifier les fichiers avec l'outil Edit, Git Bash ou des scripts `node`.
 - Wikimedia : limite sévère (429) → requêtes SPARQL groupées ; ne jamais mettre d'info personnelle dans le User-Agent.
-- Discogs : `fetch` direct (CORS ouvert) ; le JSONP échoue pour `/releases/{id}`. MusicBrainz renvoie souvent 503.
+- Discogs : **depuis début décembre 2026, 401 sans clé pour TOUT**. `dGet` passe d'abord par le relais Supabase `tools/supabase/functions/discogs/index.ts` (clé DISCOGS_KEY/DISCOGS_SECRET dans les Secrets Supabase, jamais dans le code ; lectures publiques seulement ; origine limitée au site + localhost ; « Verify JWT » désactivé ; guide : `tools/supabase/GUIDE-discogs.md`). Relais absent (pas d'en-tête x-phono-relay) → fetch direct → JSONP, comme avant. MusicBrainz renvoie souvent 503.
 - **Jamais d'accents graves (backticks) dans un `node -e "…"` lancé depuis Bash** : Bash les exécute comme des commandes (une fois, cela a relancé `publier-racine.sh` sans le vouloir). Utiliser un heredoc `node - <<'EOF'` ou l'outil Edit.
 - Le navigateur intégré ne peut pas installer de service worker : la logique du SW est couverte par `tests/sw.test.ts`.
 - Ne jamais réutiliser une classe générique (`big`, `on`, `cop`, `ghost`, `pill`…) comme marqueur d'un nouvel élément : elle porte des styles globaux (`.big` = grand bouton avec marges de 20 px → cadre de la visite décalé).

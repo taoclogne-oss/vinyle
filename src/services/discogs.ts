@@ -3,12 +3,14 @@
    · Éditions (versions d'un master) : données CC0 → cache 7 jours (clé ph17dv:).
    · Prix (plus bas prix en euros + nombre en vente) : données « restreintes » → jamais plus vieilles que 6 h (clé ph17dp:),
      toujours affichées avec « Data provided by Discogs », usage non commercial, aucun « prix conseillé » calculé.
-   · Sans compte : 25 requêtes / minute → file d'attente, une requête toutes les 2,6 s.
+   · Depuis décembre 2026, Discogs exige une clé : on passe par le relais Supabase (tools/supabase/functions/discogs),
+     qui la garde secrète. File d'attente : une requête toutes les 2,6 s par appareil (la clé est partagée par tous).
    ===================================================================== */
 import {jsonp as jsonpJS} from "./data";
 import {ukey} from "../core/util";
 import {akey} from "../core/store";
 import {tk} from "../i18n/i18n";
+import {SUPABASE_URL} from "../features/account/config";
 
 type Json = Record<string, unknown> & {[k: string]: any};   // eslint-disable-line @typescript-eslint/no-explicit-any
 const jsonp = jsonpJS as unknown as (url: string) => Promise<{meta?: {status?: number}; data?: Json} | null>;
@@ -19,6 +21,16 @@ export const DISCOGS_GAP_MS = 2600;
 export const VERSIONS_TTL_H = 168, PRICE_TTL_H = 6;
 
 const sleep = (ms: number) => new Promise(r => setTimeout(r, ms));
+/** relais Discogs sur Supabase (tools/supabase/functions/discogs) : depuis décembre 2026, Discogs exige une clé,
+ *  gardée secrète côté serveur. Relais absent ou injoignable → null (on tente alors Discogs en direct, comme avant). */
+const RELAY = SUPABASE_URL ? SUPABASE_URL + "/functions/v1/discogs?p=" : "";
+async function viaRelay(path: string): Promise<Response | null> {
+  if (!RELAY) return null;
+  try {
+    const r = await fetch(RELAY + encodeURIComponent(path));
+    return r.headers.get("x-phono-relay") ? r : null;   // la réponse vient bien du relais (pas d'une page d'erreur Supabase)
+  } catch (e) { return null; }
+}
 let dLast = 0, dChain: Promise<unknown> = Promise.resolve();
 /** une requête Discogs, dans la file d'attente (jamais deux à moins de 2,6 s).
  *  Requête directe (Discogs l'autorise depuis une page web) ; l'ancienne méthode JSONP reste en secours
@@ -27,8 +39,8 @@ export function dGet(path: string): Promise<Json> {
   const run = async () => {
     const w = Math.max(0, dLast + DISCOGS_GAP_MS - Date.now()); if (w) await sleep(w); dLast = Date.now();
     const url = "https://api.discogs.com/" + path;
-    let res: Response | null = null;
-    try { res = await fetch(url); } catch (e) { res = null; }   // réseau ou blocage : on tente le secours
+    let res: Response | null = await viaRelay(path);
+    if (!res) { try { res = await fetch(url); } catch (e) { res = null; } }   // réseau ou blocage : on tente le secours
     if (res) {
       if (!res.ok) throw new Error("discogs " + res.status);
       return await res.json() as Json;
