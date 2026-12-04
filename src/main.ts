@@ -11,5 +11,7 @@ import {applyVinyl} from "./features/platine/vinyl-style";
 applyVinyl();     // pressage du disque (ph17:vinyl-style)
 import {initLang} from "./i18n/i18n";
 import {start} from "./app/app";
-/* langue (ph17:lang, sinon celle du téléphone) prête avant le premier écran ; en français, rien à charger */
-initLang().catch(() => {}).then(() => start());
+import {guardBoot} from "./app/rescue";
+/* langue (ph17:lang, sinon celle du téléphone) prête avant le premier écran ; en français, rien à charger.
+   Sous surveillance : jamais d'écran vide (message « Relancer PHØNO », relance au retour si l'écran est vide). */
+guardBoot(() => initLang().catch(() => {}).then(() => start()));

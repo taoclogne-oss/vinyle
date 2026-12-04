@@ -4,8 +4,8 @@
    · Lien direct quand on le connaît (piste Deezer ou Apple), sinon la recherche « artiste + titre ».
    · L'extrait de PHØNO se met en pause avant d'ouvrir la plateforme (jamais deux sons en même temps).
    ===================================================================== */
-import {el} from "../../core/dom";
-import {t as T} from "../../i18n/i18n";
+import {el, openSheet, closeSheet} from "../../core/dom";
+import {t as T, nb} from "../../i18n/i18n";
 
 export type Platform = "deezer" | "spotify" | "apple" | "ytmusic";
 /** ce qu'on sait du morceau : artiste, titre, et son lien direct s'il existe */
@@ -23,6 +23,47 @@ export function listenUrl(p: Platform, x: ListenTarget): string {
     case "apple": return APPLE.test(u) ? u : `https://music.apple.com/fr/search?term=${q}`;
     case "ytmusic": return `https://music.youtube.com/search?q=${q}`;
   }
+}
+
+/** adresse qui ouvre DIRECTEMENT l'appli de la plateforme (pur, testé) ; null = pas d'adresse d'appli sûre → lien web.
+    Pourquoi : dans PHØNO installé sur l'iPhone, un lien web ouvre d'abord une page Safari par-dessus l'app ;
+    elle passe la main à l'appli de streaming et reste vide (écran blanc au retour). */
+export function appUrl(p: Platform, web: string): string | null {
+  switch (p) {
+    case "deezer": return DEEZER.test(web) ? web.replace(DEEZER, "deezer://www.deezer.com/") : null;
+    case "spotify": { const m = /^https:\/\/open\.spotify\.com\/search\/(.+)$/.exec(web); return m ? `spotify:search:${m[1]}` : null; }
+    case "apple": return APPLE.test(web) ? web.replace(/^https:\/\//, "music://") : null;
+    case "ytmusic": return null;   // pas d'adresse d'appli documentée : lien web
+  }
+}
+
+/** PHØNO ouvert depuis l'écran d'accueil d'un iPhone / iPad (là où le lien web laisse une page blanche) */
+export function installedOnIos(): boolean {
+  if (typeof navigator === "undefined") return false;
+  const ua = navigator.userAgent || "";
+  const ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && (navigator.maxTouchPoints || 0) > 1);
+  let standalone = (navigator as Navigator & {standalone?: boolean}).standalone === true;
+  try { if (typeof matchMedia === "function" && matchMedia("(display-mode: standalone)").matches) standalone = true; } catch (e) { /* */ }
+  return ios && standalone;
+}
+
+/** ouvre l'appli ; si PHØNO est encore à l'écran 1,8 s après (appli absente), on propose le site web (au doigt) */
+function openInApp(app: string, web: string, name: string) {
+  let left = false;
+  const away = () => { if (document.visibilityState === "hidden") left = true; };
+  const blur = () => { left = true; };
+  document.addEventListener("visibilitychange", away); window.addEventListener("pagehide", blur); window.addEventListener("blur", blur);
+  try { location.href = app; } catch (e) { /* adresse refusée : on propose le site */ }
+  setTimeout(() => {
+    document.removeEventListener("visibilitychange", away); window.removeEventListener("pagehide", blur); window.removeEventListener("blur", blur);
+    if (left || document.visibilityState === "hidden") return;
+    const box = el("div", "lfall");
+    box.append(el("p", "", nb(T("L'appli {0} ne s'ouvre pas ?", {0: name}))));
+    const go = el("a", "big cop lfall-go", T("Ouvrir sur le web")); go.href = web; go.target = "_blank"; go.rel = "noopener noreferrer";
+    go.addEventListener("click", () => closeSheet());
+    box.append(go);
+    openSheet(box);
+  }, 1800);
 }
 
 /* logos simplifiés au trait (monochromes, dans la DA) */
@@ -57,8 +98,10 @@ export function openListen(anchor: HTMLElement, x: ListenTarget, before?: () => 
     a.addEventListener("click", e => {
       e.preventDefault();
       try { if (before) before(); } catch (err) { /* la pause ne doit jamais bloquer l'ouverture */ }
-      window.open(a.href, "_blank", "noopener,noreferrer");
+      const app = installedOnIos() ? appUrl(id, a.href) : null;
       closeListen();
+      if (app) openInApp(app, a.href, name);
+      else window.open(a.href, "_blank", "noopener,noreferrer");
     });
     pop.appendChild(a);
   });

@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (269 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (276 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -55,6 +55,10 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Table `backups` : copie des clés `ph17:` comme « Exporter », **sauf** lang, vinyl-style, onboarding, resume ; `seen` voyage mais ne déclenche pas d'envoi seul. Envoi 15 s après le dernier changement (max 2 min), et à la mise en arrière-plan. Numérotée (`rev`) : un envoi refusé (autre appareil passé avant) → fiche « Quelle collection garder ? » ; rien n'est écrasé sans réponse. Copie plus récente ailleurs → récupérée seule si ce téléphone n'a rien à perdre (l'app se recharge), sinon on demande. Un lien reçu à l'ouverture n'est jamais recouvert.
 - Clés hors `ph17:` (jamais exportées) : `ph17auth:session` (jeton), `ph17auth:sync` ({uid, rev, dirty, at, prof}) ; `sessionStorage` `ph17auth:restored` (message après récupération).
 - Projet gratuit mis en pause après 7 jours sans visite (Restore project) : l'app marche, le compte affiche « hors ligne ». Tests : `tests/account.test.ts` avec le faux serveur `tests/fixtures/fake-supabase.ts` (mêmes règles : chacun ne touche que sa ligne).
+
+## Jamais d'écran vide (04/12/2026)
+- `index.html` : fond noir en ligne dès la première image + petit script autonome : si l'app n'est pas prête après 10 s, message « Relancer PHØNO » (6 langues, lit `ph17:lang`). `src/app/rescue.ts` (`guardBoot` dans main.ts) : marque l'app prête (`window.__phonoOK`) et retire ce message ; au retour au premier plan, écran vide → relance, au plus une fois par minute (sessionStorage `phono-rescue`).
+- « Écouter en entier » dans PHØNO **installé sur iPhone** : ouvre directement l'appli (`deezer://`, `spotify:search:`, `music://` ; YouTube Music reste en lien web) au lieu d'une page Safari par-dessus l'app qui restait blanche au retour ; appli absente → fiche « Ouvrir sur le web ». Dans le navigateur : lien web comme avant.
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).

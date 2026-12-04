@@ -1,6 +1,6 @@
 import {describe, it, expect, beforeEach} from "vitest";
 import {cleanVinyl, vinylVars, withFinish, withPreset, PRESETS, FINISHES, VINYL_DEFAULT, applyVinyl, loadVinyl, saveVinyl, rgba} from "../src/features/platine/vinyl-style";
-import {listenUrl} from "../src/features/platine/listen-out";
+import {listenUrl, appUrl, installedOnIos} from "../src/features/platine/listen-out";
 
 beforeEach(() => { localStorage.clear(); delete document.documentElement.dataset.vy; });
 
@@ -49,5 +49,24 @@ describe("écouter en entier ailleurs", () => {
     expect(listenUrl("deezer", {...x, url: "https://www.deezer.com/track/3135556"})).toBe("https://www.deezer.com/track/3135556");
     expect(listenUrl("apple", {...x, url: "https://www.deezer.com/track/3135556"})).toBe("https://music.apple.com/fr/search?term=Tatsuro%20Yamashita%20Sparkle");
     expect(listenUrl("deezer", {...x, url: "javascript:alert(1)"})).toBe("https://www.deezer.com/search/Tatsuro%20Yamashita%20Sparkle");
+  });
+});
+
+describe("ouvrir directement l'appli (PHØNO installé sur iPhone : plus d'écran blanc au retour)", () => {
+  const x = {a: "Tatsuro Yamashita", t: "Sparkle"};
+  it("adresse d'appli pour Deezer, Spotify et Apple Music ; YouTube Music reste un lien web", () => {
+    expect(appUrl("deezer", listenUrl("deezer", x))).toBe("deezer://www.deezer.com/search/Tatsuro%20Yamashita%20Sparkle");
+    expect(appUrl("deezer", "https://www.deezer.com/track/3135556")).toBe("deezer://www.deezer.com/track/3135556");
+    expect(appUrl("spotify", listenUrl("spotify", x))).toBe("spotify:search:Tatsuro%20Yamashita%20Sparkle");
+    expect(appUrl("apple", listenUrl("apple", x))).toBe("music://music.apple.com/fr/search?term=Tatsuro%20Yamashita%20Sparkle");
+    expect(appUrl("ytmusic", listenUrl("ytmusic", x))).toBeNull();
+  });
+  it("jamais d'adresse d'appli fabriquée à partir d'un lien étranger", () => {
+    expect(appUrl("deezer", "https://evil.example/x")).toBeNull();
+    expect(appUrl("apple", "javascript:alert(1)")).toBeNull();
+    expect(appUrl("spotify", "https://open.spotify.com/track/1")).toBeNull();
+  });
+  it("dans le navigateur (pas installé) : on garde le lien web", () => {
+    expect(installedOnIos()).toBe(false);
   });
 });

@@ -185,6 +185,10 @@ html.vy-nomask .rg-press{display:none}
 .lrow:focus-visible{outline:2px solid var(--cop);outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){.lrow:hover{background:var(--card3)}}
 @media (prefers-reduced-motion:reduce){.lpop{transform:none!important}}
+/* appli de streaming absente (PHØNO installé sur iPhone) : proposer le site web */
+.lfall{padding:8px 0 calc(18px + var(--sb,0px))}
+.lfall p{margin:0 20px;font-size:var(--fs-md);color:var(--ink)}
+.lfall .lfall-go{text-decoration:none}
 /* tiroir « Pressage » : sans voile, la platine reste visible au-dessus */
 #scrim.clear{background:transparent}
 .vyp{padding-bottom:calc(18px + var(--sb,0px))}

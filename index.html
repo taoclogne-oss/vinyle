@@ -14,6 +14,26 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="PHØNO">
+<!-- fond noir dès la première image : PHØNO n'est jamais blanc, même pendant le chargement ou un redémarrage -->
+<style>html,body{background:#09090B;color-scheme:dark}
+#rescue{position:fixed;inset:0;z-index:99;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#09090B;color:#F4F4F5;font:16px/1.4 system-ui,sans-serif;text-align:center}
+#rescue button{font:600 16px system-ui,sans-serif;padding:14px 22px;min-height:48px;border:0;border-radius:0;background:#FF6B1F;color:#09090B}</style>
+<script>
+/* FILET DE SÉCURITÉ (sans dépendance, marche même si le reste de l'app n'a pas pu se charger) :
+   si PHØNO n'a pas démarré au bout de 10 s, on affiche « Relancer » au lieu d'un écran vide.
+   L'app retire ce message dès qu'elle est prête (src/app/rescue.ts). Textes dans la langue choisie (ph17:lang). */
+(function(){
+  var W={fr:["PHØNO n'a pas pu s'ouvrir.","Relancer PHØNO"],en:["PHØNO couldn't open.","Restart PHØNO"],es:["PHØNO no ha podido abrirse.","Reiniciar PHØNO"],de:["PHØNO konnte nicht geöffnet werden.","PHØNO neu starten"],it:["Non è stato possibile aprire PHØNO.","Riavvia PHØNO"],ja:["PHØNOを開けませんでした。","PHØNOを再起動"]};
+  window.__phonoRescue=function(){
+    if(window.__phonoOK||document.getElementById("rescue")||!document.body)return;
+    var l="fr";try{l=JSON.parse(localStorage.getItem("ph17:lang")||"null")||(navigator.language||"fr").slice(0,2)}catch(e){}
+    var w=W[l]||W.fr,d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("button");
+    d.id="rescue";p.textContent=w[0];b.type="button";b.textContent=w[1];b.onclick=function(){location.reload()};
+    d.appendChild(p);d.appendChild(b);document.body.appendChild(d);
+  };
+  setTimeout(window.__phonoRescue,10000);
+})();
+</script>
 <link rel="preload" href="/tex/earth-night.jpg" as="image">
 <script type="module" src="/src/main.ts"></script>
 </head>
