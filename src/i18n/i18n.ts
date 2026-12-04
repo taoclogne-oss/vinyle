@@ -57,6 +57,13 @@ export const fmtEur = (n: number) => { if (lang === "fr") return n.toFixed(2).re
 export const fmtDate = (d: Date | string | number, o?: Intl.DateTimeFormatOptions) => { try { return new Date(d).toLocaleDateString(LOCALE[lang], o); } catch (e) { return String(d); } };
 /** nom d'un pays dans la langue choisie, fourni par le téléphone (code ISO ; « UK » = Royaume-Uni), sinon le nom français */
 let regions: Intl.DisplayNames | null = null, regionsFor: Lang | null = null;
+/** « (anglais) » quand un texte (Wikipédia) n'est pas dans la langue choisie ; rien sinon */
+export function langNote(code: string): string {
+  if (!code || code === lang) return "";
+  let n = code;
+  try { n = new Intl.DisplayNames([LOCALE[lang]], {type: "language"}).of(code) || code; } catch (e) { /* code brut */ }
+  return lang === "ja" ? "（" + n + "）" : " (" + n + ")";
+}
 export function countryName(code: string, fr: string): string {
   if (lang === "fr" || !code) return fr;
   try {

@@ -12,7 +12,6 @@ export const PLATINE: Dict = {
   "Sources": ["Sources", "Fuentes", "Quellen", "Fonti", "出典"],
   "La scène · {0}": ["The scene · {0}", "La escena · {0}", "Die Szene · {0}", "La scena · {0}", "シーン · {0}"],
   "Lire la suite sur Wikipédia": ["Read more on Wikipedia", "Seguir leyendo en Wikipedia", "Weiterlesen auf Wikipedia", "Continua a leggere su Wikipedia", "続きはウィキペディアで"],
-  " (en anglais)": [" (in English)", " (en inglés)", " (auf Englisch)", " (in inglese)", "（英語）"],
   "Texte : Wikipédia · CC BY-SA": ["Text: Wikipedia · CC BY-SA", "Texto: Wikipedia · CC BY-SA", "Text: Wikipedia · CC BY-SA", "Testo: Wikipedia · CC BY-SA", "テキスト：ウィキペディア · CC BY-SA"],
   "Pas d'article Wikipédia trouvé pour ce disque.": ["No Wikipedia article found for this record.", "No se encontró ningún artículo de Wikipedia sobre este disco.", "Kein Wikipedia-Artikel zu dieser Platte gefunden.", "Nessun articolo di Wikipedia trovato per questo disco.", "このレコードのウィキペディア記事は見つかりませんでした。"],
   "Wikipédia ne répond pas pour l'instant.": ["Wikipedia isn't responding right now.", "Wikipedia no responde por ahora.", "Wikipedia antwortet gerade nicht.", "Wikipedia non risponde al momento.", "ウィキペディアが今は応答しません。"],

@@ -7,7 +7,7 @@ import {credits, historyText} from "../../services/liner";
 import {sourceLabel} from "./player";
 import {SC} from "../discovery/curation";
 import type {Album} from "../../core/types";
-import {t as T} from "../../i18n/i18n";
+import {t as T, langNote} from "../../i18n/i18n";
 
 export function linerSheet(al: Album) {
   const root = el("div", "liner");
@@ -23,7 +23,7 @@ export function linerSheet(al: Album) {
   if (sc) { const b = block(T("La scène · {0}", {0: sc.nom})); b.appendChild(el("p", "", sc.histoire.join(" "))); }
   historyText(al, 640).then(h => {
     if (!hp.isConnected) return;
-    if (h) { hp.textContent = h.text; hist.appendChild(link("src", T("Lire la suite sur Wikipédia") + (h.lang === "en" ? T(" (en anglais)") : "") + " ↗", h.url)); sl.appendChild(link("chip", T("Texte : Wikipédia · CC BY-SA"), h.url)); }
+    if (h) { hp.textContent = h.text; hist.appendChild(link("src", T("Lire la suite sur Wikipédia") + langNote(h.lang) + " ↗", h.url)); sl.appendChild(link("chip", T("Texte : Wikipédia · CC BY-SA"), h.url)); }
     else hp.textContent = T("Pas d'article Wikipédia trouvé pour ce disque.");
   }).catch(() => { hp.textContent = T("Wikipédia ne répond pas pour l'instant."); });
   credits(al).then(c => {

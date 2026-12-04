@@ -71,7 +71,6 @@ export const GENERAL: Dict = {
   "Pour situer · {0}": ["For context · {0}", "Para situarte · {0}", "Zur Einordnung · {0}", "Per orientarsi · {0}", "背景 · {0}"],
   "Source : ": ["Source: ", "Fuente: ", "Quelle: ", "Fonte: ", "出典："],
   "Wikipédia": ["Wikipedia", "Wikipedia", "Wikipedia", "Wikipedia", "ウィキペディア"],
-  " (anglais)": [" (English)", " (en inglés)", " (auf Englisch)", " (in inglese)", "（英語）"],
   " · texte sous licence ": [" · text under licence ", " · texto bajo licencia ", " · Text unter der Lizenz ", " · testo con licenza ", " · テキストのライセンス："],
   "Atlas mondial": ["World atlas", "Atlas mundial", "Weltatlas", "Atlante mondiale", "世界アトラス"],
   "{n} artiste vérifié": ["{n} verified artist", "{n} artista verificado", "{n} verifizierter Künstler", "{n} artista verificato", "確認済みアーティスト {n}"],

@@ -8,7 +8,7 @@
    ===================================================================== */
 import {ukey} from "../core/util";
 import {akey} from "../core/store";
-import {tk} from "../i18n/i18n";
+import {tk, getLang} from "../i18n/i18n";
 import type {Album} from "../core/types";
 
 type AlbumRef = Pick<Album, "a" | "t">;
@@ -105,11 +105,22 @@ export function credits(al: AlbumRef): Promise<Credits | null> {
   return p;
 }
 
-/* ---------- histoire : Wikidata → Wikipédia (français d'abord) ---------- */
+/* ---------- histoire : Wikidata → Wikipédia (langue choisie d'abord, puis anglais, puis français) ---------- */
+/** langues d'article à essayer, dans l'ordre (pur : testé) */
+export const wikiLangs = (l: string = getLang()) => [...new Set([l, "en", "fr"])];
+/** clé de cache : inchangée en français (caches déjà remplis), suffixée sinon */
+const wkKey = (base: string) => getLang() === "fr" ? base : base + ":" + getLang();
+/** titres des articles liés à une fiche Wikidata, pour quelques langues */
+async function sitelinks(qid: string, langs: string[]): Promise<Record<string, string>> {
+  const d = await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${qid}&props=sitelinks&sitefilter=${langs.map(l => l + "wiki").join("|")}&format=json&origin=*`)).json();
+  const sl = (d && d.entities && d.entities[qid] && d.entities[qid].sitelinks) || {}, out: Record<string, string> = {};
+  for (const l of langs) if (sl[l + "wiki"]) out[l] = sl[l + "wiki"].title;
+  return out;
+}
 /** coupe un texte à la fin d'une phrase, sans dépasser `max` caractères (à 60 près) */
 export function trimText(ex: unknown, max: number) {
-  const sents = String(ex || "").replace(/\s+/g, " ").match(/[^.!?]+(?:[.!?]+(?=\s|$)|$)/g) || []; let out = "";
-  for (const t0 of sents) { const t = t0.trim(); if (!t) continue; if (out && out.length + t.length > max) break; out += (out ? " " : "") + t; }
+  const sents = String(ex || "").replace(/\s+/g, " ").match(/[^.!?。！？]+(?:[.!?]+(?=\s|$)|[。！？]+|$)/g) || []; let out = "";
+  for (const t0 of sents) { const t = t0.trim(); if (!t) continue; if (out && out.length + t.length > max) break; out += (out && !/[。！？]$/.test(out) ? " " : "") + t; }
   return out.length > max + 60 ? out.slice(0, max).replace(/\s+\S*$/, "") + "…" : out;
 }
 export interface History { text: string; url: string; lang: string; title: string }
@@ -119,15 +130,18 @@ async function wpSummary(lang: string, title: string): Promise<History | null> {
   if (!s || s.type === "disambiguation" || !s.extract) return null;
   return {text: s.extract, url: (s.content_urls && s.content_urls.desktop && s.content_urls.desktop.page) || `https://${lang}.wikipedia.org/wiki/${encodeURIComponent(title)}`, lang, title: s.title};
 }
-/** présentation Wikipédia d'un genre (page vérifiée à l'avance) : français d'abord, sinon anglais. Cache 30 jours. */
-export function genreHistory(id: string, fr: string | null, en: string | null): Promise<History | null> {
-  const k = "ph17wg:" + id;
+/** présentation Wikipédia d'un genre (page vérifiée à l'avance) : langue choisie d'abord (titre trouvé via Wikidata),
+ *  sinon anglais, sinon français. Cache 30 jours. */
+export function genreHistory(id: string, fr: string | null, en: string | null, qid: string | null = null): Promise<History | null> {
+  const k = wkKey("ph17wg:" + id);
   if (wkMem.has(k)) return wkMem.get(k)!;
   const c = rd<History | null>(k, 30); if (c && (c.v || Date.now() - c.at < 3 * 864e5)) { const p = Promise.resolve(c.v); wkMem.set(k, p); return p; }
   const p = (async (): Promise<History | null> => {
     if (MOCK) return null;
-    for (const [lang, t] of [["fr", fr], ["en", en]] as const) {
-      if (!t) continue;
+    const titles: Record<string, string | null> = {fr, en}, langs = wikiLangs();
+    if (qid && !(langs[0] in titles)) { try { Object.assign(titles, await sitelinks(qid, [langs[0]])); } catch (e) { /* anglais, français */ } }
+    for (const lang of langs) {
+      const t = titles[lang]; if (!t) continue;
       try { const s = await wpSummary(lang, t); if (s && s.text.length > 80) return s; } catch (e) { /* suivante */ }
     }
     return null;
@@ -138,7 +152,7 @@ export function genreHistory(id: string, fr: string | null, en: string | null): 
 }
 const wkMem = new Map<string, Promise<History | null>>();
 export function history(al: AlbumRef): Promise<History | null> {
-  const k = "ph17wk:" + akey(al);
+  const k = wkKey("ph17wk:" + akey(al));
   if (wkMem.has(k)) return wkMem.get(k)!;
   const c = rd<History | null>(k, 30); if (c && (c.v || Date.now() - c.at < 3 * 864e5)) { const p = Promise.resolve(c.v); wkMem.set(k, p); return p; }
   const p = (async (): Promise<History | null> => {
@@ -147,14 +161,13 @@ export function history(al: AlbumRef): Promise<History | null> {
     try {
       const m = await Promise.race([mbAlbum(al), sleep(7000).then(() => null)]);
       if (m && m.wikidata) {
-        const d = await (await fetch(`https://www.wikidata.org/w/api.php?action=wbgetentities&ids=${m.wikidata}&props=sitelinks&sitefilter=frwiki|enwiki&format=json&origin=*`)).json();
-        const sl = d && d.entities && d.entities[m.wikidata] && d.entities[m.wikidata].sitelinks || {};
-        for (const [lang, key] of [["fr", "frwiki"], ["en", "enwiki"]]) if (sl[key]) { const s = await wpSummary(lang, sl[key].title); if (s) return s; }
+        const langs = wikiLangs(), sl = await sitelinks(m.wikidata, langs);
+        for (const lang of langs) if (sl[lang]) { const s = await wpSummary(lang, sl[lang]); if (s) return s; }
       }
     } catch (e) { /* on tente la recherche */ }
     /* 2) recherche plein texte, en vérifiant que l'article parle bien de ce disque */
     const tt = titleKey(al.t), ar = String(al.a).split(/\s+/).map(ukey).filter(x => x.length > 1);
-    for (const lang of ["fr", "en"]) {
+    for (const lang of wikiLangs()) {
       try {
         const s = await (await fetch(`https://${lang}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(al.t + " " + al.a + " album")}&srlimit=5&format=json&origin=*`)).json();
         for (const r of (s.query && s.query.search) || []) {

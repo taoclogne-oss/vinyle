@@ -21,7 +21,7 @@ import {albumSheet, typoSleeve, keepBtn} from "../../shared/ui-common";
 import {NAV} from "../../app/nav";
 import type {Album, Track} from "../../core/types";
 import type {Scene, CurItem, Artist} from "../discovery/types";
-import {t as T, tk, tn, lbl, countryName} from "../../i18n/i18n";
+import {t as T, tk, tn, lbl, countryName, langNote} from "../../i18n/i18n";
 
 const SCENES10 = CUR.SCENES10 as unknown as Scene[];
 const SC = CUR.SC as unknown as Map<string, Scene>;
@@ -214,11 +214,11 @@ export function openWorld(id: string) {
   /* présentation Wikipédia (page vérifiée à l'avance), citée avec son lien et sa licence */
   if (link && (link.fr || link.en)) {
     const wk = el("div", "wg-wiki"); wk.appendChild(el("p", "wg-wait", T("Wikipédia…"))); root.appendChild(wk);
-    genreHistory(g.id, link.fr, link.en).then(h => {
+    genreHistory(g.id, link.fr, link.en, link.qid).then(h => {
       wk.textContent = ""; if (!h) { wk.remove(); return; }
       if (!link.exact) wk.appendChild(el("div", "kick", T("Pour situer · {0}", {0: h.title})));
       wk.appendChild(el("p", "", trimText(h.text, 620)));
-      const src = el("p", "wg-src"); src.append(T("Source : "), link_(h.url, T("Wikipédia") + (h.lang === "en" ? T(" (anglais)") : "") + " · " + h.title), T(" · texte sous licence "), link_("https://creativecommons.org/licenses/by-sa/4.0/deed.fr", "CC BY-SA 4.0"));
+      const src = el("p", "wg-src"); src.append(T("Source : "), link_(h.url, T("Wikipédia") + langNote(h.lang) + " · " + h.title), T(" · texte sous licence "), link_("https://creativecommons.org/licenses/by-sa/4.0/deed.fr", "CC BY-SA 4.0"));
       wk.appendChild(src);
     }, () => wk.remove());
   }

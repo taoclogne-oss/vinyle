@@ -8,7 +8,7 @@ import {NAV, type PlayOpts} from "../app/nav";
 import type {Album} from "../core/types";
 import type {Scene} from "../features/discovery/types";
 import {reviewsBlock} from "../features/community/ui-community";
-import {t as T, tn} from "../i18n/i18n";
+import {t as T, tn, langNote} from "../i18n/i18n";
 
 const SC = CUR.SC as unknown as Map<string, Scene>;
 
@@ -78,7 +78,7 @@ export function albumSheet(al: Album, ctx?: PlayOpts) {
   const notes = el("div", "as-notes"); notes.appendChild(el("div", "kick", T("Histoire"))); const p = el("p", "", T("Recherche dans Wikipédia…")); notes.appendChild(p); root.appendChild(notes);
   historyText(al, 300).then(h => {
     if (!p.isConnected) return;
-    if (h) { p.textContent = h.text; notes.appendChild(link("src", T("Wikipédia") + (h.lang === "en" ? T(" (en anglais)") : "") + " · CC BY-SA ↗", h.url)); }
+    if (h) { p.textContent = h.text; notes.appendChild(link("src", T("Wikipédia") + langNote(h.lang) + " · CC BY-SA ↗", h.url)); }
     else p.textContent = sc ? sc.histoire[0] : T("Pas d'article trouvé pour ce disque.");
   }).catch(() => { p.textContent = ""; });
   root.appendChild(reviewsBlock(al));   // avis (les miens et ceux reçus de proches)

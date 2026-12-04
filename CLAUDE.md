@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (276 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (296 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -40,7 +40,9 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Tout texte d'interface : `T("…")` (import `t as T`), `tk("…")` pour une constante (affichée avec `T(valeur)`), `tn(n, "un", "plusieurs")`, variables `{0}` / `{n}`. Étiquette rangée dans les données : `lbl(tk("…"), vars)`. Pays : `countryName(code, nomFr)` (noms fournis par le téléphone).
 - Chaque nouveau texte → ses 5 traductions dans `dict/` (jamais vides) : `tests/i18n.test.ts` scanne le code et échoue sinon.
 - Termes fixes : Bac = Crate / Cajón / Kiste / Cassa / レコード箱 ; Avion = Plane / Avión / Flugzeug / Aereo / 飛行機 ; « Sélection PHØNO » = PHØNO Selection / Selección PHØNO / PHØNO-Auswahl / Selezione PHØNO / PHØNOセレクション ; « Data provided by Discogs » jamais traduit. Tutoiement (tú, du, tu), anglais britannique.
-- Restent en français pour l'instant : fiches des genres et scènes, villes (lot 5) ; noms de pays dessinés sur le globe (globe intouchable).
+- Contenus traduits (lot 5, 04/12/2026) : `src/i18n/content/<langue>/` — `g1..g4.ts` (394 genres : `id|nom|ville|ADN|origine`, même nombre de mots-clés d'ADN qu'en français) et `scenes.ts` (10 scènes : `id|nom|lieu|histoire×3`). Lus à l'affichage par `tc()` via des « getters » (mondial.ts, curation.js, discover.ts) : aucun écran à modifier. `tests/content.test.ts` échoue si un genre ou une scène manque. Familles : `dict/general.ts`. Noms de pays du globe : `countryName` (seule exception au globe intouchable, accord de Tao).
+- Wikipédia : langue choisie d'abord (titre trouvé via Wikidata), puis anglais, puis français ; mention « (anglais) » etc. par `langNote()` quand l'article n'est pas dans la langue choisie. Caches `ph17wg:` / `ph17wk:` inchangés en français, suffixés `:<langue>` sinon.
+- Restent tels quels : titres et noms d'artistes, « Data provided by Discogs ».
 - Texte français affiché avec « » : ; ? ! dans un long paragraphe → `nb(T("…"))` (espaces insécables : pas de guillemet ni de « ? » seul en début de ligne).
 
 ## Prise en main (accueil, installation, visite guidée) — lot 3, 03/12/2026
