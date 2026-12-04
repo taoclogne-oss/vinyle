@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (296 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (297 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -61,6 +61,11 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Jamais d'écran vide (04/12/2026)
 - `index.html` : fond noir en ligne dès la première image + petit script autonome : si l'app n'est pas prête après 10 s, message « Relancer PHØNO » (6 langues, lit `ph17:lang`). `src/app/rescue.ts` (`guardBoot` dans main.ts) : marque l'app prête (`window.__phonoOK`) et retire ce message ; au retour au premier plan, écran vide → relance, au plus une fois par minute (sessionStorage `phono-rescue`).
 - « Écouter en entier » dans PHØNO **installé sur iPhone** : ouvre directement l'appli (`deezer://`, `spotify:search:`, `music://` ; YouTube Music reste en lien web) au lieu d'une page Safari par-dessus l'app qui restait blanche au retour ; appli absente → fiche « Ouvrir sur le web ». Dans le navigateur : lien web comme avant.
+
+## Sécurité (audit du 04/12/2026)
+- Vérifié : aucun secret dans le code ni l'historique Git (clé publique seulement) ; Supabase testé en vrai avec la clé publique : lecture, écriture, `delete_my_account` et liste des tables refusées sans connexion ; `npm audit` 0 faille ; robots GitHub aux droits minimaux ; aucun `innerHTML` avec des données venues de l'extérieur (tout passe par `textContent`) ; liens #avis= / #bac= vérifiés et tronqués.
+- Règles à garder : jamais de texte externe dans `innerHTML` ; liens via `link()` / `safeHref()` (https/http seulement) ; adresses d'albums via `safeUrl` (data.js).
+- Reste à faire avant l'ouverture au public (réglages de Tao) : 2FA sur GitHub et Supabase ; longueur minimale du mot de passe = 8 côté Supabase ; captcha à l'inscription (Turnstile) ; peut-être une CSP (à tester avec soin : JSONP Deezer/iTunes).
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
