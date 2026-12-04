@@ -233,6 +233,6 @@ export async function handle(req: Request, env: Env, f: typeof fetch = fetch): P
 const D = (globalThis as any).Deno;
 if (D && typeof D.serve === "function") {
   const sk = (() => { try { const j = JSON.parse(D.env.get("SUPABASE_SECRET_KEYS") || "{}"); const v = Object.values(j)[0]; return typeof v === "string" ? v : ""; } catch (e) { return ""; } })();
-  D.serve((req: Request) => handle(req, {key: D.env.get("DISCOGS_KEY"), secret: D.env.get("DISCOGS_SECRET"),
+  D.serve((req: Request) => handle(req, {key: (D.env.get("DISCOGS_KEY") || "").trim(), secret: (D.env.get("DISCOGS_SECRET") || "").trim(),
     sbUrl: D.env.get("SUPABASE_URL"), sbKey: sk || D.env.get("SUPABASE_SERVICE_ROLE_KEY")}));
 }
