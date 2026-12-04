@@ -1,0 +1,7 @@
+/* Contenus traduits pour cette langue (chargés seulement quand elle est choisie). */
+import g1 from "./g1";
+import g2 from "./g2";
+import g3 from "./g3";
+import g4 from "./g4";
+export const genres = [g1, g2, g3, g4];
+export const extra: Record<string, string> = {};

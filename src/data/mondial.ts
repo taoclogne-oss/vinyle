@@ -5,12 +5,13 @@
    id | Nom | Pays (ISO) | Ville | lon,lat | famille | années | ADN musical (·) | Artistes fondateurs (;) | Origine | photo (option)
    ===================================================================== */
 import {photoUrl} from "./photos";
+import {t, tk, tc} from "../i18n/i18n";
 
 /** familles de genres : [id, nom, couleur] */
 export const FAMILIES: [string, string, string][] = [
-  ["jazz", "Jazz & improvisation", "#E5A93C"], ["soul", "Soul, funk & disco", "#E07B39"], ["hiphop", "Hip-hop & basses", "#D9D2BF"],
-  ["rock", "Rock & guitares", "#D2493B"], ["electro", "Électronique", "#4FC3E8"], ["pop", "Pop & chanson", "#E88FB4"],
-  ["latin", "Latine & Caraïbes", "#E9C64A"], ["afro", "Afrique & diaspora", "#72C17A"], ["roots", "Folk & traditions", "#B98A5E"], ["art", "Musiques savantes & sacrées", "#A99BE0"]
+  ["jazz", tk("Jazz & improvisation"), "#E5A93C"], ["soul", tk("Soul, funk & disco"), "#E07B39"], ["hiphop", tk("Hip-hop & basses"), "#D9D2BF"],
+  ["rock", tk("Rock & guitares"), "#D2493B"], ["electro", tk("Électronique"), "#4FC3E8"], ["pop", tk("Pop & chanson"), "#E88FB4"],
+  ["latin", tk("Latine & Caraïbes"), "#E9C64A"], ["afro", tk("Afrique & diaspora"), "#72C17A"], ["roots", tk("Folk & traditions"), "#B98A5E"], ["art", tk("Musiques savantes & sacrées"), "#A99BE0"]
 ];
 /* photo d'illustration par famille (instruments, scènes — jamais d'artiste réel) */
 const FAM_PH: Record<string, string[]> = {jazz: ["sax", "trumpet", "jazzroom", "sax2", "cymbal"], soul: ["disco", "band", "stage", "stereo", "hifi"], hiphop: ["djbw", "mixer", "crowd", "hands", "turntable"],
@@ -427,11 +428,21 @@ export const WORLD: WorldGenre[] = RAW.trim().split("\n").map(line => {
   const [id, nom, pays, ville, ll, fam, annees, adn, fondateurs, origine, photo] = line.split("|");
   const ph = photo || (FAM_PH[fam] || FAM_PH.pop)[hash(id) % (FAM_PH[fam] || FAM_PH.pop).length];
   const m = /(\d{4})/.exec(annees);
-  return {id, nom, pays, ville, ll: ll.split(",").map(Number) as [number, number], fam, annees, debut: m ? +m[1] : null,
-    adn: adn.split(" · ").filter(Boolean), fondateurs: fondateurs ? fondateurs.split(";").map(s => s.trim()).filter(Boolean) : [], origine, photo: ph, acc: FAMC[fam] || "#C98A5B"};
+  const g = {id, pays, ll: ll.split(",").map(Number) as [number, number], fam, annees, debut: m ? +m[1] : null,
+    fondateurs: fondateurs ? fondateurs.split(";").map(s => s.trim()).filter(Boolean) : [], photo: ph, acc: FAMC[fam] || "#C98A5B"} as WorldGenre;
+  /* textes dans la langue choisie (lot 5, src/i18n/content/) ; le français d'origine sinon. Lus à chaque affichage :
+     changer de langue suffit, aucun écran n'a besoin de savoir qu'ils sont traduits. */
+  Object.defineProperties(g, {
+    nom: {get: () => tc(`g:${id}:n`, nom), enumerable: true},
+    ville: {get: () => tc(`g:${id}:v`, ville), enumerable: true},
+    adn: {get: () => tc(`g:${id}:a`, adn).split(" · ").filter(Boolean), enumerable: true},
+    origine: {get: () => tc(`g:${id}:o`, origine), enumerable: true}
+  });
+  return g;
 });
 export const worldById = new Map(WORLD.map(g => [g.id, g]));
-export const familyOf = (id: string) => FAMILIES.find(f => f[0] === id) || null;
+/** famille d'un genre : [id, nom dans la langue choisie, couleur] */
+export const familyOf = (id: string): [string, string, string] | null => { const f = FAMILIES.find(x => x[0] === id); return f ? [f[0], t(f[1]), f[2]] : null; };
 export const worldPhoto = (g: WorldGenre, w = 900) => photoUrl(g.photo, w);
 /** le genre existait-il pendant cette décennie ? (date de début connue ; pas de date de fin dans les données) */
 export const activeIn = (g: WorldGenre, dec: number | null) => !dec || g.debut == null || g.debut <= dec + 9;

@@ -3,6 +3,16 @@
 import type {Dict} from "../i18n";
 
 export const GENERAL: Dict = {
+  "Jazz & improvisation": ["Jazz & improvisation", "Jazz e improvisación", "Jazz & Improvisation", "Jazz e improvvisazione", "ジャズ & 即興"],
+  "Soul, funk & disco": ["Soul, funk & disco", "Soul, funk y disco", "Soul, Funk & Disco", "Soul, funk e disco", "ソウル、ファンク & ディスコ"],
+  "Hip-hop & basses": ["Hip-hop & bass", "Hip-hop y graves", "Hip-Hop & Bass", "Hip-hop e bassi", "ヒップホップ & ベース"],
+  "Rock & guitares": ["Rock & guitars", "Rock y guitarras", "Rock & Gitarren", "Rock e chitarre", "ロック & ギター"],
+  "Électronique": ["Electronic", "Electrónica", "Elektronik", "Elettronica", "エレクトロニック"],
+  "Pop & chanson": ["Pop & song", "Pop y canción", "Pop & Chanson", "Pop e canzone", "ポップ & 歌謡"],
+  "Latine & Caraïbes": ["Latin & Caribbean", "Latina y Caribe", "Latin & Karibik", "Latina e Caraibi", "ラテン & カリブ"],
+  "Afrique & diaspora": ["Africa & diaspora", "África y diáspora", "Afrika & Diaspora", "Africa e diaspora", "アフリカ & ディアスポラ"],
+  "Folk & traditions": ["Folk & traditions", "Folk y tradiciones", "Folk & Traditionen", "Folk e tradizioni", "フォーク & 伝統音楽"],
+  "Musiques savantes & sacrées": ["Classical & sacred music", "Músicas cultas y sacras", "Kunst- & geistliche Musik", "Musica colta e sacra", "古典音楽 & 宗教音楽"],
   "Lecture / pause": ["Play / pause", "Reproducir / pausa", "Wiedergabe / Pause", "Riproduci / pausa", "再生 / 一時停止"],
   "Atlas": ["Atlas", "Atlas", "Atlas", "Atlante", "アトラス"],
   "Bac": ["Crate", "Cajón", "Kiste", "Cassa", "レコード箱"],
