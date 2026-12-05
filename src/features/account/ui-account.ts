@@ -5,6 +5,7 @@
 import "./account.css";
 import {el, btn, openSheet, closeSheet, toast, sec} from "../../core/dom";
 import {t as T, tn, nb, locale} from "../../i18n/i18n";
+import {openLegal, LEGAL_VERSION} from "../legal/legal";
 import {accountReady, accountUser, accountState, signUp, signIn, signOut, deleteAccount, settle, refresh, bindAccountUI,
   type AuthResult, type Meta, type Summary, type Status} from "./account";
 
@@ -24,6 +25,17 @@ export function authForm(mode: Mode, o: {onDone: (r: Extract<AuthResult, {ok: tr
   eye.setAttribute("aria-pressed", "false");
   const pwr = el("div", "acc-pw"); pwr.append(pw, eye);
   field(mode === "signup" ? T("Mot de passe · 8 caractères minimum") : T("Mot de passe"), pwr);
+  /* création de compte : 15 ans ou plus + conditions et confidentialité acceptées (case obligatoire, textes lisibles d'un geste) */
+  let agreed = mode !== "signup";
+  const chk = btn("acc-check", null, () => { agreed = !agreed; chk.setAttribute("aria-checked", String(agreed)); if (agreed) err.textContent = ""; });
+  if (mode === "signup") {
+    chk.setAttribute("role", "checkbox"); chk.setAttribute("aria-checked", "false");
+    const terms = el("div", "acc-terms"), p = el("p");
+    const id = "acc-terms-" + Math.random().toString(36).slice(2, 8); p.id = id; chk.setAttribute("aria-labelledby", id);
+    p.append(nb(T("J'ai 15 ans ou plus et j'accepte les conditions d'utilisation et la politique de confidentialité.")) + " ",
+      btn("acc-read", T("Les lire"), () => openLegal("terms")));
+    terms.append(chk, p); f.appendChild(terms);
+  }
   const err = el("p", "acc-err"); err.setAttribute("role", "alert"); f.appendChild(err);
   const label = mode === "signup" ? T("Créer mon compte") : T("Me connecter");
   const go = el("button", "big cop", label); go.type = "submit"; f.appendChild(go);
@@ -36,8 +48,9 @@ export function authForm(mode: Mode, o: {onDone: (r: Extract<AuthResult, {ok: tr
     err.textContent = "";
     if (!EMAIL.test(email)) { err.textContent = T("Cet e-mail ne semble pas valide."); em.focus(); return; }
     if (mode === "signup" ? pass.length < 8 : !pass) { err.textContent = mode === "signup" ? T("Mot de passe trop court : au moins 8 caractères.") : T("Écris ton mot de passe."); pw.focus(); return; }
+    if (!agreed) { err.textContent = T("Coche la case pour créer ton compte."); chk.focus(); return; }
     sending = true; go.disabled = true; go.textContent = T("Un instant…"); f.classList.add("busy");
-    const r = mode === "signup" ? await signUp(email, pass) : await signIn(email, pass);
+    const r = mode === "signup" ? await signUp(email, pass, {terms: LEGAL_VERSION, terms_at: new Date().toISOString()}) : await signIn(email, pass);
     sending = false; go.disabled = false; go.textContent = label; f.classList.remove("busy");
     if (!r.ok) { err.textContent = r.why; return; }
     o.onDone(r);

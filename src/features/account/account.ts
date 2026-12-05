@@ -288,11 +288,12 @@ async function begin(u: {id: string; email?: string | null}, fresh: boolean): Pr
   } catch (e) { set(isOffline(e as Err) ? "offline" : "error"); }
   return seen;
 }
-export async function signUp(email: string, password: string): Promise<AuthResult> {
+/** meta : version des conditions acceptées et date (gardées dans le compte, preuve de l'acceptation) */
+export async function signUp(email: string, password: string, meta?: Record<string, string>): Promise<AuthResult> {
   try {
     wire();
     const c = await sb();
-    const {data, error} = await c.auth.signUp({email: email.trim(), password});
+    const {data, error} = await c.auth.signUp({email: email.trim(), password, ...(meta ? {options: {data: meta}} : {})});
     if (error) return {ok: false, why: why(error)};
     if (!data.session || !data.user) return {ok: false, why: T("Confirme ton compte avec l'e-mail reçu, puis connecte-toi.")};
     return {ok: true, fresh: true, tutorialSeen: await begin(data.user, true)};

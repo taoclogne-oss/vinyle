@@ -237,6 +237,12 @@ describe("compte : les écrans", () => {
     expect(txt(form.querySelector(".acc-err"))).toBe("Mot de passe trop court : au moins 8 caractères.");
     expect(db.users.size).toBe(0);                                                                  // rien n'est parti
     pw.value = PASS; form.requestSubmit();
+    expect(txt(form.querySelector(".acc-err"))).toBe("Coche la case pour créer ton compte.");         // 15 ans + conditions : case obligatoire
+    expect(db.users.size).toBe(0);
+    const chk = form.querySelector<HTMLButtonElement>(".acc-check")!;
+    expect(chk.getAttribute("role")).toBe("checkbox"); expect(chk.getAttribute("aria-checked")).toBe("false");
+    chk.click(); expect(chk.getAttribute("aria-checked")).toBe("true");
+    form.requestSubmit();
     await vi.waitFor(() => expect(document.querySelector(".welcome")).toBeNull());
     expect(db.users.size).toBe(1);
     expect(st.ONB.seen).toBe(true);

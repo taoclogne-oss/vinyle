@@ -7,6 +7,7 @@
    · Réglages : compte (lot 4), compte Discogs (lier, synchroniser), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
      sauvegarde (exporter / importer), mentions.
    ===================================================================== */
+import {drawLegal} from "../legal/legal";
 import "./coll.css";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
@@ -377,6 +378,8 @@ function drawSet(b: HTMLElement) {
     accountReady() ? [tk("Vie privée"), tk("Sans compte, tout reste sur ton téléphone. Avec un compte, ton e-mail, tes réglages et une copie de tes données sont gardés en ligne chez Supabase, pour toi seul. Aucun pistage publicitaire.")]
       : [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
   M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", T(k)), el("span", "", T(v))); b.appendChild(p); });
+  b.appendChild(sec("", T("Légal")));
+  drawLegal(row);
   b.appendChild(el("p", "fine", T("Tuneaway · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));
 }
 async function doExport() {

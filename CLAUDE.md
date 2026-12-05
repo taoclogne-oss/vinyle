@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (333 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (337 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -67,6 +67,12 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Jamais d'écran vide (04/12/2026)
 - `index.html` : fond noir en ligne dès la première image + petit script autonome : si l'app n'est pas prête après 10 s, message « Relancer Tuneaway » (6 langues, lit `ph17:lang`). `src/app/rescue.ts` (`guardBoot` dans main.ts) : marque l'app prête (`window.__phonoOK`) et retire ce message ; au retour au premier plan, écran vide → relance, au plus une fois par minute (sessionStorage `phono-rescue`).
 - « Écouter en entier » dans Tuneaway **installé sur iPhone** : ouvre directement l'appli (`deezer://`, `spotify:search:`, `music://` ; YouTube Music reste en lien web) au lieu d'une page Safari par-dessus l'app qui restait blanche au retour ; appli absente → fiche « Ouvrir sur le web ». Dans le navigateur : lien web comme avant.
+
+## Légal (point 8) — 05/12/2026
+- `src/features/legal/` : `legal.ts` (fiche à 3 onglets Mentions légales / Confidentialité / Conditions, `openLegal(page)` ; Réglages › « Légal » via `drawLegal(row)` ; `appealLink()` = « Contester » sous un avis ou une photo masqués) + `legal.css`. Traductions : `dict/legal.ts`.
+- Éditeur non professionnel anonyme (LCEN art. 6), hébergeur GitHub Inc., données Supabase UE ; pas de bandeau cookies (stockage nécessaire seulement) ; 15 ans minimum ; masqué après 3 signalements + recours (DSA art. 16-17).
+- Inscription : case obligatoire « J'ai 15 ans ou plus et j'accepte… » (+ « Les lire ») ; version acceptée gardée dans le compte (`user_metadata.terms` = `LEGAL_VERSION`, `terms_at`). Changer les textes → changer `LEGAL_VERSION` et la date affichée.
+- `CONTACT` vide tant que l'adresse e-mail du projet n'existe pas (créée avec le nom définitif) : un texte honnête s'affiche à la place. **Jamais l'adresse personnelle de Tao.**
 
 ## Sécurité (audit du 04/12/2026)
 - Vérifié : aucun secret dans le code ni l'historique Git (clé publique seulement) ; Supabase testé en vrai avec la clé publique : lecture, écriture, `delete_my_account` et liste des tables refusées sans connexion ; `npm audit` 0 faille ; robots GitHub aux droits minimaux ; aucun `innerHTML` avec des données venues de l'extérieur (tout passe par `textContent`) ; liens #avis= / #bac= vérifiés et tronqués.

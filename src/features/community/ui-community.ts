@@ -6,6 +6,7 @@
    · Depuis chaque avis : écouter sur la platine, coup de cœur, fiche vinyle (Shop).
    ===================================================================== */
 import "./community.css";
+import {appealLink} from "../legal/legal";
 import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, infoNote, emptyState} from "../../core/dom";
 import {myReviews, receivedReviews, saveReview, deleteReview, addReceived, removeReceived, reviewLink, myReviewOf, reviewsFor, hearts, side,
   toggleHeart, isHeart, onChange, profile, SET, REVIEW_MAX, setReviewPub, type Review, type ReviewBy} from "../../core/store";
@@ -88,7 +89,7 @@ export function reviewCard(r: Review, o: {compact?: boolean; pub?: PubReview} = 
     if (r.tr) c.appendChild(el("p", "cm-tr", T("Morceau : {0}", {0: r.tr})));
     if (r.text) c.appendChild(el("p", "cm-text", r.text));
   }
-  if (pb && pb.hidden) c.appendChild(el("p", "cm-hidden", T("Masqué après des signalements : visible seulement par toi, en attendant la modération.")));
+  if (pb && pb.hidden) { const h = el("p", "cm-hidden", T("Masqué après des signalements : visible seulement par toi, en attendant la modération.") + " "); h.appendChild(appealLink()); c.appendChild(h); }
   if (r.by && !pb) c.appendChild(el("p", "cm-fine", T("Grade et variété calculés sur le téléphone de {0}.", {0: by.name})));
   const acts = el("div", "cm-acts");
   const al = (): Album => (r.al as Album) || {t: r.t, a: r.a, year: r.y, cover: r.cover};

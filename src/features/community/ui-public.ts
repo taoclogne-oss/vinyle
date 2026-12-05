@@ -3,6 +3,7 @@
    · Lecture ouverte à tous ; publier, signaler, bloquer = compte Tuneaway.
    · Règles affichées à la création du profil public ; masqué après 3 signalements de personnes différentes.
    ===================================================================== */
+import {appealLink} from "../legal/legal";
 import {el, btn, ICON, openSheet, closeSheet, toast, emptyState} from "../../core/dom";
 import {SET, profile, setReviewPub, myReviews, type Review} from "../../core/store";
 import {accountUser} from "../account/account";
@@ -133,7 +134,7 @@ export function openProfile(uid: string) {
     const id = el("div", "cm-pid"); id.append(el("h2", "sh-h", p.pseudo + (mine ? T(" (toi)") : "")));
     const l = el("div", "cm-line"); l.append(el("span", "gbadge g" + p.grade_i, T(p.grade || "Débutant")), el("span", "cm-var", T("variété {0}/100", {0: p.variety})));
     id.append(l, el("p", "cm-fine", tn(R.length, "{n} avis publié", "{n} avis publiés"))); top.appendChild(id); root.appendChild(top);
-    if (p.photo_hidden && mine) root.appendChild(el("p", "cm-hidden", T("Ta photo a été masquée après des signalements, en attendant la modération.")));
+    if (p.photo_hidden && mine) { const h = el("p", "cm-hidden", T("Ta photo a été masquée après des signalements, en attendant la modération.") + " "); h.appendChild(appealLink()); root.appendChild(h); }
     const acts = el("div", "togs");
     if (mine) acts.append(btn("pill", T("Modifier mon profil public"), () => profileSetup(() => openProfile(uid))), btn("pill ghost", T("Personnes bloquées"), () => blockedSheet()));
     else acts.append(btn("pill ghost", T("Signaler le profil"), () => reportSheet({profile: uid}, p.pseudo)), btn("pill ghost", T("Bloquer {0}", {0: p.pseudo}), () => blockUser(uid, p.pseudo)));
