@@ -2,6 +2,7 @@
    NOTES DE POCHETTE (glisser la pochette vers le haut) :
    histoire Wikipédia (via Wikidata, CC BY-SA, avec lien), label / référence / crédits MusicBrainz (CC0).
    ===================================================================== */
+import {appleAff} from "../money/money";
 import {el, link, cover, openSheet} from "../../core/dom";
 import {credits, historyText} from "../../services/liner";
 import {sourceLabel} from "./player";
@@ -36,7 +37,7 @@ export function linerSheet(al: Album) {
     else cp.textContent = T("Pas de crédits détaillés pour ce pressage dans MusicBrainz.");
     sl.appendChild(link("chip", T("Crédits : MusicBrainz · CC0"), c.url || ("https://musicbrainz.org/release-group/" + c.mb.rg)));
   }).catch(() => { cp.textContent = T("MusicBrainz ne répond pas pour l'instant. Réessaie dans un moment."); });
-  if (al.url) sl.appendChild(link("chip", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", al.url));
+  if (al.url) sl.appendChild(link("chip", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", appleAff(al.url)));
   openSheet(root, {tall: true, closeButton: true});
   return root;
 }

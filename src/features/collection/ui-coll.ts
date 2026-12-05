@@ -9,7 +9,8 @@
    ===================================================================== */
 import {drawLegal} from "../legal/legal";
 import "./coll.css";
-import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState} from "../../core/dom";
+import {el, btn, svgBtn, ICON, cover, openSheet, closeSheet, toast, sec, infoNote, emptyState, link} from "../../core/dom";
+import {supportUrl} from "../money/money";
 import {side, crates, newCrate, saveCrates, crateLink, toggleInCrate, weekStats, log, SET, saveSet, seenCount, clearSeen, onChange, akey,
   owned, hearts, explore, profile, saveProfile, editionOf, exportData, checkBackup, importData, type Crate, type SharedCrate} from "../../core/store";
 import {resolveItem, probe} from "../../services/data";
@@ -378,6 +379,9 @@ function drawSet(b: HTMLElement) {
     accountReady() ? [tk("Vie privée"), tk("Sans compte, tout reste sur ton téléphone. Avec un compte, ton e-mail, tes réglages et une copie de tes données sont gardés en ligne chez Supabase, pour toi seul. Aucun pistage publicitaire.")]
       : [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
   M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", T(k)), el("span", "", T(v))); b.appendChild(p); });
+  /* dons : seulement quand la page de dons existe (money/config.ts) */
+  const don = supportUrl();
+  if (don) { b.appendChild(sec("", T("Soutenir Tuneaway"))); row(T("Faire un don"), T("Tuneaway est gratuit et sans pub. Un don aide à le garder ainsi ; il ne débloque rien de plus."), link("pill", T("Donner") + " ↗", don)); }
   b.appendChild(sec("", T("Légal")));
   drawLegal(row);
   b.appendChild(el("p", "fine", T("Tuneaway · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));

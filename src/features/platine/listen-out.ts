@@ -4,6 +4,7 @@
    · Lien direct quand on le connaît (piste Deezer ou Apple), sinon la recherche « artiste + titre ».
    · L'extrait de Tuneaway se met en pause avant d'ouvrir la plateforme (jamais deux sons en même temps).
    ===================================================================== */
+import {appleAff} from "../money/money";
 import {el, openSheet, closeSheet} from "../../core/dom";
 import {t as T, nb} from "../../i18n/i18n";
 
@@ -20,7 +21,7 @@ export function listenUrl(p: Platform, x: ListenTarget): string {
   switch (p) {
     case "deezer": return DEEZER.test(u) ? u : `https://www.deezer.com/search/${q}`;
     case "spotify": return `https://open.spotify.com/search/${q}`;
-    case "apple": return APPLE.test(u) ? u : `https://music.apple.com/fr/search?term=${q}`;
+    case "apple": return appleAff(APPLE.test(u) ? u : `https://music.apple.com/fr/search?term=${q}`);   // affiliation : éteinte tant que le jeton est vide
     case "ytmusic": return `https://music.youtube.com/search?q=${q}`;
   }
 }

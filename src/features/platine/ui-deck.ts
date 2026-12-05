@@ -3,6 +3,7 @@
    Face A → « Retourner le disque » → face B. Pas de bouton « poser le diamant », pas d'aléatoire.
    Glisser la pochette vers le haut = notes de pochette (crédits, histoire, label, année).
    ===================================================================== */
+import {appleAff} from "../money/money";
 import "./platine.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, fmtTime, emptyState} from "../../core/dom";
 import {P, on, toggle, next, prev, goSide, playTrack, seekFrac, time, sourceLabel, setCrackle, engineInfo, current, ARM_SWING_MS, type PlayerModel} from "./player";
@@ -151,7 +152,7 @@ function render() {
   const m = el("div", "dk-meta"); m.append(el("h2", "", al.t), el("p", "", al.a + (al.y0 || al.year ? " · " + (al.y0 || al.year) : "")));
   const srcl = el("div", "srcline");
   srcl.appendChild(el("span", "badge", sourceBadge(al, engineInfo().full)));
-  if (al.url) srcl.appendChild(link("srclink", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", al.url));
+  if (al.url) srcl.appendChild(link("srclink", (sourceLabel(al) === "Deezer" ? "Deezer" : "Apple Music") + " ↗", appleAff(al.url)));
   m.append(srcl, listenBtn(al)); now.append(sleeve(al), m); V.appendChild(now);   // (« Mettre de côté » est passé à côté de « Suivant »)
   R.ctx = el("p", "dk-ctx", ""); V.appendChild(R.ctx);
 

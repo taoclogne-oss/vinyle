@@ -9,6 +9,7 @@
 import "./legal.css";
 import {el, btn, openSheet} from "../../core/dom";
 import {t as T, tk, nb} from "../../i18n/i18n";
+import {affiliateOn, supportUrl} from "../money/money";
 
 /** version des textes acceptés à l'inscription (gardée dans le compte) */
 export const LEGAL_VERSION = "2026-12-05";
@@ -66,6 +67,9 @@ export function openLegal(page: LegalPage = "mentions") {
     body.textContent = "";
     const add = (h: string, p: string) => { const s = el("section", "legal-sec"); s.append(el("h3", "", h), el("p", "", p)); body.appendChild(s); };
     PAGES[cur].forEach(([h, p]) => add(T(h), nb(T(p))));
+    /* dons et affiliation : annoncés seulement quand ils sont allumés (money/config.ts) */
+    if (cur === "terms" && affiliateOn()) add(T("Liens affiliés"), nb(T("Certains liens vers Apple Music sont des liens affiliés : si tu achètes ou t'abonnes après les avoir touchés, Tuneaway peut recevoir une petite commission, sans aucun surcoût pour toi.")));
+    if (cur === "terms" && supportUrl()) add(T("Dons"), nb(T("Les dons sont libres et ne débloquent aucune fonction. Ils passent par un service externe, qui applique ses propres conditions.")));
     add(T("Contact"), CONTACT || nb(T(NO_CONTACT)));          // l'adresse du projet, ou en attendant ce qui existe déjà dans l'app
     body.appendChild(el("p", "legal-date", T("Mise à jour : {0}", {0: "05/12/2026"})));
   };

@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (337 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (340 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -73,6 +73,10 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 - Éditeur non professionnel anonyme (LCEN art. 6), hébergeur GitHub Inc., données Supabase UE ; pas de bandeau cookies (stockage nécessaire seulement) ; 15 ans minimum ; masqué après 3 signalements + recours (DSA art. 16-17).
 - Inscription : case obligatoire « J'ai 15 ans ou plus et j'accepte… » (+ « Les lire ») ; version acceptée gardée dans le compte (`user_metadata.terms` = `LEGAL_VERSION`, `terms_at`). Changer les textes → changer `LEGAL_VERSION` et la date affichée.
 - `CONTACT` vide tant que l'adresse e-mail du projet n'existe pas (créée avec le nom définitif) : un texte honnête s'affiche à la place. **Jamais l'adresse personnelle de Tao.**
+
+## Dons + affiliation (point 7) — 05/12/2026
+- Choix de Tao : dons + affiliation (pas de pub, pas de version payante). `src/features/money/config.ts` : `APPLE_AFFILIATE` (paramètre « at » des liens Apple Music) et `SUPPORT_URL` (page de dons https) **vides = tout éteint** (liens inchangés, aucun bouton, aucune mention). `money.ts` : `appleAff(url)` appliqué aux liens Apple (« Écouter en entier », fiche du disque, source sur la platine) ; ligne « Soutenir Tuneaway » dans les Réglages ; paragraphes « Liens affiliés » / « Dons » dans Conditions quand allumés. Tests : `tests/money.test.ts`.
+- À allumer seulement à l'ouverture au public : statut de Tao (micro-entreprise → l'éditeur n'est plus anonyme, mentions légales à revoir), comptes créés par Tao, question Deezer réglée (non commercial sans accord écrit).
 
 ## Sécurité (audit du 04/12/2026)
 - Vérifié : aucun secret dans le code ni l'historique Git (clé publique seulement) ; Supabase testé en vrai avec la clé publique : lecture, écriture, `delete_my_account` et liste des tables refusées sans connexion ; `npm audit` 0 faille ; robots GitHub aux droits minimaux ; aucun `innerHTML` avec des données venues de l'extérieur (tout passe par `textContent`) ; liens #avis= / #bac= vérifiés et tronqués.
