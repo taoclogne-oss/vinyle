@@ -2,7 +2,7 @@
    « ÉCOUTER EN ENTIER » : ouvrir le morceau en cours sur une plateforme (Deezer, Spotify, Apple Music, YouTube Music).
    · Simple lien sortant : rien n'est envoyé tant qu'on ne touche pas une plateforme (aucune API, aucun pistage).
    · Lien direct quand on le connaît (piste Deezer ou Apple), sinon la recherche « artiste + titre ».
-   · L'extrait de PHØNO se met en pause avant d'ouvrir la plateforme (jamais deux sons en même temps).
+   · L'extrait de Tuneaway se met en pause avant d'ouvrir la plateforme (jamais deux sons en même temps).
    ===================================================================== */
 import {el, openSheet, closeSheet} from "../../core/dom";
 import {t as T, nb} from "../../i18n/i18n";
@@ -26,7 +26,7 @@ export function listenUrl(p: Platform, x: ListenTarget): string {
 }
 
 /** adresse qui ouvre DIRECTEMENT l'appli de la plateforme (pur, testé) ; null = pas d'adresse d'appli sûre → lien web.
-    Pourquoi : dans PHØNO installé sur l'iPhone, un lien web ouvre d'abord une page Safari par-dessus l'app ;
+    Pourquoi : dans Tuneaway installé sur l'iPhone, un lien web ouvre d'abord une page Safari par-dessus l'app ;
     elle passe la main à l'appli de streaming et reste vide (écran blanc au retour). */
 export function appUrl(p: Platform, web: string): string | null {
   switch (p) {
@@ -37,7 +37,7 @@ export function appUrl(p: Platform, web: string): string | null {
   }
 }
 
-/** PHØNO ouvert depuis l'écran d'accueil d'un iPhone / iPad (là où le lien web laisse une page blanche) */
+/** Tuneaway ouvert depuis l'écran d'accueil d'un iPhone / iPad (là où le lien web laisse une page blanche) */
 export function installedOnIos(): boolean {
   if (typeof navigator === "undefined") return false;
   const ua = navigator.userAgent || "";
@@ -47,7 +47,7 @@ export function installedOnIos(): boolean {
   return ios && standalone;
 }
 
-/** ouvre l'appli ; si PHØNO est encore à l'écran 1,8 s après (appli absente), on propose le site web (au doigt) */
+/** ouvre l'appli ; si Tuneaway est encore à l'écran 1,8 s après (appli absente), on propose le site web (au doigt) */
 function openInApp(app: string, web: string, name: string) {
   let left = false;
   const away = () => { if (document.visibilityState === "hidden") left = true; };

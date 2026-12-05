@@ -5,7 +5,7 @@
      – « Meilleur prix Discogs » en haut (édition la moins chère parmi celles vérifiées ; + frais de port selon le vendeur),
      – éditions et pressages Discogs par catégorie ; toucher une édition = sa fiche (étiquettes de pressage, note et
        communauté Discogs, prix) et « Je l'ai » / « Wishlist » pour CETTE édition,
-     – enseignes filtrables Neuf / Occasion / Disquaire (elles ne publient pas leurs prix : PHØNO ouvre leur recherche).
+     – enseignes filtrables Neuf / Occasion / Disquaire (elles ne publient pas leurs prix : Tuneaway ouvre leur recherche).
    · « Data provided by Discogs » partout où un prix Discogs apparaît ; jamais de « prix conseillé ».
    (Moteur Discogs : services/discogs.ts)
    ===================================================================== */
@@ -108,7 +108,7 @@ function renderShop() {
   draw();
 }
 function drawCompare(body: HTMLElement) {
-  body.appendChild(infoNote(T("Prix Discogs en direct : le plus bas, hors frais de port."), T("Prix Discogs en direct (plus bas prix, en euros, hors frais de port). Les autres enseignes ne publient pas leurs prix : PHØNO ouvre leur recherche.")));
+  body.appendChild(infoNote(T("Prix Discogs en direct : le plus bas, hors frais de port."), T("Prix Discogs en direct (plus bas prix, en euros, hors frais de port). Les autres enseignes ne publient pas leurs prix : Tuneaway ouvre leur recherche.")));
   const s = el("label", "search"); s.innerHTML = ICON.search;
   const inp = el("input"); inp.type = "search"; inp.placeholder = T("Artiste ou album…"); inp.enterKeyHint = "search"; inp.autocomplete = "off"; inp.setAttribute("aria-label", T("Chercher un disque"));
   s.appendChild(inp); body.appendChild(s);
@@ -152,7 +152,7 @@ function drawCompare(body: HTMLElement) {
 const CAM_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M10 8v8M13 8v8M16 8v8"/></svg>';
 /* ---------- Scanner : code-barres (caméra ou saisie) → l'édition exacte, « déjà à toi ? », prix, prix en rayon ---------- */
 function drawScan(body: HTMLElement) {
-  body.appendChild(infoNote(T("En magasin : scanne le code-barres au dos du disque."), T("En magasin : scanne le code-barres au dos du disque (ou tape ses chiffres). PHØNO retrouve l'édition exacte sur Discogs, te dit si tu l'as déjà et compare avec le prix en rayon.")));
+  body.appendChild(infoNote(T("En magasin : scanne le code-barres au dos du disque."), T("En magasin : scanne le code-barres au dos du disque (ou tape ses chiffres). Tuneaway retrouve l'édition exacte sur Discogs, te dit si tu l'as déjà et compare avec le prix en rayon.")));
   const cam = btn("big cop scan-cam", null, () => openCamera(code => { inp.value = code; lookup(code, out); }));
   cam.innerHTML = CAM_ICON + "<span>" + T("Scanner avec la caméra") + "</span>"; body.appendChild(cam);
   const form = el("form", "scan-form"); form.setAttribute("action", "#");
@@ -302,8 +302,8 @@ function shareWishSheet() {
   const W = wanted(), who = SET.name || "";
   const root = el("div", "sh-pad");
   root.append(el("div", "kick", T("Wishlist vinyle")), el("h2", "sh-h", T("Partager ma wishlist")),
-    el("p", "sh-sub", tn(W.length, "{n} disque", "{n} disques") + T(". L'image se partage partout (Messages, Instagram…) ; le lien s'ouvre dans PHØNO comme un bac.")));
-  root.append(btn("big cop", T("Partager l'image"), async () => { const b = await wishPNG(); if (b) await shareBlob(b, "wishlist-phono.png", T("Ma wishlist vinyle sur PHØNO")); }),
+    el("p", "sh-sub", tn(W.length, "{n} disque", "{n} disques") + T(". L'image se partage partout (Messages, Instagram…) ; le lien s'ouvre dans Tuneaway comme un bac.")));
+  root.append(btn("big cop", T("Partager l'image"), async () => { const b = await wishPNG(); if (b) await shareBlob(b, "wishlist-tuneaway.png", T("Ma wishlist vinyle sur Tuneaway")); }),
     btn("big ghost", T("Partager le lien"), async () => {
       const url = crateLink({name: who ? T("Wishlist vinyle de {0}", {0: who}) : T("Wishlist vinyle"), by: who, items: W.slice(0, 40)});
       try { if (navigator.share) { await navigator.share({title: T("Ma wishlist vinyle"), url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
@@ -312,7 +312,7 @@ function shareWishSheet() {
   root.appendChild(el("p", "fine", T("Ni ton historique ni tes prix visés ne sont envoyés : seulement les titres, les artistes et les éditions recherchées.")));
   openSheet(root, {closeButton: true});
 }
-/** carte « Wishlist vinyle » (1080 × 1350) dans le style PHØNO ; sans pochettes (elles ne peuvent pas être dessinées hors de leur site) */
+/** carte « Wishlist vinyle » (1080 × 1350) dans le style Tuneaway ; sans pochettes (elles ne peuvent pas être dessinées hors de leur site) */
 export function wishPNG(): Promise<Blob | null> {
   const W = wanted().slice(0, 10), Wd = 1080, H = 1350, cv = document.createElement("canvas"); cv.width = Wd; cv.height = H;
   const c = cv.getContext("2d"); if (!c) return Promise.resolve(null);
@@ -320,7 +320,7 @@ export function wishPNG(): Promise<Blob | null> {
   const g = c.createRadialGradient(Wd * .85, H * .1, 10, Wd * .85, H * .1, Wd); g.addColorStop(0, "rgba(201,138,91,.24)"); g.addColorStop(1, "rgba(201,138,91,0)"); c.fillStyle = g; c.fillRect(0, 0, Wd, H);
   c.strokeStyle = "#C98A5B"; c.lineWidth = 3; c.strokeRect(48, 48, Wd - 96, H - 96);
   const sans = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif', mono = 'ui-monospace,"SF Mono",Menlo,monospace';
-  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("PHØNO", 110, 180);
+  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("Tuneaway", 110, 180);
   c.fillStyle = "#C98A5B"; c.font = `500 26px ${mono}`; c.fillText("WISHLIST VINYLE" + (SET.name ? " · " + SET.name.toUpperCase() : ""), 110, 228);
   const clip = (s: string, max: number, font: string) => { c.font = font; let t = s; while (c.measureText(t).width > max && t.length > 3) t = t.slice(0, -2); return t === s ? s : t.trimEnd() + "…"; };
   W.forEach((it, i) => {

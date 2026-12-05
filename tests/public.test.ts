@@ -155,7 +155,7 @@ describe("Communauté publique : l'écran", () => {
     expect(button(V, "Se connecter pour publier")).toBeTruthy();
     button(card, "Plus d'options").click();
     button(sheet(), "Signaler l'avis").click();
-    expect(sheet().textContent).toContain("Un compte PHØNO est nécessaire");              // signaler = compte
+    expect(sheet().textContent).toContain("Un compte Tuneaway est nécessaire");              // signaler = compte
   });
 
   it("fil vide ou hors ligne : un message clair, jamais de faux avis", async () => {

@@ -1,4 +1,4 @@
-/* Service worker PHØNO (v19+) — mêmes règles que la v18 :
+/* Service worker Tuneaway (v19+) — mêmes règles que la v18 :
    · l'app (coquille, textures NASA, contours) est en cache : l'Atlas s'ouvre même hors ligne ;
    · les pochettes déjà vues sont gardées (cache « ph-img-1 », le même qu'en v18) : ta sélection reste consultable hors ligne ;
    · les API (Apple, Deezer, MusicBrainz, Wikipédia, Discogs) passent toujours par le réseau.

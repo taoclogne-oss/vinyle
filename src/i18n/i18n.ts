@@ -18,7 +18,7 @@ const KEY = "ph17:lang";
 let lang: Lang = "fr", idx = -1, dict: Dict | null = null, content: Record<string, string> | null = null;
 
 export const isLang = (x: unknown): x is Lang => LANGS.some(l => l[0] === x);
-/** langue du téléphone si PHØNO la parle, sinon le français */
+/** langue du téléphone si Tuneaway la parle, sinon le français */
 export function detectLang(list?: readonly string[]): Lang {
   const nav = list || (typeof navigator !== "undefined" ? (navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language]) : []);
   for (const n of nav) { const b = String(n || "").slice(0, 2).toLowerCase(); if (isLang(b)) return b; }

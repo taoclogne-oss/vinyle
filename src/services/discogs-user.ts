@@ -1,6 +1,6 @@
 /* =====================================================================
    DISCOGS — compte lié de la personne (via le relais Supabase, voir tools/supabase/functions/discogs).
-   · Lier : on part sur Discogs (« autoriser PHØNO ? »), puis l'appli vient chercher son « pass »
+   · Lier : on part sur Discogs (« autoriser Tuneaway ? »), puis l'appli vient chercher son « pass »
      avec un code tiré au hasard (marche aussi quand l'iPhone ouvre Discogs dans une fenêtre à part).
    · Le pass est le jeton Discogs chiffré par le relais : le téléphone le garde, mais il ne sert
      qu'à travers le relais. Rangé sous « ph17auth: » : jamais dans la sauvegarde exportée.
@@ -73,7 +73,7 @@ export function artistOf(list: Json[] | undefined): string {
   const a = list || [];
   return a.map((x, i) => clean(x.name) + (i < a.length - 1 ? (x.join && x.join !== "," ? " " + x.join + " " : ", ") : "")).join("").trim();
 }
-/** une entrée de collection ou de wantlist Discogs → un disque PHØNO avec son édition */
+/** une entrée de collection ou de wantlist Discogs → un disque Tuneaway avec son édition */
 export function fromDiscogs(it: Json): (Owned & Wanted) | null {
   const b = it.basic_information || {}; if (!b.id || !b.title) return null;
   const a = artistOf(b.artists); if (!a) return null;
@@ -95,7 +95,7 @@ async function pages(path: string, key: "releases" | "wants", onPage?: (n: numbe
   }
   return out;
 }
-/** collection + wantlist Discogs → PHØNO ; renvoie ce qui a été ajouté */
+/** collection + wantlist Discogs → Tuneaway ; renvoie ce qui a été ajouté */
 export async function dgsSync(onProgress?: (n: number) => void): Promise<{own: number; want: number; seen: number}> {
   const l = dgsLink(); if (!l) throw new Error("discogs link");
   const u = encodeURIComponent(l.user);

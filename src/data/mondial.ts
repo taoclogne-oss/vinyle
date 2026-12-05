@@ -1,5 +1,5 @@
 /* =====================================================================
-   ATLAS MONDIAL PHØNO — 394 genres documentés, chacun à sa ville d'origine.
+   ATLAS MONDIAL Tuneaway — 394 genres documentés, chacun à sa ville d'origine.
    (Repris du catalogue mondial de la v18. Les 10 scènes signées de l'Atlas ont leur propre fiche genre.)
    Une ligne = un genre :
    id | Nom | Pays (ISO) | Ville | lon,lat | famille | années | ADN musical (·) | Artistes fondateurs (;) | Origine | photo (option)

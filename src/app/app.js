@@ -1,6 +1,6 @@
 "use strict";
 /* =====================================================================
-   PHØNO v17 · découvrir la musique du monde, lieu × époque × genre, disque par disque.
+   Tuneaway v17 · découvrir la musique du monde, lieu × époque × genre, disque par disque.
    Écrans : Atlas · Bac · Platine · Shop · Collection
    Sources : Apple (extraits 30 s) · secours Deezer · MusicBrainz · Wikipédia · Discogs · NASA
    ===================================================================== */
@@ -80,7 +80,7 @@ document.addEventListener("keydown", e => { if (e.key === "Escape" && sheetIsOpe
 /* ---------- langue : textes fixes de la page, et changement en direct (sans recharger) ---------- */
 const TAB_NAMES = {atlas: tk("Atlas"), bac: tk("Bac"), deck: tk("Platine"), shop: tk("Shop"), comm: tk("Communauté"), coll: tk("Collection")};
 function relabel() {
-  document.title = T("PHØNO · Atlas musical");
+  document.title = T("Tuneaway · Atlas musical");
   document.querySelector('meta[name="description"]')?.setAttribute("content", T("Découvrir la musique du monde, lieu par lieu, époque par époque, disque par disque."));
   document.querySelectorAll("#tabs button").forEach(b => { const s = b.querySelector("span"); if (s && TAB_NAMES[b.dataset.v]) s.textContent = T(TAB_NAMES[b.dataset.v]); });
   document.querySelectorAll(".view").forEach(s => { const k = TAB_NAMES[s.id.slice(2)]; if (k) s.setAttribute("aria-label", T(k)); });

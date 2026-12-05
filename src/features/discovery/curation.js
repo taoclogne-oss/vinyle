@@ -1,6 +1,6 @@
 /* =====================================================================
    SCÈNES DE L'ATLAS — lues depuis les fiches genre (src/data/genres/<genre>.ts, partie « scene »).
-   Chaque disque de la Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche].
+   Chaque disque de la Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche].
    Pour modifier une scène : sa fiche genre. Pour l'ordre sur l'Atlas : SCENE_ORDER (src/data/genres/index.ts).
    ===================================================================== */
 import {genreById, SCENE_ORDER} from "../../data/genres";

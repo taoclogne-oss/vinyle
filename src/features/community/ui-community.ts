@@ -54,7 +54,7 @@ export function showCommunity() {
   if (!list.length) {
     view.appendChild(emptyState({cls: "cm-empty", icon: ICON.star,
       title: filter === "in" ? T("Aucun avis reçu pour l'instant") : T("Ton premier avis t'attend"),
-      text: filter === "in" ? T("Quand un proche te partage un avis PHØNO, ouvre son lien : tu pourras l'ajouter ici.") : T("Note un disque ou un morceau sur 10, écris quelques lignes, puis partage le lien à tes proches.")}));
+      text: filter === "in" ? T("Quand un proche te partage un avis Tuneaway, ouvre son lien : tu pourras l'ajouter ici.") : T("Note un disque ou un morceau sur 10, écris quelques lignes, puis partage le lien à tes proches.")}));
     return;
   }
   const feed = el("div", "cm-feed"); list.forEach(r => feed.appendChild(reviewCard(r))); view.appendChild(feed);
@@ -177,7 +177,7 @@ export function reviewEditor(al: Album, tr: string | null) {
   if (pubReady()) {
     pubOn = old ? !!old.pub : !!accountUser();
     const row = el("div", "cm-pubrow"), txt = el("div");
-    txt.append(el("b", "", T("Publier dans la Communauté")), el("span", "", accountUser() ? T("Tout le monde pourra le lire.") : T("Avec un compte PHØNO (gratuit).")));
+    txt.append(el("b", "", T("Publier dans la Communauté")), el("span", "", accountUser() ? T("Tout le monde pourra le lire.") : T("Avec un compte Tuneaway (gratuit).")));
     const sw = btn("sw" + (pubOn ? " on" : ""), null, () => { pubOn = !pubOn; sw.classList.toggle("on", pubOn); sw.setAttribute("aria-pressed", String(pubOn)); updF(); });
     sw.setAttribute("aria-pressed", String(pubOn)); sw.setAttribute("aria-label", T("Publier dans la Communauté")); sw.appendChild(el("i"));
     row.append(txt, sw); root.appendChild(row);
@@ -201,7 +201,7 @@ function sharePrompt(r: Review) {
   openSheet(root, {closeButton: true});
 }
 async function shareReview(r: Review) {
-  const url = reviewLink(r, myBy()), text = T("Mon avis PHØNO sur « {0} » : {1}/10", {0: r.tr || r.t, 1: noteText(r.note)});
+  const url = reviewLink(r, myBy()), text = T("Mon avis Tuneaway sur « {0} » : {1}/10", {0: r.tr || r.t, 1: noteText(r.note)});
   try { if (navigator.share) { await navigator.share({title: text, text, url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url); toast(T("Lien copié")); } catch (e) { prompt(T("Copie ce lien :"), url); }
 }

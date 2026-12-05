@@ -1,9 +1,9 @@
 /* =====================================================================
-   FICHE GENRE — le format unique de chaque genre de PHØNO.
+   FICHE GENRE — le format unique de chaque genre de Tuneaway.
    Le Bac, l'Atlas, les filtres de précision et (plus tard) MusicKit lisent tous ce même format.
    ===================================================================== */
 
-/** un disque de la Sélection PHØNO : [artiste, titre, année de première sortie, nom pour la recherche (option), requête (option)] */
+/** un disque de la Sélection Tuneaway : [artiste, titre, année de première sortie, nom pour la recherche (option), requête (option)] */
 export type SelectionDisc = [string, string, number] | [string, string, number, string | null] | [string, string, number, string | null, string | null];
 
 export interface GenreScene {

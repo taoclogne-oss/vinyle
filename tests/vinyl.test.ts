@@ -52,7 +52,7 @@ describe("écouter en entier ailleurs", () => {
   });
 });
 
-describe("ouvrir directement l'appli (PHØNO installé sur iPhone : plus d'écran blanc au retour)", () => {
+describe("ouvrir directement l'appli (Tuneaway installé sur iPhone : plus d'écran blanc au retour)", () => {
   const x = {a: "Tatsuro Yamashita", t: "Sparkle"};
   it("adresse d'appli pour Deezer, Spotify et Apple Music ; YouTube Music reste un lien web", () => {
     expect(appUrl("deezer", listenUrl("deezer", x))).toBe("deezer://www.deezer.com/search/Tatsuro%20Yamashita%20Sparkle");

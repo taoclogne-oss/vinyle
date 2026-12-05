@@ -1,6 +1,6 @@
 /* Formes des données partagées par toute l'app. */
 
-/** Un album, quelle que soit sa source (Apple, Deezer, Sélection PHØNO). */
+/** Un album, quelle que soit sa source (Apple, Deezer, Sélection Tuneaway). */
 export interface Album {
   id?: string;
   /** titre */
@@ -14,7 +14,7 @@ export interface Album {
   url?: string | null;
   src?: "apple" | "deezer" | string | null;
   genre?: string | null;
-  /** scène PHØNO (ex. "citypop") */
+  /** scène Tuneaway (ex. "citypop") */
   sc?: string | null;
   /** pays de la scène (code ISO à 2 lettres) */
   cc2?: string | null;

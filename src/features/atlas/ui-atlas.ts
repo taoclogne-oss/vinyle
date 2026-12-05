@@ -311,7 +311,7 @@ export function openScene(id: string, o: {dec?: number | null; banner?: HTMLElem
   const ht = el("div", "sc-ht"); ht.append(el("div", "kick", sc.lieu + " · " + sc.annees), el("h2", "", sc.nom)); hero.appendChild(ht); root.appendChild(hero);
   if (o.banner) root.appendChild(o.banner);
   const hist = el("div", "sc-hist"); sc.histoire.forEach(t => hist.appendChild(el("p", "", t))); root.appendChild(hist);
-  root.appendChild(el("p", "curator", T("Sélection PHØNO · albums de référence, puis tout le catalogue")));
+  root.appendChild(el("p", "curator", T("Sélection Tuneaway · albums de référence, puis tout le catalogue")));
   const acts = el("div", "sc-acts"), go = btn("big cop", null, () => sortir(sc, dec)); go.innerHTML = ICON.vinyl + "<span>" + T("Sortir un disque") + "</span>";
   acts.append(go, btn("big ghost", T("Remplir le bac"), () => { closeSheet(); NAV.bac(sc.id, dec); })); root.appendChild(acts);
   const chips = el("div", "sc-decs"); root.appendChild(chips);

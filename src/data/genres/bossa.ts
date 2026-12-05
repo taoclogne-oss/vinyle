@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · Bossa Nova & MPB
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";
@@ -15,7 +15,7 @@ export default defineGenre({
       "En 1958, la guitare de João Gilberto et les accords d'Antônio Carlos Jobim inventent à Rio une samba chuchotée : la bossa nova.",
       "« Getz/Gilberto » (1964) l'exporte dans le monde entier.",
       "Sous la dictature militaire, Chico Buarque, Milton Nascimento ou Elis Regina prolongent l'héritage sous le nom de MPB."],
-    /* Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
+    /* Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
     selection: [
       ["João Gilberto","Chega de Saudade",1959],
       ["Antônio Carlos Jobim","The Composer of Desafinado, Plays",1963],

@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · Éthio-jazz
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";
@@ -14,7 +14,7 @@ export default defineGenre({
       "Dans l'Addis-Abeba des années 60-70, les orchestres de l'armée, de la police et des grands hôtels jouent jusqu'à l'aube : c'est le « Swinging Addis ».",
       "Mulatu Astatke, formé à Londres, New York et Boston, y marie le jazz et les gammes pentatoniques éthiopiennes.",
       "Le régime du Derg (1974) éteint les nuits d'Addis ; la série de disques « Éthiopiques », lancée en 1997, fait redécouvrir ce trésor."],
-    /* Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
+    /* Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
     selection: [
       ["Mulatu Astatke","Afro-Latin Soul",1966],
       ["Mulatu Astatke","Mulatu of Ethiopia",1972],

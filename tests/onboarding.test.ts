@@ -75,7 +75,7 @@ describe("installation sur l'écran d'accueil", () => {
     phone(IPHONE);
     inst.openInstall();
     const sh = document.getElementById("sheetin")!;
-    expect(sheetText()).toContain("Installer PHØNO");
+    expect(sheetText()).toContain("Installer Tuneaway");
     expect(sh.querySelector(".inst-seg button.on")!.textContent).toBe("iPhone");
     expect(sh.querySelectorAll(".inst-steps li")).toHaveLength(3);
     expect(sh.querySelector(".inst-more .note")!.textContent).toMatch(/sa propre mémoire/);
@@ -90,8 +90,8 @@ describe("typographie française", () => {
   it("pas de retour à la ligne juste après « ni avant » : ; ? ! (espace insécable)", async () => {
     vi.resetModules();
     const {nb} = await import("../src/i18n/i18n");
-    expect(nb("Touche « Ajouter » : PHØNO ? Oui !")).toBe("Touche « Ajouter » : PHØNO ? Oui !");
-    expect(nb("Tap “Add”: PHØNO")).toBe("Tap “Add”: PHØNO");                  // l'anglais ne change pas
+    expect(nb("Touche « Ajouter » : Tuneaway ? Oui !")).toBe("Touche « Ajouter » : Tuneaway ? Oui !");
+    expect(nb("Tap “Add”: Tuneaway")).toBe("Tap “Add”: Tuneaway");                  // l'anglais ne change pas
   });
 });
 
@@ -147,13 +147,13 @@ describe("écran d'accueil (premier lancement)", () => {
     expect(wel.needsWelcome()).toBe(false);
   });
 
-  it("sur iPhone : « Installer PHØNO ? » → tuto pas à pas, ou « Plus tard »", async () => {
+  it("sur iPhone : « Installer Tuneaway ? » → tuto pas à pas, ou « Plus tard »", async () => {
     const {wel} = await fresh();
     phone(IPHONE);
     wel.showWelcome();
     let w = document.querySelector<HTMLElement>(".welcome")!;
     button(w, "Commencer").click();
-    expect(txt(w)).toContain("Tu veux installer PHØNO sur ton écran d'accueil comme une vraie application ?");
+    expect(txt(w)).toContain("Tu veux installer Tuneaway sur ton écran d'accueil comme une vraie application ?");
     button(w, "Voir le tuto d'installation").click();
     expect(onb()).toMatchObject({seen: true, install: "tuto"});
     expect(w.querySelectorAll(".inst-steps li")).toHaveLength(3);

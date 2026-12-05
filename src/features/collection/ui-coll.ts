@@ -2,7 +2,7 @@
    ÉCRAN COLLECTION : ton espace, sur cet appareil (avec un compte en ligne, une copie suit tes appareils).
    · Profil : photo, pseudo (= signature des bacs partagés), bio, statut ; grade de collectionneur, XP, variété musicale.
    · Bibliothèque : coups de cœur · mis de côté (consultables hors ligne) · mes vinyles (« Je l'ai »).
-   · Passeport PHØNO : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
+   · Passeport Tuneaway : pays visités, genres découverts, tampons mérités ; passeport de la semaine (image à partager).
    · Bacs : tes sélections (créer, écouter, partager par lien, recevoir).
    · Réglages : compte (lot 4), compte Discogs (lier, synchroniser), langue, prise en main, finition de la platine, craquement, mémoire des propositions,
      sauvegarde (exporter / importer), mentions.
@@ -58,7 +58,7 @@ export function showColl(t?: string) {
     openId = null; SET.collTab = tab; saveSet();
   }
   const view = V, st0 = view.scrollTop; view.textContent = "";
-  const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", accountUser() ? T("PHØNO · avec ton compte") : T("PHØNO · sur cet appareil")), el("h1", "", T("Collection"))); h.appendChild(tt); view.appendChild(h);
+  const h = el("header", "vhead"), tt = el("div"); tt.append(el("div", "kick", accountUser() ? T("Tuneaway · avec ton compte") : T("Tuneaway · sur cet appareil")), el("h1", "", T("Collection"))); h.appendChild(tt); view.appendChild(h);
   view.appendChild(profileCard());
   const seg = el("div", "seg coll");
   const n: Partial<Record<Tab, number>> = {bib: hearts().length + side().length + owned().length, crates: crates().length};
@@ -101,7 +101,7 @@ function profileCard() {
 function xpSheet() {
   const g = myProgress(), root = el("div", "sh-pad");
   root.append(el("div", "kick", T("Grade de collectionneur")), el("h2", "sh-h", T(g.grade.name) + " · " + g.xp.toLocaleString(locale()) + " XP"));
-  root.appendChild(el("p", "fine", T("Calculé à partir de ce que tu fais vraiment dans PHØNO, sur ton téléphone. Chaque chose ne compte qu'une fois (un même disque réécouté ne rapporte rien de plus).")));
+  root.appendChild(el("p", "fine", T("Calculé à partir de ce que tu fais vraiment dans Tuneaway, sur ton téléphone. Chaque chose ne compte qu'une fois (un même disque réécouté ne rapporte rien de plus).")));
   const t = el("div", "xprules");
   XP_RULES.forEach(([k, pts, label]) => { const r = el("div", "xprule"); r.append(el("span", "", T(label)), el("b", "", "+" + pts), el("i", "", String(g.a[k]))); t.appendChild(r); });
   root.appendChild(t);
@@ -189,11 +189,11 @@ function drawBib(b: HTMLElement) {
 }
 let jumpTo: Shelf | null = null;
 
-/* ---------- passeport PHØNO ---------- */
+/* ---------- passeport Tuneaway ---------- */
 function drawPass(b: HTMLElement) {
   const g = myProgress(), ex = explore();
   const card = el("section", "passport");
-  const id = el("div", "pp-id"); const who = el("div"); who.append(el("span", "kick", T("Passeport PHØNO")), el("b", "", SET.name || T("Collectionneur")), el("span", "gbadge g" + g.grade.i, T(g.grade.name)));
+  const id = el("div", "pp-id"); const who = el("div"); who.append(el("span", "kick", T("Passeport Tuneaway")), el("b", "", SET.name || T("Collectionneur")), el("span", "gbadge g" + g.grade.i, T(g.grade.name)));
   id.append(avatar("avatar"), who); card.appendChild(id);
   const big = el("div", "pbig four");
   [[g.a.countries, T("pays")], [g.a.genres, T("genres")], [g.a.decades, T("décennies")], [g.a.flights, T("vols")]].forEach(([n, l]) => { const d = el("div"); d.append(el("b", "", String(n)), el("span", "", String(l))); big.appendChild(d); });
@@ -249,7 +249,7 @@ function passPNG(w: Week): Promise<Blob | null> {
   const g = c.createRadialGradient(W * .8, H * .15, 10, W * .8, H * .15, W); g.addColorStop(0, "rgba(201,138,91,.22)"); g.addColorStop(1, "rgba(201,138,91,0)"); c.fillStyle = g; c.fillRect(0, 0, W, H);
   c.strokeStyle = "#C98A5B"; c.lineWidth = 3; c.strokeRect(48, 48, W - 96, H - 96); c.lineWidth = 1; c.strokeRect(62, 62, W - 124, H - 124);
   const sans = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif', mono = 'ui-monospace,"SF Mono",Menlo,monospace';
-  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("PHØNO", 110, 190);
+  c.fillStyle = "#EDE7DD"; c.font = `600 64px ${sans}`; c.fillText("Tuneaway", 110, 190);
   c.fillStyle = "#C98A5B"; c.font = `500 26px ${mono}`; c.fillText("PASSEPORT · SEMAINE DU " + w.from.toLocaleDateString(locale()).toUpperCase(), 110, 240);
   if (SET.name) { c.fillStyle = "#9A958C"; c.font = `500 28px ${sans}`; c.fillText(SET.name + " · " + T(myProgress().grade.name), 110, 285); }
   ([[w.countries.length, T("pays")], [w.decades.length, T("décennies")], [w.fresh.length, T("genres nouveaux")]] as [number, string][]).forEach(([n, l], i) => { const x = 110 + i * 300; c.fillStyle = "#EDE7DD"; c.font = `700 150px ${sans}`; c.fillText(String(n), x, 470); c.fillStyle = "#9A958C"; c.font = `500 32px ${sans}`; c.fillText(l, x, 520); });
@@ -269,7 +269,7 @@ async function shareFile(blob: Blob, name: string, type: string, text: string) {
 }
 async function sharePass(w: Week) {
   const blob = await passPNG(w); if (!blob) return;
-  await shareFile(blob, "passeport-phono.png", "image/png", T("{0} pays, {1} décennies, {2} genres nouveaux cette semaine sur PHØNO", {0: w.countries.length, 1: w.decades.length, 2: w.fresh.length}));
+  await shareFile(blob, "passeport-tuneaway.png", "image/png", T("{0} pays, {1} décennies, {2} genres nouveaux cette semaine sur Tuneaway", {0: w.countries.length, 1: w.decades.length, 2: w.fresh.length}));
 }
 
 /* ---------- bacs ---------- */
@@ -306,7 +306,7 @@ function drawCrate(b: HTMLElement, c: Crate) {
   });
 }
 async function shareCrate(c: Crate) {
-  const url = crateLink(c), text = T("Mon bac « {0} » sur PHØNO", {0: c.name});
+  const url = crateLink(c), text = T("Mon bac « {0} » sur Tuneaway", {0: c.name});
   try { if (navigator.share) { await navigator.share({title: c.name, text, url}); return; } } catch (e) { if ((e as DOMException)?.name === "AbortError") return; }
   try { await navigator.clipboard.writeText(url); toast(T("Lien copié")); } catch (e) { prompt(T("Copie ce lien :"), url); }
 }
@@ -335,9 +335,9 @@ function drawSet(b: HTMLElement) {
   b.appendChild(langPicker());
   /* prise en main : installer l'app, relancer la visite guidée */
   b.appendChild(sec("", T("Prise en main")));
-  if (isStandalone()) { const ok = el("i", "srow-ok"); ok.innerHTML = ICON.check; ok.setAttribute("role", "img"); ok.setAttribute("aria-label", T("Installée")); row(T("Installer l'app sur l'écran d'accueil"), T("C'est fait : PHØNO s'ouvre depuis ton écran d'accueil."), ok); }
+  if (isStandalone()) { const ok = el("i", "srow-ok"); ok.innerHTML = ICON.check; ok.setAttribute("role", "img"); ok.setAttribute("aria-label", T("Installée")); row(T("Installer l'app sur l'écran d'accueil"), T("C'est fait : Tuneaway s'ouvre depuis ton écran d'accueil."), ok); }
   else row(T("Installer l'app sur l'écran d'accueil"), T("Plein écran, comme une vraie application."), btn("pill", T("Voir le tuto"), () => openInstall()));
-  row(T("Relancer la visite guidée"), T("Les écrans de PHØNO en une minute, sur la vraie interface."), btn("pill ghost", T("Lancer"), () => startTour()));
+  row(T("Relancer la visite guidée"), T("Les écrans de Tuneaway en une minute, sur la vraie interface."), btn("pill ghost", T("Lancer"), () => startTour()));
   b.appendChild(sec("", T("Platine")));
   const th = el("div", "ttthemes"), cur = ttTheme(SET.ttTheme);
   TT_THEMES.forEach(([id, name]) => { const t = btn("ttth" + (id === cur ? " on" : ""), null, () => { SET.ttTheme = id; saveSet(); document.querySelectorAll<HTMLElement>(".rega").forEach(r => { r.dataset.theme = id; }); showColl(); toast(T("Finition « {0} »", {0: T(name)})); }); t.setAttribute("aria-pressed", String(id === cur)); t.append(el("i", "tt-" + id), el("span", "", T(name))); th.appendChild(t); });
@@ -373,16 +373,16 @@ function drawSet(b: HTMLElement) {
     [tk("Lecture des codes-barres"), tk("ZXing (licence Apache 2.0), sur ton téléphone.")],
     [tk("Images de la Terre"), tk("NASA Visible Earth : The Blue Marble et Earth's City Lights (domaine public). Contours : Natural Earth via world-atlas.")],
     [tk("Photos des scènes"), tk("Unsplash (licence Unsplash).")],
-    [tk("Sélections"), tk("Sélection PHØNO : albums de référence documentés pour chaque scène, puis accès au catalogue Apple Music / Deezer.")],
+    [tk("Sélections"), tk("Sélection Tuneaway : albums de référence documentés pour chaque scène, puis accès au catalogue Apple Music / Deezer.")],
     accountReady() ? [tk("Vie privée"), tk("Sans compte, tout reste sur ton téléphone. Avec un compte, ton e-mail, tes réglages et une copie de tes données sont gardés en ligne chez Supabase, pour toi seul. Aucun pistage publicitaire.")]
       : [tk("Vie privée"), tk("Aucun compte, aucun pistage publicitaire. Tout reste sur ton téléphone.")]];
   M.forEach(([k, v]) => { const p = el("div", "mrow"); p.append(el("b", "", T(k)), el("span", "", T(v))); b.appendChild(p); });
-  b.appendChild(el("p", "fine", T("PHØNO · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));
+  b.appendChild(el("p", "fine", T("Tuneaway · {0} écoutes enregistrées sur cet appareil.", {0: log().length})));
 }
 async function doExport() {
   const data = exportData(), n = Object.keys(data.data).length;
   const blob = new Blob([JSON.stringify(data)], {type: "application/json"});
-  await shareFile(blob, "phono-sauvegarde-" + data.at.slice(0, 10) + ".json", "application/json", T("Sauvegarde PHØNO"));
+  await shareFile(blob, "tuneaway-sauvegarde-" + data.at.slice(0, 10) + ".json", "application/json", T("Sauvegarde Tuneaway"));
   toast(T("Sauvegarde prête · {0} éléments", {0: n}));
 }
 function askImport(text: string) {

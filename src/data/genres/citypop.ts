@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · City Pop / J-Fusion
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";
@@ -15,7 +15,7 @@ export default defineGenre({
       "Né au milieu des années 70 autour de Sugar Babe et de Haruomi Hosono, le city pop mêle soft rock, funk et jazz-fusion américains à la mélodie japonaise.",
       "Il devient la bande-son du Tokyo de la bulle économique : baladeurs, autoroutes de nuit, tours de verre.",
       "Oublié dans les années 90, il renaît en ligne dans les années 2010, porté par « Plastic Love » de Mariya Takeuchi."],
-    /* Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
+    /* Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
     selection: [
       ["Sugar Babe","Songs",1975,"シュガー・ベイブ"],
       ["Haruomi Hosono","Tropical Dandy",1975,"細野晴臣"],

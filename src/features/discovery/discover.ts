@@ -1,7 +1,7 @@
 /* =====================================================================
    DÉCOUVERTE ANTI-BOUCLE
    · Tout ce qui t'a été proposé est mémorisé (store.ts) et ne revient jamais, sauf si tu le demandes (« revoir »).
-   · Curseur familier ↔ aventure : familier = la Sélection PHØNO de la scène ; aventure = artistes voisins,
+   · Curseur familier ↔ aventure : familier = la Sélection Tuneaway de la scène ; aventure = artistes voisins,
      puis d'autres scènes du monde.
    · « Ailleurs » saute loin sur la planète ; l'avion enchaîne trois escales (ville + année).
    Aucun algorithme de recommandation opaque : chaque disque dit pourquoi il est là (champ `why`).
@@ -80,7 +80,7 @@ const withSc = (al: Album, sc: Scene, why: string): Album => ({...al, src: al.sr
 /** strict = rester EXCLUSIVEMENT dans le genre de la scène : Sélection + tous les albums des artistes de la scène,
  *  jamais d'artistes « voisins » (genre non garanti) ni d'autres scènes. Utilisé par le Bac. */
 /** degré d'exploration, désormais fixe (le curseur familier ↔ aventure a été retiré) :
- *  la Sélection PHØNO + les artistes de la même scène, sans voisins ni reste du monde */
+ *  la Sélection Tuneaway + les artistes de la même scène, sans voisins ni reste du monde */
 export const ADV = 0.35;
 export interface StreamOpts { sc: string; dec?: number | null; adv?: number; seenOk?: boolean; exclude?: string[]; strict?: boolean }
 export interface Stream { sc: Scene; dec: number | null; adv: number; seenOk: boolean; done: boolean; next(n?: number): Promise<Album[]>; give(al: Album): void }

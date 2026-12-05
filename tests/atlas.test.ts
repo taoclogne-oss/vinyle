@@ -90,7 +90,7 @@ describe("écran Atlas", () => {
     expect(V.querySelector(".aimp")!.classList.contains("on")).toBe(false);
   });
 
-  it("toucher une scène ouvre sa fiche : histoire, Sélection PHØNO par décennie, « Fermer »", async () => {
+  it("toucher une scène ouvre sa fiche : histoire, Sélection Tuneaway par décennie, « Fermer »", async () => {
     const {cb, calls} = await freshAtlas();
     const CUR = await import("../src/features/discovery/curation");
     cb.onPick((CUR.SC as Map<string, never>).get("afrobeat")!, 0, 0);
@@ -99,7 +99,7 @@ describe("écran Atlas", () => {
     expect(s.querySelector(".sheet-x")).not.toBeNull();
     expect(text(s, ".sc-ht h2")).toBe("Afrobeat & highlife");
     expect(s.querySelectorAll(".sc-hist p").length).toBeGreaterThan(0);
-    expect(text(s, ".curator")).toMatch(/^Sélection PHØNO/);
+    expect(text(s, ".curator")).toMatch(/^Sélection Tuneaway/);
     expect(s.textContent).not.toMatch(/100 % humain/);
     const all = s.querySelectorAll(".grid3 .acard").length;
     expect(text(s, ".sc-decs .dchip")).toBe("Toutes · " + all);
@@ -203,7 +203,7 @@ describe("Atlas mondial : 394 genres à leur ville d'origine", () => {
     expect(text(s, ".wg-src")).toMatch(/Wikipédia · Arabesk/); expect(text(s, ".wg-src")).toMatch(/CC BY-SA/);
     expect([...s.querySelectorAll(".wg-art")].map(b => b.textContent)).toEqual(["Orhan Gencebay", "Müslüm Gürses"]);
     expect(text(s, ".curator")).toMatch(/2 artistes vérifiés/);
-    expect(s.textContent).not.toMatch(/Sélection PHØNO/);                       // réservé aux 10 scènes signées
+    expect(s.textContent).not.toMatch(/Sélection Tuneaway/);                       // réservé aux 10 scènes signées
     [...s.querySelectorAll<HTMLButtonElement>(".sc-acts .big")].find(b => b.textContent === "Remplir le bac")!.click();
     expect(calls.bac[0]).toEqual(["arabesk", null]);
   });

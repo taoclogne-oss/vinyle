@@ -1,6 +1,6 @@
 /* Formes des données de curation (curation.js, artists.js — données encore en JavaScript). */
 
-/** un disque de la Sélection PHØNO d'une scène */
+/** un disque de la Sélection Tuneaway d'une scène */
 export interface CurItem {
   a: string; t: string;
   /** année de première sortie */
@@ -20,7 +20,7 @@ export interface Scene {
   items: CurItem[];
   /** décennies présentes dans la Sélection */
   decs: number[];
-  /** genre de l'Atlas mondial : ses artistes vérifiés (pas de Sélection PHØNO) */
+  /** genre de l'Atlas mondial : ses artistes vérifiés (pas de Sélection Tuneaway) */
   world?: boolean; arts?: Artist[];
 }
 /** un artiste du catalogue (artists.js) */

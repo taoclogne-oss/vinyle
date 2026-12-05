@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · Reggae
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";
@@ -15,7 +15,7 @@ export default defineGenre({
       "Après le ska et le rocksteady, Kingston ralentit le tempo vers 1968 : le reggae naît, porté par les sound systems et la foi rastafari.",
       "Bob Marley & The Wailers le font connaître dans le monde avec « Catch a Fire » (1973).",
       "Dans leurs studios, King Tubby et Lee « Scratch » Perry inventent le dub : la console de mixage devient un instrument."],
-    /* Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
+    /* Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
     selection: [
       ["Jimmy Cliff","The Harder They Come",1972],
       ["Toots & The Maytals","Funky Kingston",1973],

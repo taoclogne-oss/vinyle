@@ -148,7 +148,7 @@ describe("écran Collection", () => {
     const rows = [...V.querySelectorAll(".srow")];
     const inst = rows.find(r => r.querySelector("b")!.textContent === "Installer l'app sur l'écran d'accueil")!;
     inst.querySelector<HTMLButtonElement>("button")!.click();
-    expect(document.getElementById("sheetin")!.textContent).toContain("Installer PHØNO");
+    expect(document.getElementById("sheetin")!.textContent).toContain("Installer Tuneaway");
     expect(document.querySelectorAll("#sheetin .inst-steps li")).toHaveLength(3);
     const tour = await import("../src/features/onboarding/tour");
     rows.find(r => r.querySelector("b")!.textContent === "Relancer la visite guidée")!.querySelector<HTMLButtonElement>("button")!.click();
@@ -172,6 +172,6 @@ describe("sauvegarde : exporter / importer", () => {
     expect(st.importData(JSON.parse(JSON.stringify(b)))).toBe(Object.keys(b.data).length);
     expect(JSON.parse(localStorage.getItem("ph17:side")!)[0].t).toBe("Timely!!");
     expect(st.checkBackup({kind: "autre"})).toMatchObject({ok: false});
-    expect(() => st.importData({hello: 1})).toThrow(/pas une sauvegarde PHØNO/);
+    expect(() => st.importData({hello: 1})).toThrow(/pas une sauvegarde Tuneaway/);
   });
 });

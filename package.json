@@ -3,7 +3,7 @@
   "version": "19.0.0",
   "private": true,
   "type": "module",
-  "description": "PHØNO : atlas musical (PWA). Vite + TypeScript.",
+  "description": "Tuneaway : atlas musical (PWA). Vite + TypeScript.",
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",

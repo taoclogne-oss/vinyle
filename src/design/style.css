@@ -1,5 +1,5 @@
 /* =====================================================================
-   PHØNO · styles des écrans (hérités de la v18). Les variables viennent de tokens.css.
+   Tuneaway · styles des écrans (hérités de la v18). Les variables viennent de tokens.css.
    Chaque écran migré déplacera ses styles dans son dossier (features/…).
    ===================================================================== */
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}

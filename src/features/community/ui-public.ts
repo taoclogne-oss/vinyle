@@ -1,6 +1,6 @@
 /* =====================================================================
    COMMUNAUTÉ PUBLIQUE : le fil « Tout le monde », les profils publics, signaler / bloquer, la modération.
-   · Lecture ouverte à tous ; publier, signaler, bloquer = compte PHØNO.
+   · Lecture ouverte à tous ; publier, signaler, bloquer = compte Tuneaway.
    · Règles affichées à la création du profil public ; masqué après 3 signalements de personnes différentes.
    ===================================================================== */
 import {el, btn, ICON, openSheet, closeSheet, toast, emptyState} from "../../core/dom";
@@ -28,7 +28,7 @@ export function pubAvatar(p: Pick<PubProfile, "id" | "photo_v" | "photo_hidden" 
 /* ---------- se connecter d'abord ---------- */
 export function needLogin(why: string) {
   const root = el("div", "sh-pad");
-  root.append(el("div", "kick", T("Communauté")), el("h2", "sh-h", T("Un compte PHØNO est nécessaire")), el("p", "sh-sub", why));
+  root.append(el("div", "kick", T("Communauté")), el("h2", "sh-h", T("Un compte Tuneaway est nécessaire")), el("p", "sh-sub", why));
   root.append(btn("big cop", T("Créer un compte"), () => openAuth("signup")), btn("big ghost", T("Se connecter"), () => openAuth("login")));
   openSheet(root, {closeButton: true});
 }

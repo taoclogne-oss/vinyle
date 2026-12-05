@@ -19,7 +19,7 @@ git fetch -q origin
 rm -rf "$WT"; git worktree prune
 git worktree add -q -B main "$WT" origin/main
 cp -r dist/. "$WT/"
-grep -q '"name":"PHØNO"' "$WT/manifest.webmanifest" || { echo "Manifest inattendu (nom ≠ PHØNO) : on arrête."; exit 1; }
+grep -q '"name":"Tuneaway"' "$WT/manifest.webmanifest" || { echo "Manifest inattendu (nom ≠ Tuneaway) : on arrête."; exit 1; }
 cd "$WT"
 git add -A
 git commit -q -m "$MSG (sources $SRC)" -m "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"

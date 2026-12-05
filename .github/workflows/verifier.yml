@@ -56,8 +56,8 @@ jobs:
           mkdir -p site/next
           cp -r dist/. site/next/
           # nom distinct sur l'écran d'accueil, pour ne pas confondre avec l'app v18
-          sed -i 's/"short_name":"PHØNO"/"short_name":"PHØNO test"/; s/"name":"PHØNO"/"name":"PHØNO (test)"/' site/next/manifest.webmanifest
-          sed -i 's/content="PHØNO"/content="PHØNO test"/' site/next/index.html
+          sed -i 's/"short_name":"Tuneaway"/"short_name":"Tuneaway test"/; s/"name":"Tuneaway"/"name":"Tuneaway (test)"/' site/next/manifest.webmanifest
+          sed -i 's/content="Tuneaway"/content="Tuneaway test"/' site/next/index.html
       - name: Garde-fou + envoi (seul next/ peut changer)
         working-directory: site
         run: |

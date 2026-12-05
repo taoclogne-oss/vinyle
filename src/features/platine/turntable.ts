@@ -1,5 +1,5 @@
 /* =====================================================================
-   PLATINE DJ à entraînement direct (vue de dessus, en SVG) — dessin PHØNO, aucune marque réelle.
+   PLATINE DJ à entraînement direct (vue de dessus, en SVG) — dessin Tuneaway, aucune marque réelle.
    Châssis en métal brossé, plateau à points stroboscopiques, bras en S avec contrepoids,
    START/STOP, sélecteurs 33/45, fader de pitch gradué (décor : on ne modifie jamais le son des extraits).
    Couleurs pilotées par les tokens --tt-* (tokens.css) : thème via data-theme="graphite|bois|blanc|noir|rouge".
@@ -45,7 +45,7 @@ export function turntable(al: Album | null, theme: TurntableTheme = "graphite", 
 <rect class="tt-top" x="2" y="2" width="356" height="272" rx="8"/>
 <rect class="tt-edge" x="2.5" y="2.5" width="355" height="271" rx="7.5"/>
 <g class="tt-screw"><circle cx="8" cy="8" r="2.4"/><circle cx="352" cy="8" r="2.4"/><circle cx="8" cy="268" r="2.4"/><circle cx="352" cy="268" r="2.4"/></g>
-<text class="tt-brand" x="16" y="16">PHØNO</text><text class="tt-sub" x="52" y="15.6">DIRECT DRIVE TURNTABLE SYSTEM</text>
+<text class="tt-brand" x="16" y="16">TUNEAWAY</text><text class="tt-sub" x="72" y="15.6">DIRECT DRIVE TURNTABLE SYSTEM</text>
 <circle class="tt-platter" cx="130" cy="140" r="113"/>
 <circle class="tt-dots" cx="130" cy="140" r="111.2" stroke-width="1.7" stroke-dasharray=".9 2.98"/>
 <circle class="tt-dots" cx="130" cy="140" r="108.3" stroke-width="1.5" stroke-dasharray=".85 2.9"/>
@@ -88,7 +88,7 @@ export function turntable(al: Album | null, theme: TurntableTheme = "graphite", 
   const flip = w.querySelector<HTMLElement>(".rg-flip")!;
   flip.addEventListener("animationend", () => flip.classList.remove("flipping"));
   const lab = w.querySelector<HTMLElement>(".rg-label")!;
-  if (al && al.cover) lab.style.backgroundImage = `url("${al.cover}")`; else { lab.classList.add("blank"); lab.appendChild(el("span", "", "PHØNO")); }
+  if (al && al.cover) lab.style.backgroundImage = `url("${al.cover}")`; else { lab.classList.add("blank"); lab.appendChild(el("span", "", "Tuneaway")); }
   /* vraies commandes, posées sur le dessin (zones tactiles généreuses) */
   const hit = (cls: string, label: string, fn: () => void) => { const h = el("button", "tt-hit " + cls); h.type = "button"; h.setAttribute("aria-label", label); h.addEventListener("click", fn); w.appendChild(h); return h; };
   hit("ss", T("Démarrer / arrêter la lecture"), () => { if (opts.onStartStop) opts.onStartStop(); else toast(T("Pose d'abord un disque : ouvre le Bac ou l'Atlas")); });

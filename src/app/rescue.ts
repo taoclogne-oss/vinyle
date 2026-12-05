@@ -1,9 +1,9 @@
 /* =====================================================================
-   FILET DE SÉCURITÉ : PHØNO ne reste jamais sur un écran vide.
+   FILET DE SÉCURITÉ : Tuneaway ne reste jamais sur un écran vide.
    · Démarrage : quand l'app est prête, on le signale (window.__phonoOK) et on retire le message
-     « Relancer PHØNO » posé par index.html s'il est apparu. Démarrage raté → ce message tout de suite.
+     « Relancer Tuneaway » posé par index.html s'il est apparu. Démarrage raté → ce message tout de suite.
    · Retour au premier plan (après une appli de streaming, par ex.) : si l'écran est vide,
-     PHØNO se relance tout seul, une fois par minute au plus (jamais de boucle), sinon le message.
+     Tuneaway se relance tout seul, une fois par minute au plus (jamais de boucle), sinon le message.
    · Rien n'est enregistré dans ph17: (sessionStorage « phono-rescue », effacé à la fermeture).
    ===================================================================== */
 type W = Window & {__phonoOK?: boolean; __phonoRescue?: () => void};
@@ -40,7 +40,7 @@ export function guardBoot(run: () => unknown): Promise<void> {
     booted = true; w.__phonoOK = true;
     document.getElementById("rescue")?.remove();
   }, err => {
-    console.error("PHØNO : démarrage impossible", err);
+    console.error("Tuneaway : démarrage impossible", err);
     rescue();
   });
 }

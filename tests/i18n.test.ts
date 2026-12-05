@@ -8,7 +8,7 @@ import {langPicker} from "../src/i18n/lang-picker";
 
 /* =====================================================================
    Langues : chaque texte de l'interface (T("…"), tk("…"), tn(n, "…", "…")) a ses 5 traductions,
-   les variables {0} {n} restent en place, les règles de PHØNO tiennent dans toutes les langues,
+   les variables {0} {n} restent en place, les règles de Tuneaway tiennent dans toutes les langues,
    et le choix de langue est gardé dans ph17:lang.
    ===================================================================== */
 
@@ -86,7 +86,7 @@ describe("dictionnaires : rien ne manque", () => {
   });
 });
 
-describe("règles de PHØNO dans toutes les langues", () => {
+describe("règles de Tuneaway dans toutes les langues", () => {
   it("mode « Avion », jamais « taxi »", () => {
     expect(UI["Avion"]).toEqual(["Plane", "Avión", "Flugzeug", "Aereo", "飛行機"]);
     expect(ENTRIES.filter(([k, e]) => /taxi|タクシー/i.test(k + " " + e.join(" "))).map(([k]) => k)).toEqual([]);
@@ -96,9 +96,9 @@ describe("règles de PHØNO dans toutes les langues", () => {
     expect(withDpd.length).toBeGreaterThan(3);
     for (const [k, e] of withDpd) for (const x of e) expect(x, k).toContain("Data provided by Discogs");
   });
-  it("« Sélection PHØNO » garde le même nom partout ; jamais « 100 % humain »", () => {
-    const NAME = ["PHØNO Selection", "Selección PHØNO", "PHØNO-Auswahl", "Selezione PHØNO", "PHØNOセレクション"];
-    const sel = ENTRIES.filter(([k]) => k.includes("Sélection PHØNO"));
+  it("« Sélection Tuneaway » garde le même nom partout ; jamais « 100 % humain »", () => {
+    const NAME = ["Tuneaway Selection", "Selección Tuneaway", "Tuneaway-Auswahl", "Selezione Tuneaway", "Tuneawayセレクション"];
+    const sel = ENTRIES.filter(([k]) => k.includes("Sélection Tuneaway"));
     expect(sel.length).toBeGreaterThan(0);
     for (const [k, e] of sel) e.forEach((x, i) => expect(x, k).toContain(NAME[i]));
     expect(ENTRIES.filter(([k, e]) => /100\s*%\s*(humain|human|humano|menschlich|umano|人)/i.test(k + " " + e.join(" ")))).toEqual([]);
@@ -116,7 +116,7 @@ describe("changer de langue", () => {
   it("6 langues, dans l'ordre des dictionnaires", () => {
     expect(LANGS.map(l => l[0])).toEqual(["fr", ...ORDER]);
   });
-  it("premier lancement : la langue du téléphone si PHØNO la parle, sinon le français", () => {
+  it("premier lancement : la langue du téléphone si Tuneaway la parle, sinon le français", () => {
     expect(detectLang(["de-CH", "en-GB"])).toBe("de");
     expect(detectLang(["ja-JP"])).toBe("ja");
     expect(detectLang(["pt-BR", "it-IT"])).toBe("it");

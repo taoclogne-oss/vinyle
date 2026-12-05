@@ -229,7 +229,7 @@ describe("textes de la Platine", () => {
     expect(document.getElementById("toast")!.textContent).toMatch(/le son ne change pas/);   // dit honnêtement
     (deck.querySelector(".tt-hit.k33") as HTMLButtonElement).click(); expect(deck.dataset.speed).toBe("33");
     /* aucune marque réelle sur l'appareil, et le fader de pitch n'est pas une commande */
-    expect(deck.textContent).toContain("PHØNO");
+    expect(deck.textContent).toContain("Tuneaway");
     expect(deck.querySelector(".tt-hit.pitch,input[type=range]")).toBeNull();
   });
 
@@ -237,7 +237,7 @@ describe("textes de la Platine", () => {
     const {V} = await freshDeck();
     (V.querySelector(".rega .tt-hit.ss") as HTMLButtonElement).click();
     expect(document.getElementById("toast")!.textContent).toMatch(/Pose d'abord un disque/);
-    expect(V.querySelector(".rg-label.blank")!.textContent).toBe("PHØNO");
+    expect(V.querySelector(".rg-label.blank")!.textContent).toBe("Tuneaway");
   });
 
   it("le bras avance dans la face : repos 5°, début 31°, fin 45°", async () => {

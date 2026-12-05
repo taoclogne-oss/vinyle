@@ -50,7 +50,7 @@ export function openAuth(mode: Mode = "login") {
   const root = el("div", "sh-pad acc-sheet");
   const draw = (m: Mode) => {
     root.textContent = "";
-    root.append(el("div", "kick", T("Compte PHØNO")), el("h2", "sh-h", m === "signup" ? T("Créer un compte") : T("Se connecter")),
+    root.append(el("div", "kick", T("Compte Tuneaway")), el("h2", "sh-h", m === "signup" ? T("Créer un compte") : T("Se connecter")),
       el("p", "acc-lead", nb(T("Tes réglages et une copie de ta collection te suivent sur tous tes appareils."))),
       authForm(m, {onSwitch: draw, onDone: r => { closeSheet(); toast(r.fresh ? T("Compte créé") : T("Connecté")); setTimeout(() => { void settle("auto"); }, 350); }}));
   };
@@ -79,8 +79,8 @@ export function drawAccount(b: HTMLElement) {
   b.appendChild(sec("", T("Compte")));
   const row = (title: string, sub: string, control: HTMLElement) => { const r = el("div", "srow"); const d = el("div"); d.append(el("b", "", title), el("span", "", sub)); r.append(d, control); b.appendChild(r); return r; };
   const u = accountUser();
-  if (!u) { row(T("Compte PHØNO"), T("Retrouve tes réglages et ta collection sur tous tes appareils."), btn("pill cop", T("Se connecter"), () => openAuth("login"))); return; }
-  row(u.email || T("Compte PHØNO"), T("Connecté · réglages synchronisés"), btn("pill ghost", T("Se déconnecter"), async e => {
+  if (!u) { row(T("Compte Tuneaway"), T("Retrouve tes réglages et ta collection sur tous tes appareils."), btn("pill cop", T("Se connecter"), () => openAuth("login"))); return; }
+  row(u.email || T("Compte Tuneaway"), T("Connecté · réglages synchronisés"), btn("pill ghost", T("Se déconnecter"), async e => {
     (e.currentTarget as HTMLButtonElement).disabled = true; await signOut(); toast(T("Déconnecté · tes données restent sur ce téléphone"));
   })).classList.add("acc-me");
   const st = accountState();
@@ -97,7 +97,7 @@ function confirmDelete() {
     if (!r.ok) { del.disabled = false; err.textContent = r.why; return; }
     closeSheet(); toast(T("Compte supprimé · tes données restent sur ce téléphone"));
   });
-  root.append(el("div", "kick", T("Compte PHØNO")), el("h2", "sh-h", nb(T("Supprimer ton compte ?"))),
+  root.append(el("div", "kick", T("Compte Tuneaway")), el("h2", "sh-h", nb(T("Supprimer ton compte ?"))),
     el("p", "acc-lead", nb(T("Ton e-mail, tes réglages et la copie de tes données seront effacés du serveur, pour de bon. Ce qui est sur ce téléphone reste."))),
     err, del, btn("big ghost", T("Annuler"), () => closeSheet()));
   openSheet(root, {closeButton: true});
@@ -122,7 +122,7 @@ function askConflict(x: {remote: Meta & {sum: Summary}; local: Summary}): Promis
     let done = false; const end = (v: "local" | "remote" | null) => { if (!done) { done = true; res(v); } };
     const root = el("div", "sh-pad acc-choice");
     const opt = (title: string, line: string, sub: string, v: "local" | "remote") => { const o = btn("acc-opt", null, () => { end(v); closeSheet(); }); o.append(el("b", "", title), el("span", "", line), el("i", "", sub)); return o; };
-    root.append(el("div", "kick", T("Compte PHØNO")), el("h2", "sh-h", nb(T("Quelle collection garder ?"))),
+    root.append(el("div", "kick", T("Compte Tuneaway")), el("h2", "sh-h", nb(T("Quelle collection garder ?"))),
       el("p", "acc-lead", nb(T("Ce téléphone et ton compte ont des données différentes. Celle que tu gardes remplace l'autre."))),
       opt(T("Celle du compte"), sumLine(x.remote.sum), T("Copie du {0} · {1}", {0: when(Date.parse(x.remote.saved_at)), 1: deviceName(x.remote.device)}), "remote"),
       opt(T("Celle de ce téléphone"), sumLine(x.local), T("Sur cet appareil"), "local"),
@@ -136,7 +136,7 @@ function askUpdate(m: Meta): Promise<boolean> {
   return new Promise(res => {
     let done = false; const end = (v: boolean) => { if (!done) { done = true; res(v); } };
     const root = el("div", "sh-pad");
-    root.append(el("div", "kick", T("Compte PHØNO")), el("h2", "sh-h", nb(T("Ta collection a changé ailleurs"))),
+    root.append(el("div", "kick", T("Compte Tuneaway")), el("h2", "sh-h", nb(T("Ta collection a changé ailleurs"))),
       el("p", "acc-lead", nb(T("Une version plus récente vient de {0} ({1}). Mettre ce téléphone à jour ? L'app se recharge.", {0: deviceName(m.device), 1: when(Date.parse(m.saved_at))}))),
       btn("big cop", T("Mettre à jour"), () => { end(true); closeSheet(); }), btn("big ghost", T("Plus tard"), () => { end(false); closeSheet(); }));
     openSheet(root, {onClose: () => end(false)});

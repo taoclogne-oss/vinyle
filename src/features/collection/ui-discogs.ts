@@ -25,16 +25,16 @@ export function drawDiscogs(b: HTMLElement, redraw: () => void) {
   b.appendChild(sec("", "Discogs"));
   const l = dgsLink();
   if (!l) {
-    if (dgsPending()) row(T("Liaison en cours…"), T("Autorise PHØNO sur Discogs, puis reviens ici."),
+    if (dgsPending()) row(T("Liaison en cours…"), T("Autorise Tuneaway sur Discogs, puis reviens ici."),
       btn("pill ghost", T("Vérifier"), async () => { if (await dgsClaim()) { toast(T("Discogs lié : {0}", {0: dgsLink()!.user})); redraw(); runSync(redraw); } else toast(T("Liaison en cours…")); }));
-    row(T("Lier mon compte Discogs"), T("Importe ta collection et ta wantlist, et ajoute des disques depuis PHØNO."), btn("pill", T("Lier"), () => location.assign(dgsStartUrl())));
+    row(T("Lier mon compte Discogs"), T("Importe ta collection et ta wantlist, et ajoute des disques depuis Tuneaway."), btn("pill", T("Lier"), () => location.assign(dgsStartUrl())));
     return;
   }
   const go = btn("pill", syncing ? T("Synchro…") : T("Synchroniser"), async () => { go.disabled = true; go.textContent = T("Synchro…"); await runSync(redraw); });
   go.disabled = syncing;
   row(T("Compte Discogs : {0}", {0: l.user}), l.sync ? T("Dernière synchro : {0}", {0: fmtDate(l.sync)}) : T("Pas encore synchronisé."), go);
   const un = btn("pill ghost", T("Délier"), () => { if (un.dataset.a) { dgsUnlink(); toast(T("Discogs délié.")); redraw(); } else { un.dataset.a = "1"; un.textContent = T("Confirmer"); } });
-  row(T("Délier Discogs"), T("PHØNO oublie l'accès ; les disques déjà importés restent."), un);
+  row(T("Délier Discogs"), T("Tuneaway oublie l'accès ; les disques déjà importés restent."), un);
   b.appendChild(el("p", "fine", T("Pour retirer aussi l'autorisation côté Discogs : Discogs › Paramètres › Applications.")));
 }
 
@@ -49,7 +49,7 @@ export function initDiscogs(redraw: () => void) {
       /* page ouverte par Discogs dans une fenêtre à part (iPhone) : la liaison se termine dans l'app */
       if (fromMark && mark === "ok" && !dgsLink()) {
         const root = el("div");
-        root.append(el("p", "sh-sub", T("C'est fait ! Reviens dans l'app PHØNO : la liaison s'y termine toute seule.")), btn("big cop", "OK", () => closeSheet()));
+        root.append(el("p", "sh-sub", T("C'est fait ! Reviens dans l'app Tuneaway : la liaison s'y termine toute seule.")), btn("big cop", "OK", () => closeSheet()));
         openSheet(root, {half: true});
       }
       return;

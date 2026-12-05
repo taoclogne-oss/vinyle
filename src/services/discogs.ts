@@ -245,7 +245,7 @@ export function classify(list: Edition[]): ClassedEdition[] {
 export const CAT: [Cat, string, string][] = [["orig", tk("Originaux"), tk("Pressages d'époque")], ["reis", tk("Rééditions"), tk("Rééditions et remasters")], ["coll", tk("Collector & couleur"), tk("Éditions limitées, couleur, picture disc")], ["live", tk("Live"), tk("Éditions live")]];
 
 const q8 = (s: string) => encodeURIComponent(s);
-/** enseignes : elles ne publient pas leurs prix → PHØNO ouvre leur recherche */
+/** enseignes : elles ne publient pas leurs prix → Tuneaway ouvre leur recherche */
 export const SHOPS: [string, (t: string) => string][] = [
   ["Discogs", t => `https://www.discogs.com/search/?q=${q8(t)}&type=release&format_exact=Vinyl`],
   ["Fnac", t => `https://www.fnac.com/SearchResult/ResultList.aspx?Search=${q8(t + " vinyle")}`],

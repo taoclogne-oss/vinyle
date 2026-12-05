@@ -64,12 +64,12 @@ export function emptyState(o: {icon?: string; title?: string; text: string; acti
   return e;
 }
 
-/* ---------- LOGO PHØNO : l'icône de l'app (la pochette « Nuit à Tokyo », version sans texte pour la petite taille)
-   + le mot PHØNO dans la typo des titres de l'app. Même logo que l'écran d'accueil du téléphone. ---------- */
+/* ---------- LOGO Tuneaway : l'icône de l'app (la pochette « Nuit à Tokyo », version sans texte pour la petite taille)
+   + le mot Tuneaway dans la typo des titres de l'app. Même logo que l'écran d'accueil du téléphone. ---------- */
 export function phono(cls?: string) {
-  const s = el("span", "phono" + (cls ? " " + cls : "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "PHØNO");
+  const s = el("span", "phono" + (cls ? " " + cls : "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "Tuneaway");
   const im = new Image(); im.src = "favicon.svg"; im.alt = ""; im.width = im.height = 30; im.decoding = "async"; im.draggable = false;
-  s.append(im, el("b", "", "PHØNO"));
+  s.append(im, el("b", "", "Tuneaway"));
   return s;
 }
 

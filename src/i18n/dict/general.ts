@@ -1,5 +1,5 @@
 /* Traductions [en, es, de, it, ja] : textes généraux, Atlas, Bac, disque du jour, coups de cœur.
-   Règles : « Sélection PHØNO » → PHØNO Selection… ; mode « Avion » → Plane / Avión / Flugzeug / Aereo / 飛行機 (jamais « taxi »). */
+   Règles : « Sélection Tuneaway » → Tuneaway Selection… ; mode « Avion » → Plane / Avión / Flugzeug / Aereo / 飛行機 (jamais « taxi »). */
 import type {Dict} from "../i18n";
 
 export const GENERAL: Dict = {
@@ -20,7 +20,7 @@ export const GENERAL: Dict = {
   "Shop": ["Shop", "Tienda", "Shop", "Negozio", "ショップ"],
   "Communauté": ["Community", "Comunidad", "Community", "Comunità", "コミュニティ"],
   "Collection": ["Collection", "Colección", "Sammlung", "Collezione", "コレクション"],
-  "PHØNO · Atlas musical": ["PHØNO · Music atlas", "PHØNO · Atlas musical", "PHØNO · Musikatlas", "PHØNO · Atlante musicale", "PHØNO · 音楽アトラス"],
+  "Tuneaway · Atlas musical": ["Tuneaway · Music atlas", "Tuneaway · Atlas musical", "Tuneaway · Musikatlas", "Tuneaway · Atlante musicale", "Tuneaway · 音楽アトラス"],
   "Découvrir la musique du monde, lieu par lieu, époque par époque, disque par disque.": ["Discover the world's music, place by place, era by era, record by record.", "Descubre la música del mundo, lugar a lugar, época a época, disco a disco.", "Entdecke die Musik der Welt – Ort für Ort, Epoche für Epoche, Platte für Platte.", "Scopri la musica del mondo, luogo per luogo, epoca per epoca, disco per disco.", "世界の音楽を、場所ごと、時代ごと、一枚ずつ発見しよう。"],
   "Ouvrir la platine": ["Open the turntable", "Abrir el tocadiscos", "Plattenspieler öffnen", "Apri il giradischi", "プレーヤーを開く"],
   "De retour en ligne": ["Back online", "De nuevo en línea", "Wieder online", "Di nuovo online", "オンラインに戻りました"],
@@ -28,7 +28,7 @@ export const GENERAL: Dict = {
   "Fermer": ["Close", "Cerrar", "Schließen", "Chiudi", "閉じる"],
   "Anonyme": ["Anonymous", "Anónimo", "Anonym", "Anonimo", "匿名"],
   "Bac partagé": ["Shared crate", "Cajón compartido", "Geteilte Kiste", "Cassa condivisa", "共有されたレコード箱"],
-  "Ce fichier n'est pas une sauvegarde PHØNO.": ["This file isn't a PHØNO backup.", "Este archivo no es una copia de seguridad de PHØNO.", "Diese Datei ist kein PHØNO-Backup.", "Questo file non è un backup di PHØNO.", "このファイルはPHØNOのバックアップではありません。"],
+  "Ce fichier n'est pas une sauvegarde Tuneaway.": ["This file isn't a Tuneaway backup.", "Este archivo no es una copia de seguridad de Tuneaway.", "Diese Datei ist kein Tuneaway-Backup.", "Questo file non è un backup di Tuneaway.", "このファイルはTuneawayのバックアップではありません。"],
   "La sauvegarde est vide.": ["The backup is empty.", "La copia de seguridad está vacía.", "Das Backup ist leer.", "Il backup è vuoto.", "バックアップが空です。"],
   "Même scène · {0}": ["Same scene · {0}", "Misma escena · {0}", "Gleiche Szene · {0}", "Stessa scena · {0}", "同じシーン · {0}"],
   "Voisin de {0}": ["Close to {0}", "Cercano a {0}", "Verwandt mit {0}", "Vicino a {0}", "{0}に近い"],
@@ -82,7 +82,7 @@ export const GENERAL: Dict = {
   "Genre, ville, pays, artiste…": ["Genre, city, country, artist…", "Género, ciudad, país, artista…", "Genre, Stadt, Land, Künstler…", "Genere, città, paese, artista…", "ジャンル、都市、国、アーティスト…"],
   "Toutes familles": ["All families", "Todas las familias", "Alle Familien", "Tutte le famiglie", "すべての系統"],
   "Aucun genre trouvé.": ["No genre found.", "No se encontró ningún género.", "Kein Genre gefunden.", "Nessun genere trovato.", "ジャンルが見つかりません。"],
-  "Sélection PHØNO · albums de référence, puis tout le catalogue": ["PHØNO Selection · essential albums, then the whole catalogue", "Selección PHØNO · álbumes de referencia, luego todo el catálogo", "PHØNO-Auswahl · Referenzalben, dann der ganze Katalog", "Selezione PHØNO · album di riferimento, poi tutto il catalogo", "PHØNOセレクション · 定番アルバム、そしてカタログ全体へ"],
+  "Sélection Tuneaway · albums de référence, puis tout le catalogue": ["Tuneaway Selection · essential albums, then the whole catalogue", "Selección Tuneaway · álbumes de referencia, luego todo el catálogo", "Tuneaway-Auswahl · Referenzalben, dann der ganze Katalog", "Selezione Tuneaway · album di riferimento, poi tutto il catalogo", "Tuneawayセレクション · 定番アルバム、そしてカタログ全体へ"],
   "déjà proposé": ["already suggested", "ya propuesto", "schon vorgeschlagen", "già proposto", "提案済み"],
   "Pas encore trouvé en écoute · cherche-le en vinyle": ["Not available to listen to yet · look for it on vinyl", "Aún no disponible para escuchar · búscalo en vinilo", "Noch nicht zum Anhören gefunden · such es auf Vinyl", "Non ancora disponibile all'ascolto · cercalo in vinile", "まだ試聴できません · レコードで探してみよう"],
   "Sélection {0}": ["{0} selection", "Selección {0}", "Auswahl {0}", "Selezione {0}", "{0}セレクション"],

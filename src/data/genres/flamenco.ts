@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · flamenco
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";

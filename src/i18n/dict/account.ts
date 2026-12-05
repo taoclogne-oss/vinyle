@@ -8,7 +8,7 @@ export const ACCOUNT: Dict = {
   "Se connecter": ["Sign in", "Iniciar sesión", "Anmelden", "Accedi", "ログイン"],
   "Continuer sans compte": ["Continue without an account", "Continuar sin cuenta", "Ohne Konto weiter", "Continua senza account", "アカウントなしで続ける"],
   "Retour": ["Back", "Volver", "Zurück", "Indietro", "戻る"],
-  "Compte PHØNO": ["PHØNO account", "Cuenta PHØNO", "PHØNO-Konto", "Account PHØNO", "PHØNOアカウント"],
+  "Compte Tuneaway": ["Tuneaway account", "Cuenta Tuneaway", "Tuneaway-Konto", "Account Tuneaway", "Tuneawayアカウント"],
   "Tes réglages et une copie de ta collection te suivent sur tous tes appareils.": ["Your settings and a copy of your collection follow you on all your devices.", "Tus ajustes y una copia de tu colección te siguen en todos tus dispositivos.", "Deine Einstellungen und eine Kopie deiner Sammlung begleiten dich auf all deinen Geräten.", "Le tue impostazioni e una copia della tua collezione ti seguono su tutti i tuoi dispositivi.", "設定とコレクションのコピーが、すべての端末で使えます。"],
   "E-mail": ["Email", "Correo electrónico", "E-Mail", "Email", "メールアドレス"],
   "Mot de passe": ["Password", "Contraseña", "Passwort", "Password", "パスワード"],
@@ -80,7 +80,7 @@ export const ACCOUNT: Dict = {
   "{n} écoute": ["{n} listen", "{n} escucha", "{n} Wiedergabe", "{n} ascolto", "再生{n}回"],
   "{n} écoutes": ["{n} listens", "{n} escuchas", "{n} Wiedergaben", "{n} ascolti", "再生{n}回"],
   /* ---------- Collection : textes qui changent avec un compte ---------- */
-  "PHØNO · avec ton compte": ["PHØNO · with your account", "PHØNO · con tu cuenta", "PHØNO · mit deinem Konto", "PHØNO · con il tuo account", "PHØNO · アカウントと同期"],
+  "Tuneaway · avec ton compte": ["Tuneaway · with your account", "Tuneaway · con tu cuenta", "Tuneaway · mit deinem Konto", "Tuneaway · con il tuo account", "Tuneaway · アカウントと同期"],
   "Profil": ["Profile", "Perfil", "Profil", "Profilo", "プロフィール"],
   "Avec ton compte, une copie de ton profil est gardée en ligne, pour toi seul. Ton pseudo et ta photo ne sont montrés que si tu partages quelque chose (bac, passeport).": ["With your account, a copy of your profile is kept online, for you only. Your username and photo are only shown if you share something (crate, passport).", "Con tu cuenta, una copia de tu perfil se guarda en línea, solo para ti. Tu apodo y tu foto solo se muestran si compartes algo (cajón, pasaporte).", "Mit deinem Konto wird eine Kopie deines Profils online gespeichert, nur für dich. Nutzername und Foto werden nur gezeigt, wenn du etwas teilst (Kiste, Pass).", "Con il tuo account, una copia del tuo profilo è conservata online, solo per te. Il tuo nickname e la tua foto si vedono solo se condividi qualcosa (cassa, passaporto).", "アカウントがあると、プロフィールのコピーがオンラインに保存されます（あなた専用）。ニックネームと写真は、何かを共有したとき（レコード箱、パスポート）だけ表示されます。"],
   "Ton compte garde aussi une copie à jour de tes données.": ["Your account also keeps an up-to-date copy of your data.", "Tu cuenta también guarda una copia actualizada de tus datos.", "Dein Konto behält auch eine aktuelle Kopie deiner Daten.", "Il tuo account conserva anche una copia aggiornata dei tuoi dati.", "アカウントにもデータの最新コピーが保存されます。"],

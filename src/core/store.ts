@@ -312,7 +312,7 @@ export function exportData() {
 /** vérifie une sauvegarde (rien n'est écrit) : nombre de clés valides, ou une erreur lisible */
 export function checkBackup(x: unknown): {ok: true; keys: string[]} | {ok: false; why: string} {
   const b = x as {kind?: string; data?: Record<string, unknown>};
-  if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: T("Ce fichier n'est pas une sauvegarde PHØNO.")};
+  if (!b || typeof b !== "object" || b.kind !== BACKUP_KIND || !b.data || typeof b.data !== "object") return {ok: false, why: T("Ce fichier n'est pas une sauvegarde Tuneaway.")};
   const keys = Object.keys(b.data).filter(k => k.startsWith(P));
   if (!keys.length) return {ok: false, why: T("La sauvegarde est vide.")};
   return {ok: true, keys};

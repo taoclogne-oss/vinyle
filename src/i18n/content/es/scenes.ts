@@ -1,4 +1,4 @@
-/* Scènes signées (Sélection PHØNO) — espagnol. id|nom|lieu|histoire 1|histoire 2|histoire 3 */
+/* Scènes signées (Sélection Tuneaway) — espagnol. id|nom|lieu|histoire 1|histoire 2|histoire 3 */
 export default `
 citypop|City Pop|Tokio|Nacido a mediados de los 70 en torno a Sugar Babe y Haruomi Hosono, el city pop mezcla soft rock, funk y jazz fusión estadounidenses con la melodía japonesa.|Se convierte en la banda sonora del Tokio de la burbuja económica: walkmans, autopistas de noche, torres de cristal.|Olvidado en los 90, renace en internet en los años 2010, impulsado por «Plastic Love» de Mariya Takeuchi.
 shibuya|Shibuya-kei|Tokio · Shibuya|El nombre viene de las grandes tiendas de discos del barrio de Shibuya, donde estos discos se vendían a montones.|Locos del vinilo (Flipper's Guitar, Pizzicato Five, Cornelius) pegan pop francés, bossa, easy listening y samples en un pop irónico y alegre.|El movimiento alcanza su cima a mediados de los 90 y luego se disuelve en la electrónica.

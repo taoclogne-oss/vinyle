@@ -1,7 +1,7 @@
 /* =====================================================================
    FICHE GENRE · Shibuya-kei
    · catalogue : nom, sous-titre et teinte du genre ;
-   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection PHØNO) ;
+   · scene : présente = le genre a sa scène sur l'Atlas (lieu, histoire, Sélection Tuneaway) ;
    · artistes : une ligne par artiste — Nom | décennies (5=50s … 9=90s, 0=2000s) | pays | rareté (1 pépite, 2 culte, 3 incontournable) | ambiances (n nuit, g groove, i instrumental, m mélancolique) | nom japonais (option)
    ===================================================================== */
 import {defineGenre} from "./types";
@@ -15,7 +15,7 @@ export default defineGenre({
       "Le nom vient des grands disquaires du quartier de Shibuya, où ces disques se vendaient par piles.",
       "Des fous de vinyles (Flipper's Guitar, Pizzicato Five, Cornelius) collent pop française, bossa, easy listening et samples dans une pop ironique et joyeuse.",
       "Le mouvement culmine au milieu des années 90, puis se dissout dans l'électronique."],
-    /* Sélection PHØNO : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
+    /* Sélection Tuneaway : [artiste, titre, année de première sortie, (option) nom pour la recherche, (option) requête] */
     selection: [
       ["Flipper's Guitar","Three Cheers for Our Side",1989,"フリッパーズ・ギター"],
       ["Flipper's Guitar","Doctor Head's World Tower",1991,"フリッパーズ・ギター"],

@@ -68,7 +68,7 @@
 .rg-base{filter:drop-shadow(0 16px 24px rgba(0,0,0,.45))}
 .rg-grooves{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 35.5%,rgba(255,255,255,.07) 36%,transparent 36.6%,transparent 52%,rgba(255,255,255,.05) 52.4%,transparent 53%,transparent 66%,rgba(255,255,255,.05) 66.4%,transparent 67%,transparent 80%,rgba(255,255,255,.04) 80.4%,transparent 81%,transparent 97.5%,rgba(255,255,255,.12) 98%,transparent 99%)}
 .rg-label{position:absolute;inset:33.5%;border-radius:50%;background:#3a2a1e center/cover;box-shadow:0 0 0 1.5px #070708}
-.rg-label.blank{display:grid;place-items:center;background:radial-gradient(circle,#1c1c20 0 62%,#141417 63%);box-shadow:0 0 0 1.5px #070708,inset 0 0 0 1px rgba(255,255,255,.06)}   /* macaron PHØNO quand il n'y a pas de pochette */
+.rg-label.blank{display:grid;place-items:center;background:radial-gradient(circle,#1c1c20 0 62%,#141417 63%);box-shadow:0 0 0 1.5px #070708,inset 0 0 0 1px rgba(255,255,255,.06)}   /* macaron Tuneaway quand il n'y a pas de pochette */
 .rg-label.blank span{font:800 clamp(10px,4.4vw,17px)/1 var(--disp);transform:translateY(-62%);letter-spacing:-.02em;color:#E4E4E7}   /* le mot tourne avec le disque : on voit la rotation même sans pochette */
 .rg-label::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.25) 31%,transparent 33%)}
 .rg-spindle{position:absolute;left:50%;top:50%;width:3.4%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);background:radial-gradient(circle at 35% 35%,#6b6c71,#202124);box-shadow:0 0 0 1px #000}
@@ -185,7 +185,7 @@ html.vy-nomask .rg-press{display:none}
 .lrow:focus-visible{outline:2px solid var(--cop);outline-offset:-2px}
 @media (hover:hover) and (pointer:fine){.lrow:hover{background:var(--card3)}}
 @media (prefers-reduced-motion:reduce){.lpop{transform:none!important}}
-/* appli de streaming absente (PHØNO installé sur iPhone) : proposer le site web */
+/* appli de streaming absente (Tuneaway installé sur iPhone) : proposer le site web */
 .lfall{padding:8px 0 calc(18px + var(--sb,0px))}
 .lfall p{margin:0 20px;font-size:var(--fs-md);color:var(--ink)}
 .lfall .lfall-go{text-decoration:none}

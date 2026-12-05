@@ -1,5 +1,5 @@
 /* =====================================================================
-   INSTALLER PHØNO SUR L'ÉCRAN D'ACCUEIL (application web en plein écran, gratuite, sans App Store)
+   INSTALLER Tuneaway SUR L'ÉCRAN D'ACCUEIL (application web en plein écran, gratuite, sans App Store)
    · iPhone : Safari n'a pas d'invite automatique → tuto pas à pas (Partager › Sur l'écran d'accueil › Ajouter).
    · Android (Chrome) : l'invite du système si elle est prête (beforeinstallprompt), sinon le tuto (menu ⋮).
    · Déjà ouverte depuis l'écran d'accueil : rien à proposer.
@@ -52,17 +52,17 @@ export function installSteps(p: Platform): InstallStep[] {
   if (p === "android") return [
     {icon: "dots", text: tk("Dans Chrome, ouvre le menu ⋮ en haut à droite.")},
     {icon: "install", text: tk("Touche « Installer l'application » (ou « Ajouter à l'écran d'accueil »).")},
-    {icon: "check", text: tk("Confirme : PHØNO arrive sur ton écran d'accueil.")}];
+    {icon: "check", text: tk("Confirme : Tuneaway arrive sur ton écran d'accueil.")}];
   return [
     {icon: "share", text: tk("Dans Safari, touche Partager (le carré avec une flèche vers le haut). Pas visible ? Touche d'abord « ••• » en bas de l'écran.")},
     {icon: "add", text: tk("Fais défiler et touche « Sur l'écran d'accueil ».")},
-    {icon: "check", text: tk("Touche « Ajouter » : PHØNO s'ouvre ensuite en plein écran, comme une app.")}];
+    {icon: "check", text: tk("Touche « Ajouter » : Tuneaway s'ouvre ensuite en plein écran, comme une app.")}];
 }
 
 /** le tuto (dans l'écran d'accueil ou dans une fiche des Réglages) */
 export function installView(o: {onDone?: () => void} = {}): HTMLElement {
   const box = el("div", "inst");
-  if (isStandalone()) { box.appendChild(el("p", "inst-ok", T("C'est fait : tu utilises PHØNO installée sur ton écran d'accueil."))); return box; }
+  if (isStandalone()) { box.appendChild(el("p", "inst-ok", T("C'est fait : tu utilises Tuneaway installée sur ton écran d'accueil."))); return box; }
   let p: Platform = platform() === "android" ? "android" : "ios";
   const seg = el("div", "seg inst-seg"); seg.setAttribute("role", "tablist"); seg.setAttribute("aria-label", T("Ton téléphone"));
   const list = el("ol", "inst-steps"), more = el("div", "inst-more");
@@ -71,7 +71,7 @@ export function installView(o: {onDone?: () => void} = {}): HTMLElement {
     list.textContent = "";
     installSteps(p).forEach((s, i) => { const li = el("li"), ic = el("span", "inst-ic"); ic.innerHTML = SVG[s.icon]; li.append(el("i", "", String(i + 1).padStart(2, "0")), ic, el("p", "", nb(T(s.text)))); list.appendChild(li); });
     more.textContent = "";
-    if (p === "android" && hasInstallPrompt()) more.appendChild(btn("big cop", T("Installer maintenant"), async () => { if (await promptInstall()) { toast(T("PHØNO est sur ton écran d'accueil.")); if (o.onDone) o.onDone(); } }));
+    if (p === "android" && hasInstallPrompt()) more.appendChild(btn("big cop", T("Installer maintenant"), async () => { if (await promptInstall()) { toast(T("Tuneaway est sur ton écran d'accueil.")); if (o.onDone) o.onDone(); } }));
     /* sur iPhone, l'app installée a sa propre mémoire : on le dit avant, et comment y passer ses disques */
     if (p === "ios" && hasUserData()) more.appendChild(infoNote(T("Sur iPhone, l'app installée a sa propre mémoire."), nb(T("Tes disques, bacs et coups de cœur de Safari n'y passent pas tout seuls. Pour les retrouver : Collection › Réglages › Exporter mes données ici, puis Importer une sauvegarde dans l'app installée."))));
   };
@@ -81,10 +81,10 @@ export function installView(o: {onDone?: () => void} = {}): HTMLElement {
   return box;
 }
 
-/** fiche « Installer PHØNO » (Collection › Réglages) */
+/** fiche « Installer Tuneaway » (Collection › Réglages) */
 export function openInstall() {
   const root = el("div", "sh-pad");
-  root.append(el("div", "kick", T("Écran d'accueil")), el("h2", "sh-h", T("Installer PHØNO")), el("p", "inst-lead", T("Une icône sur ton écran d'accueil, et PHØNO s'ouvre en plein écran, comme une vraie application. Gratuit, sans App Store.")));
+  root.append(el("div", "kick", T("Écran d'accueil")), el("h2", "sh-h", T("Installer Tuneaway")), el("p", "inst-lead", T("Une icône sur ton écran d'accueil, et Tuneaway s'ouvre en plein écran, comme une vraie application. Gratuit, sans App Store.")));
   root.appendChild(installView({onDone: () => closeSheet()}));
   openSheet(root, {closeButton: true});
 }
