@@ -1,11 +1,11 @@
-/* Service worker PHØNO (v19+) — mêmes règles que la v18 :
+/* Service worker Tuneaway (v19+) — mêmes règles que la v18 :
    · l'app (coquille, textures NASA, contours) est en cache : l'Atlas s'ouvre même hors ligne ;
    · les pochettes déjà vues sont gardées (cache « ph-img-1 », le même qu'en v18) : ta sélection reste consultable hors ligne ;
    · les API (Apple, Deezer, MusicBrainz, Wikipédia, Discogs) passent toujours par le réseau.
    Sécurité : les caches sont partagés par tout le site (/vinyle/ et /vinyle/next/). Ce service worker
    ne supprime donc QUE ses propres anciennes versions (même adresse), jamais celles d'une autre version de l'app.
    La liste des fichiers et le numéro de version ci-dessous sont remplis à la construction (vite.config.ts). */
-const SHELL = ["./","index.html","assets/index-DgUQWc5J.js","assets/content-0bpgu1U1.js","assets/de-DjcChdqC.js","assets/dist-DDBUtAr3.js","assets/en-DeLpWbVV.js","assets/es-BAV4s1rX.js","assets/it-UucGNKkO.js","assets/ja-CZg7_Ced.js","assets/ui-KU13ph66.js","assets/zxing-lite-CHb2rY0X.js","assets/index-DkH5CyH3.css","assets/inter-tight-latin-ext-wght-normal-B4u9PlvR.woff2","assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2","assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2","assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261204210158";
+const SHELL = ["./","index.html","assets/index-fL_NjC2w.js","assets/content-CZg_EpIM.js","assets/de-DjcChdqC.js","assets/dist-DDBUtAr3.js","assets/en-DeLpWbVV.js","assets/es-BAV4s1rX.js","assets/it-UucGNKkO.js","assets/ja-CZg7_Ced.js","assets/ui-d9WBq05f.js","assets/zxing-lite-CHb2rY0X.js","assets/index-DkH5CyH3.css","assets/inter-tight-latin-ext-wght-normal-B4u9PlvR.woff2","assets/inter-tight-latin-wght-normal-DX-nOvPD.woff2","assets/jetbrains-mono-latin-ext-wght-normal-DBQx-q_a.woff2","assets/jetbrains-mono-latin-wght-normal-B9CIFXIH.woff2","manifest.webmanifest","icon-192.png","icon-512.png","icon-maskable-512.png","apple-touch-icon.png","favicon.svg","tex/earth-day.jpg","tex/earth-night.jpg","tex/earth-ocean.png","geo/countries-110m.json"], BUILD = "20261205101523";
 const SCOPE = self.registration.scope;
 const PREFIX = "phono-b|" + SCOPE + "|", V = PREFIX + BUILD, IMG = "ph-img-1";
 /* anciennes versions (phono-v17, phono-v18…) : seulement quand cette app a pris la place de la v18, à la racine du site */
