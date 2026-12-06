@@ -101,7 +101,7 @@ function write(rows) {
   const lines = rows.map(r => [r.id, r.pop, r.langs ?? "", r.fans ?? "", r.src].join("|"));
   const ts = `/* =====================================================================
    ATLAS MONDIAL — popularité de chaque genre (fichier généré par tools/mondial/popularite.mjs : ne pas éditer à la main).
-   Popularité 0–100 = rang parmi les 394 genres : 60 % notoriété (nombre de langues où Wikipédia a un article sur le genre,
+   Popularité 0–100 = rang parmi tous les genres de l'Atlas (394 + ajoutés le 06/12) : 60 % notoriété (nombre de langues où Wikipédia a un article sur le genre,
    d'après Wikidata) + 40 % écoute (fans Deezer des 3 artistes vérifiés du genre les plus suivis).
    Une seule mesure connue : elle seule ; aucune : 0 (classé « rare »). Rareté = 100 − popularité.
    Format : id|popularité|langues Wikipédia|fans Deezer (3 artistes)|mesures (w = Wikipédia, d = Deezer, - = aucune)

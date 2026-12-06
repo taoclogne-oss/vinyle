@@ -1,0 +1,7605 @@
+{
+ "Q185298": {
+  "en": [
+   "A Cappella"
+  ],
+  "color": "#709207"
+ },
+ "Q98528482": {
+  "en": [
+   "Abstract Hip Hop"
+  ],
+  "color": "#ad7931"
+ },
+ "Q341364": {
+  "en": [
+   "Acid House"
+  ],
+  "color": "#bd7f92"
+ },
+ "Q236932": {
+  "en": [
+   "Acid Rock"
+  ],
+  "color": "#a26e2c"
+ },
+ "Q341395": {
+  "en": [
+   "Acid Techno"
+  ],
+  "color": "#bf8acd"
+ },
+ "Q481900": {
+  "en": [
+   "Acid Trance"
+  ],
+  "color": "#bd84be"
+ },
+ "Q341396": {
+  "en": [
+   "Acidcore"
+  ],
+  "color": "#e07bb0"
+ },
+ "Q65936357": {
+  "en": [
+   "Acoustic Blues"
+  ],
+  "color": "#568d24"
+ },
+ "Q65936391": {
+  "en": [
+   "Acoustic Rock"
+  ],
+  "color": "#898c41"
+ },
+ "Q138718214": {
+  "en": [
+   "Afghan Pop"
+  ],
+  "color": "#b77b14"
+ },
+ "Q384064": {
+  "en": [
+   "African Gospel"
+  ],
+  "color": "#b18309"
+ },
+ "Q17510016": {
+  "en": [
+   "African Metal"
+  ],
+  "color": "#d35d5a"
+ },
+ "Q4690039": {
+  "en": [
+   "African Reggae"
+  ],
+  "color": "#a58907"
+ },
+ "Q16024685": {
+  "en": [
+   "Afro Soul"
+  ],
+  "color": "#a7881a"
+ },
+ "Q106641536": {
+  "en": [
+   "Afro-Funk"
+  ],
+  "color": "#ba7b36"
+ },
+ "Q388296": {
+  "en": [
+   "Afrobeat"
+  ],
+  "color": "#a78156"
+ },
+ "Q135112763": {
+  "en": [
+   "Afrofuturism"
+  ],
+  "color": "#8d804a"
+ },
+ "Q972634": {
+  "en": [
+   "Afropop"
+  ],
+  "color": "#9f871a"
+ },
+ "Q85740017": {
+  "en": [
+   "Afroswing"
+  ],
+  "color": "#a58f0b"
+ },
+ "Q1091450": {
+  "en": [
+   "Aggrotech"
+  ],
+  "color": "#dc686b"
+ },
+ "Q16357920": {
+  "en": [
+   "Albanian Hip Hop"
+  ],
+  "color": "#b1870a"
+ },
+ "Q428656": {
+  "en": [
+   "Album Rock"
+  ],
+  "color": "#ac711d"
+ },
+ "Q131894205": {
+  "en": [
+   "Alt-Idol"
+  ],
+  "color": "#de6b1e"
+ },
+ "Q109586237": {
+  "en": [
+   "Alternative CCM"
+  ],
+  "color": "#799623"
+ },
+ "Q438476": {
+  "en": [
+   "Alternative Country"
+  ],
+  "color": "#808d19"
+ },
+ "Q2187392": {
+  "en": [
+   "Alternative Dance"
+  ],
+  "color": "#b4814f"
+ },
+ "Q438503": {
+  "en": [
+   "Alternative Hip Hop"
+  ],
+  "color": "#b07520"
+ },
+ "Q20378": {
+  "en": [
+   "Alternative Metal"
+  ],
+  "color": "#d45c2d"
+ },
+ "Q95469495": {
+  "en": [
+   "Alternative Pop"
+  ],
+  "color": "#ac7334"
+ },
+ "Q11366": {
+  "en": [
+   "Alternative Rock"
+  ],
+  "color": "#b46f35"
+ },
+ "Q193207": {
+  "en": [
+   "Ambient"
+  ],
+  "color": "#5593c5"
+ },
+ "Q8197165": {
+  "en": [
+   "Ambient Black Metal"
+  ],
+  "color": "#9360c3"
+ },
+ "Q2465085": {
+  "en": [
+   "Ambient House"
+  ],
+  "color": "#a388ae"
+ },
+ "Q1440196": {
+  "en": [
+   "Ambient Industrial"
+  ],
+  "color": "#7a6cb1"
+ },
+ "Q33160145": {
+  "en": [
+   "Ambient Pop"
+  ],
+  "color": "#6a948f"
+ },
+ "Q9149801": {
+  "en": [
+   "Ambient Techno"
+  ],
+  "color": "#958bc4"
+ },
+ "Q4993553": {
+  "en": [
+   "Ambient Trance"
+  ],
+  "color": "#9c8bc1"
+ },
+ "Q486365": {
+  "en": [
+   "Anarcho-Punk"
+  ],
+  "color": "#c45731"
+ },
+ "Q541947": {
+  "en": [
+   "Anthem"
+  ],
+  "color": "#5191b9"
+ },
+ "Q574651": {
+  "en": [
+   "Anti-Folk"
+  ],
+  "color": "#878628"
+ },
+ "Q624221": {
+  "en": [
+   "Arabic Hip Hop"
+  ],
+  "color": "#ae850f"
+ },
+ "Q107267759": {
+  "en": [
+   "Arabic Jazz"
+  ],
+  "color": "#669788"
+ },
+ "Q5893243": {
+  "en": [
+   "Argentine Heavy Metal"
+  ],
+  "color": "#d46220"
+ },
+ "Q131535017": {
+  "en": [
+   "Argentine Hip Hop"
+  ],
+  "color": "#a38e09"
+ },
+ "Q21713208": {
+  "en": [
+   "Argentine Punk"
+  ],
+  "color": "#d65f19"
+ },
+ "Q2863648": {
+  "en": [
+   "Arrocha"
+  ],
+  "color": null
+ },
+ "Q100139647": {
+  "en": [
+   "Arrochadeira"
+  ],
+  "color": null
+ },
+ "Q704073": {
+  "en": [
+   "Ars Subtilior"
+  ],
+  "color": "#17b14d"
+ },
+ "Q25094849": {
+  "en": [
+   "Art Pop"
+  ],
+  "color": "#848c4d"
+ },
+ "Q659599": {
+  "en": [
+   "Art Punk"
+  ],
+  "color": "#ba623c"
+ },
+ "Q217467": {
+  "en": [
+   "Art Rock"
+  ],
+  "color": "#987a35"
+ },
+ "Q4797274": {
+  "en": [
+   "Art Song"
+  ],
+  "color": "#1e9d19"
+ },
+ "Q130247900": {
+  "en": [
+   "Asakaa"
+  ],
+  "color": "#ad8c08"
+ },
+ "Q55604305": {
+  "en": [
+   "Asian American Hip Hop"
+  ],
+  "color": "#a88a09"
+ },
+ "Q4816198": {
+  "en": [
+   "ATL Hip Hop"
+  ],
+  "color": "#a38c04"
+ },
+ "Q106642094": {
+  "en": [
+   "Atlanta Bass"
+  ],
+  "color": null
+ },
+ "Q65937017": {
+  "en": [
+   "Atmospheric Black Metal"
+  ],
+  "color": "#be4eb0"
+ },
+ "Q2842043": {
+  "en": [
+   "Atmospheric DnB"
+  ],
+  "color": "#bc85b1"
+ },
+ "Q3036886": {
+  "en": [
+   "Atmospheric Doom"
+  ],
+  "color": "#a1777f"
+ },
+ "Q98528292": {
+  "en": [
+   "Atmospheric Sludge"
+  ],
+  "color": "#b271a4"
+ },
+ "Q4825017": {
+  "en": [
+   "Australian Hardcore"
+  ],
+  "color": "#e14e44"
+ },
+ "Q783243": {
+  "en": [
+   "Australian Hip Hop"
+  ],
+  "color": "#b38209"
+ },
+ "Q4825029": {
+  "en": [
+   "Australian Indie Rock"
+  ],
+  "color": "#ae802b"
+ },
+ "Q4825034": {
+  "en": [
+   "Australian Jazz"
+  ],
+  "color": "#4e997f"
+ },
+ "Q4825221": {
+  "en": [
+   "Australian Ska"
+  ],
+  "color": "#c76d14"
+ },
+ "Q4825229": {
+  "en": [
+   "Australian Thrash Metal"
+  ],
+  "color": "#e64a4b"
+ },
+ "Q122772": {
+  "en": [
+   "Austrian Hip Hop"
+  ],
+  "color": "#ae8019"
+ },
+ "Q790188": {
+  "en": [
+   "Avant-Garde Jazz"
+  ],
+  "color": "#538f60"
+ },
+ "Q641357": {
+  "en": [
+   "Avant-Garde Metal"
+  ],
+  "color": "#bf5d6f"
+ },
+ "Q1641839": {
+  "en": [
+   "Avant-Rock",
+   "Experimental Rock"
+  ],
+  "color": "#9a6f74"
+ },
+ "Q4832826": {
+  "en": [
+   "Azonto"
+  ],
+  "color": "#be8209"
+ },
+ "Q2879962": {
+  "en": [
+   "Baiao"
+  ],
+  "color": "#928429"
+ },
+ "Q4848738": {
+  "en": [
+   "Baithak Gana"
+  ],
+  "color": "#b07f14"
+ },
+ "Q804401": {
+  "en": [
+   "Bakersfield Sound"
+  ],
+  "color": "#7a8817"
+ },
+ "Q2866725": {
+  "en": [
+   "Balearic"
+  ],
+  "color": "#ae8c99"
+ },
+ "Q2197508": {
+  "en": [
+   "Balkan Beats"
+  ],
+  "color": "#b28248"
+ },
+ "Q805044": {
+  "en": [
+   "Balkan Brass"
+  ],
+  "color": "#a0844d"
+ },
+ "Q106522098": {
+  "en": [
+   "Ballroom",
+   "Vogue"
+  ],
+  "color": "#6d938b"
+ },
+ "Q4855476": {
+  "en": [
+   "Bangladeshi Hip Hop"
+  ],
+  "color": "#9d8d0b"
+ },
+ "Q4855483": {
+  "en": [
+   "Bangladeshi Rock"
+  ],
+  "color": "#ad7b12"
+ },
+ "Q96647680": {
+  "en": [
+   "Bardcore"
+  ],
+  "color": "#7a99b0"
+ },
+ "Q8361": {
+  "en": [
+   "Baroque"
+  ],
+  "color": "#2ba476"
+ },
+ "Q46046": {
+  "en": [
+   "Baroque Pop",
+   "Chamber Pop"
+  ],
+  "color": "#898723"
+ },
+ "Q808855": {
+  "en": [
+   "Barrelhouse Piano"
+  ],
+  "color": "#4f915c"
+ },
+ "Q27345019": {
+  "en": [
+   "Bass House"
+  ],
+  "color": "#cf7a6e"
+ },
+ "Q2346991": {
+  "en": [
+   "Bass Music",
+   "UK Bass"
+  ],
+  "color": "#a98a9b"
+ },
+ "Q4846346": {
+  "en": [
+   "Bassline"
+  ],
+  "color": "#c67d4a"
+ },
+ "Q108297194": {
+  "en": [
+   "Batida"
+  ],
+  "color": "#c17d51"
+ },
+ "Q97178866": {
+  "en": [
+   "Batidao Romantico"
+  ],
+  "color": "#a99607"
+ },
+ "Q12302979": {
+  "en": [
+   "Battle Rap"
+  ],
+  "color": "#b87404"
+ },
+ "Q139033419": {
+  "en": [
+   "Bay Area Hip Hop"
+  ],
+  "color": "#a88409"
+ },
+ "Q4875789": {
+  "en": [
+   "Beach Music"
+  ],
+  "color": "#92810e"
+ },
+ "Q26906566": {
+  "en": [
+   "Beat Poetry"
+  ],
+  "color": "#477b16"
+ },
+ "Q213608": {
+  "en": [
+   "Beatboxing"
+  ],
+  "color": "#ad7d2b"
+ },
+ "Q106574871": {
+  "en": [
+   "Beatdown"
+  ],
+  "color": "#d75a28"
+ },
+ "Q112176170": {
+  "en": [
+   "Beats"
+  ],
+  "color": "#8a99b3"
+ },
+ "Q28746819": {
+  "en": [
+   "Bedroom Pop"
+  ],
+  "color": "#7a9431"
+ },
+ "Q112995829": {
+  "en": [
+   "Belarusian Hip Hop"
+  ],
+  "color": "#ac8609"
+ },
+ "Q112663444": {
+  "en": [
+   "Belgian Hardcore",
+   "Belgian Techno",
+   "Techno Rave"
+  ],
+  "color": "#db554a"
+ },
+ "Q2473848": {
+  "en": [
+   "Belgian Jazz"
+  ],
+  "color": "#4d9d83"
+ },
+ "Q3437819": {
+  "en": [
+   "Belgian Rock"
+  ],
+  "color": "#998523"
+ },
+ "Q530750": {
+  "en": [
+   "Berlin School"
+  ],
+  "color": "#6a96bd"
+ },
+ "Q1353390": {
+  "en": [
+   "BGM"
+  ],
+  "color": null
+ },
+ "Q854775": {
+  "en": [
+   "Bhajan"
+  ],
+  "color": "#8d8607"
+ },
+ "Q134589204": {
+  "en": [
+   "Bhojpuri Pop"
+  ],
+  "color": "#d96001"
+ },
+ "Q105756581": {
+  "en": [
+   "Big Band"
+  ],
+  "color": "#538869"
+ },
+ "Q858579": {
+  "en": [
+   "Big Beat"
+  ],
+  "color": "#bb7b72"
+ },
+ "Q15300817": {
+  "en": [
+   "Big Room"
+  ],
+  "color": "#d27b56"
+ },
+ "Q4917174": {
+  "en": [
+   "Bisrock"
+  ],
+  "color": "#a4810c"
+ },
+ "Q773880": {
+  "en": [
+   "Bitpop"
+  ],
+  "color": "#be8067"
+ },
+ "Q108297198": {
+  "en": [
+   "Black 'n' Roll"
+  ],
+  "color": "#e23b78"
+ },
+ "Q132438": {
+  "en": [
+   "Black Metal"
+  ],
+  "color": "#da3d7f"
+ },
+ "Q111971710": {
+  "en": [
+   "Black Noise"
+  ],
+  "color": "#b71ba8"
+ },
+ "Q28070612": {
+  "en": [
+   "Blackened Crust"
+  ],
+  "color": "#df3386"
+ },
+ "Q16855754": {
+  "en": [
+   "Blackgaze"
+  ],
+  "color": "#b35f9f"
+ },
+ "Q106522080": {
+  "en": [
+   "Bleep Techno"
+  ],
+  "color": "#a680ab"
+ },
+ "Q4930356": {
+  "en": [
+   "Bluegrass Fiddle"
+  ],
+  "color": "#749871"
+ },
+ "Q21327441": {
+  "en": [
+   "Bluegrass Gospel"
+  ],
+  "color": "#6d931d"
+ },
+ "Q193355": {
+  "en": [
+   "Blues Rock"
+  ],
+  "color": "#967721"
+ },
+ "Q4852979": {
+  "en": [
+   "Bmore"
+  ],
+  "color": "#b17c33"
+ },
+ "Q3310676": {
+  "en": [
+   "Boeremusiek"
+  ],
+  "color": "#94937c"
+ },
+ "Q489913": {
+  "en": [
+   "Bolero"
+  ],
+  "color": "#65930e"
+ },
+ "Q2278063": {
+  "en": [
+   "Bomba"
+  ],
+  "color": null
+ },
+ "Q892958": {
+  "en": [
+   "Boogaloo"
+  ],
+  "color": "#9e8227"
+ },
+ "Q2266376": {
+  "en": [
+   "Boogie"
+  ],
+  "color": "#af7723"
+ },
+ "Q212952": {
+  "en": [
+   "Boogie-Woogie"
+  ],
+  "color": "#658a61"
+ },
+ "Q529742": {
+  "en": [
+   "Boom Bap"
+  ],
+  "color": "#b77412"
+ },
+ "Q486263": {
+  "en": [
+   "Bossa Nova"
+  ],
+  "color": "#66953a"
+ },
+ "Q3643031": {
+  "en": [
+   "Boston Hardcore"
+  ],
+  "color": "#e3473a"
+ },
+ "Q4948714": {
+  "en": [
+   "Bothy Ballad"
+  ],
+  "color": "#329f27"
+ },
+ "Q4949812": {
+  "en": [
+   "Bounce"
+  ],
+  "color": "#b57e0c"
+ },
+ "Q106522190": {
+  "en": [
+   "Bouncy House"
+  ],
+  "color": "#d47453"
+ },
+ "Q4950496": {
+  "en": [
+   "Bouyon"
+  ],
+  "color": null
+ },
+ "Q106468591": {
+  "en": [
+   "Boy Band"
+  ],
+  "color": "#ac8204"
+ },
+ "Q2537800": {
+  "en": [
+   "Bozlak"
+  ],
+  "color": "#769414"
+ },
+ "Q85748774": {
+  "en": [
+   "Brazilian Bass"
+  ],
+  "color": "#ba7f7c"
+ },
+ "Q3135796": {
+  "en": [
+   "Brazilian Hip Hop"
+  ],
+  "color": "#a38610"
+ },
+ "Q106508649": {
+  "en": [
+   "Brazilian Jazz"
+  ],
+  "color": "#5b9950"
+ },
+ "Q7260407": {
+  "en": [
+   "Brazilian Punk Rock"
+  ],
+  "color": "#e45519"
+ },
+ "Q131195285": {
+  "en": [
+   "Brazilian Reggae"
+  ],
+  "color": "#a08a0b"
+ },
+ "Q4958927": {
+  "en": [
+   "Brazilian Thrash Metal"
+  ],
+  "color": "#ea413f"
+ },
+ "Q663519": {
+  "en": [
+   "Breakbeat",
+   "Breaks"
+  ],
+  "color": "#d0767a"
+ },
+ "Q903735": {
+  "en": [
+   "Breakcore"
+  ],
+  "color": "#c66587"
+ },
+ "Q2464314": {
+  "en": [
+   "Brega"
+  ],
+  "color": "#9f8d03"
+ },
+ "Q97278139": {
+  "en": [
+   "Brega Funk"
+  ],
+  "color": "#bb8a04"
+ },
+ "Q8251828": {
+  "en": [
+   "Brega Paraense"
+  ],
+  "color": null
+ },
+ "Q28206879": {
+  "en": [
+   "Brill Building Pop"
+  ],
+  "color": "#74870d"
+ },
+ "Q4969182": {
+  "en": [
+   "Brit Funk"
+  ],
+  "color": "#b47738"
+ },
+ "Q918542": {
+  "en": [
+   "British Blues"
+  ],
+  "color": "#a27725"
+ },
+ "Q110230168": {
+  "en": [
+   "British Brass Band"
+  ],
+  "color": "#3b8fd0"
+ },
+ "Q4971320": {
+  "en": [
+   "British Dance Band"
+  ],
+  "color": "#3d9063"
+ },
+ "Q109916244": {
+  "en": [
+   "British Folk"
+  ],
+  "color": "#579a1e"
+ },
+ "Q211418": {
+  "en": [
+   "British Invasion"
+  ],
+  "color": "#977d1f"
+ },
+ "Q4971384": {
+  "en": [
+   "British Jazz"
+  ],
+  "color": "#6b8a77"
+ },
+ "Q4971454": {
+  "en": [
+   "British Soul"
+  ],
+  "color": "#9a8910"
+ },
+ "Q48792190": {
+  "en": [
+   "Britpop Revival"
+  ],
+  "color": null
+ },
+ "Q2406633": {
+  "en": [
+   "Broken Beat"
+  ],
+  "color": "#a78668"
+ },
+ "Q124352838": {
+  "en": [
+   "Bronx Drill"
+  ],
+  "color": null
+ },
+ "Q104847359": {
+  "en": [
+   "Brooklyn Drill"
+  ],
+  "color": "#9e8e05"
+ },
+ "Q20903": {
+  "en": [
+   "Brostep",
+   "Filthstep"
+  ],
+  "color": "#d87b52"
+ },
+ "Q2265866": {
+  "en": [
+   "Brutal Death Metal"
+  ],
+  "color": "#ea3783"
+ },
+ "Q123923529": {
+  "en": [
+   "Bubblegrunge",
+   "Grunge Pop"
+  ],
+  "color": "#a37e2a"
+ },
+ "Q2076779": {
+  "en": [
+   "Bubblegum Dance"
+  ],
+  "color": "#d2761a"
+ },
+ "Q997481": {
+  "en": [
+   "Bubblegum Pop"
+  ],
+  "color": "#878307"
+ },
+ "Q4996252": {
+  "en": [
+   "Bulgarian Hip Hop"
+  ],
+  "color": "#a68b15"
+ },
+ "Q5001430": {
+  "en": [
+   "Bush Ballad"
+  ],
+  "color": "#629608"
+ },
+ "Q1192110": {
+  "en": [
+   "C-Pop"
+  ],
+  "color": "#7b9405"
+ },
+ "Q97942949": {
+  "en": [
+   "C86"
+  ],
+  "color": "#a67a37"
+ },
+ "Q27976507": {
+  "en": [
+   "Cabaret"
+  ],
+  "color": "#419112"
+ },
+ "Q1026089": {
+  "en": [
+   "Cajun"
+  ],
+  "color": "#868b2d"
+ },
+ "Q108297206": {
+  "en": [
+   "Cambodian Pop"
+  ],
+  "color": "#9f8e0e"
+ },
+ "Q60745864": {
+  "en": [
+   "Cambodian Rock"
+  ],
+  "color": "#948443"
+ },
+ "Q3274667": {
+  "en": [
+   "Campursari"
+  ],
+  "color": "#9b9812"
+ },
+ "Q5030714": {
+  "en": [
+   "Canadian Blues"
+  ],
+  "color": "#987f0e"
+ },
+ "Q469630": {
+  "en": [
+   "Canadian Hip Hop"
+  ],
+  "color": "#9f8c07"
+ },
+ "Q3437821": {
+  "en": [
+   "Canadian Rock",
+   "Rock Québécois"
+  ],
+  "color": "#c07315"
+ },
+ "Q5747258": {
+  "en": [
+   "Cancion Melodica"
+  ],
+  "color": "#6d9305"
+ },
+ "Q19754215": {
+  "en": [
+   "Cante Alentejano"
+  ],
+  "color": "#399c5d"
+ },
+ "Q3655696": {
+  "en": [
+   "Cante Flamenco"
+  ],
+  "color": "#59941d"
+ },
+ "Q727803": {
+  "en": [
+   "Canterbury Scene"
+  ],
+  "color": "#7c8649"
+ },
+ "Q37731261": {
+  "en": [
+   "Canti Alpini"
+  ],
+  "color": "#738e1d"
+ },
+ "Q5747907": {
+  "en": [
+   "Canto Popular Uruguayo"
+  ],
+  "color": "#6c960f"
+ },
+ "Q108297209": {
+  "en": [
+   "Canzone D'autore"
+  ],
+  "color": "#738f07"
+ },
+ "Q3656510": {
+  "en": [
+   "Canzone Genovese"
+  ],
+  "color": "#5e960d"
+ },
+ "Q1036183": {
+  "en": [
+   "Carimbo"
+  ],
+  "color": "#b6840c"
+ },
+ "Q111133880": {
+  "en": [
+   "Carnaval"
+  ],
+  "color": "#cb780b"
+ },
+ "Q131853889": {
+  "en": [
+   "Cascadian Black Metal"
+  ],
+  "color": "#b15db3"
+ },
+ "Q1379958": {
+  "en": [
+   "CCM"
+  ],
+  "color": "#9c8a0f"
+ },
+ "Q18379604": {
+  "en": [
+   "Cedm",
+   "Christian Dance"
+  ],
+  "color": "#b68835"
+ },
+ "Q2525544": {
+  "en": [
+   "Celtic Metal"
+  ],
+  "color": "#cb682d"
+ },
+ "Q1990122": {
+  "en": [
+   "Celtic Punk"
+  ],
+  "color": "#cf6911"
+ },
+ "Q2662148": {
+  "en": [
+   "Celtic Rock"
+  ],
+  "color": "#a67d1d"
+ },
+ "Q4499034": {
+  "en": [
+   "Chabad Niggunim"
+  ],
+  "color": null
+ },
+ "Q134290560": {
+  "en": [
+   "Chain Punk"
+  ],
+  "color": null
+ },
+ "Q98528178": {
+  "en": [
+   "Chamber Folk"
+  ],
+  "color": "#4ea13c"
+ },
+ "Q23072435": {
+  "en": [
+   "Chant Religieux"
+  ],
+  "color": "#3ca31b"
+ },
+ "Q60985143": {
+  "en": [
+   "Chaotic Hardcore"
+  ],
+  "color": "#de455e"
+ },
+ "Q3413969": {
+  "en": [
+   "Charanga"
+  ],
+  "color": "#868915"
+ },
+ "Q1071873": {
+  "en": [
+   "Chicago Blues"
+  ],
+  "color": "#777f1d"
+ },
+ "Q108297200": {
+  "en": [
+   "Chicago Bop"
+  ],
+  "color": "#9e9102"
+ },
+ "Q115691081": {
+  "en": [
+   "Chicago Drill"
+  ],
+  "color": "#a29001"
+ },
+ "Q3476584": {
+  "en": [
+   "Chicago Hardcore"
+  ],
+  "color": "#e34c3d"
+ },
+ "Q1071961": {
+  "en": [
+   "Chicago House"
+  ],
+  "color": "#bb8179"
+ },
+ "Q2963337": {
+  "en": [
+   "Chicago Rap"
+  ],
+  "color": "#a78a09"
+ },
+ "Q1269729": {
+  "en": [
+   "Chicago Soul"
+  ],
+  "color": "#7f8107"
+ },
+ "Q17176205": {
+  "en": [
+   "Chicano Punk"
+  ],
+  "color": "#e4532c"
+ },
+ "Q1399695": {
+  "en": [
+   "Chicano Rap"
+  ],
+  "color": "#a98106"
+ },
+ "Q2389651": {
+  "en": [
+   "Children's Music"
+  ],
+  "color": "#689825"
+ },
+ "Q3437823": {
+  "en": [
+   "Chilean Rock"
+  ],
+  "color": "#a0801b"
+ },
+ "Q961146": {
+  "en": [
+   "Chilena"
+  ],
+  "color": "#ae8917"
+ },
+ "Q757143": {
+  "en": [
+   "Chill Out"
+  ],
+  "color": "#76a1b8"
+ },
+ "Q97265899": {
+  "en": [
+   "Chillhop"
+  ],
+  "color": "#778f94"
+ },
+ "Q2963621": {
+  "en": [
+   "Chillstep"
+  ],
+  "color": "#a3958b"
+ },
+ "Q110620412": {
+  "en": [
+   "Chillsynth"
+  ],
+  "color": null
+ },
+ "Q2626684": {
+  "en": [
+   "Chillwave"
+  ],
+  "color": "#a58869"
+ },
+ "Q5100799": {
+  "en": [
+   "Chinese Hip Hop"
+  ],
+  "color": "#ad870e"
+ },
+ "Q131561911": {
+  "en": [
+   "Chinese Jazz"
+  ],
+  "color": "#6c9857"
+ },
+ "Q109589387": {
+  "en": [
+   "Chinese Manyao"
+  ],
+  "color": "#a69217"
+ },
+ "Q737994": {
+  "en": [
+   "Chinese Opera"
+  ],
+  "color": "#339e4b"
+ },
+ "Q135637": {
+  "en": [
+   "Chiptune"
+  ],
+  "color": "#a286a5"
+ },
+ "Q2261628": {
+  "en": [
+   "Chopped And Screwed"
+  ],
+  "color": "#958806"
+ },
+ "Q5110298": {
+  "en": [
+   "Christian Alternative Rock"
+  ],
+  "color": "#a6840f"
+ },
+ "Q2225757": {
+  "en": [
+   "Christian Hardcore"
+  ],
+  "color": "#e1502f"
+ },
+ "Q2238236": {
+  "en": [
+   "Christian Hip Hop",
+   "Gospel Rap"
+  ],
+  "color": "#ad8509"
+ },
+ "Q822914": {
+  "en": [
+   "Christian Metal"
+  ],
+  "color": "#cf6024"
+ },
+ "Q6452410": {
+  "en": [
+   "Christian Music"
+  ],
+  "color": "#99890f"
+ },
+ "Q110592421": {
+  "en": [
+   "Christian Pop"
+  ],
+  "color": "#9e8b0f"
+ },
+ "Q63885": {
+  "en": [
+   "Christian Punk"
+  ],
+  "color": "#c96b1a"
+ },
+ "Q753520": {
+  "en": [
+   "Christian Rock"
+  ],
+  "color": "#c96f10"
+ },
+ "Q11307326": {
+  "en": [
+   "City Pop"
+  ],
+  "color": "#a58718"
+ },
+ "Q1309336": {
+  "en": [
+   "Classic Female Blues"
+  ],
+  "color": null
+ },
+ "Q56351111": {
+  "en": [
+   "Classic Rock"
+  ],
+  "color": "#9a771a"
+ },
+ "Q5128243": {
+  "en": [
+   "Classic Soul",
+   "Traditional Soul"
+  ],
+  "color": "#7e820f"
+ },
+ "Q17723": {
+  "en": [
+   "Classical Era"
+  ],
+  "color": "#20a398"
+ },
+ "Q2978696": {
+  "en": [
+   "Clawhammer Banjo"
+  ],
+  "color": "#61a06c"
+ },
+ "Q502448": {
+  "en": [
+   "Coco"
+  ],
+  "color": "#b07d05"
+ },
+ "Q5146983": {
+  "en": [
+   "College A Cappella"
+  ],
+  "color": "#7e9104"
+ },
+ "Q131535007": {
+  "en": [
+   "Colombian Hip Hop"
+  ],
+  "color": "#ab820c"
+ },
+ "Q5147976": {
+  "en": [
+   "Colombian Rock"
+  ],
+  "color": "#b87918"
+ },
+ "Q602646": {
+  "en": [
+   "Comedy Rap"
+  ],
+  "color": "#9c7b0c"
+ },
+ "Q1391336": {
+  "en": [
+   "Comedy Rock"
+  ],
+  "color": "#599304"
+ },
+ "Q11691380": {
+  "en": [
+   "Complextro"
+  ],
+  "color": "#c77e5a"
+ },
+ "Q1123037": {
+  "en": [
+   "Comptine"
+  ],
+  "color": "#589f14"
+ },
+ "Q141459": {
+  "en": [
+   "Conscious Hip Hop"
+  ],
+  "color": "#b0780b"
+ },
+ "Q612024": {
+  "en": [
+   "Contemporary Classical"
+  ],
+  "color": "#1e9a8a"
+ },
+ "Q65937954": {
+  "en": [
+   "Contemporary Country"
+  ],
+  "color": "#a38801"
+ },
+ "Q106298881": {
+  "en": [
+   "Contemporary Folk"
+  ],
+  "color": "#509e0d"
+ },
+ "Q5967604": {
+  "en": [
+   "Contemporary Gospel"
+  ],
+  "color": "#a37605"
+ },
+ "Q5928480": {
+  "en": [
+   "Contemporary Jazz"
+  ],
+  "color": "#519686"
+ },
+ "Q327547": {
+  "en": [
+   "Cool Jazz"
+  ],
+  "color": "#529169"
+ },
+ "Q15042720": {
+  "en": [
+   "Copla"
+  ],
+  "color": "#5a960e"
+ },
+ "Q869210": {
+  "en": [
+   "Corrido"
+  ],
+  "color": "#9b8c03"
+ },
+ "Q122730605": {
+  "en": [
+   "Cosmic American"
+  ],
+  "color": "#818429"
+ },
+ "Q124099574": {
+  "en": [
+   "Cosmic Black Metal"
+  ],
+  "color": "#ae4cba"
+ },
+ "Q649823": {
+  "en": [
+   "Country Blues"
+  ],
+  "color": "#4d9327"
+ },
+ "Q106562392": {
+  "en": [
+   "Country Boogie"
+  ],
+  "color": "#5f8c1b"
+ },
+ "Q5110317": {
+  "en": [
+   "Country Gospel"
+  ],
+  "color": "#599410"
+ },
+ "Q2280497": {
+  "en": [
+   "Country Pop"
+  ],
+  "color": "#aa8802"
+ },
+ "Q2706919": {
+  "en": [
+   "Country Rap"
+  ],
+  "color": "#b58304"
+ },
+ "Q613408": {
+  "en": [
+   "Country Rock"
+  ],
+  "color": "#848513"
+ },
+ "Q513357": {
+  "en": [
+   "Coupe-Decale"
+  ],
+  "color": "#c57b0c"
+ },
+ "Q1425111": {
+  "en": [
+   "Cowboy Western"
+  ],
+  "color": "#5b8f0f"
+ },
+ "Q2268922": {
+  "en": [
+   "Cowpunk"
+  ],
+  "color": "#c16620"
+ },
+ "Q116148184": {
+  "en": [
+   "Crack Rock Steady"
+  ],
+  "color": "#dd5525"
+ },
+ "Q25110284": {
+  "en": [
+   "Croatian Hip Hop"
+  ],
+  "color": "#b77e16"
+ },
+ "Q117000942": {
+  "en": [
+   "Croatian Pop"
+  ],
+  "color": "#9c8804"
+ },
+ "Q3437826": {
+  "en": [
+   "Croatian Rock"
+  ],
+  "color": "#b2790e"
+ },
+ "Q65937817": {
+  "en": [
+   "Crossover Prog"
+  ],
+  "color": "#938937"
+ },
+ "Q932977": {
+  "en": [
+   "Crossover Thrash"
+  ],
+  "color": "#e93e36"
+ },
+ "Q936573": {
+  "en": [
+   "Crunk"
+  ],
+  "color": "#ab8203"
+ },
+ "Q825769": {
+  "en": [
+   "Crust Punk"
+  ],
+  "color": "#e13861"
+ },
+ "Q155119": {
+  "en": [
+   "Cuarteto"
+  ],
+  "color": "#cb8003"
+ },
+ "Q108297222": {
+  "en": [
+   "Cubaton"
+  ],
+  "color": "#cb8403"
+ },
+ "Q117001315": {
+  "en": [
+   "Cueca Chilena"
+  ],
+  "color": "#9a7c04"
+ },
+ "Q5794671": {
+  "en": [
+   "Cumbia Andina Mexicana"
+  ],
+  "color": "#a2940c"
+ },
+ "Q5794674": {
+  "en": [
+   "Cumbia Boliviana"
+  ],
+  "color": "#bc8808"
+ },
+ "Q5794676": {
+  "en": [
+   "Cumbia Chilena"
+  ],
+  "color": "#bc8405"
+ },
+ "Q5794680": {
+  "en": [
+   "Cumbia Del Sureste"
+  ],
+  "color": "#a98d0f"
+ },
+ "Q7171184": {
+  "en": [
+   "Cumbia Peruana"
+  ],
+  "color": "#be9011"
+ },
+ "Q21059341": {
+  "en": [
+   "Cumbia Pop"
+  ],
+  "color": "#b88703"
+ },
+ "Q5794686": {
+  "en": [
+   "Cumbia Salvadorena"
+  ],
+  "color": "#a08f09"
+ },
+ "Q5794688": {
+  "en": [
+   "Cumbia Santafesina"
+  ],
+  "color": "#b78604"
+ },
+ "Q108297224": {
+  "en": [
+   "Cumbia Sonidera"
+  ],
+  "color": "#a3960d"
+ },
+ "Q5794690": {
+  "en": [
+   "Cumbia Surena"
+  ],
+  "color": "#c58e0b"
+ },
+ "Q3008122": {
+  "en": [
+   "Cyber Metal"
+  ],
+  "color": "#e7574d"
+ },
+ "Q3008180": {
+  "en": [
+   "Cybergrind"
+  ],
+  "color": "#d04382"
+ },
+ "Q106582942": {
+  "en": [
+   "Cyberpunk"
+  ],
+  "color": "#bc7686"
+ },
+ "Q3506890": {
+  "en": [
+   "Czech Hip Hop"
+  ],
+  "color": "#a9880c"
+ },
+ "Q3437882": {
+  "en": [
+   "Czech Rock"
+  ],
+  "color": "#9e800c"
+ },
+ "Q1151260": {
+  "en": [
+   "D-Beat"
+  ],
+  "color": "#e92c68"
+ },
+ "Q211756": {
+  "en": [
+   "Dance Pop"
+  ],
+  "color": "#b78312"
+ },
+ "Q2281409": {
+  "en": [
+   "Dance Rock"
+  ],
+  "color": "#c4722b"
+ },
+ "Q1643549": {
+  "en": [
+   "Dance-Punk"
+  ],
+  "color": "#bc7446"
+ },
+ "Q107332291": {
+  "en": [
+   "Dancefloor DnB"
+  ],
+  "color": null
+ },
+ "Q31174954": {
+  "en": [
+   "Dangdut Koplo"
+  ],
+  "color": "#b3940a"
+ },
+ "Q1270332": {
+  "en": [
+   "Danish Hip Hop"
+  ],
+  "color": "#ac8409"
+ },
+ "Q3437827": {
+  "en": [
+   "Danish Rock"
+  ],
+  "color": "#be781c"
+ },
+ "Q105757139": {
+  "en": [
+   "Dansband",
+   "Danseband"
+  ],
+  "color": "#ae830a"
+ },
+ "Q12307741": {
+  "en": [
+   "Dansktop"
+  ],
+  "color": "#898a0d"
+ },
+ "Q756956": {
+  "en": [
+   "Dark Ambient"
+  ],
+  "color": "#7078bc"
+ },
+ "Q1166158": {
+  "en": [
+   "Dark Cabaret"
+  ],
+  "color": "#878525"
+ },
+ "Q109873537": {
+  "en": [
+   "Dark Disco"
+  ],
+  "color": "#ae91b6"
+ },
+ "Q4155078": {
+  "en": [
+   "Dark Electro",
+   "Dark Electro-Industrial"
+  ],
+  "color": "#d1775b"
+ },
+ "Q775614": {
+  "en": [
+   "Dark Folk",
+   "Neofolk"
+  ],
+  "color": "#569b82"
+ },
+ "Q31837446": {
+  "en": [
+   "Dark Jazz"
+  ],
+  "color": "#5c91b3"
+ },
+ "Q23301960": {
+  "en": [
+   "Dark Pop"
+  ],
+  "color": null
+ },
+ "Q110526770": {
+  "en": [
+   "Dark Progressive House"
+  ],
+  "color": "#b291d2"
+ },
+ "Q2452152": {
+  "en": [
+   "Dark Psytrance"
+  ],
+  "color": "#e273b0"
+ },
+ "Q1166218": {
+  "en": [
+   "Dark Rock"
+  ],
+  "color": "#c4722f"
+ },
+ "Q106369996": {
+  "en": [
+   "Dark Trap",
+   "Wave"
+  ],
+  "color": "#a38f16"
+ },
+ "Q3840596": {
+  "en": [
+   "Dark Wave"
+  ],
+  "color": "#b27957"
+ },
+ "Q1166321": {
+  "en": [
+   "Darkstep"
+  ],
+  "color": "#e46e9f"
+ },
+ "Q60973191": {
+  "en": [
+   "Darksynth"
+  ],
+  "color": "#c588ad"
+ },
+ "Q1181308": {
+  "en": [
+   "Death 'n' Roll"
+  ],
+  "color": "#e7466f"
+ },
+ "Q2089511": {
+  "en": [
+   "Death Doom"
+  ],
+  "color": "#bd61a2"
+ },
+ "Q3487358": {
+  "en": [
+   "Death Industrial"
+  ],
+  "color": "#935eaa"
+ },
+ "Q483251": {
+  "en": [
+   "Death Metal"
+  ],
+  "color": "#e73c68"
+ },
+ "Q475221": {
+  "en": [
+   "Deathcore"
+  ],
+  "color": "#e8454f"
+ },
+ "Q888612": {
+  "en": [
+   "Deathgrind"
+  ],
+  "color": "#e92a85"
+ },
+ "Q11320601": {
+  "en": [
+   "Deathrash"
+  ],
+  "color": "#ea3e54"
+ },
+ "Q1164252": {
+  "en": [
+   "Deathrock"
+  ],
+  "color": "#c46751"
+ },
+ "Q106528420": {
+  "en": [
+   "Deathstep"
+  ],
+  "color": "#db7557"
+ },
+ "Q96376113": {
+  "en": [
+   "Deconstructed Club"
+  ],
+  "color": "#968488"
+ },
+ "Q111804002": {
+  "en": [
+   "Deep DnB"
+  ],
+  "color": "#d184a2"
+ },
+ "Q1182371": {
+  "en": [
+   "Deep Funk"
+  ],
+  "color": "#b0773c"
+ },
+ "Q25389065": {
+  "en": [
+   "Deep Psytrance"
+  ],
+  "color": "#c788b5"
+ },
+ "Q112829330": {
+  "en": [
+   "Deep Tech House"
+  ],
+  "color": "#c18bc9"
+ },
+ "Q106521662": {
+  "en": [
+   "Deep Techno"
+  ],
+  "color": "#ae95cc"
+ },
+ "Q1127539": {
+  "en": [
+   "Delta Blues"
+  ],
+  "color": "#598b24"
+ },
+ "Q108297227": {
+  "en": [
+   "Dennery Segment"
+  ],
+  "color": null
+ },
+ "Q11660484": {
+  "en": [
+   "Denpa-Kei"
+  ],
+  "color": "#db6b35"
+ },
+ "Q28949059": {
+  "en": [
+   "Depressive Black Metal"
+  ],
+  "color": "#af59a0"
+ },
+ "Q5264196": {
+  "en": [
+   "Desi Hip Hop"
+  ],
+  "color": "#b78413"
+ },
+ "Q108610706": {
+  "en": [
+   "Detroit House"
+  ],
+  "color": "#af88a4"
+ },
+ "Q904500": {
+  "en": [
+   "Detroit Rock"
+  ],
+  "color": "#c2612b"
+ },
+ "Q106839650": {
+  "en": [
+   "Detroit Trap"
+  ],
+  "color": "#a48e02"
+ },
+ "Q24383": {
+  "en": [
+   "Deutschrock",
+   "German Rock"
+  ],
+  "color": null
+ },
+ "Q59158": {
+  "en": [
+   "Dhrupad"
+  ],
+  "color": "#578f4d"
+ },
+ "Q56580": {
+  "en": [
+   "Digital Hardcore"
+  ],
+  "color": "#d2546c"
+ },
+ "Q360596": {
+  "en": [
+   "Disco House"
+  ],
+  "color": "#cb7b70"
+ },
+ "Q112144256": {
+  "en": [
+   "Dissonant Death Metal"
+  ],
+  "color": "#de3aa1"
+ },
+ "Q3032212": {
+  "en": [
+   "Diva House"
+  ],
+  "color": "#c47b42"
+ },
+ "Q2532560": {
+  "en": [
+   "Djent"
+  ],
+  "color": "#d95a65"
+ },
+ "Q7293809": {
+  "en": [
+   "DMV Rap"
+  ],
+  "color": "#999105"
+ },
+ "Q186170": {
+  "en": [
+   "Doom Metal"
+  ],
+  "color": "#ba6c63"
+ },
+ "Q1242484": {
+  "en": [
+   "Doomcore"
+  ],
+  "color": "#e0508d"
+ },
+ "Q124080511": {
+  "en": [
+   "Doomgaze"
+  ],
+  "color": null
+ },
+ "Q110121422": {
+  "en": [
+   "Downtempo Deathcore"
+  ],
+  "color": null
+ },
+ "Q592330": {
+  "en": [
+   "Dream Pop"
+  ],
+  "color": "#9b7e60"
+ },
+ "Q1339027": {
+  "en": [
+   "Dream Trance"
+  ],
+  "color": "#c982a6"
+ },
+ "Q135397404": {
+  "en": [
+   "Dreamo",
+   "Grungegaze"
+  ],
+  "color": "#ae7b1a"
+ },
+ "Q106583068": {
+  "en": [
+   "Dreampunk"
+  ],
+  "color": null
+ },
+ "Q112997482": {
+  "en": [
+   "Drift Phonk"
+  ],
+  "color": null
+ },
+ "Q15697534": {
+  "en": [
+   "Drill"
+  ],
+  "color": "#a18f02"
+ },
+ "Q1259016": {
+  "en": [
+   "Drill And Bass"
+  ],
+  "color": "#aa799f"
+ },
+ "Q650316": {
+  "en": [
+   "Drone"
+  ],
+  "color": "#518dc0"
+ },
+ "Q109382432": {
+  "en": [
+   "Drone Ambient"
+  ],
+  "color": "#4484d8"
+ },
+ "Q1433387": {
+  "en": [
+   "Drone Metal"
+  ],
+  "color": "#9f6ead"
+ },
+ "Q2121992": {
+  "en": [
+   "Drumfunk"
+  ],
+  "color": "#cd85ae"
+ },
+ "Q1113204": {
+  "en": [
+   "Dub Poetry"
+  ],
+  "color": "#848424"
+ },
+ "Q121840759": {
+  "en": [
+   "Dub Reggae"
+  ],
+  "color": "#a29867"
+ },
+ "Q1262781": {
+  "en": [
+   "Dub Techno"
+  ],
+  "color": "#8892cf"
+ },
+ "Q48971892": {
+  "en": [
+   "Dungeon Synth"
+  ],
+  "color": "#7382c0"
+ },
+ "Q907799": {
+  "en": [
+   "Duranguense"
+  ],
+  "color": "#a98f04"
+ },
+ "Q5320459": {
+  "en": [
+   "Dusseldorf Electronic"
+  ],
+  "color": "#ad83ab"
+ },
+ "Q108297233": {
+  "en": [
+   "Dutch Cabaret"
+  ],
+  "color": "#767405"
+ },
+ "Q1973965": {
+  "en": [
+   "Dutch Hip Hop"
+  ],
+  "color": "#a78b0e"
+ },
+ "Q1228230": {
+  "en": [
+   "Dutch House"
+  ],
+  "color": "#d37a60"
+ },
+ "Q2558340": {
+  "en": [
+   "Dutch Jazz"
+  ],
+  "color": "#5f9279"
+ },
+ "Q2101808": {
+  "en": [
+   "Dutch Punk"
+  ],
+  "color": "#de5321"
+ },
+ "Q3437864": {
+  "en": [
+   "Dutch Rock"
+  ],
+  "color": "#96840e"
+ },
+ "Q1136765": {
+  "en": [
+   "Dutch Trance",
+   "Uplifting Trance"
+  ],
+  "color": "#d17a74"
+ },
+ "Q436016": {
+  "en": [
+   "Early Music"
+  ],
+  "color": "#2ba474"
+ },
+ "Q1277532": {
+  "en": [
+   "Early Reggae"
+  ],
+  "color": "#848d32"
+ },
+ "Q876171": {
+  "en": [
+   "East Coast Hip Hop"
+  ],
+  "color": "#b4700e"
+ },
+ "Q848399": {
+  "en": [
+   "Easy Listening"
+  ],
+  "color": "#4e9236"
+ },
+ "Q3046632": {
+  "en": [
+   "Easycore"
+  ],
+  "color": "#e25c0b"
+ },
+ "Q98528206": {
+  "en": [
+   "Ecm-Style Jazz"
+  ],
+  "color": "#3e9a9c"
+ },
+ "Q851213": {
+  "en": [
+   "EDM"
+  ],
+  "color": "#cb7f48"
+ },
+ "Q122474125": {
+  "en": [
+   "Egg Punk"
+  ],
+  "color": null
+ },
+ "Q5348475": {
+  "en": [
+   "Egyptian Hip Hop"
+  ],
+  "color": "#998d13"
+ },
+ "Q110593065": {
+  "en": [
+   "Egyptian Pop"
+  ],
+  "color": "#a78206"
+ },
+ "Q640097": {
+  "en": [
+   "Electric Blues"
+  ],
+  "color": "#827e21"
+ },
+ "Q217597": {
+  "en": [
+   "Electro"
+  ],
+  "color": "#b0795b"
+ },
+ "Q127470373": {
+  "en": [
+   "Electro Dub"
+  ],
+  "color": "#a49071"
+ },
+ "Q627906": {
+  "en": [
+   "Electro House"
+  ],
+  "color": "#cf7c51"
+ },
+ "Q19358266": {
+  "en": [
+   "Electro Latino"
+  ],
+  "color": "#cc8120"
+ },
+ "Q602561": {
+  "en": [
+   "Electro Swing"
+  ],
+  "color": "#b38252"
+ },
+ "Q1403744": {
+  "en": [
+   "Electro-Industrial"
+  ],
+  "color": "#cf6c69"
+ },
+ "Q3587612": {
+  "en": [
+   "Electroacoustic Improvisation"
+  ],
+  "color": "#597781"
+ },
+ "Q325504": {
+  "en": [
+   "Electronic Rock"
+  ],
+  "color": "#bf794c"
+ },
+ "Q47781397": {
+  "en": [
+   "Electronic Trap"
+  ],
+  "color": "#ce7f41"
+ },
+ "Q817138": {
+  "en": [
+   "Electronica"
+  ],
+  "color": "#9f8a7e"
+ },
+ "Q2084353": {
+  "en": [
+   "Electronicore"
+  ],
+  "color": "#e1571a"
+ },
+ "Q188450": {
+  "en": [
+   "Electropop"
+  ],
+  "color": "#aa8922"
+ },
+ "Q12362064": {
+  "en": [
+   "Emo Rap",
+   "Sad Rap"
+  ],
+  "color": "#909614"
+ },
+ "Q3724778": {
+  "en": [
+   "Emocore"
+  ],
+  "color": "#c66146"
+ },
+ "Q9253748": {
+  "en": [
+   "Emoviolence"
+  ],
+  "color": "#d24984"
+ },
+ "Q115890848": {
+  "en": [
+   "Epa Dunk"
+  ],
+  "color": null
+ },
+ "Q5834708": {
+  "en": [
+   "Epic Doom"
+  ],
+  "color": "#b87035"
+ },
+ "Q135397140": {
+  "en": [
+   "Epunk"
+  ],
+  "color": null
+ },
+ "Q16408598": {
+  "en": [
+   "Estonian Folk"
+  ],
+  "color": "#6e9d32"
+ },
+ "Q3437834": {
+  "en": [
+   "Estonian Rock"
+  ],
+  "color": "#8f8316"
+ },
+ "Q284543": {
+  "en": [
+   "Ethereal Wave"
+  ],
+  "color": "#858b68"
+ },
+ "Q109586004": {
+  "en": [
+   "Ethiopian Pop"
+  ],
+  "color": "#9b8813"
+ },
+ "Q2549052": {
+  "en": [
+   "Ethnotronica"
+  ],
+  "color": "#9e9ac1"
+ },
+ "Q108297238": {
+  "en": [
+   "Euphoric Hardstyle"
+  ],
+  "color": "#e26d3a"
+ },
+ "Q848852": {
+  "en": [
+   "Eurobeat"
+  ],
+  "color": "#d4792f"
+ },
+ "Q517415": {
+  "en": [
+   "Europop"
+  ],
+  "color": "#b88016"
+ },
+ "Q3437814": {
+  "en": [
+   "Euskal Rock"
+  ],
+  "color": "#ad7c12"
+ },
+ "Q1640319": {
+  "en": [
+   "Experimental"
+  ],
+  "color": "#817964"
+ },
+ "Q109500753": {
+  "en": [
+   "Experimental Ambient"
+  ],
+  "color": "#5396bf"
+ },
+ "Q98528203": {
+  "en": [
+   "Experimental Big Band"
+  ],
+  "color": "#6d8065"
+ },
+ "Q110527222": {
+  "en": [
+   "Experimental Club"
+  ],
+  "color": "#b37b92"
+ },
+ "Q3736049": {
+  "en": [
+   "Experimental Dub"
+  ],
+  "color": "#988781"
+ },
+ "Q105763581": {
+  "en": [
+   "Experimental Electronic"
+  ],
+  "color": "#958897"
+ },
+ "Q5421158": {
+  "en": [
+   "Experimental Hip Hop"
+  ],
+  "color": "#a47b3a"
+ },
+ "Q25094591": {
+  "en": [
+   "Experimental Pop"
+  ],
+  "color": "#8f845c"
+ },
+ "Q105636937": {
+  "en": [
+   "Experimental Techno"
+  ],
+  "color": "#b388c4"
+ },
+ "Q5141514": {
+  "en": [
+   "Fado De Coimbra"
+  ],
+  "color": "#40a311"
+ },
+ "Q836571": {
+  "en": [
+   "Fantasy"
+  ],
+  "color": null
+ },
+ "Q2365784": {
+  "en": [
+   "Fidget House"
+  ],
+  "color": "#c67974"
+ },
+ "Q5447390": {
+  "en": [
+   "Fife And Drum"
+  ],
+  "color": "#785ebf"
+ },
+ "Q6942022": {
+  "en": [
+   "Filmi"
+  ],
+  "color": "#89861a"
+ },
+ "Q1415568": {
+  "en": [
+   "Filter House"
+  ],
+  "color": "#be8063"
+ },
+ "Q3785730": {
+  "en": [
+   "Finnish Hip Hop"
+  ],
+  "color": "#b08208"
+ },
+ "Q107365602": {
+  "en": [
+   "Finnish Jazz"
+  ],
+  "color": "#728f7e"
+ },
+ "Q1430045": {
+  "en": [
+   "Florida Death Metal"
+  ],
+  "color": "#e6386f"
+ },
+ "Q43343": {
+  "en": [
+   "Folk"
+  ],
+  "color": "#65910f"
+ },
+ "Q115164719": {
+  "en": [
+   "Folk Cantabria"
+  ],
+  "color": "#788d18"
+ },
+ "Q484179": {
+  "en": [
+   "Folk Metal"
+  ],
+  "color": "#d66044"
+ },
+ "Q1425661": {
+  "en": [
+   "Folk Punk"
+  ],
+  "color": "#a37a0d"
+ },
+ "Q186472": {
+  "en": [
+   "Folk Rock"
+  ],
+  "color": "#838410"
+ },
+ "Q11700058": {
+  "en": [
+   "Folk-Pop"
+  ],
+  "color": "#86910a"
+ },
+ "Q354204": {
+  "en": [
+   "Folklore Argentino"
+  ],
+  "color": "#6c9419"
+ },
+ "Q1435509": {
+  "en": [
+   "Folktronica"
+  ],
+  "color": "#7d9168"
+ },
+ "Q5466607": {
+  "en": [
+   "Footwork"
+  ],
+  "color": "#b08886"
+ },
+ "Q109714096": {
+  "en": [
+   "Forest Psy"
+  ],
+  "color": "#e483bb"
+ },
+ "Q124637903": {
+  "en": [
+   "Forro De Favela"
+  ],
+  "color": "#b39100"
+ },
+ "Q10283583": {
+  "en": [
+   "Forro Tradicional"
+  ],
+  "color": "#af8112"
+ },
+ "Q185858": {
+  "en": [
+   "Franco-Flemish School"
+  ],
+  "color": "#23a64e"
+ },
+ "Q1500364": {
+  "en": [
+   "Freak Folk",
+   "Psychedelic Folk"
+  ],
+  "color": "#828759"
+ },
+ "Q2607836": {
+  "en": [
+   "Freakbeat"
+  ],
+  "color": "#a27520"
+ },
+ "Q98528183": {
+  "en": [
+   "Free Folk"
+  ],
+  "color": "#6e828e"
+ },
+ "Q592060": {
+  "en": [
+   "Free Improvisation"
+  ],
+  "color": "#52886d"
+ },
+ "Q2181965": {
+  "en": [
+   "Freeform Hardcore"
+  ],
+  "color": null
+ },
+ "Q655514": {
+  "en": [
+   "Freestyle"
+  ],
+  "color": "#b38026"
+ },
+ "Q5502277": {
+  "en": [
+   "French Jazz"
+  ],
+  "color": "#588f93"
+ },
+ "Q662073": {
+  "en": [
+   "French Opera"
+  ],
+  "color": "#2c9859"
+ },
+ "Q3410854": {
+  "en": [
+   "French Punk"
+  ],
+  "color": "#d85d17"
+ },
+ "Q3437841": {
+  "en": [
+   "French Rock"
+  ],
+  "color": "#8a8612"
+ },
+ "Q1455487": {
+  "en": [
+   "Frenchcore"
+  ],
+  "color": "#ef5743"
+ },
+ "Q1455932": {
+  "en": [
+   "Frevo"
+  ],
+  "color": "#9a743e"
+ },
+ "Q10286190": {
+  "en": [
+   "Full On"
+  ],
+  "color": "#e37ab9"
+ },
+ "Q2738113": {
+  "en": [
+   "Funeral Doom"
+  ],
+  "color": "#a4797b"
+ },
+ "Q108297246": {
+  "en": [
+   "Funk 150 Bpm"
+  ],
+  "color": "#be7a05"
+ },
+ "Q119580609": {
+  "en": [
+   "Funk Bh"
+  ],
+  "color": "#919801"
+ },
+ "Q124728302": {
+  "en": [
+   "Funk Capixaba"
+  ],
+  "color": "#c28206"
+ },
+ "Q138314537": {
+  "en": [
+   "Funk Consciente"
+  ],
+  "color": "#a19101"
+ },
+ "Q107010629": {
+  "en": [
+   "Funk Mandelao"
+  ],
+  "color": null
+ },
+ "Q10286515": {
+  "en": [
+   "Funk Melody"
+  ],
+  "color": "#c17d08"
+ },
+ "Q667659": {
+  "en": [
+   "Funk Metal"
+  ],
+  "color": "#cc6320"
+ },
+ "Q15893013": {
+  "en": [
+   "Funk Ostentacao"
+  ],
+  "color": "#ae8303"
+ },
+ "Q106547171": {
+  "en": [
+   "Funk Paulista"
+  ],
+  "color": "#a09402"
+ },
+ "Q835891": {
+  "en": [
+   "Funk Rock"
+  ],
+  "color": "#ba6726"
+ },
+ "Q106521759": {
+  "en": [
+   "Funky Breaks"
+  ],
+  "color": "#c57b72"
+ },
+ "Q949369": {
+  "en": [
+   "Funky House"
+  ],
+  "color": "#cc797d"
+ },
+ "Q22908553": {
+  "en": [
+   "Future Bass"
+  ],
+  "color": "#ae8b4b"
+ },
+ "Q80725127": {
+  "en": [
+   "Future Funk"
+  ],
+  "color": "#b37d68"
+ },
+ "Q5510816": {
+  "en": [
+   "Future Garage"
+  ],
+  "color": "#ac8b98"
+ },
+ "Q20021059": {
+  "en": [
+   "Future House"
+  ],
+  "color": "#d77c46"
+ },
+ "Q828243": {
+  "en": [
+   "Futurepop"
+  ],
+  "color": "#cc775a"
+ },
+ "Q106636250": {
+  "en": [
+   "Futuristic Swag"
+  ],
+  "color": "#a68a01"
+ },
+ "Q1045541": {
+  "en": [
+   "G Funk"
+  ],
+  "color": "#ab7b05"
+ },
+ "Q107697041": {
+  "en": [
+   "G-House"
+  ],
+  "color": "#b38a3f"
+ },
+ "Q535328": {
+  "en": [
+   "Gaita",
+   "Gaita Zuliana"
+  ],
+  "color": "#8e8d61"
+ },
+ "Q12390841": {
+  "en": [
+   "Galician Jazz"
+  ],
+  "color": "#5b9a80"
+ },
+ "Q753679": {
+  "en": [
+   "Gangster Rap"
+  ],
+  "color": "#ac7d05"
+ },
+ "Q114133626": {
+  "en": [
+   "Garage Pop"
+  ],
+  "color": "#cf5752"
+ },
+ "Q135112757": {
+  "en": [
+   "Garage Psych"
+  ],
+  "color": "#ad7760"
+ },
+ "Q2296495": {
+  "en": [
+   "Garage Punk"
+  ],
+  "color": "#db4b45"
+ },
+ "Q211573": {
+  "en": [
+   "Garage Rock"
+  ],
+  "color": "#c7632f"
+ },
+ "Q98528290": {
+  "en": [
+   "Garage Rock Revival"
+  ],
+  "color": "#c96621"
+ },
+ "Q19672555": {
+  "en": [
+   "Geek Folk"
+  ],
+  "color": "#6c9112"
+ },
+ "Q2324411": {
+  "en": [
+   "Geek Rock"
+  ],
+  "color": "#927e0d"
+ },
+ "Q122034475": {
+  "en": [
+   "Gengetone"
+  ],
+  "color": "#ab8d05"
+ },
+ "Q113025278": {
+  "en": [
+   "Georgian Polyphony"
+  ],
+  "color": "#31a526"
+ },
+ "Q11310298": {
+  "en": [
+   "German Heavy Metal",
+   "German Metal"
+  ],
+  "color": "#d95e17"
+ },
+ "Q280955": {
+  "en": [
+   "German Jazz"
+  ],
+  "color": "#589691"
+ },
+ "Q470610": {
+  "en": [
+   "German Opera"
+  ],
+  "color": "#318f3b"
+ },
+ "Q109660794": {
+  "en": [
+   "German Pop"
+  ],
+  "color": "#a6830c"
+ },
+ "Q2118402": {
+  "en": [
+   "German Punk",
+   "German Punk Rock"
+  ],
+  "color": "#d45d15"
+ },
+ "Q30912999": {
+  "en": [
+   "German Techno"
+  ],
+  "color": "#be8489"
+ },
+ "Q2902385": {
+  "en": [
+   "German Thrash Metal"
+  ],
+  "color": "#ec433d"
+ },
+ "Q1521688": {
+  "en": [
+   "Ghettotech"
+  ],
+  "color": "#b4816d"
+ },
+ "Q106468478": {
+  "en": [
+   "Girl Group"
+  ],
+  "color": "#b77f0a"
+ },
+ "Q188539": {
+  "en": [
+   "Glam Metal"
+  ],
+  "color": "#ce6016"
+ },
+ "Q1123745": {
+  "en": [
+   "Glam Punk"
+  ],
+  "color": "#d75318"
+ },
+ "Q76092": {
+  "en": [
+   "Glam Rock"
+  ],
+  "color": "#ac7019"
+ },
+ "Q1100989": {
+  "en": [
+   "Glitch"
+  ],
+  "color": "#7d819d"
+ },
+ "Q3108920": {
+  "en": [
+   "Glitch Hop"
+  ],
+  "color": "#b18479"
+ },
+ "Q106528422": {
+  "en": [
+   "Glitch Pop"
+  ],
+  "color": "#91887b"
+ },
+ "Q107515261": {
+  "en": [
+   "Glitchcore"
+  ],
+  "color": "#a1911e"
+ },
+ "Q1534821": {
+  "en": [
+   "Golden Age Hip Hop"
+  ],
+  "color": "#b06b0e"
+ },
+ "Q1147692": {
+  "en": [
+   "Goregrind"
+  ],
+  "color": "#e4328b"
+ },
+ "Q3111428": {
+  "en": [
+   "Gospel Blues"
+  ],
+  "color": "#528b1c"
+ },
+ "Q18391540": {
+  "en": [
+   "Gospel R&B"
+  ],
+  "color": "#988407"
+ },
+ "Q3931695": {
+  "en": [
+   "Gospel Reggae"
+  ],
+  "color": "#a38b08"
+ },
+ "Q1538765": {
+  "en": [
+   "Gothabilly"
+  ],
+  "color": "#ca6035"
+ },
+ "Q11122966": {
+  "en": [
+   "Gothenburg Metal"
+  ],
+  "color": "#de5456"
+ },
+ "Q178145": {
+  "en": [
+   "Gothic Metal"
+  ],
+  "color": "#c27236"
+ },
+ "Q485395": {
+  "en": [
+   "Gothic Rock"
+  ],
+  "color": "#b86c3d"
+ },
+ "Q1987105": {
+  "en": [
+   "Grebo"
+  ],
+  "color": "#c5672b"
+ },
+ "Q12876996": {
+  "en": [
+   "Greek Hip Hop"
+  ],
+  "color": "#b18116"
+ },
+ "Q111540441": {
+  "en": [
+   "Greek Pop"
+  ],
+  "color": "#998b04"
+ },
+ "Q5602044": {
+  "en": [
+   "Greek Punk"
+  ],
+  "color": "#d76435"
+ },
+ "Q3437842": {
+  "en": [
+   "Greek Rock"
+  ],
+  "color": "#b57a32"
+ },
+ "Q26473": {
+  "en": [
+   "Gregorian Chant"
+  ],
+  "color": "#1ead32"
+ },
+ "Q188534": {
+  "en": [
+   "Grindcore"
+  ],
+  "color": "#e62888"
+ },
+ "Q241662": {
+  "en": [
+   "Groove Metal"
+  ],
+  "color": "#e74934"
+ },
+ "Q110526693": {
+  "en": [
+   "Grunge Revival"
+  ],
+  "color": "#c46b2d"
+ },
+ "Q5612172": {
+  "en": [
+   "Grupera"
+  ],
+  "color": "#9a9005"
+ },
+ "Q111678759": {
+  "en": [
+   "Guaracha"
+  ],
+  "color": "#ca7e76"
+ },
+ "Q1399566": {
+  "en": [
+   "Guggenmusik"
+  ],
+  "color": "#d83699"
+ },
+ "Q2715283": {
+  "en": [
+   "Gypsy Punk"
+  ],
+  "color": "#b07926"
+ },
+ "Q1915787": {
+  "en": [
+   "H8000"
+  ],
+  "color": "#d45e3d"
+ },
+ "Q17004101": {
+  "en": [
+   "Haitian Gospel"
+  ],
+  "color": "#978a0b"
+ },
+ "Q15356546": {
+  "en": [
+   "Hakkapop"
+  ],
+  "color": "#78920c"
+ },
+ "Q107010574": {
+  "en": [
+   "Halftime DnB"
+  ],
+  "color": "#bc8581"
+ },
+ "Q733804": {
+  "en": [
+   "Hands Up"
+  ],
+  "color": "#df6f35"
+ },
+ "Q339906": {
+  "en": [
+   "Happy Hardcore"
+  ],
+  "color": "#e36552"
+ },
+ "Q28458027": {
+  "en": [
+   "Hard Bass"
+  ],
+  "color": "#e56573"
+ },
+ "Q181010": {
+  "en": [
+   "Hard Bop"
+  ],
+  "color": "#569265"
+ },
+ "Q1033912": {
+  "en": [
+   "Hard Dance"
+  ],
+  "color": "#f15bb6"
+ },
+ "Q1585015": {
+  "en": [
+   "Hard House"
+  ],
+  "color": "#ea64aa"
+ },
+ "Q83270": {
+  "en": [
+   "Hard Rock"
+  ],
+  "color": "#c56221"
+ },
+ "Q3084222": {
+  "en": [
+   "Hard Techno"
+  ],
+  "color": "#cd83d6"
+ },
+ "Q832665": {
+  "en": [
+   "Hard Trance"
+  ],
+  "color": "#e26a9e"
+ },
+ "Q388906": {
+  "en": [
+   "Hardcore",
+   "Hardcore Techno"
+  ],
+  "color": "#e54e26"
+ },
+ "Q4177625": {
+  "en": [
+   "Hardcore Breaks"
+  ],
+  "color": "#d37988"
+ },
+ "Q966564": {
+  "en": [
+   "Hardcore Hip Hop"
+  ],
+  "color": "#b3720d"
+ },
+ "Q10922": {
+  "en": [
+   "Hardcore Punk"
+  ],
+  "color": "#de472c"
+ },
+ "Q223840": {
+  "en": [
+   "Hardstyle"
+  ],
+  "color": "#e7672d"
+ },
+ "Q140221083": {
+  "en": [
+   "Hardtekk",
+   "Tekk"
+  ],
+  "color": null
+ },
+ "Q30594541": {
+  "en": [
+   "Hardvapour"
+  ],
+  "color": "#8c84a8"
+ },
+ "Q106388388": {
+  "en": [
+   "Hardwave"
+  ],
+  "color": null
+ },
+ "Q106877990": {
+  "en": [
+   "Harmonica Blues"
+  ],
+  "color": "#827b1e"
+ },
+ "Q85765918": {
+  "en": [
+   "Hauntology"
+  ],
+  "color": "#7582a5"
+ },
+ "Q747717": {
+  "en": [
+   "Heartland Rock"
+  ],
+  "color": "#a7790f"
+ },
+ "Q98528291": {
+  "en": [
+   "Heavy Psych"
+  ],
+  "color": "#b67482"
+ },
+ "Q606393": {
+  "en": [
+   "Hi-Nrg"
+  ],
+  "color": "#bd7723"
+ },
+ "Q105404852": {
+  "en": [
+   "Hi-Tech"
+  ],
+  "color": "#e877b9"
+ },
+ "Q5765288": {
+  "en": [
+   "Himene Tarava"
+  ],
+  "color": "#57691b"
+ },
+ "Q17004572": {
+  "en": [
+   "Hip Hop Galsen"
+  ],
+  "color": "#b28303"
+ },
+ "Q3135807": {
+  "en": [
+   "Hip Hop Tuga"
+  ],
+  "color": "#a38513"
+ },
+ "Q601235": {
+  "en": [
+   "Hip House"
+  ],
+  "color": "#c6783d"
+ },
+ "Q2572585": {
+  "en": [
+   "Hip Pop",
+   "Melodic Rap",
+   "Pop Rap"
+  ],
+  "color": "#a58406"
+ },
+ "Q123786394": {
+  "en": [
+   "Hk-Pop"
+  ],
+  "color": null
+ },
+ "Q108788365": {
+  "en": [
+   "Hmong Pop"
+  ],
+  "color": "#9e9434"
+ },
+ "Q5895294": {
+  "en": [
+   "Hong Kong Hip Hop"
+  ],
+  "color": "#a78421"
+ },
+ "Q3140141": {
+  "en": [
+   "Honky Tonk"
+  ],
+  "color": "#5a9105"
+ },
+ "Q112939048": {
+  "en": [
+   "Honky-Tonk Piano"
+  ],
+  "color": "#7d91ac"
+ },
+ "Q830325": {
+  "en": [
+   "Horror Punk"
+  ],
+  "color": "#d9521f"
+ },
+ "Q107985638": {
+  "en": [
+   "Horror Synth"
+  ],
+  "color": "#6c95b9"
+ },
+ "Q1139136": {
+  "en": [
+   "Horrorcore"
+  ],
+  "color": "#b8770f"
+ },
+ "Q492643": {
+  "en": [
+   "Hot Jazz"
+  ],
+  "color": null
+ },
+ "Q20502": {
+  "en": [
+   "House"
+  ],
+  "color": "#cc7e6d"
+ },
+ "Q1849006": {
+  "en": [
+   "Houston Rap"
+  ],
+  "color": "#a08504"
+ },
+ "Q3089524": {
+  "en": [
+   "Huapango"
+  ],
+  "color": "#af8829"
+ },
+ "Q2307786": {
+  "en": [
+   "Huayno"
+  ],
+  "color": "#9c8e0f"
+ },
+ "Q1051575": {
+  "en": [
+   "Humppa"
+  ],
+  "color": "#8f8005"
+ },
+ "Q3492946": {
+  "en": [
+   "Hungarian Hip Hop"
+  ],
+  "color": "#bb7a09"
+ },
+ "Q17098600": {
+  "en": [
+   "Hungarian Indie"
+  ],
+  "color": "#b1812f"
+ },
+ "Q16253331": {
+  "en": [
+   "Hungarian Metal"
+  ],
+  "color": "#db5c2b"
+ },
+ "Q17098563": {
+  "en": [
+   "Hungarian Pop"
+  ],
+  "color": "#b97d08"
+ },
+ "Q104695865": {
+  "en": [
+   "Hyperpop"
+  ],
+  "color": "#a58847"
+ },
+ "Q5985805": {
+  "en": [
+   "Icelandic Hip Hop"
+  ],
+  "color": "#9e8916"
+ },
+ "Q3437852": {
+  "en": [
+   "Icelandic Rock"
+  ],
+  "color": "#998129"
+ },
+ "Q107985650": {
+  "en": [
+   "Idol Kayo"
+  ],
+  "color": "#9e860e"
+ },
+ "Q1658757": {
+  "en": [
+   "Illbient"
+  ],
+  "color": "#928298"
+ },
+ "Q105697765": {
+  "en": [
+   "Impressionism"
+  ],
+  "color": "#16a2be"
+ },
+ "Q16056349": {
+  "en": [
+   "Indian Rock"
+  ],
+  "color": "#a3833a"
+ },
+ "Q39052425": {
+  "en": [
+   "Indie Emo",
+   "Midwest Emo"
+  ],
+  "color": "#b27947"
+ },
+ "Q1317816": {
+  "en": [
+   "Indie Folk"
+  ],
+  "color": "#719521"
+ },
+ "Q17119147": {
+  "en": [
+   "Indie Hip Hop"
+  ],
+  "color": "#988d07"
+ },
+ "Q110141586": {
+  "en": [
+   "Indie Surf"
+  ],
+  "color": "#bf7840"
+ },
+ "Q325397": {
+  "en": [
+   "Indietronica"
+  ],
+  "color": "#ac8644"
+ },
+ "Q118640019": {
+  "en": [
+   "Indonesian City Pop"
+  ],
+  "color": "#8d960e"
+ },
+ "Q11332204": {
+  "en": [
+   "Indonesian Hardcore"
+  ],
+  "color": "#e54646"
+ },
+ "Q6026226": {
+  "en": [
+   "Indonesian Hip Hop"
+  ],
+  "color": "#ac841d"
+ },
+ "Q4200851": {
+  "en": [
+   "Indonesian Rock"
+  ],
+  "color": "#b87714"
+ },
+ "Q2097664": {
+  "en": [
+   "Indorock"
+  ],
+  "color": "#9a883a"
+ },
+ "Q487965": {
+  "en": [
+   "Industrial"
+  ],
+  "color": "#ad686c"
+ },
+ "Q1191299": {
+  "en": [
+   "Industrial Hardcore"
+  ],
+  "color": "#e44e68"
+ },
+ "Q2004156": {
+  "en": [
+   "Industrial Hip Hop"
+  ],
+  "color": "#c06b42"
+ },
+ "Q208494": {
+  "en": [
+   "Industrial Metal"
+  ],
+  "color": "#d5634f"
+ },
+ "Q110632052": {
+  "en": [
+   "Industrial Pop"
+  ],
+  "color": null
+ },
+ "Q968730": {
+  "en": [
+   "Industrial Rock"
+  ],
+  "color": "#bd665d"
+ },
+ "Q29480448": {
+  "en": [
+   "Industrial Techno"
+  ],
+  "color": "#c385d3"
+ },
+ "Q1650296": {
+  "en": [
+   "Instrumental Rock"
+  ],
+  "color": "#ae7085"
+ },
+ "Q111209369": {
+  "en": [
+   "Iraqi Hip Hop"
+  ],
+  "color": null
+ },
+ "Q84322263": {
+  "en": [
+   "Irish Ballad"
+  ],
+  "color": "#37a00b"
+ },
+ "Q5177472": {
+  "en": [
+   "Irish Country"
+  ],
+  "color": "#6f9508"
+ },
+ "Q6070734": {
+  "en": [
+   "Irish Fiddle"
+  ],
+  "color": "#5ea660"
+ },
+ "Q48767281": {
+  "en": [
+   "Irish Hip Hop"
+  ],
+  "color": "#9f8a19"
+ },
+ "Q1672918": {
+  "en": [
+   "Irish Rebel Song"
+  ],
+  "color": "#788e0b"
+ },
+ "Q1482325": {
+  "en": [
+   "Islamic Recitation"
+  ],
+  "color": "#3ca602"
+ },
+ "Q12411192": {
+  "en": [
+   "Israeli Hip Hop"
+  ],
+  "color": "#ae8413"
+ },
+ "Q6585404": {
+  "en": [
+   "Israeli Jazz"
+  ],
+  "color": "#5c99a9"
+ },
+ "Q97212472": {
+  "en": [
+   "Israeli Metal"
+  ],
+  "color": "#d8544f"
+ },
+ "Q107539785": {
+  "en": [
+   "Israeli Pop"
+  ],
+  "color": "#998f0a"
+ },
+ "Q6860135": {
+  "en": [
+   "Israeli Punk"
+  ],
+  "color": "#e55017"
+ },
+ "Q16532947": {
+  "en": [
+   "Italian Blues"
+  ],
+  "color": "#8f883a"
+ },
+ "Q3951797": {
+  "en": [
+   "Italian Hardcore"
+  ],
+  "color": "#e73e47"
+ },
+ "Q6093324": {
+  "en": [
+   "Italian Jazz"
+  ],
+  "color": "#4a9c82"
+ },
+ "Q21234489": {
+  "en": [
+   "Italian New Wave"
+  ],
+  "color": "#b37944"
+ },
+ "Q16254929": {
+  "en": [
+   "Italian Occult Psychedelia"
+  ],
+  "color": "#8777b1"
+ },
+ "Q785522": {
+  "en": [
+   "Italian Opera"
+  ],
+  "color": "#2d972d"
+ },
+ "Q4947422": {
+  "en": [
+   "Izvorna Muzika"
+  ],
+  "color": null
+ },
+ "Q3098078": {
+  "en": [
+   "J-Core"
+  ],
+  "color": "#da6d62"
+ },
+ "Q131722216": {
+  "en": [
+   "J-Idol"
+  ],
+  "color": "#db6f2d"
+ },
+ "Q10312897": {
+  "en": [
+   "J-Metal"
+  ],
+  "color": "#db5b29"
+ },
+ "Q11505686": {
+  "en": [
+   "J-Punk",
+   "Japanese Punk Rock"
+  ],
+  "color": "#e25027"
+ },
+ "Q6158987": {
+  "en": [
+   "J-Reggae"
+  ],
+  "color": "#bf820e"
+ },
+ "Q108321657": {
+  "en": [
+   "Jackin' House"
+  ],
+  "color": "#d37291"
+ },
+ "Q108807661": {
+  "en": [
+   "Jamaican Ska"
+  ],
+  "color": null
+ },
+ "Q107982599": {
+  "en": [
+   "Jamgrass"
+  ],
+  "color": "#8f8a41"
+ },
+ "Q6658771": {
+  "en": [
+   "Jamtronica",
+   "Livetronica"
+  ],
+  "color": "#b68473"
+ },
+ "Q1190565": {
+  "en": [
+   "Jangle Pop"
+  ],
+  "color": "#ab791e"
+ },
+ "Q19815286": {
+  "en": [
+   "Japanese Hardcore"
+  ],
+  "color": "#e73854"
+ },
+ "Q1386554": {
+  "en": [
+   "Japanese Ska"
+  ],
+  "color": "#d5692c"
+ },
+ "Q10541010": {
+  "en": [
+   "Japanese Techno"
+  ],
+  "color": "#ba88c4"
+ },
+ "Q11215782": {
+  "en": [
+   "Javanese Gamelan"
+  ],
+  "color": "#47a16d"
+ },
+ "Q136537479": {
+  "en": [
+   "Jawaiian"
+  ],
+  "color": "#949209"
+ },
+ "Q8341": {
+  "en": [
+   "Jazz"
+  ],
+  "color": "#509064"
+ },
+ "Q1684520": {
+  "en": [
+   "Jazz Blues"
+  ],
+  "color": "#4f8f18"
+ },
+ "Q38656": {
+  "en": [
+   "Jazz Funk"
+  ],
+  "color": "#728b5d"
+ },
+ "Q1684532": {
+  "en": [
+   "Jazz Guitar"
+  ],
+  "color": "#51968b"
+ },
+ "Q105637110": {
+  "en": [
+   "Jazz House"
+  ],
+  "color": "#aa88b1"
+ },
+ "Q1433547": {
+  "en": [
+   "Jazz Metal",
+   "Jazzcore"
+  ],
+  "color": "#b86a7b"
+ },
+ "Q13403364": {
+  "en": [
+   "Jazz Piano"
+  ],
+  "color": "#4d908d"
+ },
+ "Q2104067": {
+  "en": [
+   "Jazz Pop"
+  ],
+  "color": "#569b16"
+ },
+ "Q255406": {
+  "en": [
+   "Jazz Rap"
+  ],
+  "color": "#a5772e"
+ },
+ "Q1684441": {
+  "en": [
+   "Jazz Trombone"
+  ],
+  "color": "#568471"
+ },
+ "Q1684559": {
+  "en": [
+   "Jazz Trumpet"
+  ],
+  "color": "#578c64"
+ },
+ "Q9011351": {
+  "en": [
+   "Jazzy DnB"
+  ],
+  "color": "#d98ab4"
+ },
+ "Q4965901": {
+  "en": [
+   "Jersey Club"
+  ],
+  "color": "#b8833a"
+ },
+ "Q24943969": {
+  "en": [
+   "Jewish Hip Hop"
+  ],
+  "color": "#b57d18"
+ },
+ "Q6296743": {
+  "en": [
+   "Jovem Guarda"
+  ],
+  "color": "#8a8e0d"
+ },
+ "Q1075338": {
+  "en": [
+   "Jug Band"
+  ],
+  "color": "#3e9523"
+ },
+ "Q1515757": {
+  "en": [
+   "Jump Blues"
+  ],
+  "color": "#69811d"
+ },
+ "Q46649": {
+  "en": [
+   "Jump Up"
+  ],
+  "color": "#e1797f"
+ },
+ "Q389631": {
+  "en": [
+   "Jumpstyle"
+  ],
+  "color": "#d76f74"
+ },
+ "Q1102161": {
+  "en": [
+   "Jungle"
+  ],
+  "color": "#d87c8a"
+ },
+ "Q6432024": {
+  "en": [
+   "K-Rock"
+  ],
+  "color": "#b27a1b"
+ },
+ "Q16154635": {
+  "en": [
+   "Kabarett"
+  ],
+  "color": "#7c6703"
+ },
+ "Q3192617": {
+  "en": [
+   "Kaneka"
+  ],
+  "color": "#b28c02"
+ },
+ "Q3192842": {
+  "en": [
+   "Kapa Haka"
+  ],
+  "color": "#438606"
+ },
+ "Q610022": {
+  "en": [
+   "Kaseko"
+  ],
+  "color": "#b3800e"
+ },
+ "Q106577542": {
+  "en": [
+   "Kawaii Future Bass"
+  ],
+  "color": "#cb7d51"
+ },
+ "Q16096634": {
+  "en": [
+   "Kawaii Metal"
+  ],
+  "color": "#e55725"
+ },
+ "Q1418683": {
+  "en": [
+   "Kayokyoku"
+  ],
+  "color": "#848f09"
+ },
+ "Q127518866": {
+  "en": [
+   "Kazakh Hip Hop"
+  ],
+  "color": "#9c8f0a"
+ },
+ "Q19860267": {
+  "en": [
+   "Kazakh Pop"
+  ],
+  "color": "#ac8b13"
+ },
+ "Q6392890": {
+  "en": [
+   "Kenyan Hip Hop"
+  ],
+  "color": "#9b8e0b"
+ },
+ "Q62128": {
+  "en": [
+   "Khayal"
+  ],
+  "color": null
+ },
+ "Q6410606": {
+  "en": [
+   "Kindie Rock"
+  ],
+  "color": "#7d8c07"
+ },
+ "Q947155": {
+  "en": [
+   "Kirtan"
+  ],
+  "color": "#5b9d46"
+ },
+ "Q3437867": {
+  "en": [
+   "Kiwi Rock"
+  ],
+  "color": "#b2792b"
+ },
+ "Q106917640": {
+  "en": [
+   "Kleinkunst"
+  ],
+  "color": "#7a9310"
+ },
+ "Q212944": {
+  "en": [
+   "Klezmer"
+  ],
+  "color": "#609649"
+ },
+ "Q9373944": {
+  "en": [
+   "Klubowe"
+  ],
+  "color": null
+ },
+ "Q11741414": {
+  "en": [
+   "Koledy"
+  ],
+  "color": null
+ },
+ "Q108574405": {
+  "en": [
+   "Kora"
+  ],
+  "color": "#6f9971"
+ },
+ "Q11603109": {
+  "en": [
+   "Koto"
+  ],
+  "color": "#37a8b2"
+ },
+ "Q320592": {
+  "en": [
+   "Krautrock"
+  ],
+  "color": "#84848c"
+ },
+ "Q108615898": {
+  "en": [
+   "Kritika"
+  ],
+  "color": "#7b9620"
+ },
+ "Q6444335": {
+  "en": [
+   "Kundiman"
+  ],
+  "color": "#5c9d22"
+ },
+ "Q6456152": {
+  "en": [
+   "Lao Pop"
+  ],
+  "color": null
+ },
+ "Q18345375": {
+  "en": [
+   "Latin"
+  ],
+  "color": "#b18a04"
+ },
+ "Q1089050": {
+  "en": [
+   "Latin Alternative"
+  ],
+  "color": "#af8012"
+ },
+ "Q109048162": {
+  "en": [
+   "Latin Funk"
+  ],
+  "color": "#ad7d27"
+ },
+ "Q3827483": {
+  "en": [
+   "Latin Hip Hop"
+  ],
+  "color": "#bc8604"
+ },
+ "Q3056538": {
+  "en": [
+   "Latin House"
+  ],
+  "color": "#ce7d7d"
+ },
+ "Q837389": {
+  "en": [
+   "Latin Jazz"
+  ],
+  "color": "#868649"
+ },
+ "Q1622261": {
+  "en": [
+   "Latin Metal"
+  ],
+  "color": "#d0621c"
+ },
+ "Q185162": {
+  "en": [
+   "Latin Rock"
+  ],
+  "color": "#af7f19"
+ },
+ "Q130474681": {
+  "en": [
+   "Latin Tech House"
+  ],
+  "color": "#d383c9"
+ },
+ "Q98528166": {
+  "en": [
+   "Latintronica"
+  ],
+  "color": "#9d9061"
+ },
+ "Q131168415": {
+  "en": [
+   "Latvian Hip Hop"
+  ],
+  "color": "#a18829"
+ },
+ "Q6497489": {
+  "en": [
+   "Latvian Rock"
+  ],
+  "color": "#b07c27"
+ },
+ "Q2138639": {
+  "en": [
+   "Levenslied"
+  ],
+  "color": "#ab8008"
+ },
+ "Q2111784": {
+  "en": [
+   "Library Music"
+  ],
+  "color": "#5e9094"
+ },
+ "Q98528299": {
+  "en": [
+   "Liedermacher"
+  ],
+  "color": "#81820d"
+ },
+ "Q1537056": {
+  "en": [
+   "Light Music"
+  ],
+  "color": "#4295a9"
+ },
+ "Q2082572": {
+  "en": [
+   "Liquid Funk"
+  ],
+  "color": "#d6848c"
+ },
+ "Q3437856": {
+  "en": [
+   "Lithuanian Rock"
+  ],
+  "color": "#b17d1c"
+ },
+ "Q108123046": {
+  "en": [
+   "Lo-Fi",
+   "Lo-Fi Indie"
+  ],
+  "color": "#a5724d"
+ },
+ "Q108555812": {
+  "en": [
+   "Lo-Fi House"
+  ],
+  "color": "#ac88b2"
+ },
+ "Q25620807": {
+  "en": [
+   "Lok Dohori"
+  ],
+  "color": "#9c8e06"
+ },
+ "Q515074": {
+  "en": [
+   "Louisiana Blues"
+  ],
+  "color": "#7e7f29"
+ },
+ "Q1141081": {
+  "en": [
+   "Lounge"
+  ],
+  "color": "#4d9130"
+ },
+ "Q310871": {
+  "en": [
+   "Lowercase"
+  ],
+  "color": "#5471a5"
+ },
+ "Q193605": {
+  "en": [
+   "Lullaby"
+  ],
+  "color": "#2da68e"
+ },
+ "Q6723162": {
+  "en": [
+   "Macedonian Hip Hop"
+  ],
+  "color": null
+ },
+ "Q193217": {
+  "en": [
+   "Madrigal"
+  ],
+  "color": "#1fa437"
+ },
+ "Q3048168": {
+  "en": [
+   "Makina"
+  ],
+  "color": "#d27788"
+ },
+ "Q111939074": {
+  "en": [
+   "Malawian Hip Hop"
+  ],
+  "color": null
+ },
+ "Q124842592": {
+  "en": [
+   "Malayalam Hip Hop"
+  ],
+  "color": "#979014"
+ },
+ "Q6742056": {
+  "en": [
+   "Malaysian Hip Hop"
+  ],
+  "color": "#af8010"
+ },
+ "Q80725067": {
+  "en": [
+   "Mallsoft"
+  ],
+  "color": null
+ },
+ "Q1646666": {
+  "en": [
+   "Mambo"
+  ],
+  "color": "#8b8045"
+ },
+ "Q117193811": {
+  "en": [
+   "Mambo Chileno"
+  ],
+  "color": "#b19007"
+ },
+ "Q100348626": {
+  "en": [
+   "Mandolin"
+  ],
+  "color": "#709b5a"
+ },
+ "Q642983": {
+  "en": [
+   "Manele"
+  ],
+  "color": "#c2880c"
+ },
+ "Q6749708": {
+  "en": [
+   "Manila Sound"
+  ],
+  "color": "#7a9117"
+ },
+ "Q131510": {
+  "en": [
+   "Mantra"
+  ],
+  "color": "#76910a"
+ },
+ "Q1753071": {
+  "en": [
+   "Maracatu"
+  ],
+  "color": "#967b16"
+ },
+ "Q6036478": {
+  "en": [
+   "Marimba Mexicana"
+  ],
+  "color": "#968f51"
+ },
+ "Q222445": {
+  "en": [
+   "Marinera"
+  ],
+  "color": null
+ },
+ "Q1078010": {
+  "en": [
+   "Martial Industrial"
+  ],
+  "color": "#8d787d"
+ },
+ "Q48445": {
+  "en": [
+   "Mashup"
+  ],
+  "color": "#be7b4d"
+ },
+ "Q6783396": {
+  "en": [
+   "Maskandi"
+  ],
+  "color": "#c6840e"
+ },
+ "Q113676976": {
+  "en": [
+   "Math Pop"
+  ],
+  "color": "#be7153"
+ },
+ "Q1132152": {
+  "en": [
+   "Math Rock"
+  ],
+  "color": "#ae6e82"
+ },
+ "Q616679": {
+  "en": [
+   "Mathcore",
+   "Noisecore"
+  ],
+  "color": "#dc4563"
+ },
+ "Q641318": {
+  "en": [
+   "Medieval Rock"
+  ],
+  "color": "#bf7024"
+ },
+ "Q6807438": {
+  "en": [
+   "Medway Sound"
+  ],
+  "color": "#c3632c"
+ },
+ "Q122474184": {
+  "en": [
+   "Mega Funk"
+  ],
+  "color": null
+ },
+ "Q20047305": {
+  "en": [
+   "Melbourne Bounce"
+  ],
+  "color": "#ce7769"
+ },
+ "Q2997058": {
+  "en": [
+   "Melodic Black Metal"
+  ],
+  "color": "#d84c7f"
+ },
+ "Q140561502": {
+  "en": [
+   "Melodic Doom"
+  ],
+  "color": "#b6777c"
+ },
+ "Q106404229": {
+  "en": [
+   "Melodic Dubstep"
+  ],
+  "color": "#bc8842"
+ },
+ "Q542703": {
+  "en": [
+   "Melodic Hardcore"
+  ],
+  "color": "#e45019"
+ },
+ "Q140561383": {
+  "en": [
+   "Melodic Metal"
+  ],
+  "color": "#d95e1a"
+ },
+ "Q4490718": {
+  "en": [
+   "Melodic Metalcore"
+  ],
+  "color": "#e94c2e"
+ },
+ "Q11344133": {
+  "en": [
+   "Melodic Power Metal"
+  ],
+  "color": "#da6021"
+ },
+ "Q110185782": {
+  "en": [
+   "Melodic Techno"
+  ],
+  "color": "#af98ca"
+ },
+ "Q509901": {
+  "en": [
+   "Memphis Blues"
+  ],
+  "color": "#6d821d"
+ },
+ "Q6010117": {
+  "en": [
+   "Memphis Hip Hop"
+  ],
+  "color": "#a78d06"
+ },
+ "Q6819034": {
+  "en": [
+   "Merengue Tipico"
+  ],
+  "color": "#c0780a"
+ },
+ "Q12326776": {
+  "en": [
+   "Metal"
+  ],
+  "color": "#d95139"
+ },
+ "Q183862": {
+  "en": [
+   "Metalcore",
+   "Metallic Hardcore"
+  ],
+  "color": "#e65121"
+ },
+ "Q6950147": {
+  "en": [
+   "Metis Fiddle"
+  ],
+  "color": null
+ },
+ "Q85785117": {
+  "en": [
+   "Mexican Hip Hop"
+  ],
+  "color": "#a98405"
+ },
+ "Q6826078": {
+  "en": [
+   "Mexican Pop"
+  ],
+  "color": "#b08704"
+ },
+ "Q2500734": {
+  "en": [
+   "Meyxana"
+  ],
+  "color": null
+ },
+ "Q65434338": {
+  "en": [
+   "Mezmur"
+  ],
+  "color": "#859403"
+ },
+ "Q546206": {
+  "en": [
+   "Miami Bass"
+  ],
+  "color": "#998447"
+ },
+ "Q1931555": {
+  "en": [
+   "Microhouse"
+  ],
+  "color": "#9491bd"
+ },
+ "Q109678435": {
+  "en": [
+   "Microtonal"
+  ],
+  "color": "#39928c"
+ },
+ "Q4993817": {
+  "en": [
+   "Military Cadence"
+  ],
+  "color": "#73773a"
+ },
+ "Q125848864": {
+  "en": [
+   "Milwaukee Hip Hop"
+  ],
+  "color": "#a18d07"
+ },
+ "Q106404300": {
+  "en": [
+   "Minimal DnB"
+  ],
+  "color": "#af8bb8"
+ },
+ "Q127470932": {
+  "en": [
+   "Minimal Dub"
+  ],
+  "color": "#bc8bd5"
+ },
+ "Q98528171": {
+  "en": [
+   "Minimal Synth"
+  ],
+  "color": "#a088a2"
+ },
+ "Q1430587": {
+  "en": [
+   "Minimal Techno"
+  ],
+  "color": "#a592c6"
+ },
+ "Q6865341": {
+  "en": [
+   "Minimal Wave"
+  ],
+  "color": "#a7826e"
+ },
+ "Q6868046": {
+  "en": [
+   "Minneapolis Sound"
+  ],
+  "color": "#a47a14"
+ },
+ "Q830634": {
+  "en": [
+   "Minnesang"
+  ],
+  "color": "#1da622"
+ },
+ "Q2280273": {
+  "en": [
+   "Mod Revival"
+  ],
+  "color": "#ba701a"
+ },
+ "Q109872977": {
+  "en": [
+   "Modern Big Band"
+  ],
+  "color": "#6f8761"
+ },
+ "Q65937937": {
+  "en": [
+   "Modern Blues"
+  ],
+  "color": "#9b7c23"
+ },
+ "Q127471107": {
+  "en": [
+   "Modern Power Pop"
+  ],
+  "color": "#bd731b"
+ },
+ "Q1037693": {
+  "en": [
+   "Modern Rock"
+  ],
+  "color": "#b9771d"
+ },
+ "Q107033631": {
+  "en": [
+   "Mongolian Hip Hop"
+  ],
+  "color": "#a6882d"
+ },
+ "Q106560659": {
+  "en": [
+   "Mongolian Pop"
+  ],
+  "color": "#a5881a"
+ },
+ "Q21092": {
+  "en": [
+   "Moombahton"
+  ],
+  "color": "#cf7e3f"
+ },
+ "Q9078960": {
+  "en": [
+   "Motown"
+  ],
+  "color": "#8d7d0d"
+ },
+ "Q1952679": {
+  "en": [
+   "Mundart"
+  ],
+  "color": "#a3830c"
+ },
+ "Q6032957": {
+  "en": [
+   "Murga"
+  ],
+  "color": "#b46001"
+ },
+ "Q940462": {
+  "en": [
+   "Music Hall"
+  ],
+  "color": "#488a16"
+ },
+ "Q28517114": {
+  "en": [
+   "Musica Andina Colombiana"
+  ],
+  "color": "#889427"
+ },
+ "Q6942354": {
+  "en": [
+   "Musica Canaria"
+  ],
+  "color": "#8d8e0d"
+ },
+ "Q3808055": {
+  "en": [
+   "Musica Catalana"
+  ],
+  "color": "#9f860e"
+ },
+ "Q6950428": {
+  "en": [
+   "Musica Criolla"
+  ],
+  "color": null
+ },
+ "Q109350090": {
+  "en": [
+   "Musica De Intervencao"
+  ],
+  "color": "#6a950d"
+ },
+ "Q4381349": {
+  "en": [
+   "Musica Ecuatoguineana"
+  ],
+  "color": null
+ },
+ "Q108297181": {
+  "en": [
+   "Musica Folk Asturiana"
+  ],
+  "color": "#8e912f"
+ },
+ "Q1958247": {
+  "en": [
+   "Musica Gaucha"
+  ],
+  "color": "#d77602"
+ },
+ "Q133709530": {
+  "en": [
+   "Musica Llanera"
+  ],
+  "color": "#999112"
+ },
+ "Q2294872": {
+  "en": [
+   "Musica Mocambicana"
+  ],
+  "color": "#ab861b"
+ },
+ "Q6036466": {
+  "en": [
+   "Musica Popular Colombiana"
+  ],
+  "color": "#8f9504"
+ },
+ "Q6942263": {
+  "en": [
+   "Musica Sarda"
+  ],
+  "color": "#798d13"
+ },
+ "Q6942315": {
+  "en": [
+   "Musica Valenciana"
+  ],
+  "color": "#818a18"
+ },
+ "Q108950417": {
+  "en": [
+   "Musica Yucateca"
+  ],
+  "color": "#61960e"
+ },
+ "Q823560": {
+  "en": [
+   "Musique Concrete"
+  ],
+  "color": "#4a7176"
+ },
+ "Q15221176": {
+  "en": [
+   "Musique Guadeloupe"
+  ],
+  "color": "#bd860e"
+ },
+ "Q3328711": {
+  "en": [
+   "Musique Mandingue"
+  ],
+  "color": "#998921"
+ },
+ "Q108297245": {
+  "en": [
+   "Musique Peule"
+  ],
+  "color": "#8f8724"
+ },
+ "Q6942287": {
+  "en": [
+   "Musique Tahitienne"
+  ],
+  "color": null
+ },
+ "Q2000397": {
+  "en": [
+   "Muzica Moldoveneasca"
+  ],
+  "color": null
+ },
+ "Q4999448": {
+  "en": [
+   "Myanmar Hip Hop"
+  ],
+  "color": "#b58804"
+ },
+ "Q115457255": {
+  "en": [
+   "Narco Rap"
+  ],
+  "color": null
+ },
+ "Q6966089": {
+  "en": [
+   "Narodna Muzika"
+  ],
+  "color": "#a78006"
+ },
+ "Q783874": {
+  "en": [
+   "Nasheed",
+   "Nasyid"
+  ],
+  "color": "#6c930b"
+ },
+ "Q1751782": {
+  "en": [
+   "Nashville Sound"
+  ],
+  "color": "#609417"
+ },
+ "Q6979961": {
+  "en": [
+   "Native American Hip Hop"
+  ],
+  "color": "#a7820d"
+ },
+ "Q725011": {
+  "en": [
+   "Neo Classical Metal"
+  ],
+  "color": "#d06038"
+ },
+ "Q123009321": {
+  "en": [
+   "Neo Grime"
+  ],
+  "color": null
+ },
+ "Q3559240": {
+  "en": [
+   "Neo Kyma"
+  ],
+  "color": "#699826"
+ },
+ "Q263734": {
+  "en": [
+   "Neo Metal",
+   "Nu Metal"
+  ],
+  "color": "#d7622c"
+ },
+ "Q106576145": {
+  "en": [
+   "Neo-Classical",
+   "Neoclassicism"
+  ],
+  "color": "#2aaad8"
+ },
+ "Q112628069": {
+  "en": [
+   "Neo-Crust"
+  ],
+  "color": "#d24b89"
+ },
+ "Q703778": {
+  "en": [
+   "Neo-Psychedelic"
+  ],
+  "color": "#a97b69"
+ },
+ "Q65943390": {
+  "en": [
+   "Neo-Rockabilly"
+  ],
+  "color": "#b87214"
+ },
+ "Q899116": {
+  "en": [
+   "Neoclassical Darkwave"
+  ],
+  "color": "#6f927c"
+ },
+ "Q25099691": {
+  "en": [
+   "Neon Pop Punk"
+  ],
+  "color": "#c67407"
+ },
+ "Q96395212": {
+  "en": [
+   "Neoperreo"
+  ],
+  "color": null
+ },
+ "Q1754592": {
+  "en": [
+   "Nerdcore"
+  ],
+  "color": "#b87820"
+ },
+ "Q106547427": {
+  "en": [
+   "Nerdcore Brasileiro"
+  ],
+  "color": "#bc7c03"
+ },
+ "Q213572": {
+  "en": [
+   "Neue Deutsche Harte"
+  ],
+  "color": "#ce6a2b"
+ },
+ "Q1362878": {
+  "en": [
+   "Neue Deutsche Todeskunst"
+  ],
+  "color": "#b27b40"
+ },
+ "Q1524296": {
+  "en": [
+   "Neue Volksmusik"
+  ],
+  "color": "#85891f"
+ },
+ "Q967654": {
+  "en": [
+   "Neurofunk"
+  ],
+  "color": "#e2779f"
+ },
+ "Q213121": {
+  "en": [
+   "New Age"
+  ],
+  "color": "#4ba3a8"
+ },
+ "Q18217098": {
+  "en": [
+   "New Mexico Music"
+  ],
+  "color": "#848d0d"
+ },
+ "Q516568": {
+  "en": [
+   "New Orleans Blues"
+  ],
+  "color": "#7c802b"
+ },
+ "Q106520951": {
+  "en": [
+   "New Orleans Funk"
+  ],
+  "color": "#9c7929"
+ },
+ "Q16873176": {
+  "en": [
+   "New Orleans Soul"
+  ],
+  "color": null
+ },
+ "Q1995980": {
+  "en": [
+   "New Rave"
+  ],
+  "color": "#b97d49"
+ },
+ "Q597240": {
+  "en": [
+   "New Romantic"
+  ],
+  "color": "#b47724"
+ },
+ "Q187760": {
+  "en": [
+   "New Wave"
+  ],
+  "color": "#b77328"
+ },
+ "Q1811682": {
+  "en": [
+   "New Weird America"
+  ],
+  "color": "#6f8b61"
+ },
+ "Q134380665": {
+  "en": [
+   "New Weird Finland"
+  ],
+  "color": "#708565"
+ },
+ "Q1414858": {
+  "en": [
+   "New York Death Metal"
+  ],
+  "color": "#e5399e"
+ },
+ "Q126281100": {
+  "en": [
+   "New York Drill"
+  ],
+  "color": "#9d8d03"
+ },
+ "Q3876770": {
+  "en": [
+   "Nightcore"
+  ],
+  "color": "#bd8030"
+ },
+ "Q2035976": {
+  "en": [
+   "Nintendocore"
+  ],
+  "color": "#cb6752"
+ },
+ "Q12881722": {
+  "en": [
+   "Nisiotika"
+  ],
+  "color": "#87930f"
+ },
+ "Q4706203": {
+  "en": [
+   "Nitzhonot"
+  ],
+  "color": "#e875c9"
+ },
+ "Q823080": {
+  "en": [
+   "No Wave"
+  ],
+  "color": "#997463"
+ },
+ "Q726239": {
+  "en": [
+   "Noise"
+  ],
+  "color": "#aa369f"
+ },
+ "Q2545135": {
+  "en": [
+   "Noise Pop"
+  ],
+  "color": "#b1705d"
+ },
+ "Q181861": {
+  "en": [
+   "Noise Punk",
+   "Noise Rock"
+  ],
+  "color": "#cc4978"
+ },
+ "Q122818238": {
+  "en": [
+   "Norteno-Sax"
+  ],
+  "color": "#c18e05"
+ },
+ "Q773084": {
+  "en": [
+   "Norwegian Hip Hop"
+  ],
+  "color": "#ac8216"
+ },
+ "Q20529731": {
+  "en": [
+   "Norwegian Jazz"
+  ],
+  "color": "#449a7c"
+ },
+ "Q6082625": {
+  "en": [
+   "Norwegian Pop"
+  ],
+  "color": "#889011"
+ },
+ "Q3437862": {
+  "en": [
+   "Norwegian Rock"
+  ],
+  "color": "#a5791f"
+ },
+ "Q7845403": {
+  "en": [
+   "Norwegian Techno"
+  ],
+  "color": "#ac8fc8"
+ },
+ "Q2002705": {
+  "en": [
+   "Nouvelle Chanson Francaise"
+  ],
+  "color": "#789214"
+ },
+ "Q254890": {
+  "en": [
+   "Nova Canco"
+  ],
+  "color": "#5d9621"
+ },
+ "Q4045538": {
+  "en": [
+   "Nu Disco"
+  ],
+  "color": "#b78872"
+ },
+ "Q110584608": {
+  "en": [
+   "Nu Electro"
+  ],
+  "color": "#c086a1"
+ },
+ "Q3879179": {
+  "en": [
+   "Nu Gaze"
+  ],
+  "color": "#af7974"
+ },
+ "Q1756101": {
+  "en": [
+   "Nu Skool Breaks"
+  ],
+  "color": "#c77b84"
+ },
+ "Q39052604": {
+  "en": [
+   "Nu-Metalcore"
+  ],
+  "color": "#e25526"
+ },
+ "Q85846779": {
+  "en": [
+   "Nwothm"
+  ],
+  "color": "#de542f"
+ },
+ "Q98528251": {
+  "en": [
+   "Nyahbinghi"
+  ],
+  "color": "#878246"
+ },
+ "Q1983116": {
+  "en": [
+   "Nyhc"
+  ],
+  "color": "#e44b2d"
+ },
+ "Q108949981": {
+  "en": [
+   "NZ Jazz"
+  ],
+  "color": null
+ },
+ "Q15975701": {
+  "en": [
+   "Oberkrainer"
+  ],
+  "color": "#9b8e4f"
+ },
+ "Q3349878": {
+  "en": [
+   "Ohangla"
+  ],
+  "color": null
+ },
+ "Q274401": {
+  "en": [
+   "Oi"
+  ],
+  "color": "#de4f1d"
+ },
+ "Q109585546": {
+  "en": [
+   "Okinawan Pop"
+  ],
+  "color": "#b77d18"
+ },
+ "Q868855": {
+  "en": [
+   "Old School Hip Hop"
+  ],
+  "color": "#b46911"
+ },
+ "Q972424": {
+  "en": [
+   "Old-Time"
+  ],
+  "color": "#599626"
+ },
+ "Q7085499": {
+  "en": [
+   "Old-Time Fiddle"
+  ],
+  "color": "#71a15a"
+ },
+ "Q1344": {
+  "en": [
+   "Opera"
+  ],
+  "color": "#359728"
+ },
+ "Q11885649": {
+  "en": [
+   "Opera Metal"
+  ],
+  "color": "#c07035"
+ },
+ "Q2336819": {
+  "en": [
+   "Operatic Pop"
+  ],
+  "color": "#589c20"
+ },
+ "Q170384": {
+  "en": [
+   "Operetta"
+  ],
+  "color": "#379153"
+ },
+ "Q85477": {
+  "en": [
+   "Oratory"
+  ],
+  "color": "#487408"
+ },
+ "Q106594706": {
+  "en": [
+   "Orchestral Soundtrack"
+  ],
+  "color": null
+ },
+ "Q109148913": {
+  "en": [
+   "Organic House"
+  ],
+  "color": "#a697c3"
+ },
+ "Q2659045": {
+  "en": [
+   "Oriental Metal"
+  ],
+  "color": "#d35e5c"
+ },
+ "Q109914712": {
+  "en": [
+   "Orkney And Shetland Folk"
+  ],
+  "color": "#65a350"
+ },
+ "Q278357": {
+  "en": [
+   "Oshare Kei"
+  ],
+  "color": "#d66020"
+ },
+ "Q328296": {
+  "en": [
+   "Ostrock"
+  ],
+  "color": "#978410"
+ },
+ "Q964658": {
+  "en": [
+   "Outlaw Country"
+  ],
+  "color": "#71890a"
+ },
+ "Q18358879": {
+  "en": [
+   "Outsider House"
+  ],
+  "color": "#9a89b9"
+ },
+ "Q577080": {
+  "en": [
+   "P Funk"
+  ],
+  "color": "#ac6b27"
+ },
+ "Q12882577": {
+  "en": [
+   "Pagan Black Metal"
+  ],
+  "color": "#d14191"
+ },
+ "Q25448883": {
+  "en": [
+   "Pagode Baiano"
+  ],
+  "color": "#c38202"
+ },
+ "Q1432934": {
+  "en": [
+   "Paisley Underground"
+  ],
+  "color": "#a9791d"
+ },
+ "Q7125896": {
+  "en": [
+   "Pakistani Hip Hop"
+  ],
+  "color": "#a68f0c"
+ },
+ "Q7125918": {
+  "en": [
+   "Pakistani Rock"
+  ],
+  "color": "#9a8719"
+ },
+ "Q133255164": {
+  "en": [
+   "Palestinian Pop"
+  ],
+  "color": "#859022"
+ },
+ "Q3322869": {
+  "en": [
+   "Palm Desert Scene"
+  ],
+  "color": "#b86f50"
+ },
+ "Q6110316": {
+  "en": [
+   "Paraguayan Rock"
+  ],
+  "color": "#bd7716"
+ },
+ "Q1420722": {
+  "en": [
+   "Partido Alto"
+  ],
+  "color": "#a87b02"
+ },
+ "Q114443489": {
+  "en": [
+   "Partyschlager"
+  ],
+  "color": "#e46705"
+ },
+ "Q1472271": {
+  "en": [
+   "Pastoral"
+  ],
+  "color": null
+ },
+ "Q7170257": {
+  "en": [
+   "Persian Pop"
+  ],
+  "color": "#a58a08"
+ },
+ "Q4396829": {
+  "en": [
+   "Persian Rock"
+  ],
+  "color": "#968b16"
+ },
+ "Q5898242": {
+  "en": [
+   "Peruvian Hip Hop"
+  ],
+  "color": "#b08403"
+ },
+ "Q3437873": {
+  "en": [
+   "Peruvian Rock"
+  ],
+  "color": "#b27e18"
+ },
+ "Q134997892": {
+  "en": [
+   "Philly Drill"
+  ],
+  "color": "#979605"
+ },
+ "Q6665252": {
+  "en": [
+   "Phleng Phuea Chiwit"
+  ],
+  "color": "#878f09"
+ },
+ "Q90568328": {
+  "en": [
+   "Phonk"
+  ],
+  "color": "#9c9151"
+ },
+ "Q2603965": {
+  "en": [
+   "Piano Blues"
+  ],
+  "color": "#66882d"
+ },
+ "Q109146989": {
+  "en": [
+   "Piano House"
+  ],
+  "color": null
+ },
+ "Q2090023": {
+  "en": [
+   "Piano Rock"
+  ],
+  "color": "#9a800c"
+ },
+ "Q1457753": {
+  "en": [
+   "Pibroch"
+  ],
+  "color": "#40a393"
+ },
+ "Q1109497": {
+  "en": [
+   "Piedmont Blues"
+  ],
+  "color": "#499829"
+ },
+ "Q7196459": {
+  "en": [
+   "Pinoy Reggae"
+  ],
+  "color": "#9b8210"
+ },
+ "Q3388814": {
+  "en": [
+   "Pinoy Rock"
+  ],
+  "color": "#a48012"
+ },
+ "Q108857881": {
+  "en": [
+   "Piseiro"
+  ],
+  "color": "#d28f04"
+ },
+ "Q104503881": {
+  "en": [
+   "Plena Uruguaya"
+  ],
+  "color": "#a38f02"
+ },
+ "Q109382160": {
+  "en": [
+   "Plugg"
+  ],
+  "color": "#899c05"
+ },
+ "Q111133885": {
+  "en": [
+   "Pluggnb"
+  ],
+  "color": null
+ },
+ "Q7205507": {
+  "en": [
+   "Plunderphonics"
+  ],
+  "color": "#9b6d5d"
+ },
+ "Q106647671": {
+  "en": [
+   "Poezja Spiewana"
+  ],
+  "color": "#6f9409"
+ },
+ "Q7134728": {
+  "en": [
+   "Polca Paraguaya"
+  ],
+  "color": "#639c59"
+ },
+ "Q2102553": {
+  "en": [
+   "Polish Hip Hop"
+  ],
+  "color": "#b3820b"
+ },
+ "Q2102487": {
+  "en": [
+   "Polish Pop"
+  ],
+  "color": "#a5860c"
+ },
+ "Q7210069": {
+  "en": [
+   "Polish Reggae"
+  ],
+  "color": "#ba7c13"
+ },
+ "Q7210075": {
+  "en": [
+   "Polish Rock"
+  ],
+  "color": "#b07917"
+ },
+ "Q969663": {
+  "en": [
+   "Political Hip Hop",
+   "Rap Conscient"
+  ],
+  "color": "#b6720e"
+ },
+ "Q11821889": {
+  "en": [
+   "Polka"
+  ],
+  "color": "#778b5f"
+ },
+ "Q37073": {
+  "en": [
+   "Pop"
+  ],
+  "color": "#ab880d"
+ },
+ "Q3724735": {
+  "en": [
+   "Pop Emo"
+  ],
+  "color": "#c87204"
+ },
+ "Q3328681": {
+  "en": [
+   "Pop Folk"
+  ],
+  "color": "#59a11f"
+ },
+ "Q117745444": {
+  "en": [
+   "Pop Minang"
+  ],
+  "color": "#b4920a"
+ },
+ "Q487914": {
+  "en": [
+   "Pop Punk"
+  ],
+  "color": "#d16809"
+ },
+ "Q484641": {
+  "en": [
+   "Pop Rock"
+  ],
+  "color": "#a9800e"
+ },
+ "Q11700065": {
+  "en": [
+   "Pop Soul"
+  ],
+  "color": "#85910a"
+ },
+ "Q123707590": {
+  "en": [
+   "Pop Urbaine"
+  ],
+  "color": "#af8b04"
+ },
+ "Q584752": {
+  "en": [
+   "Pornogrind"
+  ],
+  "color": "#dc417f"
+ },
+ "Q3069904": {
+  "en": [
+   "Porro"
+  ],
+  "color": "#a48c21"
+ },
+ "Q3092733": {
+  "en": [
+   "Portuguese Rock"
+  ],
+  "color": "#a18227"
+ },
+ "Q1878514": {
+  "en": [
+   "Post-Black Metal"
+  ],
+  "color": "#b74fb0"
+ },
+ "Q1190485": {
+  "en": [
+   "Post-Disco"
+  ],
+  "color": "#ab7617"
+ },
+ "Q379671": {
+  "en": [
+   "Post-Grunge"
+  ],
+  "color": "#cb6f0d"
+ },
+ "Q377910": {
+  "en": [
+   "Post-Hardcore"
+  ],
+  "color": "#c85d3f"
+ },
+ "Q41343": {
+  "en": [
+   "Post-Metal"
+  ],
+  "color": "#a76fa2"
+ },
+ "Q98528143": {
+  "en": [
+   "Post-Minimalism"
+  ],
+  "color": "#32a3b3"
+ },
+ "Q2687544": {
+  "en": [
+   "Power Electronics"
+  ],
+  "color": "#a44999"
+ },
+ "Q57143": {
+  "en": [
+   "Power Metal"
+  ],
+  "color": "#d65e23"
+ },
+ "Q1913888": {
+  "en": [
+   "Power Noise"
+  ],
+  "color": "#c8629f"
+ },
+ "Q837837": {
+  "en": [
+   "Power Pop"
+  ],
+  "color": "#b27219"
+ },
+ "Q1784106": {
+  "en": [
+   "Powerviolence"
+  ],
+  "color": "#de3180"
+ },
+ "Q109872952": {
+  "en": [
+   "Pre-War Blues"
+  ],
+  "color": "#399b2c"
+ },
+ "Q484344": {
+  "en": [
+   "Prog Metal",
+   "Progressive Metal"
+  ],
+  "color": "#b87b22"
+ },
+ "Q124099577": {
+  "en": [
+   "Progressive Black Metal"
+  ],
+  "color": "#d25376"
+ },
+ "Q3307225": {
+  "en": [
+   "Progressive Bluegrass"
+  ],
+  "color": "#799437"
+ },
+ "Q25389262": {
+  "en": [
+   "Progressive Breaks"
+  ],
+  "color": "#b890cb"
+ },
+ "Q542971": {
+  "en": [
+   "Progressive Death Metal"
+  ],
+  "color": "#cf606f"
+ },
+ "Q110526823": {
+  "en": [
+   "Progressive Electro House"
+  ],
+  "color": "#cf7c60"
+ },
+ "Q915152": {
+  "en": [
+   "Progressive House"
+  ],
+  "color": "#cf7d74"
+ },
+ "Q30587784": {
+  "en": [
+   "Progressive Metalcore"
+  ],
+  "color": "#e4573d"
+ },
+ "Q141458789": {
+  "en": [
+   "Progressive Post-Hardcore"
+  ],
+  "color": "#c76b23"
+ },
+ "Q130744704": {
+  "en": [
+   "Progressive Power Metal"
+  ],
+  "color": "#d66224"
+ },
+ "Q2385862": {
+  "en": [
+   "Progressive Psytrance"
+  ],
+  "color": "#d089c3"
+ },
+ "Q49451": {
+  "en": [
+   "Progressive Rock"
+  ],
+  "color": "#947f3e"
+ },
+ "Q2260696": {
+  "en": [
+   "Progressive Trance"
+  ],
+  "color": "#d37b80"
+ },
+ "Q106591506": {
+  "en": [
+   "Proto-Hyperpop"
+  ],
+  "color": null
+ },
+ "Q15141477": {
+  "en": [
+   "Proto-Metal"
+  ],
+  "color": null
+ },
+ "Q27190": {
+  "en": [
+   "Protopunk"
+  ],
+  "color": "#af6b27"
+ },
+ "Q11680297": {
+  "en": [
+   "Psybreaks"
+  ],
+  "color": "#d17a9c"
+ },
+ "Q121667432": {
+  "en": [
+   "Psychedelic Hip Hop"
+  ],
+  "color": "#a37d37"
+ },
+ "Q383982": {
+  "en": [
+   "Psychedelic Pop"
+  ],
+  "color": "#938a4b"
+ },
+ "Q2743435": {
+  "en": [
+   "Psychedelic Soul"
+  ],
+  "color": "#9d7531"
+ },
+ "Q622871": {
+  "en": [
+   "Psychedelic Trance"
+  ],
+  "color": "#db82be"
+ },
+ "Q749475": {
+  "en": [
+   "Psychill"
+  ],
+  "color": "#9a95bd"
+ },
+ "Q13627677": {
+  "en": [
+   "Psychobilly"
+  ],
+  "color": "#d85524"
+ },
+ "Q24077837": {
+  "en": [
+   "Psydub"
+  ],
+  "color": "#9d96b5"
+ },
+ "Q9356246": {
+  "en": [
+   "Psytech"
+  ],
+  "color": "#a994d0"
+ },
+ "Q1431327": {
+  "en": [
+   "Pub Rock"
+  ],
+  "color": "#b66b19"
+ },
+ "Q1540495": {
+  "en": [
+   "Puirt-A-Beul"
+  ],
+  "color": null
+ },
+ "Q118120984": {
+  "en": [
+   "Punjabi Pop"
+  ],
+  "color": "#c47d05"
+ },
+ "Q25554481": {
+  "en": [
+   "Punk"
+  ],
+  "color": "#d55524"
+ },
+ "Q1307555": {
+  "en": [
+   "Punk 'n' Roll"
+  ],
+  "color": "#e74b1c"
+ },
+ "Q2551540": {
+  "en": [
+   "Punk Blues"
+  ],
+  "color": "#c55c3a"
+ },
+ "Q460674": {
+  "en": [
+   "Punk Ska",
+   "Ska Punk"
+  ],
+  "color": "#c76e18"
+ },
+ "Q3410876": {
+  "en": [
+   "Punta Rock"
+  ],
+  "color": "#c6770c"
+ },
+ "Q98528158": {
+  "en": [
+   "Purple Sound"
+  ],
+  "color": "#ae8b87"
+ },
+ "Q7263021": {
+  "en": [
+   "Pygmy Music"
+  ],
+  "color": "#56863a"
+ },
+ "Q930995": {
+  "en": [
+   "Queercore"
+  ],
+  "color": "#b96b33"
+ },
+ "Q2746831": {
+  "en": [
+   "Quiet Storm"
+  ],
+  "color": "#937e0e"
+ },
+ "Q22908082": {
+  "en": [
+   "Raboday"
+  ],
+  "color": null
+ },
+ "Q1702909": {
+  "en": [
+   "Raga Rock"
+  ],
+  "color": "#818872"
+ },
+ "Q2710523": {
+  "en": [
+   "Ragga Jungle"
+  ],
+  "color": "#d38142"
+ },
+ "Q117405746": {
+  "en": [
+   "Raggatek"
+  ],
+  "color": "#e97b77"
+ },
+ "Q185652": {
+  "en": [
+   "Ragtime"
+  ],
+  "color": "#5b8fb1"
+ },
+ "Q727634": {
+  "en": [
+   "Ranchera"
+  ],
+  "color": "#699809"
+ },
+ "Q3135790": {
+  "en": [
+   "Rap Algerien"
+  ],
+  "color": "#ab8602"
+ },
+ "Q5639747": {
+  "en": [
+   "Rap Kreyol"
+  ],
+  "color": "#bb8406"
+ },
+ "Q856872": {
+  "en": [
+   "Rap Metal"
+  ],
+  "color": "#d95c1a"
+ },
+ "Q877693": {
+  "en": [
+   "Rap Rock"
+  ],
+  "color": "#d4611c"
+ },
+ "Q4390945": {
+  "en": [
+   "Rautalanka"
+  ],
+  "color": "#ad8877"
+ },
+ "Q110126996": {
+  "en": [
+   "Rave Funk"
+  ],
+  "color": "#b58009"
+ },
+ "Q28328303": {
+  "en": [
+   "Raw Black Metal"
+  ],
+  "color": "#c54293"
+ },
+ "Q139907460": {
+  "en": [
+   "Raw Techno"
+  ],
+  "color": "#cd83cd"
+ },
+ "Q21000514": {
+  "en": [
+   "Rawstyle"
+  ],
+  "color": "#e8622d"
+ },
+ "Q3422697": {
+  "en": [
+   "Red Dirt"
+  ],
+  "color": "#a18904"
+ },
+ "Q1606591": {
+  "en": [
+   "Reggae Fusion"
+  ],
+  "color": "#b18605"
+ },
+ "Q7308175": {
+  "en": [
+   "Reggae Rock"
+  ],
+  "color": "#a58711"
+ },
+ "Q6111428": {
+  "en": [
+   "Reggaeton Flow"
+  ],
+  "color": "#bb8f05"
+ },
+ "Q6106812": {
+  "en": [
+   "Retro Soul"
+  ],
+  "color": "#a18215"
+ },
+ "Q45981": {
+  "en": [
+   "Rhythm And Blues"
+  ],
+  "color": "#79800c"
+ },
+ "Q65065491": {
+  "en": [
+   "Riddim",
+   "Riddim Dubstep"
+  ],
+  "color": "#ba8705"
+ },
+ "Q1547998": {
+  "en": [
+   "Rif"
+  ],
+  "color": "#bd7907"
+ },
+ "Q677542": {
+  "en": [
+   "Riot Grrrl"
+  ],
+  "color": "#c16632"
+ },
+ "Q2343030": {
+  "en": [
+   "Ritmo Kombina"
+  ],
+  "color": "#a88d05"
+ },
+ "Q12671486": {
+  "en": [
+   "Ritual Ambient"
+  ],
+  "color": "#7472b6"
+ },
+ "Q111357005": {
+  "en": [
+   "Rkt"
+  ],
+  "color": "#ae8f09"
+ },
+ "Q6110311": {
+  "en": [
+   "Rock Andaluz"
+  ],
+  "color": "#b6790f"
+ },
+ "Q3813661": {
+  "en": [
+   "Rock Catala"
+  ],
+  "color": "#928813"
+ },
+ "Q5614327": {
+  "en": [
+   "Rock Chapin"
+  ],
+  "color": "#b37d16"
+ },
+ "Q5290881": {
+  "en": [
+   "Rock Dominicano"
+  ],
+  "color": "#c66827"
+ },
+ "Q25419286": {
+  "en": [
+   "Rock Gaucho"
+  ],
+  "color": "#b37c0c"
+ },
+ "Q1752801": {
+  "en": [
+   "Rock In Opposition"
+  ],
+  "color": "#7c826a"
+ },
+ "Q12702016": {
+  "en": [
+   "Rock Kapak"
+  ],
+  "color": "#a48419"
+ },
+ "Q5690818": {
+  "en": [
+   "Rock Urbano Mexicano"
+  ],
+  "color": "#bd7210"
+ },
+ "Q7901509": {
+  "en": [
+   "Rock Uruguayo"
+  ],
+  "color": "#a97f13"
+ },
+ "Q3437891": {
+  "en": [
+   "Rock Viet"
+  ],
+  "color": "#a18217"
+ },
+ "Q7749": {
+  "en": [
+   "Rock-And-Roll"
+  ],
+  "color": "#828012"
+ },
+ "Q10363654": {
+  "en": [
+   "Roda De Samba"
+  ],
+  "color": "#9c8803"
+ },
+ "Q12736123": {
+  "en": [
+   "Romanian Folk"
+  ],
+  "color": "#6f9a26"
+ },
+ "Q109378734": {
+  "en": [
+   "Romanian House"
+  ],
+  "color": "#c48622"
+ },
+ "Q3419345": {
+  "en": [
+   "Romanian Rap"
+  ],
+  "color": "#a98619"
+ },
+ "Q7362666": {
+  "en": [
+   "Romanian Rock"
+  ],
+  "color": "#a4851a"
+ },
+ "Q122474257": {
+  "en": [
+   "Rominimal"
+  ],
+  "color": "#a898d8"
+ },
+ "Q1299260": {
+  "en": [
+   "Roots Reggae"
+  ],
+  "color": "#8b8f1c"
+ },
+ "Q1929352": {
+  "en": [
+   "Roots Rock"
+  ],
+  "color": "#8c8218"
+ },
+ "Q55641646": {
+  "en": [
+   "Russelater"
+  ],
+  "color": "#c07f12"
+ },
+ "Q132200384": {
+  "en": [
+   "Russian Jazz"
+  ],
+  "color": "#5a8d59"
+ },
+ "Q110463493": {
+  "en": [
+   "Russian Post-Punk"
+  ],
+  "color": "#ab7959"
+ },
+ "Q4400837": {
+  "en": [
+   "Russian Romance"
+  ],
+  "color": "#59930e"
+ },
+ "Q7385628": {
+  "en": [
+   "Ryukoka"
+  ],
+  "color": "#48a112"
+ },
+ "Q17053898": {
+  "en": [
+   "Ryukyu Ongaku"
+  ],
+  "color": "#779617"
+ },
+ "Q7397088": {
+  "en": [
+   "Sacred Harp"
+  ],
+  "color": null
+ },
+ "Q7397320": {
+  "en": [
+   "Sacred Steel"
+  ],
+  "color": "#977a63"
+ },
+ "Q2369761": {
+  "en": [
+   "Salon Music"
+  ],
+  "color": "#35a57e"
+ },
+ "Q20016116": {
+  "en": [
+   "Salsa Choke"
+  ],
+  "color": "#bf8301"
+ },
+ "Q9300201": {
+  "en": [
+   "Samba De Roda"
+  ],
+  "color": "#6c8f0a"
+ },
+ "Q455686": {
+  "en": [
+   "Samba Reggae"
+  ],
+  "color": "#be7207"
+ },
+ "Q3470692": {
+  "en": [
+   "Samba-Enredo"
+  ],
+  "color": "#b67212"
+ },
+ "Q13634037": {
+  "en": [
+   "Samba-Jazz"
+  ],
+  "color": "#519a69"
+ },
+ "Q834959": {
+  "en": [
+   "Samba-Rock"
+  ],
+  "color": "#a77d0d"
+ },
+ "Q3179786": {
+  "en": [
+   "Sambass"
+  ],
+  "color": "#ca8871"
+ },
+ "Q106594784": {
+  "en": [
+   "Sasscore"
+  ],
+  "color": null
+ },
+ "Q122143484": {
+  "en": [
+   "Scam Rap"
+  ],
+  "color": "#9f9102"
+ },
+ "Q109833526": {
+  "en": [
+   "Scandipop"
+  ],
+  "color": "#a88d1c"
+ },
+ "Q700440": {
+  "en": [
+   "Schrammelmusik"
+  ],
+  "color": "#469e51"
+ },
+ "Q307054": {
+  "en": [
+   "Schranz"
+  ],
+  "color": "#dd5cbe"
+ },
+ "Q7438078": {
+  "en": [
+   "Scottish Hip Hop"
+  ],
+  "color": "#ae7e1d"
+ },
+ "Q55644985": {
+  "en": [
+   "Scream Rap"
+  ],
+  "color": "#b88517"
+ },
+ "Q11363": {
+  "en": [
+   "Screamo",
+   "Skramz"
+  ],
+  "color": "#d55e21"
+ },
+ "Q771291": {
+  "en": [
+   "Sean-Nos Singing"
+  ],
+  "color": null
+ },
+ "Q507246": {
+  "en": [
+   "Serialism"
+  ],
+  "color": "#1c9a66"
+ },
+ "Q10370558": {
+  "en": [
+   "Sertanejo Universitario"
+  ],
+  "color": "#b08601"
+ },
+ "Q976634": {
+  "en": [
+   "Sevillanas"
+  ],
+  "color": "#a2820b"
+ },
+ "Q1195253": {
+  "en": [
+   "Shanty"
+  ],
+  "color": "#5c8c0a"
+ },
+ "Q109653544": {
+  "en": [
+   "Shatta"
+  ],
+  "color": null
+ },
+ "Q12219430": {
+  "en": [
+   "Sheilat"
+  ],
+  "color": "#9b8500"
+ },
+ "Q1207347": {
+  "en": [
+   "Shibuya-Kei"
+  ],
+  "color": "#ab803b"
+ },
+ "Q101440473": {
+  "en": [
+   "Sierreno"
+  ],
+  "color": "#989100"
+ },
+ "Q115485183": {
+  "en": [
+   "Sigilkore"
+  ],
+  "color": null
+ },
+ "Q89363113": {
+  "en": [
+   "Singer-Songwriter"
+  ],
+  "color": "#679111"
+ },
+ "Q183016": {
+  "en": [
+   "Ska Jazz"
+  ],
+  "color": "#a2885a"
+ },
+ "Q828305": {
+  "en": [
+   "Skate Punk"
+  ],
+  "color": "#e55012"
+ },
+ "Q606089": {
+  "en": [
+   "Skiffle"
+  ],
+  "color": "#8d8027"
+ },
+ "Q888137": {
+  "en": [
+   "Skweee"
+  ],
+  "color": "#a2888a"
+ },
+ "Q98528264": {
+  "en": [
+   "Slack-Key Guitar"
+  ],
+  "color": "#52a878"
+ },
+ "Q6130346": {
+  "en": [
+   "Slam Death Metal"
+  ],
+  "color": "#e93cb2"
+ },
+ "Q106493832": {
+  "en": [
+   "Slap House"
+  ],
+  "color": "#cc8042"
+ },
+ "Q1785028": {
+  "en": [
+   "Sleaze Rock"
+  ],
+  "color": "#d75c16"
+ },
+ "Q3785733": {
+  "en": [
+   "Slovak Hip Hop"
+  ],
+  "color": "#b1850a"
+ },
+ "Q7541854": {
+  "en": [
+   "Slovenian Hip Hop"
+  ],
+  "color": "#a97d07"
+ },
+ "Q1490170": {
+  "en": [
+   "Slowcore"
+  ],
+  "color": "#65965c"
+ },
+ "Q138081554": {
+  "en": [
+   "Slowed And Reverb"
+  ],
+  "color": "#7d943a"
+ },
+ "Q720959": {
+  "en": [
+   "Sludge Metal",
+   "Sludgecore"
+  ],
+  "color": "#c1607e"
+ },
+ "Q117193815": {
+  "en": [
+   "Slushwave"
+  ],
+  "color": null
+ },
+ "Q831354": {
+  "en": [
+   "Smooth Jazz"
+  ],
+  "color": "#888f73"
+ },
+ "Q3963051": {
+  "en": [
+   "Smooth Soul"
+  ],
+  "color": "#948a1b"
+ },
+ "Q109873092": {
+  "en": [
+   "Social Media Pop"
+  ],
+  "color": "#a68a06"
+ },
+ "Q217191": {
+  "en": [
+   "Soft Rock"
+  ],
+  "color": "#94810f"
+ },
+ "Q7561194": {
+  "en": [
+   "Song Poem"
+  ],
+  "color": "#6f8425"
+ },
+ "Q264289": {
+  "en": [
+   "Sophisti-Pop"
+  ],
+  "color": "#a57f19"
+ },
+ "Q131272": {
+  "en": [
+   "Soul"
+  ],
+  "color": "#6f8516"
+ },
+ "Q2521569": {
+  "en": [
+   "Soul Blues"
+  ],
+  "color": "#728412"
+ },
+ "Q1615483": {
+  "en": [
+   "Soul Jazz"
+  ],
+  "color": "#5b915f"
+ },
+ "Q60729751": {
+  "en": [
+   "Soulful House"
+  ],
+  "color": "#b98470"
+ },
+ "Q1744327": {
+  "en": [
+   "Sound Art"
+  ],
+  "color": "#547baf"
+ },
+ "Q1744304": {
+  "en": [
+   "Sound Collage"
+  ],
+  "color": "#846958"
+ },
+ "Q107736421": {
+  "en": [
+   "Soundtrack"
+  ],
+  "color": "#3d9cc0"
+ },
+ "Q130247893": {
+  "en": [
+   "South African Hip Hop"
+  ],
+  "color": "#a78509"
+ },
+ "Q109500707": {
+  "en": [
+   "South African Pop"
+  ],
+  "color": "#a68814"
+ },
+ "Q2022163": {
+  "en": [
+   "Southern Gospel"
+  ],
+  "color": "#778f0e"
+ },
+ "Q1253172": {
+  "en": [
+   "Southern Hip Hop"
+  ],
+  "color": "#aa8504"
+ },
+ "Q56353998": {
+  "en": [
+   "Southern Metal"
+  ],
+  "color": "#dc5c22"
+ },
+ "Q852767": {
+  "en": [
+   "Southern Rock"
+  ],
+  "color": "#b3701d"
+ },
+ "Q1567032": {
+  "en": [
+   "Southern Soul"
+  ],
+  "color": "#81820f"
+ },
+ "Q30895273": {
+  "en": [
+   "Sovietwave"
+  ],
+  "color": "#b28a99"
+ },
+ "Q1779294": {
+  "en": [
+   "Space Age Pop"
+  ],
+  "color": "#668b7f"
+ },
+ "Q16625659": {
+  "en": [
+   "Space Ambient"
+  ],
+  "color": "#7598cd"
+ },
+ "Q236913": {
+  "en": [
+   "Space Rock"
+  ],
+  "color": "#a3787f"
+ },
+ "Q4049849": {
+  "en": [
+   "Spacesynth"
+  ],
+  "color": null
+ },
+ "Q2258450": {
+  "en": [
+   "Spanish Hip Hop"
+  ],
+  "color": "#ba7c11"
+ },
+ "Q7573410": {
+  "en": [
+   "Spanish Jazz"
+  ],
+  "color": "#5c987f"
+ },
+ "Q2385634": {
+  "en": [
+   "Spanish Progressive Rock"
+  ],
+  "color": "#b07d71"
+ },
+ "Q3437832": {
+  "en": [
+   "Spanish Rock"
+  ],
+  "color": "#ac840f"
+ },
+ "Q780517": {
+  "en": [
+   "Speed Garage"
+  ],
+  "color": "#c37567"
+ },
+ "Q211723": {
+  "en": [
+   "Speed Metal"
+  ],
+  "color": "#e64334"
+ },
+ "Q848457": {
+  "en": [
+   "Speedcore"
+  ],
+  "color": "#eb4b61"
+ },
+ "Q212024": {
+  "en": [
+   "Spirituals"
+  ],
+  "color": "#419314"
+ },
+ "Q3967328": {
+  "en": [
+   "Spytrack"
+  ],
+  "color": "#68929c"
+ },
+ "Q106582953": {
+  "en": [
+   "Steampunk"
+  ],
+  "color": "#97802d"
+ },
+ "Q108539884": {
+  "en": [
+   "Stomp And Flutter"
+  ],
+  "color": "#6d962b"
+ },
+ "Q123421101": {
+  "en": [
+   "Stomp And Holler"
+  ],
+  "color": "#838e1e"
+ },
+ "Q617240": {
+  "en": [
+   "Stoner Metal",
+   "Stoner Rock"
+  ],
+  "color": "#c46763"
+ },
+ "Q108865641": {
+  "en": [
+   "Straight Edge"
+  ],
+  "color": "#e34c29"
+ },
+ "Q2353203": {
+  "en": [
+   "Straight-Ahead Jazz"
+  ],
+  "color": "#529775"
+ },
+ "Q2832970": {
+  "en": [
+   "Streektaal"
+  ],
+  "color": "#968005"
+ },
+ "Q383615": {
+  "en": [
+   "Street Punk"
+  ],
+  "color": "#e5492a"
+ },
+ "Q181897": {
+  "en": [
+   "Stride"
+  ],
+  "color": "#528d83"
+ },
+ "Q11487510": {
+  "en": [
+   "String Quartet"
+  ],
+  "color": "#20a779"
+ },
+ "Q2358064": {
+  "en": [
+   "Stubenmusik"
+  ],
+  "color": "#46ac92"
+ },
+ "Q1519864": {
+  "en": [
+   "Sung Poetry"
+  ],
+  "color": "#6f920b"
+ },
+ "Q109538468": {
+  "en": [
+   "Sungura"
+  ],
+  "color": "#ab8c13"
+ },
+ "Q2461933": {
+  "en": [
+   "Sunshine Pop"
+  ],
+  "color": "#7d8408"
+ },
+ "Q2497323": {
+  "en": [
+   "Suomisaundi"
+  ],
+  "color": "#e177b4"
+ },
+ "Q220830": {
+  "en": [
+   "Surf Music"
+  ],
+  "color": "#ad748c"
+ },
+ "Q107697441": {
+  "en": [
+   "Surf Punk"
+  ],
+  "color": "#d15d57"
+ },
+ "Q1775316": {
+  "en": [
+   "Svensk Progg"
+  ],
+  "color": "#868820"
+ },
+ "Q534606": {
+  "en": [
+   "Swamp Blues"
+  ],
+  "color": "#898023"
+ },
+ "Q106522115": {
+  "en": [
+   "Swamp Pop"
+  ],
+  "color": "#85830d"
+ },
+ "Q675553": {
+  "en": [
+   "Swamp Rock"
+  ],
+  "color": "#9f7816"
+ },
+ "Q115684103": {
+  "en": [
+   "Swancore"
+  ],
+  "color": "#dc5e2f"
+ },
+ "Q2682013": {
+  "en": [
+   "Swedish Death Metal"
+  ],
+  "color": "#e64576"
+ },
+ "Q127269144": {
+  "en": [
+   "Swedish Gangsta Rap"
+  ],
+  "color": "#a28b0e"
+ },
+ "Q109646867": {
+  "en": [
+   "Swedish Hardcore"
+  ],
+  "color": "#e53c4d"
+ },
+ "Q204067": {
+  "en": [
+   "Swedish Hip Hop"
+  ],
+  "color": "#ac840e"
+ },
+ "Q110020243": {
+  "en": [
+   "Swedish Pop"
+  ],
+  "color": "#a6880c"
+ },
+ "Q7260406": {
+  "en": [
+   "Swedish Punk"
+  ],
+  "color": "#d45c11"
+ },
+ "Q70985836": {
+  "en": [
+   "Swedish Soul"
+  ],
+  "color": "#978b11"
+ },
+ "Q203775": {
+  "en": [
+   "Swing"
+  ],
+  "color": "#4e8a55"
+ },
+ "Q447962": {
+  "en": [
+   "Swing Revival"
+  ],
+  "color": "#8c8117"
+ },
+ "Q1337973": {
+  "en": [
+   "Swiss Hip Hop"
+  ],
+  "color": "#ac810f"
+ },
+ "Q1621467": {
+  "en": [
+   "Symphonic Black Metal"
+  ],
+  "color": "#d94c77"
+ },
+ "Q115178919": {
+  "en": [
+   "Symphonic Death Metal"
+  ],
+  "color": "#d65967"
+ },
+ "Q486415": {
+  "en": [
+   "Symphonic Metal"
+  ],
+  "color": "#c96a27"
+ },
+ "Q31930766": {
+  "en": [
+   "Symphonic Power Metal"
+  ],
+  "color": "#d86218"
+ },
+ "Q719927": {
+  "en": [
+   "Symphonic Rock"
+  ],
+  "color": "#947e3a"
+ },
+ "Q30632022": {
+  "en": [
+   "Synth Funk"
+  ],
+  "color": "#a2772e"
+ },
+ "Q476983": {
+  "en": [
+   "Synth Punk"
+  ],
+  "color": "#c36559"
+ },
+ "Q1298934": {
+  "en": [
+   "Synthpop"
+  ],
+  "color": "#b6792d"
+ },
+ "Q19938910": {
+  "en": [
+   "Synthwave"
+  ],
+  "color": "#b192a1"
+ },
+ "Q109526125": {
+  "en": [
+   "Taiko"
+  ],
+  "color": "#767dba"
+ },
+ "Q7676623": {
+  "en": [
+   "Taiwan Rock"
+  ],
+  "color": "#b8781c"
+ },
+ "Q17153632": {
+  "en": [
+   "Tallava"
+  ],
+  "color": "#b77d03"
+ },
+ "Q6138490": {
+  "en": [
+   "Tamborazo"
+  ],
+  "color": "#9c8b62"
+ },
+ "Q133502585": {
+  "en": [
+   "Tamburica"
+  ],
+  "color": "#88920b"
+ },
+ "Q12983518": {
+  "en": [
+   "Tamil Hip Hop"
+  ],
+  "color": "#ac8615"
+ },
+ "Q16311595": {
+  "en": [
+   "Tamil Pop"
+  ],
+  "color": "#99860f"
+ },
+ "Q10295992": {
+  "en": [
+   "Tanci"
+  ],
+  "color": "#458014"
+ },
+ "Q1001165": {
+  "en": [
+   "Tango"
+  ],
+  "color": "#4f944e"
+ },
+ "Q16637763": {
+  "en": [
+   "Tango Cancion"
+  ],
+  "color": "#4c9621"
+ },
+ "Q7684171": {
+  "en": [
+   "Tanzanian Hip Hop"
+  ],
+  "color": null
+ },
+ "Q48941193": {
+  "en": [
+   "Tatar Pop"
+  ],
+  "color": "#b68804"
+ },
+ "Q598593": {
+  "en": [
+   "Tech House"
+  ],
+  "color": "#b88cba"
+ },
+ "Q1076092": {
+  "en": [
+   "Technical Death Metal"
+  ],
+  "color": "#e93c8e"
+ },
+ "Q170611": {
+  "en": [
+   "Techno"
+  ],
+  "color": "#b787c0"
+ },
+ "Q11319232": {
+  "en": [
+   "Techno Kayo"
+  ],
+  "color": "#9c861f"
+ },
+ "Q10932272": {
+  "en": [
+   "Tecnobanda"
+  ],
+  "color": "#a28005"
+ },
+ "Q739138": {
+  "en": [
+   "Teen Pop"
+  ],
+  "color": "#9c8f02"
+ },
+ "Q1524033": {
+  "en": [
+   "Tekno"
+  ],
+  "color": "#e1738e"
+ },
+ "Q1265050": {
+  "en": [
+   "Terrorcore"
+  ],
+  "color": "#e05f9e"
+ },
+ "Q107197766": {
+  "en": [
+   "Tex-Mex"
+  ],
+  "color": "#a78b09"
+ },
+ "Q1271752": {
+  "en": [
+   "Texas Blues"
+  ],
+  "color": "#638b26"
+ },
+ "Q6654795": {
+  "en": [
+   "Thai Hip Hop"
+  ],
+  "color": "#a6830f"
+ },
+ "Q3328764": {
+  "en": [
+   "Thai Pop"
+  ],
+  "color": "#9a8d0c"
+ },
+ "Q3304143": {
+  "en": [
+   "Thai Rock"
+  ],
+  "color": "#a6860a"
+ },
+ "Q133601921": {
+  "en": [
+   "Thall"
+  ],
+  "color": "#db5e73"
+ },
+ "Q1121111": {
+  "en": [
+   "Tin Pan Alley"
+  ],
+  "color": "#4c8e85"
+ },
+ "Q1136047": {
+  "en": [
+   "Torch Song"
+  ],
+  "color": "#40960d"
+ },
+ "Q7832321": {
+  "en": [
+   "Traditional Bluegrass"
+  ],
+  "color": "#859438"
+ },
+ "Q109872858": {
+  "en": [
+   "Traditional Blues"
+  ],
+  "color": "#5f8921"
+ },
+ "Q65943778": {
+  "en": [
+   "Traditional Country"
+  ],
+  "color": "#539411"
+ },
+ "Q235858": {
+  "en": [
+   "Traditional Folk"
+  ],
+  "color": "#4c9727"
+ },
+ "Q17018487": {
+  "en": [
+   "Traditional Scottish Folk"
+  ],
+  "color": "#689646"
+ },
+ "Q1432540": {
+  "en": [
+   "Trallalero"
+  ],
+  "color": "#4e8a07"
+ },
+ "Q170435": {
+  "en": [
+   "Trance"
+  ],
+  "color": "#d17c7a"
+ },
+ "Q922865": {
+  "en": [
+   "Trancecore"
+  ],
+  "color": "#e25e19"
+ },
+ "Q2913982": {
+  "en": [
+   "Trap"
+  ],
+  "color": "#a68a03"
+ },
+ "Q127835664": {
+  "en": [
+   "Trap Funk"
+  ],
+  "color": "#aa8d0e"
+ },
+ "Q119889474": {
+  "en": [
+   "Trap Soul"
+  ],
+  "color": "#889908"
+ },
+ "Q137441533": {
+  "en": [
+   "Traphall"
+  ],
+  "color": null
+ },
+ "Q2916253": {
+  "en": [
+   "Trecento"
+  ],
+  "color": "#1aaf3f"
+ },
+ "Q202925": {
+  "en": [
+   "Tribal House"
+  ],
+  "color": "#ce7b85"
+ },
+ "Q29252685": {
+  "en": [
+   "Trikiti"
+  ],
+  "color": "#9c8f41"
+ },
+ "Q7844612": {
+  "en": [
+   "Trival"
+  ],
+  "color": "#be8740"
+ },
+ "Q18342587": {
+  "en": [
+   "Tropical House"
+  ],
+  "color": "#c18639"
+ },
+ "Q2406900": {
+  "en": [
+   "Troubadour",
+   "Twoubadou"
+  ],
+  "color": "#249d19"
+ },
+ "Q2420447": {
+  "en": [
+   "Trova"
+  ],
+  "color": "#63980d"
+ },
+ "Q7847156": {
+  "en": [
+   "Truck-Driving Country"
+  ],
+  "color": "#7b8714"
+ },
+ "Q1245536": {
+  "en": [
+   "Tuna"
+  ],
+  "color": "#7a8c0f"
+ },
+ "Q6153818": {
+  "en": [
+   "Tunantada"
+  ],
+  "color": null
+ },
+ "Q1518063": {
+  "en": [
+   "Turk Sanat Muzigi"
+  ],
+  "color": null
+ },
+ "Q107540971": {
+  "en": [
+   "Turkish Alternative"
+  ],
+  "color": "#a78419"
+ },
+ "Q2464833": {
+  "en": [
+   "Turkish Hip Hop"
+  ],
+  "color": "#a68814"
+ },
+ "Q7855391": {
+  "en": [
+   "Turkish Pop"
+  ],
+  "color": "#9b880f"
+ },
+ "Q98091634": {
+  "en": [
+   "Turkish Rock"
+  ],
+  "color": "#97861c"
+ },
+ "Q1046801": {
+  "en": [
+   "Turntablism"
+  ],
+  "color": "#ad7441"
+ },
+ "Q370778": {
+  "en": [
+   "Twee Pop"
+  ],
+  "color": "#978834"
+ },
+ "Q65943851": {
+  "en": [
+   "UK Drill"
+  ],
+  "color": "#a0860c"
+ },
+ "Q9364028": {
+  "en": [
+   "UK Funky"
+  ],
+  "color": "#ba884f"
+ },
+ "Q1165777": {
+  "en": [
+   "UK Garage"
+  ],
+  "color": "#b97b4b"
+ },
+ "Q469343": {
+  "en": [
+   "UK Hip Hop"
+  ],
+  "color": "#b08015"
+ },
+ "Q1750088": {
+  "en": [
+   "Uk82"
+  ],
+  "color": "#db492c"
+ },
+ "Q107105413": {
+  "en": [
+   "Ukhc"
+  ],
+  "color": "#e04f43"
+ },
+ "Q7878542": {
+  "en": [
+   "Ukrainian Hip Hop"
+  ],
+  "color": "#a88209"
+ },
+ "Q19901725": {
+  "en": [
+   "Ukrainian Metal"
+  ],
+  "color": "#d05e69"
+ },
+ "Q16152327": {
+  "en": [
+   "Ukrainian Pop"
+  ],
+  "color": "#b98208"
+ },
+ "Q2370159": {
+  "en": [
+   "Ukrainian Rock"
+  ],
+  "color": "#b3810d"
+ },
+ "Q2398226": {
+  "en": [
+   "Umea Hardcore"
+  ],
+  "color": "#dd4a34"
+ },
+ "Q970409": {
+  "en": [
+   "Unblack Metal"
+  ],
+  "color": "#d0556a"
+ },
+ "Q965635": {
+  "en": [
+   "Underground Hip Hop",
+   "Underground Rap"
+  ],
+  "color": "#a18911"
+ },
+ "Q106594174": {
+  "en": [
+   "Uptempo Hardcore"
+  ],
+  "color": "#f1552f"
+ },
+ "Q2529400": {
+  "en": [
+   "Urban Contemporary"
+  ],
+  "color": "#9e8607"
+ },
+ "Q108665742": {
+  "en": [
+   "US Power Metal"
+  ],
+  "color": "#d35826"
+ },
+ "Q107539696": {
+  "en": [
+   "Uzbek Pop"
+  ],
+  "color": "#c18003"
+ },
+ "Q6942317": {
+  "en": [
+   "Vanuatu Music"
+  ],
+  "color": "#978613"
+ },
+ "Q80724932": {
+  "en": [
+   "Vapor Trap"
+  ],
+  "color": "#8f9a06"
+ },
+ "Q15733887": {
+  "en": [
+   "Vaporwave"
+  ],
+  "color": "#96849e"
+ },
+ "Q109719462": {
+  "en": [
+   "Vaudeville"
+  ],
+  "color": "#459123"
+ },
+ "Q56298115": {
+  "en": [
+   "Vegan Straight Edge"
+  ],
+  "color": "#d45735"
+ },
+ "Q133294487": {
+  "en": [
+   "Venezuelan Hip Hop"
+  ],
+  "color": "#b38006"
+ },
+ "Q7919872": {
+  "en": [
+   "Venezuelan Rock"
+  ],
+  "color": "#ad7d1f"
+ },
+ "Q61127902": {
+  "en": [
+   "Vietnamese Bolero"
+  ],
+  "color": "#7d9904"
+ },
+ "Q111209370": {
+  "en": [
+   "Vietnamese Hip Hop"
+  ],
+  "color": "#a08d0c"
+ },
+ "Q213149": {
+  "en": [
+   "Viking Metal"
+  ],
+  "color": "#da5b4c"
+ },
+ "Q109538574": {
+  "en": [
+   "Vinahouse"
+  ],
+  "color": "#af8806"
+ },
+ "Q141304800": {
+  "en": [
+   "Virginia Hip Hop"
+  ],
+  "color": "#a57c0e"
+ },
+ "Q3482281": {
+  "en": [
+   "Visor"
+  ],
+  "color": "#49990b"
+ },
+ "Q963369": {
+  "en": [
+   "Vispop"
+  ],
+  "color": "#8e8e12"
+ },
+ "Q173844": {
+  "en": [
+   "Vocal House"
+  ],
+  "color": "#ca7b63"
+ },
+ "Q1530455": {
+  "en": [
+   "Vocal Jazz"
+  ],
+  "color": "#4a913b"
+ },
+ "Q1027999": {
+  "en": [
+   "Vocal Trance"
+  ],
+  "color": "#c78047"
+ },
+ "Q107819512": {
+  "en": [
+   "Volksmusik"
+  ],
+  "color": "#9e870c"
+ },
+ "Q2532274": {
+  "en": [
+   "Volkstumliche Musik"
+  ],
+  "color": "#b6830e"
+ },
+ "Q536894": {
+  "en": [
+   "Wandelweiser"
+  ],
+  "color": "#0d9b8f"
+ },
+ "Q13586773": {
+  "en": [
+   "War Metal"
+  ],
+  "color": "#df25ad"
+ },
+ "Q106654239": {
+  "en": [
+   "Weightless"
+  ],
+  "color": "#9a8d92"
+ },
+ "Q112958001": {
+  "en": [
+   "Welsh Hip Hop"
+  ],
+  "color": "#b08033"
+ },
+ "Q1730388": {
+  "en": [
+   "Western Swing"
+  ],
+  "color": "#5a8d1f"
+ },
+ "Q1840167": {
+  "en": [
+   "Witch House"
+  ],
+  "color": "#a58285"
+ },
+ "Q8031215": {
+  "en": [
+   "Women's Music"
+  ],
+  "color": "#6c9508"
+ },
+ "Q1136045": {
+  "en": [
+   "Wonky"
+  ],
+  "color": "#a28481"
+ },
+ "Q4020968": {
+  "en": [
+   "World Fusion"
+  ],
+  "color": "#889080"
+ },
+ "Q1339121": {
+  "en": [
+   "Worship"
+  ],
+  "color": "#938b0f"
+ },
+ "Q3296134": {
+  "en": [
+   "Wrock"
+  ],
+  "color": "#8f8112"
+ },
+ "Q8044676": {
+  "en": [
+   "Xinyao"
+  ],
+  "color": "#719807"
+ },
+ "Q139567721": {
+  "en": [
+   "Xtra Raw"
+  ],
+  "color": "#ed5615"
+ },
+ "Q106654149": {
+  "en": [
+   "Yiddish Folk"
+  ],
+  "color": "#4b9829"
+ },
+ "Q60030725": {
+  "en": [
+   "Yodeling"
+  ],
+  "color": "#4b960c"
+ },
+ "Q744327": {
+  "en": [
+   "Yoik"
+  ],
+  "color": "#529929"
+ },
+ "Q8059887": {
+  "en": [
+   "Yu-Mex"
+  ],
+  "color": null
+ },
+ "Q3106448": {
+  "en": [
+   "Zamba"
+  ],
+  "color": "#549824"
+ },
+ "Q109715837": {
+  "en": [
+   "Zenonesque"
+  ],
+  "color": null
+ },
+ "Q196999": {
+  "en": [
+   "Zeuhl"
+  ],
+  "color": "#847e6e"
+ },
+ "Q10874829": {
+  "en": [
+   "Zhongguo Feng"
+  ],
+  "color": "#959516"
+ },
+ "Q8072085": {
+  "en": [
+   "Zim Hip Hop"
+  ],
+  "color": "#ae8c10"
+ },
+ "Q17108017": {
+  "en": [
+   "Zimdancehall"
+  ],
+  "color": "#bb8810"
+ },
+ "Q106654136": {
+  "en": [
+   "Zohioliin Duu"
+  ],
+  "color": null
+ },
+ "Q106654134": {
+  "en": [
+   "Zolo"
+  ],
+  "color": "#9e7437"
+ }
+}

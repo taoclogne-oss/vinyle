@@ -5,6 +5,7 @@
    id | Nom | Pays (ISO) | Ville | lon,lat | famille | années | ADN musical (·) | Artistes fondateurs (;) | Origine | photo (option)
    ===================================================================== */
 import {photoUrl} from "./photos";
+import {RAW_PLUS} from "./mondial-plus";
 import {t, tk, tc} from "../i18n/i18n";
 
 /** familles de genres : [id, nom, couleur] */
@@ -424,7 +425,9 @@ export interface WorldGenre {
 const hash = (s: string) => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
 const FAMC: Record<string, string> = Object.fromEntries(FAMILIES.map(f => [f[0], f[2]]));
 
-export const WORLD: WorldGenre[] = RAW.trim().split("\n").map(line => {
+/* + genres ajoutés le 06/12/2026 (mondial-plus.ts, liste Every Noise de Tao reconnue par Wikidata) : sans ADN ni histoire
+   écrits à la main, leur fiche montre l'article Wikipédia ; « ville » = le pays */
+export const WORLD: WorldGenre[] = (RAW.trim() + "\n" + RAW_PLUS.trim()).trim().split("\n").filter(l => l.split("|")[2]).map(line => {
   const [id, nom, pays, ville, ll, fam, annees, adn, fondateurs, origine, photo] = line.split("|");
   const ph = photo || (FAM_PH[fam] || FAM_PH.pop)[hash(id) % (FAM_PH[fam] || FAM_PH.pop).length];
   const m = /(\d{4})/.exec(annees);

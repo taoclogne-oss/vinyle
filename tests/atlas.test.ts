@@ -54,7 +54,7 @@ describe("écran Atlas", () => {
   it("s'ouvre sur le globe, la marque, les puces de décennie et le dock", async () => {
     const {V} = await freshAtlas();
     expect(V.querySelector(".gholder")).not.toBeNull();
-    expect(text(V, ".brand .kick")).toBe("Atlas · 10 scènes · 394 genres");
+    expect(text(V, ".brand .kick")).toMatch(/^Atlas · 10 scènes · \d{3,4} genres$/);   // 394 + genres ajoutés le 06/12
     const chips = [...V.querySelectorAll<HTMLButtonElement>(".a-decs .dchip")].map(b => b.textContent);
     expect(chips[0]).toBe("Toutes"); expect(chips).toContain("70s"); expect(chips).toContain("80s");
     expect([...V.querySelectorAll(".dbtn span")].map(s => s.textContent)).toEqual(["Ailleurs", "Avion"]);
@@ -144,10 +144,12 @@ describe("écran Atlas", () => {
   });
 });
 
-describe("Atlas mondial : 394 genres à leur ville d'origine", () => {
+describe("Atlas mondial : 394 genres à leur ville d'origine + genres ajoutés (06/12)", () => {
   it("données propres : pas de doublon avec les scènes signées, coordonnées et familles valides", async () => {
     const {WORLD, FAMILIES} = await import("../src/data/mondial");
-    expect(WORLD.length).toBe(394);
+    expect(WORLD.length).toBeGreaterThan(394);
+    expect(WORLD.filter(g => g.origine).length).toBe(394);                     // les 394 d'origine gardent leur histoire écrite
+    WORLD.forEach(g => expect(g.pays, g.id).toMatch(/^[A-Z]{2}$/));             // jamais de genre sans pays sur le globe
     const ids = WORLD.map(g => g.id); expect(new Set(ids).size).toBe(ids.length);
     ["citypop", "afrobeat", "reggae", "usjazz"].forEach(id => expect(ids).not.toContain(id));
     expect(WORLD.some(g => g.nom === "Scène locale")).toBe(false);              // plus d'entrées vides générées

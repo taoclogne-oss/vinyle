@@ -21,8 +21,11 @@ describe("fiches des genres traduites (lot 5)", () => {
         expect(f.length, `${l} : ${line}`).toBe(5);
         expect(FR.has(f[0]), `${l} : genre inconnu ${f[0]}`).toBe(true);
         expect(seen.has(f[0]), `${l} : ${f[0]} en double`).toBe(false); seen.add(f[0]);
-        expect(f[1] && f[2] && f[3] && f[4], `${l} : champ vide pour ${f[0]}`).toBeTruthy();
-        expect(f[3].split(" · ").length, `${l} : ADN de ${f[0]} (même nombre de mots-clés qu'en français)`).toBe(FR.get(f[0])!.a.length);
+        /* genres ajoutés le 06/12 (mondial-plus) : pas d'ADN ni d'histoire en français → champs vides attendus */
+        const plus = FR.get(f[0])!.a.length === 0 && !FR.get(f[0])!.o;
+        if (plus) expect(f[1] && f[2] && !f[3] && !f[4], `${l} : genre ajouté ${f[0]} (nom + pays, rien d'autre)`).toBeTruthy();
+        else expect(f[1] && f[2] && f[3] && f[4], `${l} : champ vide pour ${f[0]}`).toBeTruthy();
+        if (!plus) expect(f[3].split(" · ").length, `${l} : ADN de ${f[0]} (même nombre de mots-clés qu'en français)`).toBe(FR.get(f[0])!.a.length);
       }
       const missing = [...FR.keys()].filter(id => !seen.has(id));
       expect(missing, `${l} : genres sans traduction`).toEqual([]);

@@ -41,3 +41,7 @@ tools/mondial/wd-genres.json
 tools/mondial/candidats.json
 tools/mondial/verif-cache.json
 tools/mondial/relecture.txt
+
+# Atlas « plus » : copies de sécurité locales (06/12)
+tools/mondial-plus/*.avant.*
+tools/mondial-plus/pays-avant.json

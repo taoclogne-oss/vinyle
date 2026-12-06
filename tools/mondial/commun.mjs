@@ -12,8 +12,11 @@ const UA = {"User-Agent": "phono-catalogue/1.0 (prototype non commercial)", "Acc
 /** les 394 genres, lus directement dans le texte de mondial.ts */
 export function readWorld() {
   const src = fs.readFileSync(path.join(ROOT, "src/data/mondial.ts"), "utf8");
-  const raw = /const RAW = `([\s\S]*?)`/.exec(src)[1];
-  return raw.trim().split("\n").map(line => {
+  let raw = /const RAW = `([\s\S]*?)`/.exec(src)[1].trim();
+  /* + genres ajoutés le 06/12/2026 (src/data/mondial-plus.ts, tools/mondial-plus) ; sans pays = encore provisoires */
+  const plusF = path.join(ROOT, "src/data/mondial-plus.ts");
+  if (fs.existsSync(plusF)) { const m = /RAW_PLUS = `([\s\S]*?)`/.exec(fs.readFileSync(plusF, "utf8")); if (m && m[1].trim()) raw += "\n" + m[1].trim(); }
+  return raw.split("\n").map(line => {
     const [id, nom, pays, ville, ll, fam, annees, adn, fondateurs, origine] = line.split("|");
     const ys = (annees.match(/\d{4}/g) || []).map(Number);
     return {id, nom, pays, ville, fam, annees, debut: ys[0] || null, fin: ys[1] || null, adn, origine,

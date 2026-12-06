@@ -3,7 +3,7 @@ import {POPULARITE, popularite, rarete} from "../src/data/mondial-popularite";
 import {WORLD} from "../src/data/mondial";
 
 describe("popularité des genres mondiaux (fichier généré)", () => {
-  it("chacun des 394 genres a une note de 0 à 100, et rien d'autre", () => {
+  it("chaque genre (394 + ajoutés) a une note de 0 à 100, et rien d'autre", () => {
     expect(POPULARITE.size).toBe(WORLD.length);
     for (const g of WORLD) {
       const p = POPULARITE.get(g.id)!; expect(p).toBeTruthy();

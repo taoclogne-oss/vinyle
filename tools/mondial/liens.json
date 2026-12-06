@@ -3147,5 +3147,5900 @@
   "en": "Dub music",
   "sur": "proche",
   "score": 0.5
+ },
+ "albanianhiphop": {
+  "qid": "Q16357920",
+  "label": "hip-hop albanais",
+  "fr": "Hip-hop albanais",
+  "en": "Albanian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "argentinepunk": {
+  "qid": "Q21713208",
+  "label": "Punk argentin",
+  "fr": "Punk argentin",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "artpop": {
+  "qid": "Q25094849",
+  "label": "art pop",
+  "fr": "Art pop",
+  "en": "Art pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativepop": {
+  "qid": "Q95469495",
+  "label": "pop alternative",
+  "fr": "Pop alternative",
+  "en": "Alternative pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "arrochadeira": {
+  "qid": "Q100139647",
+  "label": "Arrochadeira",
+  "fr": "Arrochadeira",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativerock": {
+  "qid": "Q11366",
+  "label": "rock alternatif",
+  "fr": "Rock alternatif",
+  "en": "Alternative rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativemetal": {
+  "qid": "Q20378",
+  "label": "metal alternatif",
+  "fr": "Metal alternatif",
+  "en": "Alternative metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "austrianhiphop": {
+  "qid": "Q122772",
+  "label": "Hip-hop autrichien",
+  "fr": "Hip-hop autrichien",
+  "en": "Austrian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ambientmusic": {
+  "qid": "Q193207",
+  "label": "ambient",
+  "fr": "Ambient",
+  "en": "Ambient music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "artrock": {
+  "qid": "Q217467",
+  "label": "art rock",
+  "fr": "Art rock",
+  "en": "Art rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "acidrock": {
+  "qid": "Q236932",
+  "label": "acid rock",
+  "fr": "Acid rock",
+  "en": "Acid rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "acidhouse": {
+  "qid": "Q341364",
+  "label": "acid house",
+  "fr": "Acid house",
+  "en": "Acid house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "acidcore": {
+  "qid": "Q341396",
+  "label": "Acidcore",
+  "fr": "Acidcore",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativecountry": {
+  "qid": "Q438476",
+  "label": "country alternative",
+  "fr": "Country alternative",
+  "en": "Alternative country",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativehiphop": {
+  "qid": "Q438503",
+  "label": "hip-hop alternatif",
+  "fr": "Hip-hop alternatif",
+  "en": "Alternative hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "anarchopunk": {
+  "qid": "Q486365",
+  "label": "anarcho-punk",
+  "fr": "Anarcho-punk",
+  "en": "Anarcho-punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "antifolk": {
+  "qid": "Q574651",
+  "label": "anti-folk",
+  "fr": "Anti-folk",
+  "en": "Anti-folk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "artpunk": {
+  "qid": "Q659599",
+  "label": "Art punk",
+  "fr": "Art punk",
+  "en": "Art punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianhiphop": {
+  "qid": "Q783243",
+  "label": "rap australien",
+  "fr": "Hip-hop australien",
+  "en": "Australian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "avantgardejazz": {
+  "qid": "Q790188",
+  "label": "avant-garde jazz",
+  "fr": "Avant-garde jazz",
+  "en": "Avant-garde jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bakersfieldsound": {
+  "qid": "Q804401",
+  "label": "Bakersfield sound",
+  "fr": "Bakersfield sound",
+  "en": "Bakersfield sound",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "experimentalrock": {
+  "qid": "Q1641839",
+  "label": "rock expérimental",
+  "fr": "Rock expérimental",
+  "en": "Experimental rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "alternativedance": {
+  "qid": "Q2187392",
+  "label": "indie dance",
+  "fr": "Indie dance",
+  "en": "Alternative dance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ambienthouse": {
+  "qid": "Q2465085",
+  "label": "Ambient house",
+  "fr": "Ambient house",
+  "en": "Ambient house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "arrocha": {
+  "qid": "Q2863648",
+  "label": "Arrocha",
+  "fr": "Arrocha",
+  "en": "Arrocha",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "balearicbeat": {
+  "qid": "Q2866725",
+  "label": "Balearic beat",
+  "fr": "Balearic beat",
+  "en": "Balearic beat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "baiao": {
+  "qid": "Q2879962",
+  "label": "Baion",
+  "fr": "Baion",
+  "en": "Baião (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "atlantahiphop": {
+  "qid": "Q4816198",
+  "label": "scène hip-hop d'Atlanta",
+  "fr": "Scène hip-hop d'Atlanta",
+  "en": "Atlanta hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianhardcore": {
+  "qid": "Q4825017",
+  "label": "Australian hardcore",
+  "fr": "",
+  "en": "Australian hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianindieroc": {
+  "qid": "Q4825029",
+  "label": "Australian indie rock",
+  "fr": "",
+  "en": "Australian indie rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianjazz": {
+  "qid": "Q4825034",
+  "label": "Australian jazz",
+  "fr": "",
+  "en": "Australian jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianska": {
+  "qid": "Q4825221",
+  "label": "Australian ska",
+  "fr": "",
+  "en": "Australian ska",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "australianthrashme": {
+  "qid": "Q4825229",
+  "label": "Australian thrash metal",
+  "fr": "",
+  "en": "Australian thrash metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "azonto": {
+  "qid": "Q4832826",
+  "label": "Azonto",
+  "fr": "Azonto",
+  "en": "Azonto",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "baithakgana": {
+  "qid": "Q4848738",
+  "label": "baithak gana",
+  "fr": "",
+  "en": "Baithak Gana",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bangladeshihiphop": {
+  "qid": "Q4855476",
+  "label": "Hip-hop au Bangladesh",
+  "fr": "Hip-hop au Bangladesh",
+  "en": "Bangladeshi hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bangladeshirock": {
+  "qid": "Q4855483",
+  "label": "Bangladeshi rock",
+  "fr": "",
+  "en": "Bangladeshi rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "argentineheavymeta": {
+  "qid": "Q5893243",
+  "label": "Heavy metal argentin",
+  "fr": "Heavy metal argentin",
+  "en": "Argentine heavy metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bouyon": {
+  "qid": "Q4950496",
+  "label": "bouyon",
+  "fr": "Bouyon (musique)",
+  "en": "Bouyon music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianbass": {
+  "qid": "Q85748774",
+  "label": "Brazilian bass",
+  "fr": "",
+  "en": "Brazilian bass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brooklyndrill": {
+  "qid": "Q104847359",
+  "label": "Brooklyn drill",
+  "fr": "",
+  "en": "Brooklyn drill",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianjazz": {
+  "qid": "Q106508649",
+  "label": "Brazilian jazz",
+  "fr": "",
+  "en": "Brazilian jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bleeptechno": {
+  "qid": "Q106522080",
+  "label": "Bleep techno",
+  "fr": "Bleep techno",
+  "en": "Bleep techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "belgianhardcoretec": {
+  "qid": "Q112663444",
+  "label": "Techno hardcore belge",
+  "fr": "Techno hardcore belge",
+  "en": "Belgian hardcore techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brostep": {
+  "qid": "Q20903",
+  "label": "brostep",
+  "fr": "",
+  "en": "Brostep",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "baroquepop": {
+  "qid": "Q46046",
+  "label": "pop baroque",
+  "fr": "Pop baroque",
+  "en": "Baroque pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "blackmetal2": {
+  "qid": "Q132438",
+  "label": "black metal",
+  "fr": "Black metal",
+  "en": "Black metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bluesrock": {
+  "qid": "Q193355",
+  "label": "blues rock",
+  "fr": "Blues rock",
+  "en": "Blues rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "britishinvasion": {
+  "qid": "Q211418",
+  "label": "British Invasion",
+  "fr": "British Invasion",
+  "en": "British Invasion",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "boogiewoogie": {
+  "qid": "Q212952",
+  "label": "boogie-woogie",
+  "fr": "Boogie-woogie (musique)",
+  "en": "Boogie-woogie",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "boombap": {
+  "qid": "Q529742",
+  "label": "boom bap",
+  "fr": "Boom bap",
+  "en": "Boom bap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "berlinschoolofelec": {
+  "qid": "Q530750",
+  "label": "Berlin School",
+  "fr": "École de Berlin (musique électronique)",
+  "en": "Berlin School of electronic music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "breakbeat": {
+  "qid": "Q663519",
+  "label": "breakbeat",
+  "fr": "Breakbeat",
+  "en": "Breakbeat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bitpop": {
+  "qid": "Q773880",
+  "label": "bitpop",
+  "fr": "Bitpop",
+  "en": "Bitpop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bhajan": {
+  "qid": "Q854775",
+  "label": "bhajan",
+  "fr": "Bhajan",
+  "en": "Bhajan",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bigbeat": {
+  "qid": "Q858579",
+  "label": "big beat",
+  "fr": "Big beat",
+  "en": "Big beat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "boogaloo": {
+  "qid": "Q892958",
+  "label": "boogaloo",
+  "fr": "Boogaloo",
+  "en": "Boogaloo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "breakcore": {
+  "qid": "Q903735",
+  "label": "breakcore",
+  "fr": "Breakcore",
+  "en": "Breakcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "britishblues": {
+  "qid": "Q918542",
+  "label": "British blues boom",
+  "fr": "British blues boom",
+  "en": "British blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "boogierock": {
+  "qid": "Q2266376",
+  "label": "boogie rock",
+  "fr": "Boogie rock",
+  "en": "Boogie rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukbass": {
+  "qid": "Q2346991",
+  "label": "musique BASS",
+  "fr": "UK bass",
+  "en": "UK bass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brokenbeat": {
+  "qid": "Q2406633",
+  "label": "Broken beat",
+  "fr": "Broken beat",
+  "en": "Broken beat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brega": {
+  "qid": "Q2464314",
+  "label": "Brega",
+  "fr": "Brega (musique)",
+  "en": "Brega (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "belgianjazz": {
+  "qid": "Q2473848",
+  "label": "Jazz belge",
+  "fr": "Jazz belge",
+  "en": "Belgian jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bozlak": {
+  "qid": "Q2537800",
+  "label": "Bozlak",
+  "fr": "",
+  "en": "Bozlak",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianhiphop": {
+  "qid": "Q3135796",
+  "label": "Hip-hop au Brésil",
+  "fr": "Hip-hop brésilien",
+  "en": "Brazilian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "belgianrock": {
+  "qid": "Q3437819",
+  "label": "Rock belge",
+  "fr": "Rock belge",
+  "en": "Rock music in Belgium",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bostonhardcore": {
+  "qid": "Q3643031",
+  "label": "Boston hardcore",
+  "fr": "",
+  "en": "Boston hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "baltimoreclub": {
+  "qid": "Q4852979",
+  "label": "Baltimore club",
+  "fr": "Baltimore club",
+  "en": "Baltimore club",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "beachmusic": {
+  "qid": "Q4875789",
+  "label": "beach music",
+  "fr": "",
+  "en": "Beach music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bothyballad": {
+  "qid": "Q4948714",
+  "label": "bothy ballad",
+  "fr": "",
+  "en": "Bothy ballad",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bouncemusic": {
+  "qid": "Q4949812",
+  "label": "bounce music",
+  "fr": "Bounce music",
+  "en": "Bounce music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianthrashmet": {
+  "qid": "Q4958927",
+  "label": "Brazilian thrash metal",
+  "fr": "",
+  "en": "Brazilian thrash metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "britishdanceband": {
+  "qid": "Q4971320",
+  "label": "British dance band",
+  "fr": "",
+  "en": "British dance band",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "britishjazz": {
+  "qid": "Q4971384",
+  "label": "Jazz britannique",
+  "fr": "Jazz britannique",
+  "en": "British jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "britishsoul": {
+  "qid": "Q4971454",
+  "label": "British soul",
+  "fr": "",
+  "en": "British soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianpunkrock": {
+  "qid": "Q7260407",
+  "label": "punk brésilien",
+  "fr": "Punk brésilien",
+  "en": "Punk in Brazil",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bregapop": {
+  "qid": "Q8251828",
+  "label": "brega pop",
+  "fr": "",
+  "en": "Brega pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "battlerap": {
+  "qid": "Q12302979",
+  "label": "battle",
+  "fr": "Battle (confrontation artistique)",
+  "en": "Battle rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "blackgaze": {
+  "qid": "Q16855754",
+  "label": "blackgaze",
+  "fr": "Blackgaze",
+  "en": "Blackgaze",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicanopunk": {
+  "qid": "Q17176205",
+  "label": "Chicano punk",
+  "fr": "Chicano punk",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cambodianrock": {
+  "qid": "Q60745864",
+  "label": "Cambodian rock",
+  "fr": "",
+  "en": "Cambodian rock (1960s–1970s)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagodrill": {
+  "qid": "Q115691081",
+  "label": "Chicago drill",
+  "fr": "",
+  "en": "Chicago drill",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "colombianhiphop": {
+  "qid": "Q131535007",
+  "label": "Colombian hip-hop",
+  "fr": "",
+  "en": "Colombian hip hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jazzinchina": {
+  "qid": "Q131561911",
+  "label": "Jazz in China",
+  "fr": "",
+  "en": "Jazz in China",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianpunk": {
+  "qid": "Q63885",
+  "label": "Punk chrétien",
+  "fr": "Punk chrétien",
+  "en": "Christian punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chiptune": {
+  "qid": "Q135637",
+  "label": "chiptune",
+  "fr": "Chiptune",
+  "en": "Chiptune",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "canadianhiphop": {
+  "qid": "Q469630",
+  "label": "Hip-hop canadien",
+  "fr": "Hip-hop canadien",
+  "en": "Canadian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "coco": {
+  "qid": "Q502448",
+  "label": "coco",
+  "fr": "",
+  "en": "Coco (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "comedyhiphop": {
+  "qid": "Q602646",
+  "label": "comedy hip hop",
+  "fr": "Comedy hip hop",
+  "en": "Comedy hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "canterburyscene": {
+  "qid": "Q727803",
+  "label": "école de Canterbury",
+  "fr": "École de Canterbury",
+  "en": "Canterbury scene",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chineseopera": {
+  "qid": "Q737994",
+  "label": "opéra chinois",
+  "fr": "Opéra chinois",
+  "en": "Chinese opera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianrock": {
+  "qid": "Q753520",
+  "label": "rock chrétien",
+  "fr": "Rock chrétien",
+  "en": "Christian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianmetal": {
+  "qid": "Q822914",
+  "label": "metal chrétien",
+  "fr": "Metal chrétien",
+  "en": "Christian metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bubblegummusic": {
+  "qid": "Q997481",
+  "label": "bubblegum pop",
+  "fr": "Bubblegum pop",
+  "en": "Bubblegum music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cajunmusic": {
+  "qid": "Q1026089",
+  "label": "musique cadienne",
+  "fr": "Musique cadienne",
+  "en": "Cajun music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "carimbo": {
+  "qid": "Q1036183",
+  "label": "carimbo",
+  "fr": "Carimbo",
+  "en": "Carimbó",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagoblues": {
+  "qid": "Q1071873",
+  "label": "Chicago blues",
+  "fr": "Chicago blues",
+  "en": "Chicago blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagohouse2": {
+  "qid": "Q1071961",
+  "label": "Chicago house",
+  "fr": "Chicago house",
+  "en": "Chicago house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagosoul": {
+  "qid": "Q1269729",
+  "label": "Chicago soul",
+  "fr": "Chicago soul",
+  "en": "Chicago soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "classicfemaleblues": {
+  "qid": "Q1309336",
+  "label": "blues féminin",
+  "fr": "Blues féminin",
+  "en": "Classic female blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "contemporarychrist": {
+  "qid": "Q1379958",
+  "label": "musique chrétienne contemporaine",
+  "fr": "Musique chrétienne contemporaine",
+  "en": "Contemporary Christian music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicanorap": {
+  "qid": "Q1399695",
+  "label": "chicano rap",
+  "fr": "Chicano rap",
+  "en": "Chicano rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "celticpunk": {
+  "qid": "Q1990122",
+  "label": "punk celtique",
+  "fr": "Punk celtique",
+  "en": "Celtic punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bubblegumdance": {
+  "qid": "Q2076779",
+  "label": "Bubblegum dance",
+  "fr": "Bubblegum dance",
+  "en": "Bubblegum dance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianhardcore": {
+  "qid": "Q2225757",
+  "label": "Christcore",
+  "fr": "Hardcore chrétien",
+  "en": "Christian hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianhiphop": {
+  "qid": "Q2238236",
+  "label": "hip-hop chrétien",
+  "fr": "Hip-hop chrétien",
+  "en": "Christian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "choppedandscrewed": {
+  "qid": "Q2261628",
+  "label": "chopped and screwed",
+  "fr": "Chopped and screwed",
+  "en": "Chopped and screwed",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "celticmetal": {
+  "qid": "Q2525544",
+  "label": "Metal celtique",
+  "fr": "Metal celtique",
+  "en": "Celtic metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chillwave": {
+  "qid": "Q2626684",
+  "label": "chillwave",
+  "fr": "Chillwave",
+  "en": "Chillwave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagohiphop": {
+  "qid": "Q2963337",
+  "label": "Chicago hip-hop",
+  "fr": "Scène hip-hop de Chicago",
+  "en": "Chicago hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "campursari": {
+  "qid": "Q3274667",
+  "label": "campursari",
+  "fr": "",
+  "en": "Campursari",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "quebradita": {
+  "qid": "Q3413969",
+  "label": "Quebradita",
+  "fr": "Quebradita",
+  "en": "Quebradita",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "canadianrock": {
+  "qid": "Q3437821",
+  "label": "rock canadien",
+  "fr": "Rock canadien",
+  "en": "Rock music of Canada",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chileanrock": {
+  "qid": "Q3437823",
+  "label": "rock chilien",
+  "fr": "Rock chilien",
+  "en": "Chilean rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chicagohardcore": {
+  "qid": "Q3476584",
+  "label": "Scène hardcore de Chicago",
+  "fr": "Scène hardcore de Chicago",
+  "en": "Chicago hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bulgarianhiphop": {
+  "qid": "Q4996252",
+  "label": "Hip-hop bulgare",
+  "fr": "Hip-hop bulgare",
+  "en": "Bulgarian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "canadianblues": {
+  "qid": "Q5030714",
+  "label": "Canadian blues",
+  "fr": "",
+  "en": "Canadian blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chinesehiphop": {
+  "qid": "Q5100799",
+  "label": "Hip-hop chinois",
+  "fr": "Hip-hop chinois",
+  "en": "Chinese hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianalternati": {
+  "qid": "Q5110298",
+  "label": "rock alternatif chrétien",
+  "fr": "Rock alternatif chrétien",
+  "en": "Christian alternative rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "colombianrock": {
+  "qid": "Q5147976",
+  "label": "rock colombien",
+  "fr": "Rock colombien",
+  "en": "Colombian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cancionmelodica": {
+  "qid": "Q5747258",
+  "label": "chanson mélodique",
+  "fr": "",
+  "en": "Canción melódica",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cantealentejano": {
+  "qid": "Q19754215",
+  "label": "cante alentejano",
+  "fr": "Cante alentejano",
+  "en": "Cante Alentejano",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "conscioushiphop": {
+  "qid": "Q141459",
+  "label": "conscious hip-hop",
+  "fr": "",
+  "en": "Conscious hip hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cuarteto": {
+  "qid": "Q155119",
+  "label": "cuarteto",
+  "fr": "Cuarteto",
+  "en": "Cuarteto",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dancepop": {
+  "qid": "Q211756",
+  "label": "dance-pop",
+  "fr": "Dance-pop",
+  "en": "Dance-pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cooljazz": {
+  "qid": "Q327547",
+  "label": "cool jazz",
+  "fr": "Cool jazz",
+  "en": "Cool jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deathcore": {
+  "qid": "Q475221",
+  "label": "deathcore",
+  "fr": "Deathcore",
+  "en": "Deathcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deathmetal": {
+  "qid": "Q483251",
+  "label": "death metal",
+  "fr": "Death metal",
+  "en": "Death metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "coupedecale2": {
+  "qid": "Q513357",
+  "label": "coupé-décalé",
+  "fr": "Coupé-décalé",
+  "en": "Coupé-décalé",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "countryrock": {
+  "qid": "Q613408",
+  "label": "country rock",
+  "fr": "Country rock",
+  "en": "Country rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "countryblues": {
+  "qid": "Q649823",
+  "label": "blues traditionnel",
+  "fr": "Blues traditionnel",
+  "en": "Country blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "darkambient": {
+  "qid": "Q756956",
+  "label": "dark ambient",
+  "fr": "Dark ambient",
+  "en": "Dark ambient",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "crustpunk": {
+  "qid": "Q825769",
+  "label": "crust punk",
+  "fr": "Crust punk",
+  "en": "Crust punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "corrido": {
+  "qid": "Q869210",
+  "label": "corrido",
+  "fr": "Corrido",
+  "en": "Corrido",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deathgrind": {
+  "qid": "Q888612",
+  "label": "deathgrind",
+  "fr": "Deathgrind",
+  "en": "Deathgrind",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "crossoverthrash": {
+  "qid": "Q932977",
+  "label": "crossover thrash",
+  "fr": "Crossover thrash",
+  "en": "Crossover thrash",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "crunk": {
+  "qid": "Q936573",
+  "label": "crunk",
+  "fr": "Crunk",
+  "en": "Crunk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dbeat": {
+  "qid": "Q1151260",
+  "label": "D-beat",
+  "fr": "D-beat",
+  "en": "D-beat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "darkrock": {
+  "qid": "Q1166218",
+  "label": "dark rock",
+  "fr": "Dark rock",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "darkstep": {
+  "qid": "Q1166321",
+  "label": "darkstep",
+  "fr": "Darkstep",
+  "en": "Darkstep",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "comedyrock": {
+  "qid": "Q1391336",
+  "label": "comedy rock",
+  "fr": "Comedy rock",
+  "en": "Comedy rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dancepunk": {
+  "qid": "Q1643549",
+  "label": "dance-punk",
+  "fr": "Dance-punk",
+  "en": "Dance-punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deathdoom": {
+  "qid": "Q2089511",
+  "label": "death-doom",
+  "fr": "Death-doom",
+  "en": "Death-doom",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cowpunk": {
+  "qid": "Q2268922",
+  "label": "cowpunk",
+  "fr": "Cowpunk",
+  "en": "Cowpunk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "countrypop": {
+  "qid": "Q2280497",
+  "label": "country pop",
+  "fr": "Country pop",
+  "en": "Country pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dancerock": {
+  "qid": "Q2281409",
+  "label": "dance-rock",
+  "fr": "Dance-rock",
+  "en": "Dance-rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "countryrap": {
+  "qid": "Q2706919",
+  "label": "country rap",
+  "fr": "Country rap",
+  "en": "Country rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cybermetal": {
+  "qid": "Q3008122",
+  "label": "Cyber Metal",
+  "fr": "Cyber metal",
+  "en": "Cyber metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "croatianrock": {
+  "qid": "Q3437826",
+  "label": "Rock croate",
+  "fr": "Rock croate",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "danishrock": {
+  "qid": "Q3437827",
+  "label": "Rock danois",
+  "fr": "Rock danois",
+  "en": "Rock music in Denmark",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "czechrock": {
+  "qid": "Q3437882",
+  "label": "Rock tchèque",
+  "fr": "Rock tchèque",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "czechhiphop": {
+  "qid": "Q3506890",
+  "label": "Czech hip hop",
+  "fr": "",
+  "en": "Czech hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christiancountrymu": {
+  "qid": "Q5110317",
+  "label": "Musique country chrétienne",
+  "fr": "Musique country chrétienne",
+  "en": "Christian country music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cumbiaboliviana": {
+  "qid": "Q5794674",
+  "label": "Cumbia bolivienne",
+  "fr": "Cumbia bolivienne",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "chileancumbia": {
+  "qid": "Q5794676",
+  "label": "Cumbia chilienne",
+  "fr": "Cumbia chilienne",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cumbiasalvadorena": {
+  "qid": "Q5794686",
+  "label": "Cumbia salvadorienne",
+  "fr": "Cumbia salvadorienne",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "peruviancumbia": {
+  "qid": "Q7171184",
+  "label": "Cumbia péruvienne",
+  "fr": "Cumbia péruvienne",
+  "en": "Peruvian cumbia",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "copla": {
+  "qid": "Q15042720",
+  "label": "copla",
+  "fr": "Copla andalouse",
+  "en": "Copla (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "croatianhiphop": {
+  "qid": "Q25110284",
+  "label": "Croatian hip hop",
+  "fr": "",
+  "en": "Croatian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "koplo": {
+  "qid": "Q31174954",
+  "label": "koplo",
+  "fr": "",
+  "en": "Koplo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "contemporaryfolkmu": {
+  "qid": "Q106298881",
+  "label": "musique folk",
+  "fr": "Folk contemporain",
+  "en": "Contemporary folk music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "crackrocksteady": {
+  "qid": "Q116148184",
+  "label": "crack rock steady",
+  "fr": "",
+  "en": "Crack rock steady",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "denpasong": {
+  "qid": "Q11660484",
+  "label": "Denpa",
+  "fr": "Denpa (musique)",
+  "en": "Denpa (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "emorap": {
+  "qid": "Q12362064",
+  "label": "rap emo",
+  "fr": "Rap emo",
+  "en": "Emo rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "drill": {
+  "qid": "Q15697534",
+  "label": "drill",
+  "fr": "Drill (musique)",
+  "en": "Drill music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "epadunk": {
+  "qid": "Q115890848",
+  "label": "epadunk",
+  "fr": "",
+  "en": "Epadunk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "germanrock": {
+  "qid": "Q24383",
+  "label": "rock allemand",
+  "fr": "Rock allemand",
+  "en": "Rock music in Germany",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "digitalhardcore": {
+  "qid": "Q56580",
+  "label": "Digital hardcore",
+  "fr": "Digital hardcore",
+  "en": "Digital hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "doommetal": {
+  "qid": "Q186170",
+  "label": "doom metal",
+  "fr": "Doom metal",
+  "en": "Doom metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "electropop": {
+  "qid": "Q188450",
+  "label": "electropop",
+  "fr": "Electropop",
+  "en": "Electropop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "electronicrock": {
+  "qid": "Q325504",
+  "label": "rock électronique",
+  "fr": "Rock électronique",
+  "en": "Electronic rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dreampop": {
+  "qid": "Q592330",
+  "label": "dream pop",
+  "fr": "Dream pop",
+  "en": "Dream pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "electricblues": {
+  "qid": "Q640097",
+  "label": "blues électrique",
+  "fr": "Blues électrique",
+  "en": "Electric blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dronemusic": {
+  "qid": "Q650316",
+  "label": "drone",
+  "fr": "Drone (musique)",
+  "en": "Drone music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "easylistening": {
+  "qid": "Q848399",
+  "label": "easy listening",
+  "fr": "Easy listening",
+  "en": "Easy listening",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "eastcoasthiphop": {
+  "qid": "Q876171",
+  "label": "rap East Coast",
+  "fr": "Rap East Coast",
+  "en": "East Coast hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "detroitrock": {
+  "qid": "Q904500",
+  "label": "Scène rock de Détroit",
+  "fr": "Scène rock de Détroit",
+  "en": "Detroit rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "duranguense": {
+  "qid": "Q907799",
+  "label": "Pasito duranguense",
+  "fr": "Pasito duranguense",
+  "en": "Duranguense",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dubpoetry": {
+  "qid": "Q1113204",
+  "label": "poésie dub",
+  "fr": "Dub poetry",
+  "en": "Dub poetry",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deltablues": {
+  "qid": "Q1127539",
+  "label": "Delta blues",
+  "fr": "Delta blues",
+  "en": "Delta blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "upliftingtrance": {
+  "qid": "Q1136765",
+  "label": "uplifting trance",
+  "fr": "Uplifting trance",
+  "en": "Uplifting trance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deathrock": {
+  "qid": "Q1164252",
+  "label": "death rock",
+  "fr": "Death rock",
+  "en": "Deathrock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dubtechno": {
+  "qid": "Q1262781",
+  "label": "dub techno",
+  "fr": "Dub techno",
+  "en": "Dub techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "earlyreggae": {
+  "qid": "Q1277532",
+  "label": "Early reggae",
+  "fr": "Early reggae",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dreamtrance": {
+  "qid": "Q1339027",
+  "label": "dream house",
+  "fr": "Dream trance",
+  "en": "Dream trance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "electroindustrial": {
+  "qid": "Q1403744",
+  "label": "électro-indus",
+  "fr": "Électro-industriel",
+  "en": "Electro-industrial",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dronemetal": {
+  "qid": "Q1433387",
+  "label": "drone doom",
+  "fr": "Drone doom",
+  "en": "Drone metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dutchhiphop": {
+  "qid": "Q1973965",
+  "label": "hip hop néerlandais",
+  "fr": "Nederhop",
+  "en": "Dutch hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "electronicore": {
+  "qid": "Q2084353",
+  "label": "electronicore",
+  "fr": "Electronicore",
+  "en": "Electronicore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dutchpunk": {
+  "qid": "Q2101808",
+  "label": "Punk néerlandais",
+  "fr": "Punk néerlandais",
+  "en": "Dutch Punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "djent": {
+  "qid": "Q2532560",
+  "label": "djent",
+  "fr": "Djent",
+  "en": "Djent",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dutchjazz": {
+  "qid": "Q2558340",
+  "label": "Jazz néerlandais",
+  "fr": "Jazz néerlandais",
+  "en": "Dutch jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "divahouse": {
+  "qid": "Q3032212",
+  "label": "Diva house",
+  "fr": "Diva house",
+  "en": "Diva house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "easycore": {
+  "qid": "Q3046632",
+  "label": "easycore",
+  "fr": "Easycore",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dutchrock": {
+  "qid": "Q3437864",
+  "label": "Rock néerlandais",
+  "fr": "Rock néerlandais",
+  "en": "Rock music in the Netherlands",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "desihiphop": {
+  "qid": "Q5264196",
+  "label": "Desi hip hop",
+  "fr": "Desi hip hop",
+  "en": "Desi hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "egyptianhiphop": {
+  "qid": "Q5348475",
+  "label": "Egyptian hip-hop",
+  "fr": "",
+  "en": "Egyptian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dmvhiphop": {
+  "qid": "Q7293809",
+  "label": "DMV",
+  "fr": "DMV (musique)",
+  "en": "DMV hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "finnishjazz": {
+  "qid": "Q107365602",
+  "label": "Finnish jazz",
+  "fr": "",
+  "en": "Finnish jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "folkrock": {
+  "qid": "Q186472",
+  "label": "folk rock",
+  "fr": "Folk rock",
+  "en": "Folk rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "etherealwave": {
+  "qid": "Q284543",
+  "label": "heavenly voices",
+  "fr": "Heavenly voices",
+  "en": "Ethereal wave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "folkmetal": {
+  "qid": "Q484179",
+  "label": "folk metal",
+  "fr": "Folk metal",
+  "en": "Folk metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gaitazuliana": {
+  "qid": "Q535328",
+  "label": "Gaita zuliana",
+  "fr": "Gaita zuliana",
+  "en": "Gaita zuliana",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "freestylemusic": {
+  "qid": "Q655514",
+  "label": "freestyle",
+  "fr": "Freestyle (genre musical)",
+  "en": "Freestyle music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frenchopera": {
+  "qid": "Q662073",
+  "label": "opéra français",
+  "fr": "Opéra français",
+  "en": "French opera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkmetal": {
+  "qid": "Q667659",
+  "label": "funk metal",
+  "fr": "Funk metal",
+  "en": "Funk metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gangstarap": {
+  "qid": "Q753679",
+  "label": "gangsta rap",
+  "fr": "Gangsta rap",
+  "en": "Gangsta rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkrock": {
+  "qid": "Q835891",
+  "label": "funk rock",
+  "fr": "Funk rock",
+  "en": "Funk rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "eurobeat": {
+  "qid": "Q848852",
+  "label": "Eurobeat",
+  "fr": "Eurobeat",
+  "en": "Eurobeat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gfunk": {
+  "qid": "Q1045541",
+  "label": "gangsta funk",
+  "fr": "G-funk",
+  "en": "G-funk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "folkpunk": {
+  "qid": "Q1425661",
+  "label": "punk folk",
+  "fr": "Punk folk",
+  "en": "Folk punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "floridadeathmetal": {
+  "qid": "Q1430045",
+  "label": "Florida death metal",
+  "fr": "",
+  "en": "Florida death metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "folktronica": {
+  "qid": "Q1435509",
+  "label": "folktronica",
+  "fr": "Folktronica",
+  "en": "Folktronica",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frenchcore": {
+  "qid": "Q1455487",
+  "label": "Frenchcore",
+  "fr": "Frenchcore",
+  "en": "Frenchcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frevo": {
+  "qid": "Q1455932",
+  "label": "Frevo",
+  "fr": "Frevo",
+  "en": "Frevo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "psychedelicfolk": {
+  "qid": "Q1500364",
+  "label": "Folk psychédélique",
+  "fr": "Folk psychédélique",
+  "en": "Psychedelic folk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "experimentalmusic": {
+  "qid": "Q1640319",
+  "label": "musique expérimentale",
+  "fr": "Musique expérimentale",
+  "en": "Experimental music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "freeformhardcore": {
+  "qid": "Q2181965",
+  "label": "Freeform hardcore",
+  "fr": "Freeform hardcore",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "freakbeat": {
+  "qid": "Q2607836",
+  "label": "Freakbeat",
+  "fr": "Freakbeat",
+  "en": "Freakbeat",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frenchpunk": {
+  "qid": "Q3410854",
+  "label": "punk français",
+  "fr": "Punk français",
+  "en": "French punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "basquerock": {
+  "qid": "Q3437814",
+  "label": "Rock basque",
+  "fr": "Rock basque",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "estonianrock": {
+  "qid": "Q3437834",
+  "label": "Rock estonien",
+  "fr": "Rock estonien",
+  "en": "Rock music in Estonia",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frenchrock": {
+  "qid": "Q3437841",
+  "label": "rock français",
+  "fr": "Rock français",
+  "en": "Rock music in France",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "finnishhiphop": {
+  "qid": "Q3785730",
+  "label": "Hip-hop finlandais",
+  "fr": "Hip-hop finlandais",
+  "en": "Finnish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "coimbrafado": {
+  "qid": "Q5141514",
+  "label": "Fado de Coimbra",
+  "fr": "Fado de Coimbra",
+  "en": "Coimbra fado",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "experimentalhiphop": {
+  "qid": "Q5421158",
+  "label": "hip-hop expérimental",
+  "fr": "Hip-hop expérimental",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "footwork": {
+  "qid": "Q5466607",
+  "label": "footwork",
+  "fr": "Footwork (musique)",
+  "en": "Footwork (genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "frenchjazz": {
+  "qid": "Q5502277",
+  "label": "jazz français",
+  "fr": "Jazz français",
+  "en": "French jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "futuregarage": {
+  "qid": "Q5510816",
+  "label": "Future garage",
+  "fr": "Future garage",
+  "en": "Future garage",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "forropedeserra": {
+  "qid": "Q10283583",
+  "label": "Forró pé de serra",
+  "fr": "Forró pé de serra",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkmelody": {
+  "qid": "Q10286515",
+  "label": "Funk melody",
+  "fr": "Funk melody",
+  "en": "Funk melody",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkostentacao": {
+  "qid": "Q15893013",
+  "label": "Funk ostentação",
+  "fr": "Funk ostentação",
+  "en": "Funk ostentação",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "futurehouse": {
+  "qid": "Q20021059",
+  "label": "future house",
+  "fr": "Future house",
+  "en": "Future house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardcorepunk": {
+  "qid": "Q10922",
+  "label": "punk hardcore",
+  "fr": "Punk hardcore",
+  "en": "Hardcore punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "glamrock": {
+  "qid": "Q76092",
+  "label": "glam rock",
+  "fr": "Glam rock",
+  "en": "Glam rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardrock": {
+  "qid": "Q83270",
+  "label": "hard rock",
+  "fr": "Hard rock",
+  "en": "Hard rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gothicmetal": {
+  "qid": "Q178145",
+  "label": "metal gothique",
+  "fr": "Metal gothique",
+  "en": "Gothic metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardbop": {
+  "qid": "Q181010",
+  "label": "hard bop",
+  "fr": "Hard bop",
+  "en": "Hard bop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "grindcore": {
+  "qid": "Q188534",
+  "label": "grindcore",
+  "fr": "Grindcore",
+  "en": "Grindcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "glammetal": {
+  "qid": "Q188539",
+  "label": "glam metal",
+  "fr": "Glam metal",
+  "en": "Glam metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "garagerock": {
+  "qid": "Q211573",
+  "label": "garage rock",
+  "fr": "Garage rock",
+  "en": "Garage rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "groovemetal": {
+  "qid": "Q241662",
+  "label": "groove metal",
+  "fr": "Groove metal",
+  "en": "Groove metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "germanjazz": {
+  "qid": "Q280955",
+  "label": "jazz en Allemagne",
+  "fr": "Jazz allemand",
+  "en": "German jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "happyhardcore": {
+  "qid": "Q339906",
+  "label": "Happy hardcore",
+  "fr": "Happy hardcore",
+  "en": "Happy hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardcore": {
+  "qid": "Q388906",
+  "label": "hardcore techno",
+  "fr": "Techno hardcore",
+  "en": "Hardcore (electronic dance music genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "germanopera": {
+  "qid": "Q470610",
+  "label": "opéra allemand",
+  "fr": "Opéra allemand",
+  "en": "Opera in German",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gothicrock": {
+  "qid": "Q485395",
+  "label": "rock gothique",
+  "fr": "Rock gothique",
+  "en": "Gothic rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hiphouse": {
+  "qid": "Q601235",
+  "label": "hip house",
+  "fr": "Hip-house",
+  "en": "Hip house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hinrg": {
+  "qid": "Q606393",
+  "label": "Hi-NRG",
+  "fr": "Hi-NRG",
+  "en": "Hi-NRG",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "handsup": {
+  "qid": "Q733804",
+  "label": "handsup",
+  "fr": "Hands up",
+  "en": "Hands up (music genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "heartlandrock": {
+  "qid": "Q747717",
+  "label": "heartland rock",
+  "fr": "Heartland rock",
+  "en": "Heartland rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardtrance": {
+  "qid": "Q832665",
+  "label": "hard trance",
+  "fr": "Hard trance",
+  "en": "Hard trance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardcorehiphop": {
+  "qid": "Q966564",
+  "label": "rap hardcore",
+  "fr": "Rap hardcore",
+  "en": "Hardcore hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "glitch": {
+  "qid": "Q1100989",
+  "label": "glitch",
+  "fr": "Glitch (musique)",
+  "en": "Glitch (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "glampunk": {
+  "qid": "Q1123745",
+  "label": "glam punk",
+  "fr": "Glam punk",
+  "en": "Glam punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "goregrind": {
+  "qid": "Q1147692",
+  "label": "goregrind",
+  "fr": "Goregrind",
+  "en": "Goregrind",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "guggenmusik": {
+  "qid": "Q1399566",
+  "label": "Guggenmusik",
+  "fr": "Guggenmusik",
+  "en": "Guggenmusik",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ghettotech": {
+  "qid": "Q1521688",
+  "label": "Ghettotech",
+  "fr": "Ghettotech",
+  "en": "Ghettotech",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardhouse": {
+  "qid": "Q1585015",
+  "label": "hard house",
+  "fr": "Hard house",
+  "en": "UK hard house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "germanpunk": {
+  "qid": "Q2118402",
+  "label": "punk allemand",
+  "fr": "Punk allemand",
+  "en": "German punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "garagepunk": {
+  "qid": "Q2296495",
+  "label": "garage punk",
+  "fr": "Garage punk",
+  "en": "Garage punk (fusion genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "geekrock": {
+  "qid": "Q2324411",
+  "label": "Geek rock",
+  "fr": "Geek rock",
+  "en": "Geek rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "poprap": {
+  "qid": "Q2572585",
+  "label": "pop rap",
+  "fr": "Pop-rap",
+  "en": "Pop rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gypsypunk": {
+  "qid": "Q2715283",
+  "label": "Gypsy punk",
+  "fr": "Gypsy punk",
+  "en": "Gypsy punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "teutonicthrashmeta": {
+  "qid": "Q2902385",
+  "label": "Thrash metal allemand",
+  "fr": "Thrash metal allemand",
+  "en": "Teutonic thrash metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardtechno": {
+  "qid": "Q3084222",
+  "label": "Hardtechno",
+  "fr": "Hardtechno",
+  "en": "Hard techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "glitchhop": {
+  "qid": "Q3108920",
+  "label": "Glitch-hop",
+  "fr": "Glitch-hop",
+  "en": "Glitch hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gospelblues": {
+  "qid": "Q3111428",
+  "label": "Gospel blues",
+  "fr": "Gospel blues",
+  "en": "Gospel blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hiphoptuga": {
+  "qid": "Q3135807",
+  "label": "Hip hop Tuga",
+  "fr": "Hip-hop tuga",
+  "en": "Hip-hop tuga",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "greekrock": {
+  "qid": "Q3437842",
+  "label": "Rock grec",
+  "fr": "Rock grec",
+  "en": "Rock music in Greece",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gospelreggae": {
+  "qid": "Q3931695",
+  "label": "reggae gospel",
+  "fr": "Reggae gospel",
+  "en": "Gospel reggae",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "greekpunk": {
+  "qid": "Q5602044",
+  "label": "Greek punk",
+  "fr": "",
+  "en": "Greek punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "grupera": {
+  "qid": "Q5612172",
+  "label": "Grupera",
+  "fr": "Grupera",
+  "en": "Grupera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "himenetarava": {
+  "qid": "Q5765288",
+  "label": "Himene tarava",
+  "fr": "",
+  "en": "Himene tarava",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hongkonghiphop": {
+  "qid": "Q5895294",
+  "label": "Hip-hop de Hong-Kong",
+  "fr": "",
+  "en": "Hong Kong hip hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "greekhiphop": {
+  "qid": "Q12876996",
+  "label": "Hip-hop grec",
+  "fr": "Hip-hop grec",
+  "en": "Greek hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "haitiangospel": {
+  "qid": "Q17004101",
+  "label": "Haitian Gospel",
+  "fr": "",
+  "en": "Haitian gospel",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "christianrb": {
+  "qid": "Q18391540",
+  "label": "Christian R&B",
+  "fr": "",
+  "en": "Christian R&B",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nerdfolk": {
+  "qid": "Q19672555",
+  "label": "nerd-folk",
+  "fr": "",
+  "en": "Nerd-folk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hardbass": {
+  "qid": "Q28458027",
+  "label": "hardbass",
+  "fr": "Hardbass",
+  "en": "Hardbass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "housemusic": {
+  "qid": "Q20502",
+  "label": "house",
+  "fr": "House music",
+  "en": "House music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jazzfunk": {
+  "qid": "Q38656",
+  "label": "jazz-funk",
+  "fr": "Jazz-funk",
+  "en": "Jazz-funk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "industrialmetal": {
+  "qid": "Q208494",
+  "label": "metal industriel",
+  "fr": "Metal industriel",
+  "en": "Industrial metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "industrialmusic": {
+  "qid": "Q487965",
+  "label": "musique industrielle",
+  "fr": "Musique industrielle",
+  "en": "Industrial music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "italianopera": {
+  "qid": "Q785522",
+  "label": "opéra italien",
+  "fr": "Opéra italien",
+  "en": "Italian opera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "horrorpunk": {
+  "qid": "Q830325",
+  "label": "Horror punk",
+  "fr": "Horror punk",
+  "en": "Horror punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "industrialrock": {
+  "qid": "Q968730",
+  "label": "rock industriel",
+  "fr": "Rock industriel",
+  "en": "Industrial rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "humppa": {
+  "qid": "Q1051575",
+  "label": "humppa",
+  "fr": "Humppa",
+  "en": "Humppa",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "horrorcore": {
+  "qid": "Q1139136",
+  "label": "Horrorcore",
+  "fr": "Horrorcore",
+  "en": "Horrorcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "janglepop": {
+  "qid": "Q1190565",
+  "label": "jangle pop",
+  "fr": "Jangle pop",
+  "en": "Jangle pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "indiefolk": {
+  "qid": "Q1317816",
+  "label": "indie folk",
+  "fr": "Indie folk",
+  "en": "Indie folk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "japaneseska": {
+  "qid": "Q1386554",
+  "label": "Japanese ska",
+  "fr": "",
+  "en": "Japanese ska",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "instrumentalrock": {
+  "qid": "Q1650296",
+  "label": "rock instrumental",
+  "fr": "Rock instrumental",
+  "en": "Instrumental rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "illbient": {
+  "qid": "Q1658757",
+  "label": "Illbient",
+  "fr": "Illbient",
+  "en": "Illbient",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "irishrebelsong": {
+  "qid": "Q1672918",
+  "label": "musique rebelle irlandaise",
+  "fr": "Musique rebelle irlandaise",
+  "en": "Irish rebel song",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "houstonhiphop": {
+  "qid": "Q1849006",
+  "label": "Scène hip-hop de Houston",
+  "fr": "Scène hip-hop de Houston",
+  "en": "Houston hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "industrialhiphop": {
+  "qid": "Q2004156",
+  "label": "Industrial hip-hop",
+  "fr": "Hip-hop industriel",
+  "en": "Industrial hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "huayno": {
+  "qid": "Q2307786",
+  "label": "huayno",
+  "fr": "Huayno",
+  "en": "Huayno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "huapango": {
+  "qid": "Q3089524",
+  "label": "huapango",
+  "fr": "Huapango",
+  "en": "Huapango",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jcore": {
+  "qid": "Q3098078",
+  "label": "J-core",
+  "fr": "J-core",
+  "en": "J-core",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "honkytonk": {
+  "qid": "Q3140141",
+  "label": "honky tonk",
+  "fr": "Honky tonk (musique)",
+  "en": "Honky tonk music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "icelandicrockmusic": {
+  "qid": "Q3437852",
+  "label": "Rock islandais",
+  "fr": "Rock islandais",
+  "en": "Rock music in Iceland",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hungarianhiphop": {
+  "qid": "Q3492946",
+  "label": "Hungarian hip hop",
+  "fr": "",
+  "en": "Hungarian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "italianhardcorepun": {
+  "qid": "Q3951797",
+  "label": "Punk hardcore italien",
+  "fr": "Punk hardcore italien",
+  "en": "Italian hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "indonesianrock": {
+  "qid": "Q4200851",
+  "label": "Indonesian rock",
+  "fr": "",
+  "en": "Indonesian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bosnianrootmusic": {
+  "qid": "Q4947422",
+  "label": "Bosnian root music",
+  "fr": "",
+  "en": "Bosnian root music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "countryandirish": {
+  "qid": "Q5177472",
+  "label": "country and Irish",
+  "fr": "",
+  "en": "Country and Irish",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "icelandichiphop": {
+  "qid": "Q5985805",
+  "label": "Hip-hop islandais",
+  "fr": "Hip-hop islandais",
+  "en": "Icelandic hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "indonesianhiphop": {
+  "qid": "Q6026226",
+  "label": "Hip-hop indonésien",
+  "fr": "Hip-hop indonésien",
+  "en": "Indonesian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "irishfiddle": {
+  "qid": "Q6070734",
+  "label": "Irish fiddle",
+  "fr": "",
+  "en": "Irish fiddle",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "italianjazz": {
+  "qid": "Q6093324",
+  "label": "Jazz italien",
+  "fr": "Jazz italien",
+  "en": "Italian jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "japanesereggae": {
+  "qid": "Q6158987",
+  "label": "Japanese reggae",
+  "fr": "",
+  "en": "Japanese reggae",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "livetronica": {
+  "qid": "Q6658771",
+  "label": "Livetronica",
+  "fr": "Livetronica",
+  "en": "Livetronica",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "japanesemetal": {
+  "qid": "Q10312897",
+  "label": "Japanese metal",
+  "fr": "",
+  "en": "Japanese metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkot": {
+  "qid": "Q11332204",
+  "label": "Funkot",
+  "fr": "Funkot",
+  "en": "Funkot",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "japanesepunkrock": {
+  "qid": "Q11505686",
+  "label": "J-punk",
+  "fr": "J-punk",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "israelihiphop": {
+  "qid": "Q12411192",
+  "label": "Israeli hip hop",
+  "fr": "",
+  "en": "Israeli hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "indianrock": {
+  "qid": "Q16056349",
+  "label": "Indian rock",
+  "fr": "",
+  "en": "Indian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hungarianmetal": {
+  "qid": "Q16253331",
+  "label": "Hungarian metal",
+  "fr": "",
+  "en": "Hungarian metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "italianoccultpsych": {
+  "qid": "Q16254929",
+  "label": "Italian occult psychedelia",
+  "fr": "",
+  "en": "Italian occult psychedelia",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "hungarianpop": {
+  "qid": "Q17098563",
+  "label": "Hungarian pop",
+  "fr": "",
+  "en": "Hungarian pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "budapestindiemusic": {
+  "qid": "Q17098600",
+  "label": "Budapest indie music scene",
+  "fr": "",
+  "en": "Budapest indie music scene",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "japanesehardcore": {
+  "qid": "Q19815286",
+  "label": "Punk hardcore japonais",
+  "fr": "Punk hardcore japonais",
+  "en": "Japanese hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "industrialtechno": {
+  "qid": "Q29480448",
+  "label": "techno industrielle",
+  "fr": "Techno industrielle",
+  "en": "Industrial techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "midwestemo": {
+  "qid": "Q39052425",
+  "label": "Midwest emo",
+  "fr": "",
+  "en": "Midwest emo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "irishhiphop": {
+  "qid": "Q48767281",
+  "label": "Irish hip hop",
+  "fr": "",
+  "en": "Irish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "iraqihiphop": {
+  "qid": "Q111209369",
+  "label": "Hip-hop irakien",
+  "fr": "Hip-hop irakien",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "popkreatif": {
+  "qid": "Q118640019",
+  "label": "pop kreatif",
+  "fr": "",
+  "en": "Pop kreatif",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dohori": {
+  "qid": "Q25620807",
+  "label": "dohori",
+  "fr": "",
+  "en": "Dohori",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mantra": {
+  "qid": "Q131510",
+  "label": "mantra",
+  "fr": "Mantra",
+  "en": "Mantra",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "latinrock": {
+  "qid": "Q185162",
+  "label": "rock latino",
+  "fr": "Rock latino",
+  "en": "Latin rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "marinera": {
+  "qid": "Q222445",
+  "label": "marinera",
+  "fr": "Marinera",
+  "en": "Marinera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jazzrap": {
+  "qid": "Q255406",
+  "label": "jazz rap",
+  "fr": "Hip-hop jazz",
+  "en": "Jazz rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "lowercase": {
+  "qid": "Q310871",
+  "label": "Lowercase",
+  "fr": "Lowercase",
+  "en": "Lowercase (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "louisianablues": {
+  "qid": "Q515074",
+  "label": "Louisiana blues",
+  "fr": "Louisiana blues",
+  "en": "Louisiana blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kaseko": {
+  "qid": "Q610022",
+  "label": "kaseko",
+  "fr": "Kaseko",
+  "en": "Kaseko",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "manele": {
+  "qid": "Q642983",
+  "label": "Manele",
+  "fr": "Manele",
+  "en": "Manele",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jungle": {
+  "qid": "Q1102161",
+  "label": "jungle",
+  "fr": "Jungle (musique)",
+  "en": "Jungle music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "loungemusic": {
+  "qid": "Q1141081",
+  "label": "lounge",
+  "fr": "Lounge (musique)",
+  "en": "Lounge music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kayokyoku": {
+  "qid": "Q1418683",
+  "label": "Kayōkyoku",
+  "fr": "Kayōkyoku",
+  "en": "Kayōkyoku",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jumpblues": {
+  "qid": "Q1515757",
+  "label": "Jump blues",
+  "fr": "Jump blues",
+  "en": "Jump blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "maracatu": {
+  "qid": "Q1753071",
+  "label": "maracatu",
+  "fr": "Maracatu",
+  "en": "Maracatu",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "liquiddrumandbass": {
+  "qid": "Q2082572",
+  "label": "drum and bass liquide",
+  "fr": "Liquid funk",
+  "en": "Liquid drum and bass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jazzpop": {
+  "qid": "Q2104067",
+  "label": "pop-jazz",
+  "fr": "",
+  "en": "Jazz pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "levenslied": {
+  "qid": "Q2138639",
+  "label": "Levenslied",
+  "fr": "Levenslied",
+  "en": "Levenslied",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "makina": {
+  "qid": "Q3048168",
+  "label": "makina",
+  "fr": "Makina",
+  "en": "Mákina",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "latinhouse": {
+  "qid": "Q3056538",
+  "label": "house latine",
+  "fr": "Latin house",
+  "en": "Latin house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kaneka": {
+  "qid": "Q3192617",
+  "label": "Kaneka",
+  "fr": "Kaneka",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kapahaka": {
+  "qid": "Q3192842",
+  "label": "Kapa haka",
+  "fr": "Kapa haka",
+  "en": "Kapa haka",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "lithuanianrock": {
+  "qid": "Q3437856",
+  "label": "Rock lituanien",
+  "fr": "Rock lituanien",
+  "en": "Rock music in Lithuania",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newzealandrockmusi": {
+  "qid": "Q3437867",
+  "label": "rock néo-zélandais",
+  "fr": "Rock néo-zélandais",
+  "en": "Rock music in New Zealand",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "latinhiphop": {
+  "qid": "Q3827483",
+  "label": "hip-hop latino",
+  "fr": "Hip-hop latino",
+  "en": "Latin hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jerseyclub": {
+  "qid": "Q4965901",
+  "label": "Jersey club",
+  "fr": "Jersey club",
+  "en": "Jersey club",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jovemguarda": {
+  "qid": "Q6296743",
+  "label": "Jovem Guarda",
+  "fr": "Jovem Guarda",
+  "en": "Jovem Guarda",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kenyanhiphop": {
+  "qid": "Q6392890",
+  "label": "Hip-hop kényan",
+  "fr": "Hip-hop kényan",
+  "en": "Kenyan hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "koreanrock": {
+  "qid": "Q6432024",
+  "label": "Korean rock",
+  "fr": "",
+  "en": "Korean rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kundiman": {
+  "qid": "Q6444335",
+  "label": "kundiman",
+  "fr": "",
+  "en": "Kundiman",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "laopop": {
+  "qid": "Q6456152",
+  "label": "L-pop",
+  "fr": "L-pop",
+  "en": "Lao pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "latvianrock": {
+  "qid": "Q6497489",
+  "label": "Latvian rock",
+  "fr": "",
+  "en": "Rock music in Latvia",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "macedonianhiphop": {
+  "qid": "Q6723162",
+  "label": "Macedonian hip hop",
+  "fr": "",
+  "en": "Macedonian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "malaysianhiphop": {
+  "qid": "Q6742056",
+  "label": "Malaysian hip hop",
+  "fr": "",
+  "en": "Malaysian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "manilasound": {
+  "qid": "Q6749708",
+  "label": "Manila sound",
+  "fr": "",
+  "en": "Manila sound",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "jazzstep": {
+  "qid": "Q9011351",
+  "label": "Jazzstep",
+  "fr": "Jazzstep",
+  "en": "Jazzstep",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "kawaiimetal": {
+  "qid": "Q16096634",
+  "label": "kawaii metal",
+  "fr": "Kawaii metal",
+  "en": "Kawaii metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "latinmusic": {
+  "qid": "Q18345375",
+  "label": "musique latine",
+  "fr": "Musique latine",
+  "en": "Latin music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mexicanhiphop": {
+  "qid": "Q85785117",
+  "label": "hip-hop mexicain",
+  "fr": "",
+  "en": "Mexican hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mongolianhiphop": {
+  "qid": "Q107033631",
+  "label": "Rap mongol",
+  "fr": "Rap mongol",
+  "en": "Mongolian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "moombahton": {
+  "qid": "Q21092",
+  "label": "moombahton",
+  "fr": "Moombahton",
+  "en": "Moombahton",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "metalcore": {
+  "qid": "Q183862",
+  "label": "metalcore",
+  "fr": "Metalcore",
+  "en": "Metalcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "memphisblues": {
+  "qid": "Q509901",
+  "label": "Memphis blues",
+  "fr": "Memphis blues",
+  "en": "Memphis blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "melodichardcore": {
+  "qid": "Q542703",
+  "label": "hardcore mélodique",
+  "fr": "Hardcore mélodique",
+  "en": "Melodic hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "miamibass": {
+  "qid": "Q546206",
+  "label": "Miami bass",
+  "fr": "Miami bass",
+  "en": "Miami bass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mathcore": {
+  "qid": "Q616679",
+  "label": "Mathcore",
+  "fr": "Mathcore",
+  "en": "Mathcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "medievalfolkrock": {
+  "qid": "Q641318",
+  "label": "Medieval rock",
+  "fr": "Medieval rock",
+  "en": "Medieval folk rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neoclassicalmetal": {
+  "qid": "Q725011",
+  "label": "Metal néo-classique",
+  "fr": "Metal néo-classique",
+  "en": "Neoclassical metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nasheed": {
+  "qid": "Q783874",
+  "label": "nachîd",
+  "fr": "Nachid",
+  "en": "Nasheed",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "musichall": {
+  "qid": "Q940462",
+  "label": "music-hall",
+  "fr": "Music-hall",
+  "en": "Music hall",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "modernrock": {
+  "qid": "Q1037693",
+  "label": "modern rock",
+  "fr": "",
+  "en": "Modern rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mathrock": {
+  "qid": "Q1132152",
+  "label": "math rock",
+  "fr": "Math rock",
+  "en": "Math rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "minimaltechno": {
+  "qid": "Q1430587",
+  "label": "techno minimale",
+  "fr": "Techno minimale",
+  "en": "Minimal techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "braziliangauchomus": {
+  "qid": "Q1958247",
+  "label": "Gaúcho (musique)",
+  "fr": "Gaúcho (musique)",
+  "en": "Brazilian gaucho music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "modrevival": {
+  "qid": "Q2280273",
+  "label": "mod revival",
+  "fr": "Mod revival",
+  "en": "Mod revival",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "melodicblackmetal": {
+  "qid": "Q2997058",
+  "label": "melodic black metal",
+  "fr": "",
+  "en": "Melodic black metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "melodicmetalcore": {
+  "qid": "Q4490718",
+  "label": "metalcore mélodique",
+  "fr": "Metalcore mélodique",
+  "en": "Melodic metalcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "burmesehiphop": {
+  "qid": "Q4999448",
+  "label": "Burmese hip hop",
+  "fr": "",
+  "en": "Burmese hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "memphisrap": {
+  "qid": "Q6010117",
+  "label": "Rap de Memphis",
+  "fr": "Scène hip-hop de Memphis",
+  "en": "Memphis rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mexicanpop": {
+  "qid": "Q6826078",
+  "label": "Mexican pop",
+  "fr": "",
+  "en": "Mexican pop music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "minneapolissound": {
+  "qid": "Q6868046",
+  "label": "Minneapolis Sound",
+  "fr": "Minneapolis sound",
+  "en": "Minneapolis sound",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "musicacriolla": {
+  "qid": "Q6950428",
+  "label": "Música criolla",
+  "fr": "Música criolla",
+  "en": "Música criolla",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nativeamericanhiph": {
+  "qid": "Q6979961",
+  "label": "Native American hip hop",
+  "fr": "",
+  "en": "Native American hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "melbournebounce": {
+  "qid": "Q20047305",
+  "label": "Melbourne bounce",
+  "fr": "Melbourne bounce",
+  "en": "Melbourne bounce",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neonpoppunk": {
+  "qid": "Q25099691",
+  "label": "neon pop-punk",
+  "fr": "",
+  "en": "Neon pop-punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pagodebaiano": {
+  "qid": "Q25448883",
+  "label": "pagode baiano",
+  "fr": "Pagode baiano",
+  "en": "Pagode baiano",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "brazilianrapgeek": {
+  "qid": "Q106547427",
+  "label": "Brazilian rap geek",
+  "fr": "",
+  "en": "Brazilian rap geek",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nortenosax": {
+  "qid": "Q122818238",
+  "label": "Norteño-sax",
+  "fr": "Norteño-sax",
+  "en": "Norteño-sax",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "oratorio": {
+  "qid": "Q85477",
+  "label": "oratorio",
+  "fr": "Oratorio",
+  "en": "Oratorio",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "noiserock": {
+  "qid": "Q181861",
+  "label": "noise rock",
+  "fr": "Noise rock",
+  "en": "Noise rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newwave": {
+  "qid": "Q187760",
+  "label": "new wave",
+  "fr": "New wave",
+  "en": "New wave music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newagemusic": {
+  "qid": "Q213121",
+  "label": "new age",
+  "fr": "New age (musique)",
+  "en": "New-age music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neuedeutscheharte": {
+  "qid": "Q213572",
+  "label": "Neue Deutsche Härte",
+  "fr": "Neue Deutsche Härte",
+  "en": "Neue Deutsche Härte",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "novacanco": {
+  "qid": "Q254890",
+  "label": "Nova Cançó",
+  "fr": "Nova Cançó",
+  "en": "Nova Cançó",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "numetal": {
+  "qid": "Q263734",
+  "label": "nu metal",
+  "fr": "Nu metal",
+  "en": "Nu metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "oi": {
+  "qid": "Q274401",
+  "label": "oi!",
+  "fr": "Oi!",
+  "en": "Oi!",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "osharekei": {
+  "qid": "Q278357",
+  "label": "Oshare kei",
+  "fr": "Oshare kei",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neworleansblues": {
+  "qid": "Q516568",
+  "label": "New Orleans blues",
+  "fr": "",
+  "en": "New Orleans blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neopsychedelia": {
+  "qid": "Q703778",
+  "label": "neo-psychedelia",
+  "fr": "",
+  "en": "Neo-psychedelia",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nowave": {
+  "qid": "Q823080",
+  "label": "No wave",
+  "fr": "No wave",
+  "en": "No wave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "oldschoolhiphop": {
+  "qid": "Q868855",
+  "label": "hip hop old school",
+  "fr": "Hip-hop old-school",
+  "en": "Old-school hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "outlawcountry": {
+  "qid": "Q964658",
+  "label": "Outlaw Country",
+  "fr": "Outlaw country",
+  "en": "Outlaw country",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "oldtimemusic": {
+  "qid": "Q972424",
+  "label": "old-time music",
+  "fr": "Old-time music",
+  "en": "Old-time music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neuedeutschetodesk": {
+  "qid": "Q1362878",
+  "label": "Neue Deutsche Todeskunst",
+  "fr": "Neue Deutsche Todeskunst",
+  "en": "Neue Deutsche Todeskunst",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "paisleyunderground": {
+  "qid": "Q1432934",
+  "label": "Paisley Underground",
+  "fr": "Paisley Underground",
+  "en": "Paisley Underground",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nerdcore": {
+  "qid": "Q1754592",
+  "label": "Nerdcore",
+  "fr": "Nerdcore",
+  "en": "Nerdcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nuskoolbreaks": {
+  "qid": "Q1756101",
+  "label": "Nu skool breaks",
+  "fr": "Nu skool breaks",
+  "en": "Nu skool breaks",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newyorkhardcore": {
+  "qid": "Q1983116",
+  "label": "New York hardcore",
+  "fr": "Scène hardcore de New York",
+  "en": "New York hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newrave": {
+  "qid": "Q1995980",
+  "label": "New rave",
+  "fr": "New rave",
+  "en": "New rave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nouvellechanson": {
+  "qid": "Q2002705",
+  "label": "nouvelle scène française",
+  "fr": "Nouvelle scène française",
+  "en": "Nouvelle Chanson",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nintendocore": {
+  "qid": "Q2035976",
+  "label": "Nintendocore",
+  "fr": "Nintendocore",
+  "en": "Nintendocore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "operaticpop": {
+  "qid": "Q2336819",
+  "label": "pop opératique",
+  "fr": "",
+  "en": "Operatic pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "noisepop": {
+  "qid": "Q2545135",
+  "label": "Noise pop",
+  "fr": "Noise pop",
+  "en": "Noise pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "norwegianrock": {
+  "qid": "Q3437862",
+  "label": "Rock norvégien",
+  "fr": "Rock norvégien",
+  "en": "Rock music in Norway",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neokyma": {
+  "qid": "Q3559240",
+  "label": "neo kyma",
+  "fr": "",
+  "en": "Neo kyma",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nightcore": {
+  "qid": "Q3876770",
+  "label": "Nightcore",
+  "fr": "Nightcore",
+  "en": "Nightcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nitzhonot": {
+  "qid": "Q4706203",
+  "label": "nitzhonot",
+  "fr": "",
+  "en": "Nitzhonot",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "oldtimefiddle": {
+  "qid": "Q7085499",
+  "label": "Old time fiddle",
+  "fr": "",
+  "en": "Old time fiddle",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pakistanihiphop": {
+  "qid": "Q7125896",
+  "label": "Pakistani hip hop",
+  "fr": "",
+  "en": "Pakistani hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pakistanirock": {
+  "qid": "Q7125918",
+  "label": "Pakistani rock",
+  "fr": "",
+  "en": "Pakistani rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tromstechnoscene": {
+  "qid": "Q7845403",
+  "label": "Tromsø techno scene",
+  "fr": "",
+  "en": "Tromsø techno scene",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "nisiotika": {
+  "qid": "Q12881722",
+  "label": "nisiotika",
+  "fr": "",
+  "en": "Nisiotika",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "neworleanssoul": {
+  "qid": "Q16873176",
+  "label": "New Orleans soul",
+  "fr": "",
+  "en": "New Orleans soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newmexicomusic": {
+  "qid": "Q18217098",
+  "label": "Musique du Nouveau-Mexique",
+  "fr": "Musique du Nouveau-Mexique",
+  "en": "New Mexico music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "outsiderhouse": {
+  "qid": "Q18358879",
+  "label": "Outsider house",
+  "fr": "Outsider house",
+  "en": "Outsider house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "protopunk": {
+  "qid": "Q27190",
+  "label": "proto-punk",
+  "fr": "Protopunk",
+  "en": "Proto-punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "popmusic": {
+  "qid": "Q37073",
+  "label": "pop",
+  "fr": "Pop (musique)",
+  "en": "Pop music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "postmetal": {
+  "qid": "Q41343",
+  "label": "post-metal",
+  "fr": "Post-metal",
+  "en": "Post-metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "progressiverock": {
+  "qid": "Q49451",
+  "label": "rock progressif",
+  "fr": "Rock progressif",
+  "en": "Progressive rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "posthardcore": {
+  "qid": "Q377910",
+  "label": "post-hardcore",
+  "fr": "Post-hardcore",
+  "en": "Post-hardcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "postgrunge": {
+  "qid": "Q379671",
+  "label": "post-grunge",
+  "fr": "Post-grunge",
+  "en": "Post-grunge",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "psychedelicpop": {
+  "qid": "Q383982",
+  "label": "pop psychédélique",
+  "fr": "Pop psychédélique",
+  "en": "Psychedelic pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "progressivemetal": {
+  "qid": "Q484344",
+  "label": "metal progressif",
+  "fr": "Metal progressif",
+  "en": "Progressive metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "poprock": {
+  "qid": "Q484641",
+  "label": "pop rock",
+  "fr": "Pop rock",
+  "en": "Pop rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "poppunk": {
+  "qid": "Q487914",
+  "label": "pop-punk",
+  "fr": "Pop punk",
+  "en": "Pop-punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pornogrind": {
+  "qid": "Q584752",
+  "label": "Pornogrind",
+  "fr": "Pornogrind",
+  "en": "Pornogrind",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "psychedelictrance": {
+  "qid": "Q622871",
+  "label": "trance psychédélique",
+  "fr": "Trance psychédélique",
+  "en": "Psychedelic trance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "powerpop": {
+  "qid": "Q837837",
+  "label": "power pop",
+  "fr": "Power pop",
+  "en": "Power pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "progressivehouse": {
+  "qid": "Q915152",
+  "label": "house progressive",
+  "fr": "House progressive",
+  "en": "Progressive house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "politicalhiphop": {
+  "qid": "Q969663",
+  "label": "rap politique",
+  "fr": "Rap politique",
+  "en": "Political hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "postdisco": {
+  "qid": "Q1190485",
+  "label": "post-disco",
+  "fr": "Post-disco",
+  "en": "Post-disco",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pubrock": {
+  "qid": "Q1431327",
+  "label": "Pub rock",
+  "fr": "Pub rock",
+  "en": "Pub rock (United Kingdom)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "powerviolence": {
+  "qid": "Q1784106",
+  "label": "Powerviolence",
+  "fr": "Powerviolence",
+  "en": "Powerviolence",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "postblackmetal": {
+  "qid": "Q1878514",
+  "label": "post-black metal",
+  "fr": "",
+  "en": "Post-black metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "powernoise": {
+  "qid": "Q1913888",
+  "label": "power noise",
+  "fr": "Power noise",
+  "en": "Power noise",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pianorock": {
+  "qid": "Q2090023",
+  "label": "piano rock",
+  "fr": "Piano rock",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "polishhiphop": {
+  "qid": "Q2102553",
+  "label": "Hip-hop polonais",
+  "fr": "Hip-hop polonais",
+  "en": "Polish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "progressivepsytran": {
+  "qid": "Q2385862",
+  "label": "progressive psytrance",
+  "fr": "Progressive psytrance",
+  "en": "Progressive psytrance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pianoblues": {
+  "qid": "Q2603965",
+  "label": "piano blues",
+  "fr": "Piano blues",
+  "en": "Piano blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "powerelectronics": {
+  "qid": "Q2687544",
+  "label": "Power electronics",
+  "fr": "Power electronics",
+  "en": "Power electronics (music genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "psychedelicsoul": {
+  "qid": "Q2743435",
+  "label": "soul psychédélique",
+  "fr": "Soul psychédélique",
+  "en": "Psychedelic soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "porro": {
+  "qid": "Q3069904",
+  "label": "Porro (musique)",
+  "fr": "Porro (musique)",
+  "en": "Porro",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "portugueserock": {
+  "qid": "Q3092733",
+  "label": "rock portugais",
+  "fr": "Rock portugais",
+  "en": "Rock music in Portugal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pinoyrock": {
+  "qid": "Q3388814",
+  "label": "Pinoy rock",
+  "fr": "Pinoy rock",
+  "en": "Pinoy rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "peruvianrock": {
+  "qid": "Q3437873",
+  "label": "Rock péruvien",
+  "fr": "Rock péruvien",
+  "en": "Peruvian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "emopop": {
+  "qid": "Q3724735",
+  "label": "emo pop",
+  "fr": "Emo pop",
+  "en": "Emo pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "iranianrock": {
+  "qid": "Q4396829",
+  "label": "Iranian rock",
+  "fr": "",
+  "en": "Iranian rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "paraguayanpolka": {
+  "qid": "Q7134728",
+  "label": "Polka paraguayenne",
+  "fr": "Polka paraguayenne",
+  "en": "Paraguayan polka",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "iranianpop": {
+  "qid": "Q7170257",
+  "label": "Iranian pop",
+  "fr": "",
+  "en": "Iranian pop music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "polishreggae": {
+  "qid": "Q7210069",
+  "label": "Polish reggae",
+  "fr": "",
+  "en": "Polish reggae",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "polishrockmusic": {
+  "qid": "Q7210075",
+  "label": "Polish rock music",
+  "fr": "",
+  "en": "Rock music in Poland",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "psychobilly": {
+  "qid": "Q13627677",
+  "label": "psychobilly",
+  "fr": "Psychobilly",
+  "en": "Psychobilly",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "protometal": {
+  "qid": "Q15141477",
+  "label": "proto-metal",
+  "fr": "Proto-metal",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pluggmusic": {
+  "qid": "Q109382160",
+  "label": "Plugg music",
+  "fr": "Plugg music",
+  "en": "Plugg",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "popurbaine": {
+  "qid": "Q123707590",
+  "label": "pop urbaine",
+  "fr": "Pop urbaine",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rockkapak": {
+  "qid": "Q12702016",
+  "label": "rock kapak",
+  "fr": "",
+  "en": "Rock kapak",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "romanianfolkmusic": {
+  "qid": "Q12736123",
+  "label": "Romanian folk music",
+  "fr": "",
+  "en": "Romanian traditional music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambajazz": {
+  "qid": "Q13634037",
+  "label": "samba jazz",
+  "fr": "Samba jazz",
+  "en": "Samba-jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "gauchorock": {
+  "qid": "Q25419286",
+  "label": "Rock gaúcho",
+  "fr": "Rock gaúcho",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "russmusic": {
+  "qid": "Q55641646",
+  "label": "russemusikk",
+  "fr": "Russemusikk",
+  "en": "Russ music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "trapmetal": {
+  "qid": "Q55644985",
+  "label": "Trap metal",
+  "fr": "Trap metal",
+  "en": "Trap metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "popcornmusic": {
+  "qid": "Q109378734",
+  "label": "popcorn music",
+  "fr": "",
+  "en": "Popcorn (Romanian music style)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "scamrap": {
+  "qid": "Q122143484",
+  "label": "scam rap",
+  "fr": "",
+  "en": "Scam rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "russianjazz": {
+  "qid": "Q132200384",
+  "label": "Russian jazz",
+  "fr": "",
+  "en": "Russian jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rockandroll": {
+  "qid": "Q7749",
+  "label": "rock 'n' roll",
+  "fr": "Rock 'n' roll",
+  "en": "Rock and roll",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rhythmandblues": {
+  "qid": "Q45981",
+  "label": "rhythm and blues",
+  "fr": "Rhythm and blues",
+  "en": "Rhythm and blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ragtime": {
+  "qid": "Q185652",
+  "label": "ragtime",
+  "fr": "Ragtime",
+  "en": "Ragtime",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambareggae": {
+  "qid": "Q455686",
+  "label": "Samba-reggae",
+  "fr": "Samba-reggae",
+  "en": "Samba reggae",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "skapunk": {
+  "qid": "Q460674",
+  "label": "ska punk",
+  "fr": "Ska punk",
+  "en": "Ska punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "riotgrrrl": {
+  "qid": "Q677542",
+  "label": "Riot grrrl",
+  "fr": "Riot grrrl",
+  "en": "Riot grrrl",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ranchera": {
+  "qid": "Q727634",
+  "label": "ranchera",
+  "fr": "Ranchera",
+  "en": "Ranchera",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambarock": {
+  "qid": "Q834959",
+  "label": "Samba rock",
+  "fr": "Samba rock",
+  "en": "Samba rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rapmetal": {
+  "qid": "Q856872",
+  "label": "rap metal",
+  "fr": "Rap metal",
+  "en": "Rap metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "raprock": {
+  "qid": "Q877693",
+  "label": "rap rock",
+  "fr": "Rap rock",
+  "en": "Rap rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "queercore": {
+  "qid": "Q930995",
+  "label": "Queercore",
+  "fr": "Queercore",
+  "en": "Queercore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rootsreggae": {
+  "qid": "Q1299260",
+  "label": "Roots reggae",
+  "fr": "Roots reggae",
+  "en": "Roots reggae",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "punknroll": {
+  "qid": "Q1307555",
+  "label": "Punk 'n' roll",
+  "fr": "Punk 'n' roll",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "puirtabeul": {
+  "qid": "Q1540495",
+  "label": "Puirt à beul",
+  "fr": "",
+  "en": "Puirt à beul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rockidentitairefra": {
+  "qid": "Q1547998",
+  "label": "rock identitaire français",
+  "fr": "Rock identitaire français",
+  "en": "Rock identitaire français",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "reggaefusion": {
+  "qid": "Q1606591",
+  "label": "reggae fusion",
+  "fr": "Reggae fusion",
+  "en": "Reggae fusion",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ragarock": {
+  "qid": "Q1702909",
+  "label": "Raga rock",
+  "fr": "Raga rock",
+  "en": "Raga rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rootsrock": {
+  "qid": "Q1929352",
+  "label": "roots rock",
+  "fr": "Roots rock",
+  "en": "Roots rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "punkblues": {
+  "qid": "Q2551540",
+  "label": "punk blues",
+  "fr": "Punk blues",
+  "en": "Punk blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "raggajungle": {
+  "qid": "Q2710523",
+  "label": "Ragga Jungle",
+  "fr": "Ragga jungle",
+  "en": "Ragga jungle",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "quietstorm": {
+  "qid": "Q2746831",
+  "label": "quiet storm",
+  "fr": "Quiet storm",
+  "en": "Quiet storm",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "algerianhiphop": {
+  "qid": "Q3135790",
+  "label": "hip-hop algérien",
+  "fr": "Hip-hop algérien",
+  "en": "Algerian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambass": {
+  "qid": "Q3179786",
+  "label": "Sambass",
+  "fr": "Sambass",
+  "en": "Sambass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "puntarock": {
+  "qid": "Q3410876",
+  "label": "Punta rock",
+  "fr": "Punta rock",
+  "en": "Punta rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "romanianhiphop": {
+  "qid": "Q3419345",
+  "label": "Rap et hip-hop roumain",
+  "fr": "Hip-hop roumain",
+  "en": "Romanian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vietnameserock": {
+  "qid": "Q3437891",
+  "label": "Rock vietnamien",
+  "fr": "Rock vietnamien",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambaenredo": {
+  "qid": "Q3470692",
+  "label": "Samba do enredo",
+  "fr": "Samba-enredo",
+  "en": "Samba-enredo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "catalanrock": {
+  "qid": "Q3813661",
+  "label": "Catalan rock",
+  "fr": "",
+  "en": "Rock català",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rautalanka": {
+  "qid": "Q4390945",
+  "label": "rautalanka",
+  "fr": "",
+  "en": "Rautalanka",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "russianromance": {
+  "qid": "Q4400837",
+  "label": "Russian romance",
+  "fr": "",
+  "en": "Russian romance",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "dominicanrock": {
+  "qid": "Q5290881",
+  "label": "Rock dominicain",
+  "fr": "Rock dominicain",
+  "en": "Dominican rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "guatemalanrock": {
+  "qid": "Q5614327",
+  "label": "Rock guatémaltèque",
+  "fr": "Rock guatémaltèque",
+  "en": "Guatemalan rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "haitianhiphop": {
+  "qid": "Q5639747",
+  "label": "hip-hop haïtien",
+  "fr": "Hip-hop haïtien",
+  "en": "Haitian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "flamencorock": {
+  "qid": "Q6110311",
+  "label": "Rock andalou",
+  "fr": "Rock andalou",
+  "en": "Flamenco rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "reggaerock": {
+  "qid": "Q7308175",
+  "label": "reggae rock",
+  "fr": "Reggae rock",
+  "en": "Reggae rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "romanianrock": {
+  "qid": "Q7362666",
+  "label": "Muzică rock românească",
+  "fr": "",
+  "en": "Rock music in Romania",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sacredharp": {
+  "qid": "Q7397088",
+  "label": "Sacred harp",
+  "fr": "Sacred Harp",
+  "en": "Sacred Harp",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "scottishhiphop": {
+  "qid": "Q7438078",
+  "label": "Scottish hip-hop",
+  "fr": "",
+  "en": "Scottish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "uruguayanrock": {
+  "qid": "Q7901509",
+  "label": "Rock uruguayen",
+  "fr": "Rock uruguayen",
+  "en": "Uruguayan rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sambaderoda": {
+  "qid": "Q9300201",
+  "label": "samba de roda",
+  "fr": "Samba de roda",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "rodadesamba": {
+  "qid": "Q10363654",
+  "label": "Roda de samba",
+  "fr": "Roda de samba",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sierrena": {
+  "qid": "Q101440473",
+  "label": "musique sierreña mexicaine",
+  "fr": "Musique sierreña mexicaine",
+  "en": "Sierreño",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "slaphouse": {
+  "qid": "Q106493832",
+  "label": "Slap House",
+  "fr": "",
+  "en": "Slap house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "screamo": {
+  "qid": "Q11363",
+  "label": "screamo",
+  "fr": "Screamo",
+  "en": "Screamo",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "soul2": {
+  "qid": "Q131272",
+  "label": "soul",
+  "fr": "Musique soul",
+  "en": "Soul music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "stridepiano": {
+  "qid": "Q181897",
+  "label": "piano stride",
+  "fr": "Piano stride",
+  "en": "Stride (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "speedmetal": {
+  "qid": "Q211723",
+  "label": "speed metal",
+  "fr": "Speed metal",
+  "en": "Speed metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spirituals": {
+  "qid": "Q212024",
+  "label": "negro spiritual",
+  "fr": "Negro spiritual",
+  "en": "Spirituals",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "softrock": {
+  "qid": "Q217191",
+  "label": "soft rock",
+  "fr": "Soft rock",
+  "en": "Soft rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "surfmusic": {
+  "qid": "Q220830",
+  "label": "surf music",
+  "fr": "Surf music",
+  "en": "Surf music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spacerock": {
+  "qid": "Q236913",
+  "label": "space rock",
+  "fr": "Space rock",
+  "en": "Space rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sophistipop": {
+  "qid": "Q264289",
+  "label": "sophisti-pop",
+  "fr": "Sophisti-pop",
+  "en": "Sophisti-pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "streetpunk": {
+  "qid": "Q383615",
+  "label": "street punk",
+  "fr": "Street punk",
+  "en": "Street punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swampblues": {
+  "qid": "Q534606",
+  "label": "swamp blues",
+  "fr": "Swamp blues",
+  "en": "Swamp blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "skiffle": {
+  "qid": "Q606089",
+  "label": "skiffle",
+  "fr": "Skiffle",
+  "en": "Skiffle",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "stonerrock": {
+  "qid": "Q617240",
+  "label": "stoner rock",
+  "fr": "Stoner rock",
+  "en": "Stoner rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sludgemetal": {
+  "qid": "Q720959",
+  "label": "sludge metal",
+  "fr": "Sludge metal",
+  "en": "Sludge metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "speedgarage": {
+  "qid": "Q780517",
+  "label": "Speed garage",
+  "fr": "Speed garage",
+  "en": "Speed garage",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "skatepunk": {
+  "qid": "Q828305",
+  "label": "skate punk",
+  "fr": "Skate punk",
+  "en": "Skate punk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "smoothjazz": {
+  "qid": "Q831354",
+  "label": "smooth jazz",
+  "fr": "Smooth jazz",
+  "en": "Smooth jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "southernrock": {
+  "qid": "Q852767",
+  "label": "rock sudiste",
+  "fr": "Rock sudiste",
+  "en": "Southern rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "skweee": {
+  "qid": "Q888137",
+  "label": "skweee",
+  "fr": "Skweee",
+  "en": "Skweee",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sevillanas": {
+  "qid": "Q976634",
+  "label": "sevillanas",
+  "fr": "Sevillana",
+  "en": "Sevillanas",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "southernhiphop": {
+  "qid": "Q1253172",
+  "label": "Southern hip-hop",
+  "fr": "",
+  "en": "Southern hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "slowcore": {
+  "qid": "Q1490170",
+  "label": "Slowcore",
+  "fr": "Slowcore",
+  "en": "Slowcore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sungpoetry": {
+  "qid": "Q1519864",
+  "label": "poésie chantée",
+  "fr": "Poésie chantée",
+  "en": "Sung poetry",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "southernsoul": {
+  "qid": "Q1567032",
+  "label": "Southern soul",
+  "fr": "Southern soul",
+  "en": "Southern soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "souljazz": {
+  "qid": "Q1615483",
+  "label": "soul jazz",
+  "fr": "Soul jazz",
+  "en": "Soul jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "progg": {
+  "qid": "Q1775316",
+  "label": "Progg",
+  "fr": "Progg",
+  "en": "Progg",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sleazerock": {
+  "qid": "Q1785028",
+  "label": "Sleaze rock",
+  "fr": "Sleaze rock",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "southerngospel": {
+  "qid": "Q2022163",
+  "label": "Southern gospel",
+  "fr": "Southern gospel",
+  "en": "Southern gospel",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spanishhiphop": {
+  "qid": "Q2258450",
+  "label": "Hip-hop espagnol",
+  "fr": "Hip-hop espagnol",
+  "en": "Spanish hip hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spanishprogressive": {
+  "qid": "Q2385634",
+  "label": "Rock progressif en Espagne",
+  "fr": "Rock progressif espagnol",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sunshinepop": {
+  "qid": "Q2461933",
+  "label": "Sunshine pop",
+  "fr": "Sunshine pop",
+  "en": "Sunshine pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "soulblues": {
+  "qid": "Q2521569",
+  "label": "Soul blues",
+  "fr": "Soul blues",
+  "en": "Soul blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spanishrock": {
+  "qid": "Q3437832",
+  "label": "Rock espagnol",
+  "fr": "Rock espagnol",
+  "en": "Rock music in Spain",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "slovakhiphop": {
+  "qid": "Q3785733",
+  "label": "Slovak hip hop",
+  "fr": "",
+  "en": "Slovak hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "smoothsoul": {
+  "qid": "Q3963051",
+  "label": "smooth soul",
+  "fr": "",
+  "en": "Smooth soul",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "slovenianhiphop": {
+  "qid": "Q7541854",
+  "label": "hip-hop slovène",
+  "fr": "Hip-hop slovène",
+  "en": "Slovenian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "spanishjazz": {
+  "qid": "Q7573410",
+  "label": "Jazz espagnol",
+  "fr": "Jazz espagnol",
+  "en": "Spanish jazz",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sertanejouniversit": {
+  "qid": "Q10370558",
+  "label": "Sertanejo universitário",
+  "fr": "Sertanejo universitário",
+  "en": "Sertanejo universitário",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "technobanda": {
+  "qid": "Q10932272",
+  "label": "Technobanda",
+  "fr": "Technobanda",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukdrill2": {
+  "qid": "Q65943851",
+  "label": "UK drill",
+  "fr": "UK drill",
+  "en": "UK drill",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "trance": {
+  "qid": "Q170435",
+  "label": "trance",
+  "fr": "Trance",
+  "en": "Trance music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "techno": {
+  "qid": "Q170611",
+  "label": "techno",
+  "fr": "Techno",
+  "en": "Techno",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tribalhouse": {
+  "qid": "Q202925",
+  "label": "tribal house",
+  "fr": "Tribal house",
+  "en": "Tribal house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swing": {
+  "qid": "Q203775",
+  "label": "swing",
+  "fr": "Swing (musique)",
+  "en": "Swing music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swedishhiphop": {
+  "qid": "Q204067",
+  "label": "Hip-hop suédois",
+  "fr": "Hip-hop suédois",
+  "en": "Swedish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tweepop": {
+  "qid": "Q370778",
+  "label": "Twee pop",
+  "fr": "Twee pop",
+  "en": "Twee pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swingrevival": {
+  "qid": "Q447962",
+  "label": "Neo-swing",
+  "fr": "Neo-swing",
+  "en": "Swing revival",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "techhouse": {
+  "qid": "Q598593",
+  "label": "tech house",
+  "fr": "Tech house",
+  "en": "Tech house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swamprock": {
+  "qid": "Q675553",
+  "label": "swamp rock",
+  "fr": "",
+  "en": "Swamp rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "teenpop": {
+  "qid": "Q739138",
+  "label": "teen pop",
+  "fr": "Teen pop",
+  "en": "Teen pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "turntablism": {
+  "qid": "Q1046801",
+  "label": "turntablism",
+  "fr": "Turntablism",
+  "en": "Turntablism",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "technicaldeathmeta": {
+  "qid": "Q1076092",
+  "label": "death metal technique",
+  "fr": "Death metal technique",
+  "en": "Technical death metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tinpanalley": {
+  "qid": "Q1121111",
+  "label": "Tin Pan Alley",
+  "fr": "Tin Pan Alley",
+  "en": "Tin Pan Alley",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "texasblues": {
+  "qid": "Q1271752",
+  "label": "Texas blues",
+  "fr": "Texas blues",
+  "en": "Texas blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "synthpop": {
+  "qid": "Q1298934",
+  "label": "synth-pop",
+  "fr": "Synthpop",
+  "en": "Synth-pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swisshiphop": {
+  "qid": "Q1337973",
+  "label": "hip-hop suisse",
+  "fr": "Hip-hop suisse",
+  "en": "Swiss hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "trallalero": {
+  "qid": "Q1432540",
+  "label": "Trallalero",
+  "fr": "",
+  "en": "Trallalero",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ottomanclassicalmu": {
+  "qid": "Q1518063",
+  "label": "Ottoman classical music",
+  "fr": "",
+  "en": "Ottoman music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "symphonicblackmeta": {
+  "qid": "Q1621467",
+  "label": "black metal symphonique",
+  "fr": "Black metal symphonique",
+  "en": "Symphonic black metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "twoubadou": {
+  "qid": "Q2406900",
+  "label": "Twoubadou",
+  "fr": "Twoubadou",
+  "en": "Twoubadou",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "trova2": {
+  "qid": "Q2420447",
+  "label": "trova",
+  "fr": "Trova",
+  "en": "Trova",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "turkishhiphop": {
+  "qid": "Q2464833",
+  "label": "Hip-hop turc",
+  "fr": "Hip-hop turc",
+  "en": "Turkish hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swedishdeathmetal": {
+  "qid": "Q2682013",
+  "label": "Swedish death metal",
+  "fr": "",
+  "en": "Swedish death metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "trapmusic": {
+  "qid": "Q2913982",
+  "label": "trap",
+  "fr": "Trap (musique)",
+  "en": "Trap music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "thairock": {
+  "qid": "Q3304143",
+  "label": "Rock thaïlandais",
+  "fr": "Rock thaïlandais",
+  "en": "Thai rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "thaipop": {
+  "qid": "Q3328764",
+  "label": "musique string",
+  "fr": "Musique string",
+  "en": "Thai pop music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tamborazo": {
+  "qid": "Q6138490",
+  "label": "Músique de tambora",
+  "fr": "Tamborazo",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "thaihiphop": {
+  "qid": "Q6654795",
+  "label": "Thai hip hop",
+  "fr": "",
+  "en": "Thai hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "swedishpunk": {
+  "qid": "Q7260406",
+  "label": "punk suédois",
+  "fr": "Punk suédois",
+  "en": "Punk in Sweden",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "taiwaneserock": {
+  "qid": "Q7676623",
+  "label": "Taiwanese rock",
+  "fr": "",
+  "en": "Taiwanese rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tanzanianhiphop": {
+  "qid": "Q7684171",
+  "label": "Tanzanian hip hop",
+  "fr": "",
+  "en": "Tanzanian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "traditionalbluegra": {
+  "qid": "Q7832321",
+  "label": "bluegrass traditionnel",
+  "fr": "",
+  "en": "Traditional bluegrass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "turkishpop": {
+  "qid": "Q7855391",
+  "label": "Turkish pop",
+  "fr": "",
+  "en": "Turkish pop music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukfunky": {
+  "qid": "Q9364028",
+  "label": "UK funky",
+  "fr": "UK funky",
+  "en": "UK funky",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "scottishfolkmusic": {
+  "qid": "Q17018487",
+  "label": "Scottish folk music",
+  "fr": "",
+  "en": "Scottish folk music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "tallava": {
+  "qid": "Q17153632",
+  "label": "Tallava",
+  "fr": "Tallava",
+  "en": "Tallava",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "synthwave": {
+  "qid": "Q19938910",
+  "label": "synthwave",
+  "fr": "Synthwave",
+  "en": "Synthwave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vietnamesehiphop": {
+  "qid": "Q111209370",
+  "label": "Hip-hop vietnamien",
+  "fr": "Hip-hop vietnamien",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "welshhiphop": {
+  "qid": "Q112958001",
+  "label": "Welsh hip hop",
+  "fr": "",
+  "en": "Welsh hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "zeuhl": {
+  "qid": "Q196999",
+  "label": "Zeuhl",
+  "fr": "Zeuhl",
+  "en": "Zeuhl",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vikingmetal": {
+  "qid": "Q213149",
+  "label": "Viking metal",
+  "fr": "Viking metal",
+  "en": "Viking metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukrap": {
+  "qid": "Q469343",
+  "label": "hip hop britannique",
+  "fr": "Hip-hop britannique",
+  "en": "UK rap",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "undergroundhiphop": {
+  "qid": "Q965635",
+  "label": "hip-hop underground",
+  "fr": "Hip-hop underground",
+  "en": "Underground hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "unblackmetal": {
+  "qid": "Q970409",
+  "label": "unblack metal",
+  "fr": "Unblack metal",
+  "en": "Unblack metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukgarage2": {
+  "qid": "Q1165777",
+  "label": "UK garage",
+  "fr": "UK garage",
+  "en": "UK garage",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vocaljazz": {
+  "qid": "Q1530455",
+  "label": "jazz vocal",
+  "fr": "Jazz vocal",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "westernswing": {
+  "qid": "Q1730388",
+  "label": "Western Swing",
+  "fr": "Western swing",
+  "en": "Western swing",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukrainianrock": {
+  "qid": "Q2370159",
+  "label": "Rock ukrainien",
+  "fr": "Rock ukrainien",
+  "en": "Rock music in Ukraine",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "urbancontemporary": {
+  "qid": "Q2529400",
+  "label": "urban",
+  "fr": "Urban",
+  "en": "Urban contemporary music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "volkstumlichemusik": {
+  "qid": "Q2532274",
+  "label": "Volkstümliche Musik",
+  "fr": "Volkstümliche Musik",
+  "en": "Volkstümliche Musik",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "zamba": {
+  "qid": "Q3106448",
+  "label": "Zamba",
+  "fr": "Zamba",
+  "en": "Zamba (artform)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "wizardrock": {
+  "qid": "Q3296134",
+  "label": "wizard rock",
+  "fr": "Wizard rock",
+  "en": "Wizard rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukrainianhiphop": {
+  "qid": "Q7878542",
+  "label": "Ukrainian hip hop",
+  "fr": "",
+  "en": "Ukrainian hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "venezuelanrock": {
+  "qid": "Q7919872",
+  "label": "Venezuelan rock",
+  "fr": "",
+  "en": "Venezuelan rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "zimbabweanhiphop": {
+  "qid": "Q8072085",
+  "label": "Zimbabwean hip hop",
+  "fr": "",
+  "en": "Zimbabwean hip-hop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vaporwave": {
+  "qid": "Q15733887",
+  "label": "vaporwave",
+  "fr": "Vaporwave",
+  "en": "Vaporwave",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukrainianpop": {
+  "qid": "Q16152327",
+  "label": "Ukrainian pop",
+  "fr": "",
+  "en": "Pop music in Ukraine",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "zimdancehall": {
+  "qid": "Q17108017",
+  "label": "Zimdancehall",
+  "fr": "",
+  "en": "Zimdancehall",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ukrainianmetal": {
+  "qid": "Q19901725",
+  "label": "Heavy metal ukrainien",
+  "fr": "Heavy metal ukrainien",
+  "en": "Ukrainian metal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "vinahouse": {
+  "qid": "Q109538574",
+  "label": "vinahouse",
+  "fr": "",
+  "en": "Vinahouse",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bedroompop": {
+  "qid": "Q28746819",
+  "label": "bedroom pop",
+  "fr": "",
+  "en": "Bedroom pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "cpop": {
+  "qid": "Q1192110",
+  "label": "C-pop",
+  "fr": "C-pop",
+  "en": "C-pop",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "seannossinging": {
+  "qid": "Q771291",
+  "label": "Chant sean-nós",
+  "fr": "Chant sean-nós",
+  "en": "Sean-nós singing",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "seashanty": {
+  "qid": "Q1195253",
+  "label": "chant de marins",
+  "fr": "Chant de marins",
+  "en": "Sea shanty",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "joik": {
+  "qid": "Q744327",
+  "label": "Joik",
+  "fr": "Joik",
+  "en": "Joik",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "balkanbrass": {
+  "qid": "Q805044",
+  "label": "Balkan brass",
+  "fr": "",
+  "en": "Balkan brass",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "aggrotech": {
+  "qid": "Q1091450",
+  "label": "Aggrotech",
+  "fr": "Aggrotech",
+  "en": "Aggrotech",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bregafunk": {
+  "qid": "Q97278139",
+  "label": "brega funk",
+  "fr": "Brega funk",
+  "en": "",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "bassline": {
+  "qid": "Q4846346",
+  "label": "Bassline",
+  "fr": "Bassline",
+  "en": "Bassline (music genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "collegiateacappell": {
+  "qid": "Q5146983",
+  "label": "collegiate a cappella",
+  "fr": "",
+  "en": "Collegiate a cappella",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "deepfunk": {
+  "qid": "Q1182371",
+  "label": "Deep funk",
+  "fr": "Deep funk",
+  "en": "Deep funk",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "funkyhouse": {
+  "qid": "Q949369",
+  "label": "funky house",
+  "fr": "Funky house",
+  "en": "Funky house",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "digicore": {
+  "qid": "Q107515261",
+  "label": "Digicore",
+  "fr": "Digicore",
+  "en": "Digicore",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "slackerrock": {
+  "qid": "Q108123046",
+  "label": "Slacker rock",
+  "fr": "Slacker rock",
+  "en": "Slacker rock",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "khyal": {
+  "qid": "Q62128",
+  "label": "Khyal",
+  "fr": "Khyal",
+  "en": "Khyal",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "mashup": {
+  "qid": "Q48445",
+  "label": "Mashup",
+  "fr": "Mashup (musique)",
+  "en": "Mashup (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "minnesang": {
+  "qid": "Q830634",
+  "label": "Minnesang",
+  "fr": "Minnesang",
+  "en": "Minnesang",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "martialindustrial": {
+  "qid": "Q1078010",
+  "label": "Martial industrial",
+  "fr": "Martial industrial",
+  "en": "Martial industrial",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "musicapopularcolom": {
+  "qid": "Q6036466",
+  "label": "musique populaire colombienne",
+  "fr": "",
+  "en": "Música popular (Colombia)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "maskandi": {
+  "qid": "Q6783396",
+  "label": "maskandi",
+  "fr": "",
+  "en": "Maskandi",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "balkanfolkmusic": {
+  "qid": "Q6966089",
+  "label": "musique traditionnelle des Balkans",
+  "fr": "",
+  "en": "Balkan folk music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "newromantic": {
+  "qid": "Q597240",
+  "label": "Nouveaux Romantiques",
+  "fr": "Nouveaux Romantiques",
+  "en": "New Romantic",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "palmdesertscene": {
+  "qid": "Q3322869",
+  "label": "Palm Desert Scene",
+  "fr": "",
+  "en": "Palm Desert Scene",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "piedmontblues": {
+  "qid": "Q1109497",
+  "label": "Piedmont blues",
+  "fr": "Piedmont blues",
+  "en": "Piedmont blues",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "plunderphonics": {
+  "qid": "Q7205507",
+  "label": "Plunderphonics",
+  "fr": "Plunderphonics",
+  "en": "Plunderphonics",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "pluggnb": {
+  "qid": "Q111133885",
+  "label": "pluggnb",
+  "fr": "",
+  "en": "Pluggnb",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "riddim": {
+  "qid": "Q65065491",
+  "label": "Riddim",
+  "fr": "Riddim (musique)",
+  "en": "Riddim (genre)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "sass": {
+  "qid": "Q106594784",
+  "label": "sass",
+  "fr": "",
+  "en": "Sass (music)",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "reddirt": {
+  "qid": "Q3422697",
+  "label": "Red Dirt",
+  "fr": "Red dirt (musique)",
+  "en": "Red dirt music",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
+ },
+ "ryukoka": {
+  "qid": "Q7385628",
+  "label": "Ryūkōka",
+  "fr": "Ryūkōka",
+  "en": "Ryūkōka",
+  "sur": "exact",
+  "score": 9,
+  "plus": true
  }
 }

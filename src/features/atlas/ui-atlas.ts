@@ -45,7 +45,7 @@ export function searchGenres(q: string, fam: string | null = null, max = 40): Se
   for (const g of WORLD) {
     if (fam && g.fam !== fam) continue;
     const s = score(g.nom, [g.ville, COUNTRY_NAME[g.pays] || "", cn(g.pays), ...g.adn, ...g.fondateurs]);
-    if (s) hits.push({kind: "world", id: g.id, nom: g.nom, sub: g.ville + " · " + cn(g.pays) + " · " + g.annees, acc: g.acc, fam: g.fam, score: s});
+    if (s) hits.push({kind: "world", id: g.id, nom: g.nom, sub: where(g) + " · " + g.annees, acc: g.acc, fam: g.fam, score: s});
   }
   return hits.sort((a, b) => b.score - a.score || a.nom.localeCompare(b.nom, "fr")).slice(0, max).map(({score: _s, ...h}) => h);
 }
@@ -163,7 +163,8 @@ function aimAt(sc: Scene | null, box: HTMLElement, ret: HTMLElement) {
 function aimAtWorld(g: WorldGenre, box: HTMLElement, ret: HTMLElement) {
   AIM.sc = null; stopPreview(); ret.classList.add("lock");
   box.textContent = ""; box.style.setProperty("--a", g.acc);
-  box.append(el("span", "kick", g.ville + " · " + g.annees), el("b", "", g.nom), el("p", "", g.origine));
+  box.append(el("span", "kick", g.ville + " · " + g.annees), el("b", "", g.nom));
+  if (g.origine) box.appendChild(el("p", "", g.origine));
   const st = el("span", "astat"); box.appendChild(st);
   box.appendChild(btn("pill cop", T("Ouvrir"), () => openWorld(g.id))); box.classList.add("on");
   const arts = worldScene(g.id)?.arts || [];
@@ -196,6 +197,8 @@ export function worldNeighbours(g: WorldGenre, n = 6): WorldGenre[] {
 /* ---------- fiche d'un genre mondial : la même pour les 394 genres ----------
    en-tête à la couleur du genre · famille + ADN · origine · présentation Wikipédia (citée) ·
    artistes VÉRIFIÉS + bac strict (s'il n'y en a aucun : rien, juste la fiche) · genres voisins */
+/** « Ville · Pays », ou le pays seul quand la ville est le pays (genres ajoutés le 06/12) */
+const where = (g: WorldGenre) => { const c = cn(g.pays); return g.ville && g.ville !== c ? g.ville + " · " + c : c; };
 export function openWorld(id: string) {
   const g = worldById.get(id); if (!g) return; stopPreview();
   markExplore({g: g.id, c: g.pays});   // passeport : genre découvert, pays visité
@@ -205,12 +208,12 @@ export function openWorld(id: string) {
   const hero = el("div", "sc-hero"); const u = worldPhoto(g, 900);
   if (u) { const im = new Image(); im.alt = ""; im.decoding = "async"; im.referrerPolicy = "no-referrer"; im.onload = () => hero.classList.add("ok"); im.onerror = () => im.remove(); im.src = u; hero.appendChild(im); }
   hero.appendChild(el("i", "tint"));
-  const ht = el("div", "sc-ht"); ht.append(el("div", "kick", g.ville + " · " + cn(g.pays) + " · " + g.annees), el("h2", "", g.nom)); hero.appendChild(ht); root.appendChild(hero);
+  const ht = el("div", "sc-ht"); ht.append(el("div", "kick", where(g) + " · " + g.annees), el("h2", "", g.nom)); hero.appendChild(ht); root.appendChild(hero);
   const meta = el("div", "wg-meta");
   if (fam) { const f = el("span", "wg-fam", fam[1]); f.style.setProperty("--f", fam[2]); meta.appendChild(f); }
   g.adn.forEach(x => meta.appendChild(el("span", "wg-adn", x)));
   root.appendChild(meta);
-  const hist = el("div", "sc-hist"); hist.appendChild(el("p", "", g.origine)); root.appendChild(hist);
+  if (g.origine) { const hist = el("div", "sc-hist"); hist.appendChild(el("p", "", g.origine)); root.appendChild(hist); }   // genres ajoutés : l'article Wikipédia seulement
   /* présentation Wikipédia (page vérifiée à l'avance), citée avec son lien et sa licence */
   if (link && (link.fr || link.en)) {
     const wk = el("div", "wg-wiki"); wk.appendChild(el("p", "wg-wait", T("Wikipédia…"))); root.appendChild(wk);
