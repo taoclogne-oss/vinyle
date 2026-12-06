@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (347 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (349 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -91,8 +91,8 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Organisation du code (`src/`)
 - `core/` (store = toutes les données ph17:, dom, types), `services/` (data = Apple/Deezer, discogs, liner = MusicBrainz/Wikipédia), `data/` (genres signés, `mondial*.ts` générés).
-- `features/` : `atlas/` (globe WebGL, 394 genres), `bac/`, `platine/`, `shop/` (Discogs, scanner ZXing, alertes), `collection/` (profil, grades XP, passeport, réglages, sauvegarde), `hearts/` (coups de cœur, affichés dans Collection), `community/` (avis /10 partagés par lien).
-- `tools/mondial-plus/` (06/12, demande de Tao : « tous les genres » d'Every Noise) : genres reconnus par Wikidata absents de l'Atlas, avec un article Wikipédia fr/en → `src/data/mondial-plus.ts` (`RAW_PLUS`, ajouté à `WORLD`) + `content/<langue>/g5.ts` (nom + pays seulement). Étapes 1-candidats → 2-infos → 3-genres (doublons de l'Atlas et non-genres écartés) → 4-artistes → 5-ecrire `--final`, puis `verifier-artistes`, `ecrire-liens`, `popularite` de tools/mondial. Pays : Wikidata (plusieurs pays → celui qui a le plus d'artistes vérifiés), sinon le nom, sinon la majorité des artistes vérifiés (≥ 2 et 60 %), sinon écarté. Fiche = texte Wikipédia (pas d'ADN ni d'histoire écrite à la main). Lot 2 (micro-scènes Spotify) : seulement si Tao le demande.
+- `features/` : `atlas/` (globe WebGL, 1038 genres), `bac/`, `platine/`, `shop/` (Discogs, scanner ZXing, alertes), `collection/` (profil, grades XP, passeport, réglages, sauvegarde), `hearts/` (coups de cœur, affichés dans Collection), `community/` (avis /10 partagés par lien).
+- `tools/mondial-plus/` (06/12, demande de Tao : « tous les genres » d'Every Noise) : genres reconnus par Wikidata absents de l'Atlas, avec un article Wikipédia fr/en → `src/data/mondial-plus.ts` (`RAW_PLUS`, ajouté à `WORLD`) + `content/<langue>/g5.ts` (nom + pays seulement). Étapes 1-candidats → 2-infos → 3-genres (doublons de l’Atlas, DUP_Q, et non-genres écartés) → 4-artistes → 5-ecrire `--final` → verifier-artistes → 6-lieux (où placer : ville du nom ou de l’infobox Wikipédia « cultural_origins », affichée ; sinon ville des artistes ; sinon ville de musique du pays ; points écartés de 0,45° côté terre) → 5-ecrire `--final` → ecrire-liens → popularite. Bac › « Remplir le bac » : tous les genres qui ont des disques vérifiés (`bacGenres`, ui-bac.ts). Pays : Wikidata (plusieurs pays → celui qui a le plus d'artistes vérifiés), sinon le nom, sinon la majorité des artistes vérifiés (≥ 2 et 60 %), sinon écarté. Fiche = texte Wikipédia (pas d'ADN ni d'histoire écrite à la main). Lot 2 (micro-scènes Spotify) : seulement si Tao le demande.
 - `tools/mondial/` : chaîne de fabrication des genres et artistes de l'Atlas (lier-local → valides.json → ecrire-liens → recolter-artistes → verifier-artistes → popularite (score 0–100 de chaque genre : Wikipédia + fans Deezer), exclusions dans exclus.json).
 
 ## Pièges connus

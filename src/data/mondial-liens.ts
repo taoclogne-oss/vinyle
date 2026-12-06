@@ -405,7 +405,6 @@ sambaderoda|Q9300201|Samba de roda||e
 arrochadeira|Q100139647|Arrochadeira||e
 brazilianbass|Q85748774||Brazilian bass|e
 bregafunk|Q97278139|Brega funk||e
-brazilianjazz|Q106508649||Brazilian jazz|e
 brazilianhiphop|Q3135796|Hip-hop brésilien|Brazilian hip-hop|e
 brazilianthrashmet|Q4958927||Brazilian thrash metal|e
 bregapop|Q8251828||Brega pop|e
@@ -421,7 +420,6 @@ canadianrock|Q3437821|Rock canadien|Rock music of Canada|e
 canadianblues|Q5030714||Canadian blues|e
 swisshiphop|Q1337973|Hip-hop suisse|Swiss hip-hop|e
 himenetarava|Q5765288||Himene tarava|e
-chileanrock|Q3437823|Rock chilien|Chilean rock|e
 cumbiaboliviana|Q5794674|Cumbia bolivienne||e
 chileancumbia|Q5794676|Cumbia chilienne||e
 chineseopera|Q737994|Opéra chinois|Chinese opera|e
@@ -657,7 +655,6 @@ thairock|Q3304143|Rock thaïlandais|Thai rock|e
 thaihiphop|Q6654795||Thai hip-hop|e
 ottomanclassicalmu|Q1518063||Ottoman music|e
 turkishhiphop|Q2464833|Hip-hop turc|Turkish hip-hop|e
-turkishpop|Q7855391||Turkish pop music|e
 bozlak|Q2537800||Bozlak|e
 taiwaneserock|Q7676623||Taiwanese rock|e
 tanzanianhiphop|Q7684171||Tanzanian hip-hop|e
@@ -738,7 +735,6 @@ industrialtechno|Q29480448|Techno industrielle|Industrial techno|e
 jazzstep|Q9011351|Jazzstep|Jazzstep|e
 ukfunky|Q9364028|UK funky|UK funky|e
 britishjazz|Q4971384|Jazz britannique|British jazz|e
-ukdrill2|Q65943851|UK drill|UK drill|e
 ukbass|Q2346991|UK bass|UK bass|e
 puirtabeul|Q1540495||Puirt à beul|e
 bleeptechno|Q106522080|Bleep techno|Bleep techno|e
@@ -861,7 +857,6 @@ latinrock|Q185162|Rock latino|Latin rock|e
 postdisco|Q1190485|Post-disco|Post-disco|e
 westernswing|Q1730388|Western swing|Western swing|e
 alternativecountry|Q438476|Country alternative|Alternative country|e
-chicagohouse2|Q1071961|Chicago house|Chicago house|e
 psychedelicfolk|Q1500364|Folk psychédélique|Psychedelic folk|e
 jumpblues|Q1515757|Jump blues|Jump blues|e
 melodicmetalcore|Q4490718|Metalcore mélodique|Melodic metalcore|e
@@ -890,7 +885,6 @@ southernhiphop|Q1253172||Southern hip-hop|e
 comedyrock|Q1391336|Comedy rock|Comedy rock|e
 undergroundhiphop|Q965635|Hip-hop underground|Underground hip-hop|e
 comedyhiphop|Q602646|Comedy hip hop|Comedy hip-hop|e
-cajunmusic|Q1026089|Musique cadienne|Cajun music|e
 cowpunk|Q2268922|Cowpunk|Cowpunk|e
 politicalhiphop|Q969663|Rap politique|Political hip-hop|e
 powerviolence|Q1784106|Powerviolence|Powerviolence|e

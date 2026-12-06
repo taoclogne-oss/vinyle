@@ -2,658 +2,652 @@
    ATLAS « PLUS » — genres ajoutés le 06/12/2026 (liste Every Noise at Once de Tao, genres reconnus par Wikidata).
    Fichier généré par tools/mondial-plus/5-ecrire.mjs : ne pas éditer à la main.
    Même format que mondial.ts ; pas d'ADN, de fondateurs ni d'histoire écrits à la main : la fiche montre
-   l'article Wikipédia du genre (tools/mondial/liens.json). « Ville » = le pays (lieu exact inconnu).
+   l'article Wikipédia du genre (tools/mondial/liens.json). « Ville » = ville de naissance d'après Wikipédia, sinon le pays.
    Pays : Wikidata (pays d'origine), sinon écrit dans le nom, sinon celui de la majorité des artistes vérifiés.
    ===================================================================== */
 export const RAW_PLUS = `
-tallava|Tallava|AL|Albanie|19.86,41.26|roots|—||||
-albanianhiphop|Hip-hop albanais|AL|Albanie|20.08,40.89|hiphop|—||||
-zamba|Zamba|AR|Argentine|-66,-36.52|roots|—||||
-cuarteto|Cuarteto|AR|Argentine|-62.04,-33.73|pop|1940–||||
-argentineheavymeta|Heavy metal argentin|AR|Argentine|-67.57,-33.58|rock|—||||
-argentinepunk|Punk argentin|AR|Argentine|-63.39,-36.93|rock|—||||
-austrianhiphop|Hip-hop autrichien|AT|Autriche|14.16,47.2|hiphop|—||||
-unblackmetal|Unblack metal|AU|Australie|132.25,-25.94|rock|1992–||||
-plunderphonics|Plunderphonics|AU|Australie|136.06,-26.69|pop|—||||
-australianhiphop|Rap australien|AU|Australie|133.59,-23.55|hiphop|1982–||||
-melbournebounce|Melbourne bounce|AU|Australie|133.03,-27.68|hiphop|2011–||||
-deepfunk|Deep funk|AU|Australie|136.77,-24.79|soul|—||||
-australianjazz|Australian jazz|AU|Australie|131.55,-24.64|jazz|—||||
-australianhardcore|Australian hardcore|AU|Australie|135.49,-28.1|rock|—||||
-australianindieroc|Australian indie rock|AU|Australie|135.16,-22.91|rock|—||||
-australianska|Australian ska|AU|Australie|131.36,-27.12|roots|—||||
-australianthrashme|Australian thrash metal|AU|Australie|137.56,-26.29|rock|—||||
-balkanfolkmusic|Musique traditionnelle des Balkans|BA|Bosnie-Herzégovine|17.57,44.3|roots|—||||
-bosnianrootmusic|Bosnian root music|BA|Bosnie-Herzégovine|17.8,43.93|roots|—||||
-bangladeshihiphop|Hip-hop au Bangladesh|BD|Bangladesh|89.91,24.16|hiphop|—||||
-belgianjazz|Jazz belge|BE|Belgique|4.84,50.8|jazz|—||||
-belgianrock|Rock belge|BE|Belgique|4.3,50.6|rock|—||||
-acidcore|Acidcore|BE|Belgique|4.98,50.51|electro|1991–||||
-belgianhardcoretec|Techno hardcore belge|BE|Belgique|4.54,50.9|electro|1990–||||
-bulgarianhiphop|Hip-hop bulgare|BG|Bulgarie|25.25,42.42|hiphop|—||||
-frevo|Frevo|BR|Brésil|-53.5,-12.69|pop|—||||
-baiao|Baion|BR|Brésil|-51.62,-9.35|pop|—||||
-maracatu|Maracatu|BR|Brésil|-55.41,-10.6|roots|—||||
-brega|Brega|BR|Brésil|-51.65,-12.24|pop|—||||
-carimbo|Carimbo|BR|Brésil|-53.35,-8.44|pop|—||||
-sambareggae|Samba-reggae|BR|Brésil|-54.75,-12.47|latin|1987–||||
-sambarock|Samba rock|BR|Brésil|-50.85,-10.37|rock|1967–||||
-sambass|Sambass|BR|Brésil|-55.26,-9.31|latin|2001–||||
-funkmelody|Funk melody|BR|Brésil|-52.69,-13.1|soul|1991–||||
-funkostentacao|Funk ostentação|BR|Brésil|-51.96,-8.5|soul|2008–||||
-braziliangauchomus|Gaúcho (musique)|BR|Brésil|-55.74,-11.47|pop|—||||
-sambajazz|Samba jazz|BR|Brésil|-50.81,-11.79|jazz|—||||
-arrocha|Arrocha|BR|Brésil|-54.29,-8.22|pop|—||||
-brazilianpunkrock|Punk brésilien|BR|Brésil|-54.18,-13.25|rock|—||||
-pagodebaiano|Pagode baiano|BR|Brésil|-50.74,-9.4|latin|1995–||||
-sambaenredo|Samba do enredo|BR|Brésil|-56.01,-9.97|latin|—||||
-sambaderoda|Samba de roda|BR|Brésil|-51.66,-13.1|latin|—||||
-arrochadeira|Arrochadeira|BR|Brésil|-52.74,-7.82|pop|2010–||||
-brazilianbass|Brazilian bass|BR|Brésil|-55.62,-12.5|electro|2012–||||
-bregafunk|Brega funk|BR|Brésil|-50.2,-10.94|soul|2011–||||
-brazilianjazz|Brazilian jazz|BR|Brésil|-55.34,-8.46|jazz|—||||
-brazilianhiphop|Hip-hop au Brésil|BR|Brésil|-53.23,-13.77|hiphop|—||||
-brazilianthrashmet|Brazilian thrash metal|BR|Brésil|-51.1,-8.38|rock|—||||
-bregapop|Brega pop|BR|Brésil|-56.45,-10.98|pop|1990–||||
-coco|Coco|BR|Brésil|-50.64,-12.63|pop|—||||
-jovemguarda|Jovem Guarda|BR|Brésil|-53.83,-7.5|rock|—||||
-rodadesamba|Roda de samba|BR|Brésil|-55.02,-13.47|latin|—||||
-sertanejouniversit|Sertanejo universitário|BR|Brésil|-49.98,-9.81|latin|—||||
-forropedeserra|Forró pé de serra|BR|Brésil|-56.29,-9.15|latin|—||||
-brazilianrapgeek|Brazilian rap geek|BR|Brésil|-52.04,-13.88|hiphop|—||||
-gauchorock|Rock gaúcho|BR|Brésil|-51.92,-7.5|rock|—||||
-canadianhiphop|Hip-hop canadien|CA|Canada|-93.77,56.86|hiphop|—||||
-canadianrock|Rock canadien|CA|Canada|-100.75,61.97|rock|—||||
-canadianblues|Canadian blues|CA|Canada|-102.33,55.25|roots|—||||
-swisshiphop|Hip-hop suisse|CH|Suisse|7.97,46.95|hiphop|—||||
-himenetarava|Himene tarava|CK|Îles Cook|-159.6,-21.22|roots|—||||
-chileanrock|Rock chilien|CL|Chili|-70.72,-36.53|rock|1958–||||
-cumbiaboliviana|Cumbia bolivienne|CL|Chili|-69.06,-32.32|latin|—||||
-chileancumbia|Cumbia chilienne|CL|Chili|-74.41,-34.87|latin|—||||
-chineseopera|Opéra chinois|CN|Chine|105.67,39.19|art|—||||
-cpop|C-pop|CN|Chine|99.1,36.16|pop|—||||
-chinesehiphop|Hip-hop chinois|CN|Chine|107.37,34.71|hiphop|1995–||||
-jazzinchina|Jazz in China|CN|Chine|102.01,40.76|jazz|—||||
-porro|Porro (musique)|CO|Colombie|-72.12,3.29|pop|1950–||||
-colombianrock|Rock colombien|CO|Colombie|-73.4,5.09|rock|—||||
-musicapopularcolom|Musique populaire colombienne|CO|Colombie|-73.69,2.73|pop|—||||
-colombianhiphop|Colombian hip-hop|CO|Colombie|-71.76,4.38|hiphop|—||||
-trova2|Trova|CU|Cuba|-79.14,22.43|pop|1900–||||
-czechhiphop|Czech hip hop|CZ|Tchéquie|15.36,49.45|hiphop|—||||
-czechrock|Rock tchèque|CZ|Tchéquie|15.64,50.01|rock|—||||
-trance|Trance|DE|Allemagne|10.23,51.32|electro|1988–||||
-folkmetal|Folk metal|DE|Allemagne|10.11,50.74|rock|1991–||||
-neuedeutscheharte|Neue Deutsche Härte|DE|Allemagne|10.86,51.15|rock|1990–||||
-hardcore|Hardcore techno|DE|Allemagne|9.82,51.17|electro|1989–||||
-minnesang|Minnesang|DE|Allemagne|10.61,50.69|art|—||||
-breakcore|Breakcore|DE|Allemagne|10.54,51.41|electro|1994–||||
-minimaltechno|Techno minimale|DE|Allemagne|9.78,50.82|electro|1991–||||
-hardtrance|Hard trance|DE|Allemagne|11.02,50.94|electro|1992–||||
-electroindustrial|Électro-indus|DE|Allemagne|9.94,51.4|electro|1985–||||
-pornogrind|Pornogrind|DE|Allemagne|10.26,50.57|rock|1988–||||
-digitalhardcore|Digital hardcore|DE|Allemagne|10.93,51.34|rock|1992–||||
-aggrotech|Aggrotech|DE|Allemagne|9.57,51.05|electro|1993–||||
-handsup|Handsup|DE|Allemagne|10.92,50.67|electro|2001–||||
-berlinschoolofelec|Berlin School|DE|Allemagne|10.31,51.55|electro|1974–||||
-germanopera|Opéra allemand|DE|Allemagne|9.81,50.62|art|—||||
-germanrock|Rock allemand|DE|Allemagne|11.21,51.1|rock|1970–||||
-dubtechno|Dub techno|DE|Allemagne|9.62,51.35|electro|1993–||||
-teutonicthrashmeta|Thrash metal allemand|DE|Allemagne|10.55,50.48|rock|—||||
-medievalfolkrock|Medieval rock|DE|Allemagne|10.81,51.53|rock|1972–||||
-powernoise|Power noise|DE|Allemagne|9.45,50.85|rock|1981–||||
-guggenmusik|Guggenmusik|DE|Allemagne|11.22,50.78|pop|—||||
-neuedeutschetodesk|Neue Deutsche Todeskunst|DE|Allemagne|9.97,51.6|rock|—||||
-germanjazz|Jazz en Allemagne|DE|Allemagne|10.01,50.44|jazz|—||||
-germanpunk|Punk allemand|DE|Allemagne|11.25,51.33|rock|1975–||||
-hardtechno|Hardtechno|DE|Allemagne|9.36,51.19|electro|—||||
-volkstumlichemusik|Volkstümliche Musik|DE|Allemagne|10.92,50.48|pop|1975–||||
-darkrock|Dark rock|DE|Allemagne|10.53,51.69|rock|—||||
-bubblegumdance|Bubblegum dance|DK|Danemark|9.1,56.36|pop|1995–||||
-danishrock|Rock danois|DK|Danemark|9.39,55.99|rock|—||||
-bouyon|Bouyon|DM|Dominique|-61.18,15.44|pop|1988–||||
-dominicanrock|Rock dominicain|DO|République dominicaine|-70.33,19.12|rock|—||||
-algerianhiphop|Hip-hop algérien|DZ|Algérie|3.63,29.21|hiphop|1988–||||
-estonianrock|Rock estonien|EE|Estonie|25.52,58.83|rock|—||||
-egyptianhiphop|Egyptian hip-hop|EG|Égypte|28.92,26.31|hiphop|—||||
-techhouse|Tech house|ES|Espagne|-3.88,39.92|electro|1993–||||
-sevillanas|Sevillanas|ES|Espagne|-2.91,40.55|roots|—||||
-balearicbeat|Balearic beat|ES|Espagne|-4.26,40.59|electro|1987–||||
-copla|Copla|ES|Espagne|-3.24,39.83|roots|—||||
-makina|Makina|ES|Espagne|-3.32,40.97|electro|1995–||||
-novacanco|Nova Cançó|ES|Espagne|-4.31,40.04|pop|—||||
-catalanrock|Catalan rock|ES|Espagne|-2.7,40.22|rock|—||||
-spanishhiphop|Hip-hop espagnol|ES|Espagne|-4.1,40.94|hiphop|—||||
-flamencorock|Rock andalou|ES|Espagne|-3.69,39.65|rock|—||||
-spanishjazz|Jazz espagnol|ES|Espagne|-2.82,40.85|jazz|—||||
-spanishrock|Rock espagnol|ES|Espagne|-4.58,40.4|rock|—||||
-cancionmelodica|Chanson mélodique|ES|Espagne|-2.84,39.81|pop|1930–||||
-basquerock|Rock basque|ES|Espagne|-3.62,41.18|rock|—||||
-spanishprogressive|Rock progressif en Espagne|ES|Espagne|-4.27,39.73|rock|—||||
-humppa|Humppa|FI|Finlande|26.32,63.69|pop|—||||
-rautalanka|Rautalanka|FI|Finlande|27.15,64.79|rock|—||||
-finnishhiphop|Hip-hop finlandais|FI|Finlande|24.49,64.13|hiphop|—||||
-finnishjazz|Finnish jazz|FI|Finlande|27.84,63.81|jazz|—||||
-blackgaze|Blackgaze|FR|France|1.96,47.06|rock|2003–||||
-frenchopera|Opéra français|FR|France|2.34,45.96|art|—||||
-frenchcore|Frenchcore|FR|France|3.17,46.98|electro|1997–||||
-zeuhl|Zeuhl|FR|France|1.51,46.6|pop|1970–||||
-nouvellechanson|Nouvelle scène française|FR|France|3.16,46.09|latin|—||||
-frenchrock|Rock français|FR|France|2.41,47.26|rock|1955–||||
-frenchjazz|Jazz français|FR|France|1.8,46.02|jazz|—||||
-rockidentitairefra|Rock identitaire français|FR|France|3.51,46.67|rock|—||||
-popurbaine|Pop urbaine|FR|France|1.57,47|pop|—||||
-frenchpunk|Punk français|FR|France|2.7,45.83|rock|—||||
-kaneka|Kaneka|FR|France|3.02,47.24|pop|1984–||||
-azonto|Azonto|GH|Ghana|-0.91,8.35|pop|2000–||||
-greekrock|Rock grec|GR|Grèce|22.81,39.7|rock|—||||
-greekhiphop|Hip-hop grec|GR|Grèce|22.13,39.4|hiphop|—||||
-neokyma|Neo kyma|GR|Grèce|22.98,39.26|pop|1965–||||
-greekpunk|Greek punk|GR|Grèce|22.43,39.86|rock|—||||
-nisiotika|Nisiotika|GR|Grèce|22.31,39.07|roots|—||||
-guatemalanrock|Rock guatémaltèque|GT|Guatemala|-90.14,15.69|rock|—||||
-hongkonghiphop|Hip-hop de Hong-Kong|HK|R.A.S. chinoise de Hong Kong|114.16,22.2|hiphop|1990–||||
-puntarock|Punta rock|HN|Honduras|-86.28,14.83|rock|1978–||||
-croatianrock|Rock croate|HR|Croatie|16.16,45.33|rock|—||||
-croatianhiphop|Croatian hip hop|HR|Croatie|16.46,44.85|hiphop|—||||
-twoubadou|Twoubadou|HT|Haïti|-72.66,18.74|pop|—||||
-haitianhiphop|Hip-hop haïtien|HT|Haïti|-72.53,19.11|hiphop|—||||
-haitiangospel|Haitian Gospel|HT|Haïti|-72.95,18.88|soul|—||||
-budapestindiemusic|Budapest indie music scene|HU|Hongrie|19.41,46.91|rock|—||||
-hungarianhiphop|Hungarian hip hop|HU|Hongrie|19.65,47.41|hiphop|—||||
-hungarianmetal|Hungarian metal|HU|Hongrie|18.88,47.11|rock|—||||
-hungarianpop|Hungarian pop|HU|Hongrie|19.85,46.97|pop|—||||
-campursari|Campursari|ID|Indonésie|102.12,-0.83|pop|—||||
-funkot|Funkot|ID|Indonésie|101.32,0.3|soul|1999–||||
-popkreatif|Pop kreatif|ID|Indonésie|101.14,-1.19|pop|—||||
-koplo|Koplo|ID|Indonésie|102.35,-0.15|pop|—||||
-indonesianrock|Indonesian rock|ID|Indonésie|100.66,-0.09|rock|—||||
-indonesianhiphop|Hip-hop indonésien|ID|Indonésie|101.94,-1.34|hiphop|—||||
-celticmetal|Metal celtique|IE|Irlande|-8.11,52.97|rock|1994–||||
-seannossinging|Chant sean-nós|IE|Irlande|-7.91,53.34|roots|—||||
-irishrebelsong|Musique rebelle irlandaise|IE|Irlande|-8.56,53.12|roots|—||||
-countryandirish|Country and Irish|IE|Irlande|-7.75,53.01|roots|1964–||||
-irishfiddle|Irish fiddle|IE|Irlande|-8.27,53.45|pop|—||||
-irishhiphop|Irish hip hop|IE|Irlande|-8.39,52.87|hiphop|—||||
-psychedelictrance|Trance psychédélique|IL|Israël|35.02,31.21|electro|1992–||||
-nitzhonot|Nitzhonot|IL|Israël|35.2,31.67|electro|1998–||||
-israelihiphop|Israeli hip hop|IL|Israël|34.63,31.39|hiphop|—||||
-bhajan|Bhajan|IN|Inde|80.45,20.99|pop|—||||
-khyal|Khyal|IN|Inde|80.21,24.79|art|—||||
-christiancountrymu|Musique country chrétienne|IN|Inde|77.49,21.71|soul|—||||
-desihiphop|Desi hip hop|IN|Inde|81.93,22.31|hiphop|2002–||||
-indianrock|Indian rock|IN|Inde|78.07,24.72|rock|1965–||||
-iraqihiphop|Hip-hop irakien|IQ|Irak|43.84,32.38|hiphop|—||||
-iranianpop|Iranian pop|IR|Iran|55.28,33.46|pop|—||||
-iranianrock|Iranian rock|IR|Iran|52.9,32.3|rock|—||||
-icelandicrockmusic|Rock islandais|IS|Islande|-19.06,65.18|rock|—||||
-icelandichiphop|Hip-hop islandais|IS|Islande|-18.51,64.65|hiphop|—||||
-oratorio|Oratorio|IT|Italie|11.53,43.72|art|1700–||||
-eurobeat|Eurobeat|IT|Italie|12.67,42.92|electro|1988–||||
-dreamtrance|Dream house|IT|Italie|12.57,44.12|electro|1994–||||
-italianopera|Opéra italien|IT|Italie|11.48,43.14|art|—||||
-italianjazz|Jazz italien|IT|Italie|13.27,43.34|jazz|—||||
-trallalero|Trallalero|IT|Italie|11.71,44.1|roots|—||||
-italianhardcorepun|Punk hardcore italien|IT|Italie|12.16,42.73|rock|—||||
-italianoccultpsych|Italian occult psychedelia|IT|Italie|13.14,44|rock|—||||
-rootsreggae|Roots reggae|JM|Jamaïque|-77.51,18.13|roots|1968–||||
-reggaefusion|Reggae fusion|JM|Jamaïque|-77.12,18.04|roots|1985–||||
-dubpoetry|Poésie dub|JM|Jamaïque|-77.37,18.39|roots|1975–||||
-earlyreggae|Early reggae|JM|Jamaïque|-77.43,17.93|roots|1965–||||
-gospelreggae|Reggae gospel|JM|Jamaïque|-77.04,18.25|soul|1968–||||
-chiptune|Chiptune|JP|Japon|137.78,36.04|electro|1978–||||
-kawaiimetal|Kawaii metal|JP|Japon|138.47,37.03|rock|2010–||||
-kayokyoku|Kayōkyoku|JP|Japon|137.09,36.66|pop|1950–||||
-denpasong|Denpa|JP|Japon|138.45,36.17|pop|1992–||||
-jcore|J-core|JP|Japon|137.84,37.3|electro|—||||
-osharekei|Oshare kei|JP|Japon|137.33,36.1|rock|2001–||||
-ryukoka|Ryūkōka|JP|Japon|138.75,36.72|pop|—||||
-japanesereggae|Japanese reggae|JP|Japon|137.15,37.04|roots|—||||
-japanesemetal|Japanese metal|JP|Japon|138.08,35.92|rock|—||||
-japanesehardcore|Punk hardcore japonais|JP|Japon|138.34,37.28|rock|—||||
-japaneseska|Japanese ska|JP|Japon|136.97,36.4|roots|—||||
-japanesepunkrock|J-punk|JP|Japon|138.76,36.3|rock|—||||
-kenyanhiphop|Hip-hop kényan|KE|Kenya|37.87,-0.17|hiphop|1990–||||
-cambodianrock|Cambodian rock|KH|Cambodge|104.64,12.96|rock|—||||
-koreanrock|Korean rock|KR|Corée du Sud|127.76,36.77|rock|—||||
-modernrock|Modern rock|KR|Corée du Sud|127.66,36.13|rock|—||||
-laopop|L-pop|LA|Laos|104.27,18.49|pop|—||||
-slaphouse|Slap House|LT|Lituanie|23.65,55.45|electro|2017–||||
-lithuanianrock|Rock lituanien|LT|Lituanie|23.94,55.07|rock|—||||
-latvianrock|Latvian rock|LV|Lettonie|24.55,57.05|rock|—||||
-macedonianhiphop|Macedonian hip hop|MK|Macédoine du Nord|21.46,41.75|hiphop|—||||
-burmesehiphop|Burmese hip hop|MM|Myanmar (Birmanie)|97.56,21.15|hiphop|—||||
-mongolianhiphop|Rap mongol|MN|Mongolie|101.47,47.99|hiphop|—||||
-ranchera|Ranchera|MX|Mexique|-102.93,22.54|latin|1930–||||
-corrido|Corrido|MX|Mexique|-100.45,24.49|roots|—||||
-huapango|Huapango|MX|Mexique|-103.92,24.59|pop|—||||
-grupera|Grupera|MX|Mexique|-101.3,22.25|pop|1970–||||
-duranguense|Pasito duranguense|MX|Mexique|-101.52,25.76|pop|—||||
-quebradita|Quebradita|MX|Mexique|-104.05,22.92|latin|—||||
-nortenosax|Norteño-sax|MX|Mexique|-99.93,23.47|latin|—||||
-mexicanhiphop|Hip-hop mexicain|MX|Mexique|-103.51,25.69|hiphop|—||||
-mexicanpop|Mexican pop|MX|Mexique|-102.46,21.71|pop|—||||
-sierrena|Musique sierreña mexicaine|MX|Mexique|-100.23,25.4|latin|—||||
-technobanda|Technobanda|MX|Mexique|-104.74,24.02|electro|—||||
-tamborazo|Músique de tambora|MX|Mexique|-100.26,22.2|roots|—||||
-nasheed|Nachîd|MY|Malaisie|114.35,3.96|pop|—||||
-rockkapak|Rock kapak|MY|Malaisie|114.78,2.98|rock|1987–||||
-malaysianhiphop|Malaysian hip hop|MY|Malaisie|115.18,4.22|hiphop|—||||
-upliftingtrance|Uplifting trance|NL|Pays-Bas|5.8,52.42|electro|1996–||||
-dutchjazz|Jazz néerlandais|NL|Pays-Bas|5.31,52.25|jazz|—||||
-levenslied|Levenslied|NL|Pays-Bas|5.93,52.16|electro|1908–||||
-dutchhiphop|Hip hop néerlandais|NL|Pays-Bas|5.53,52.51|hiphop|—||||
-dutchrock|Rock néerlandais|NL|Pays-Bas|5.44,52.05|rock|—||||
-dutchpunk|Punk néerlandais|NL|Pays-Bas|6.05,52.37|rock|—||||
-blackmetal2|Black metal|NO|Norvège|10.6,63.67|rock|1985–||||
-joik|Joik|NO|Norvège|13.64,63.38|pop|—||||
-symphonicblackmeta|Black metal symphonique|NO|Norvège|11.67,64.6|rock|1990–||||
-nightcore|Nightcore|NO|Norvège|11.22,62.99|electro|2002–||||
-cybermetal|Cyber Metal|NO|Norvège|14.2,64.12|rock|1995–||||
-norwegianrock|Rock norvégien|NO|Norvège|10.04,64.18|rock|—||||
-russmusic|Russemusikk|NO|Norvège|13.18,62.83|electro|—||||
-tromstechnoscene|Tromsø techno scene|NO|Norvège|12.91,64.85|electro|—||||
-dohori|Dohori|NP|Népal|83.53,28.6|roots|—||||
-kapahaka|Kapa haka|NZ|Nouvelle-Zélande|170.98,-43.6|pop|—||||
-newzealandrockmusi|Rock néo-zélandais|NZ|Nouvelle-Zélande|169.94,-44.04|rock|—||||
-huayno|Huayno|PE|Pérou|-74.34,-10.06|roots|—||||
-marinera|Marinera|PE|Pérou|-73.73,-8.22|pop|—||||
-musicacriolla|Música criolla|PE|Pérou|-75.69,-9.33|pop|—||||
-peruviancumbia|Cumbia péruvienne|PE|Pérou|-73.22,-9.86|latin|1968–||||
-peruvianrock|Rock péruvien|PE|Pérou|-74.82,-7.64|rock|—||||
-manilasound|Manila sound|PH|Philippines|121.45,15.59|rock|1975–||||
-pinoyrock|Pinoy rock|PH|Philippines|121.69,16.29|rock|—||||
-kundiman|Kundiman|PH|Philippines|120.92,15.87|roots|—||||
-bangladeshirock|Bangladeshi rock|PK|Pakistan|69.26,29.03|rock|—||||
-pakistanirock|Pakistani rock|PK|Pakistan|69.87,30.68|rock|—||||
-pakistanihiphop|Pakistani hip hop|PK|Pakistan|67.88,29.68|hiphop|—||||
-seashanty|Chant de marins|PL|Pologne|19.47,51.79|pop|—||||
-sungpoetry|Poésie chantée|PL|Pologne|19.79,52.41|pop|—||||
-polishhiphop|Hip-hop polonais|PL|Pologne|18.74,52.04|hiphop|—||||
-polishrockmusic|Polish rock music|PL|Pologne|20.06,51.86|rock|—||||
-polishreggae|Polish reggae|PL|Pologne|19.21,52.6|roots|—||||
-cantealentejano|Cante alentejano|PT|Portugal|-7.95,39.36|roots|—||||
-portugueserock|Rock portugais|PT|Portugal|-7.71,39.92|rock|—||||
-hiphoptuga|Hip hop Tuga|PT|Portugal|-8.47,39.58|hiphop|1992–||||
-coimbrafado|Fado de Coimbra|PT|Portugal|-7.52,39.42|roots|1925–||||
-paraguayanpolka|Polka paraguayenne|PY|Paraguay|-58.9,-22.82|roots|—||||
-manele|Manele|RO|Roumanie|25.02,45.51|roots|1995–||||
-romanianfolkmusic|Romanian folk music|RO|Roumanie|25.33,46.17|roots|—||||
-popcornmusic|Popcorn music|RO|Roumanie|24.34,45.77|electro|2007–||||
-romanianhiphop|Rap et hip-hop roumain|RO|Roumanie|25.59,45.58|hiphop|—||||
-romanianrock|Muzică rock românească|RO|Roumanie|24.78,46.38|rock|—||||
-balkanbrass|Balkan brass|RS|Serbie|21.07,44.46|roots|—||||
-hardbass|Hardbass|RU|Russie|93.19,69.45|electro|2001–||||
-russianromance|Russian romance|RU|Russie|91.07,62.38|pop|1900–||||
-russianjazz|Russian jazz|RU|Russie|105.2,67.33|jazz|—||||
-vikingmetal|Viking metal|SE|Suède|14.69,62.3|rock|1980–||||
-martialindustrial|Martial industrial|SE|Suède|17.72,62|electro|1980–||||
-swedishdeathmetal|Swedish death metal|SE|Suède|15.76,63.28|rock|—||||
-skweee|Skweee|SE|Suède|15.31,61.59|electro|2005–||||
-progg|Progg|SE|Suède|18.28,62.77|rock|1968–||||
-epadunk|Epadunk|SE|Suède|14.14,62.83|electro|—||||
-swedishhiphop|Hip-hop suédois|SE|Suède|17.27,61.42|hiphop|—||||
-swedishpunk|Punk suédois|SE|Suède|17,63.54|rock|—||||
-slovenianhiphop|Hip-hop slovène|SI|Slovénie|14.56,46.27|hiphop|—||||
-slovakhiphop|Slovak hip hop|SK|Slovaquie|19.18,48.89|hiphop|—||||
-kaseko|Kaseko|SR|Suriname|-55.73,4.13|pop|—||||
-baithakgana|Baithak gana|SR|Suriname|-56.12,4.33|pop|1965–||||
-cumbiasalvadorena|Cumbia salvadorienne|SV|Salvador|-88.69,13.74|latin|—||||
-thaipop|Musique string|TH|Thaïlande|101.08,14.21|pop|1960–||||
-thairock|Rock thaïlandais|TH|Thaïlande|101.66,15.93|rock|—||||
-thaihiphop|Thai hip hop|TH|Thaïlande|99.79,14.89|hiphop|—||||
-ottomanclassicalmu|Ottoman classical music|TR|Turquie|34.21,38.9|art|—||||
-turkishhiphop|Hip-hop turc|TR|Turquie|36.54,38.5|hiphop|—||||
-turkishpop|Turkish pop|TR|Turquie|35.03,40.15|pop|—||||
-bozlak|Bozlak|TR|Turquie|34.69,37.98|pop|—||||
-taiwaneserock|Taiwanese rock|TW|Taïwan|120.98,23.5|rock|—||||
-tanzanianhiphop|Tanzanian hip hop|TZ|Tanzanie|35.32,-5.58|hiphop|—||||
-ukrainianrock|Rock ukrainien|UA|Ukraine|30.69,49.58|rock|—||||
-ukrainianhiphop|Ukrainian hip hop|UA|Ukraine|31.41,48.49|hiphop|—||||
-ukrainianpop|Ukrainian pop|UA|Ukraine|32.1,49.86|pop|—||||
-ukrainianmetal|Heavy metal ukrainien|UA|Ukraine|29.9,49.04|rock|—||||
-popmusic|Pop|UK|Royaume-Uni|-1.83,53.67|pop|1950–||||
-progressiverock|Rock progressif|UK|Royaume-Uni|-2.66,54.18|rock|1967–||||
-newwave|New wave|UK|Royaume-Uni|-2.63,53.46|rock|1976–||||
-bluesrock|Blues rock|UK|Royaume-Uni|-1.81,54.02|rock|1960–||||
-doommetal|Doom metal|UK|Royaume-Uni|-3.07,53.93|rock|1980–||||
-gothicmetal|Metal gothique|UK|Royaume-Uni|-2.03,53.48|rock|1990–||||
-ambientmusic|Ambient|UK|Royaume-Uni|-2.29,54.24|electro|1967–||||
-glamrock|Glam rock|UK|Royaume-Uni|-2.98,53.57|rock|1969–||||
-gothicrock|Rock gothique|UK|Royaume-Uni|-1.68,53.79|rock|1979–||||
-synthpop|Synth-pop|UK|Royaume-Uni|-2.91,54.15|electro|1972–||||
-artrock|Art rock|UK|Royaume-Uni|-2.41,53.39|rock|1968–||||
-grindcore|Grindcore|UK|Royaume-Uni|-1.9,54.16|rock|1985–||||
-speedmetal|Speed metal|UK|Royaume-Uni|-3.18,53.79|rock|1978–||||
-britishinvasion|British Invasion|UK|Royaume-Uni|-1.79,53.55|pop|—||||
-industrialmusic|Musique industrielle|UK|Royaume-Uni|-2.55,54.29|electro|1975–||||
-electronicrock|Rock électronique|UK|Royaume-Uni|-2.84,53.43|electro|1965–||||
-oi|Oi!|UK|Royaume-Uni|-1.63,53.96|pop|1977–||||
-electropop|Electropop|UK|Royaume-Uni|-3.14,54.05|electro|1978–||||
-breakbeat|Breakbeat|UK|Royaume-Uni|-2.12,53.37|electro|1987–||||
-newromantic|Nouveaux Romantiques|UK|Royaume-Uni|-2.09,54.29|art|1979–||||
-spacerock|Space rock|UK|Royaume-Uni|-3.17,53.62|rock|1968–||||
-anarchopunk|Anarcho-punk|UK|Royaume-Uni|-1.59,53.68|rock|1976–||||
-djent|Djent|UK|Royaume-Uni|-2.85,54.27|rock|1995–||||
-industrialrock|Rock industriel|UK|Royaume-Uni|-2.59,53.33|electro|1976–||||
-jungle|Jungle|UK|Royaume-Uni|-1.69,54.13|electro|1987–||||
-synthwave|Synthwave|UK|Royaume-Uni|-3.29,53.9|electro|2005–||||
-deathdoom|Death-doom|UK|Royaume-Uni|-1.83,53.43|rock|1992–||||
-canterburyscene|École de Canterbury|UK|Royaume-Uni|-2.38,54.37|rock|1968–||||
-folkpunk|Punk folk|UK|Royaume-Uni|-3.05,53.45|rock|1985–||||
-happyhardcore|Happy hardcore|UK|Royaume-Uni|-1.49,53.86|rock|1992–||||
-celticpunk|Punk celtique|UK|Royaume-Uni|-3.13,54.18|rock|1984–||||
-hinrg|Hi-NRG|UK|Royaume-Uni|-2.28,53.28|soul|1978–||||
-musichall|Music-hall|UK|Royaume-Uni|-1.87,54.29|pop|—||||
-progressivehouse|House progressive|UK|Royaume-Uni|-3.34,53.7|electro|1990–||||
-pubrock|Pub rock|UK|Royaume-Uni|-1.57,53.55|rock|1972–||||
-bigbeat|Big beat|UK|Royaume-Uni|-2.71,54.38|electro|1992–||||
-folktronica|Folktronica|UK|Royaume-Uni|-2.82,53.3|roots|1993–||||
-goregrind|Goregrind|UK|Royaume-Uni|-1.5,54.06|rock|1988–||||
-alternativedance|Indie dance|UK|Royaume-Uni|-3.35,54.03|rock|1985–||||
-dbeat|D-beat|UK|Royaume-Uni|-1.94,53.31|rock|1980–||||
-loungemusic|Lounge|UK|Royaume-Uni|-2.16,54.41|pop|1950–||||
-electronicore|Electronicore|UK|Royaume-Uni|-3.26,53.5|electro|2000–||||
-ragarock|Raga rock|UK|Royaume-Uni|-1.4,53.73|rock|1965–||||
-sophistipop|Sophisti-pop|UK|Royaume-Uni|-3.05,54.31|pop|1985–||||
-artpop|Art pop|UK|Royaume-Uni|-2.49,53.22|pop|1955–||||
-britishblues|British blues boom|UK|Royaume-Uni|-1.64,54.25|roots|1958–||||
-etherealwave|Heavenly voices|UK|Royaume-Uni|-3.47,53.82|rock|1982–||||
-liquiddrumandbass|Drum and bass liquide|UK|Royaume-Uni|-1.62,53.41|soul|1998–||||
-ambienthouse|Ambient house|UK|Royaume-Uni|-2.51,54.46|electro|1988–||||
-boogierock|Boogie rock|UK|Royaume-Uni|-3.06,53.32|rock|1968–||||
-funkyhouse|Funky house|UK|Royaume-Uni|-1.34,53.95|soul|1993–||||
-streetpunk|Street punk|UK|Royaume-Uni|-3.34,54.17|rock|1982–||||
-futurehouse|Future house|UK|Royaume-Uni|-2.11,53.21|electro|2013–||||
-hardhouse|Hard house|UK|Royaume-Uni|-1.91,54.41|electro|1992–||||
-newrave|New rave|UK|Royaume-Uni|-3.45,53.6|rock|2003–||||
-powerelectronics|Power electronics|UK|Royaume-Uni|-1.37,53.58|electro|1980–||||
-tweepop|Twee pop|UK|Royaume-Uni|-2.9,54.43|pop|1985–||||
-darkstep|Darkstep|UK|Royaume-Uni|-2.74,53.19|electro|1997–||||
-bassline|Bassline|UK|Royaume-Uni|-1.43,54.17|electro|1999–||||
-speedgarage|Speed garage|UK|Royaume-Uni|-3.53,53.97|electro|1994–||||
-modrevival|Mod revival|UK|Royaume-Uni|-1.74,53.28|rock|1977–||||
-raggajungle|Ragga Jungle|UK|Royaume-Uni|-2.27,54.51|electro|1989–||||
-alternativepop|Pop alternative|UK|Royaume-Uni|-3.29,53.38|pop|1985–||||
-brokenbeat|Broken beat|UK|Royaume-Uni|-1.24,53.81|electro|1993–||||
-freakbeat|Freakbeat|UK|Royaume-Uni|-3.25,54.32|electro|1965–||||
-nuskoolbreaks|Nu skool breaks|UK|Royaume-Uni|-2.34,53.13|electro|1995–||||
-ukrap|Hip hop britannique|UK|Royaume-Uni|-1.65,54.37|hiphop|1985–||||
-freeformhardcore|Freeform hardcore|UK|Royaume-Uni|-3.6,53.73|rock|1995–||||
-futuregarage|Future garage|UK|Royaume-Uni|-1.41,53.43|electro|2005–||||
-industrialtechno|Techno industrielle|UK|Royaume-Uni|-2.69,54.53|electro|1990–||||
-jazzstep|Jazzstep|UK|Royaume-Uni|-3.01,53.2|jazz|1994–||||
-ukfunky|UK funky|UK|Royaume-Uni|-1.25,54.06|soul|2006–||||
-britishjazz|Jazz britannique|UK|Royaume-Uni|-3.53,54.13|jazz|—||||
-ukdrill2|UK drill|UK|Royaume-Uni|-1.92,53.16|hiphop|2015–||||
-ukbass|Musique BASS|UK|Royaume-Uni|-2,54.52|electro|2006–||||
-puirtabeul|Puirt à beul|UK|Royaume-Uni|-3.51,53.48|pop|—||||
-bleeptechno|Bleep techno|UK|Royaume-Uni|-1.19,53.65|electro|1988–||||
-britishdanceband|British dance band|UK|Royaume-Uni|-3.1,54.45|jazz|1921–||||
-bothyballad|Bothy ballad|UK|Royaume-Uni|-2.61,53.09|pop|—||||
-punknroll|Punk 'n' roll|UK|Royaume-Uni|-1.41,54.3|rock|1987–||||
-scottishhiphop|Scottish hip-hop|UK|Royaume-Uni|-3.69,53.89|hiphop|—||||
-scottishfolkmusic|Scottish folk music|UK|Royaume-Uni|-1.53,53.28|roots|—||||
-welshhiphop|Welsh hip hop|UK|Royaume-Uni|-2.43,54.59|hiphop|—||||
-britishsoul|British soul|UK|Royaume-Uni|-3.27,53.26|soul|—||||
-rockandroll|Rock 'n' roll|US|États-Unis|-96.91,40.29|rock|1949–||||
-rhythmandblues|Rhythm and blues|US|États-Unis|-100.6,40.59|soul|1938–||||
-hardrock|Hard rock|US|États-Unis|-98.12,38.43|rock|1967–||||
-alternativerock|Rock alternatif|US|États-Unis|-98.05,41.35|rock|1978–||||
-numetal|Nu metal|US|États-Unis|-100.69,39.21|rock|1995–||||
-housemusic|House|US|États-Unis|-96.82,39.42|electro|1982–||||
-deathmetal|Death metal|US|États-Unis|-99.89,41.29|rock|1985–||||
-hardcorepunk|Punk hardcore|US|États-Unis|-99.27,38.29|rock|1978–||||
-techno|Techno|US|États-Unis|-97.06,40.85|electro|1984–||||
-poprock|Pop rock|US|États-Unis|-100.99,40.1|rock|1965–||||
-ragtime|Ragtime|US|États-Unis|-97.39,38.6|jazz|1890–||||
-folkrock|Folk rock|US|États-Unis|-98.74,41.6|rock|1964–||||
-progressivemetal|Metal progressif|US|États-Unis|-100.4,38.66|rock|1984–||||
-alternativemetal|Metal alternatif|US|États-Unis|-96.56,39.98|rock|1985–||||
-industrialmetal|Metal industriel|US|États-Unis|-100.58,41.01|electro|1988–||||
-swing|Swing|US|États-Unis|-98.5,38.14|jazz|1930–||||
-metalcore|Metalcore|US|États-Unis|-97.5,41.36|rock|1988–||||
-glammetal|Glam metal|US|États-Unis|-101.11,39.49|rock|1979–||||
-garagerock|Garage rock|US|États-Unis|-96.76,39|electro|1960–||||
-newagemusic|New age|US|États-Unis|-99.56,41.63|pop|1960–||||
-groovemetal|Groove metal|US|États-Unis|-99.82,38.21|rock|1990–||||
-poppunk|Pop-punk|US|États-Unis|-96.59,40.62|rock|1977–||||
-countryrock|Country rock|US|États-Unis|-101.12,40.52|rock|1965–||||
-spirituals|Negro spiritual|US|États-Unis|-97.67,38.22|afro|1790–||||
-trapmusic|Trap|US|États-Unis|-98.2,41.73|hiphop|1990–||||
-dancepop|Dance-pop|US|États-Unis|-100.91,38.85|pop|1980–||||
-deathcore|Deathcore|US|États-Unis|-96.34,39.57|rock|1986–||||
-noiserock|Noise rock|US|États-Unis|-100.38,41.42|rock|1977–||||
-posthardcore|Post-hardcore|US|États-Unis|-99.02,37.94|rock|1980–||||
-raprock|Rap rock|US|États-Unis|-96.94,41.24|hiphop|1982–||||
-softrock|Soft rock|US|États-Unis|-101.41,39.87|rock|1960–||||
-experimentalrock|Rock expérimental|US|États-Unis|-96.88,38.55|rock|1966–||||
-funkmetal|Funk metal|US|États-Unis|-99.07,41.89|soul|1985–||||
-postgrunge|Post-grunge|US|États-Unis|-100.41,38.27|rock|1994–||||
-stonerrock|Stoner rock|US|États-Unis|-96.21,40.26|rock|1988–||||
-vaporwave|Vaporwave|US|États-Unis|-101.09,40.98|electro|2009–||||
-boogiewoogie|Boogie-woogie|US|États-Unis|-98.1,37.9|roots|1900–||||
-christianmetal|Metal chrétien|US|États-Unis|-97.59,41.74|rock|1985–||||
-riotgrrrl|Riot grrrl|US|États-Unis|-101.37,39.15|pop|1990–||||
-christianrock|Rock chrétien|US|États-Unis|-96.27,39.11|rock|1968–||||
-cooljazz|Cool jazz|US|États-Unis|-100.01,41.8|jazz|1948–||||
-easylistening|Easy listening|US|États-Unis|-99.63,37.85|pop|1948–||||
-gangstarap|Gangsta rap|US|États-Unis|-96.42,40.98|hiphop|1985–||||
-experimentalmusic|Musique expérimentale|US|États-Unis|-101.57,40.33|pop|1960–||||
-sludgemetal|Sludge metal|US|États-Unis|-97.17,38.13|rock|1992–||||
-crustpunk|Crust punk|US|États-Unis|-98.48,42.06|rock|1986–||||
-neoclassicalmetal|Metal néo-classique|US|États-Unis|-100.99,38.46|rock|1978–||||
-postmetal|Post-metal|US|États-Unis|-95.95,39.82|rock|1996–||||
-powerpop|Power pop|US|États-Unis|-100.89,41.44|pop|1960–||||
-bubblegummusic|Bubblegum pop|US|États-Unis|-98.66,37.66|pop|1960–||||
-nowave|No wave|US|États-Unis|-96.97,41.63|rock|1977–||||
-rapmetal|Rap metal|US|États-Unis|-101.73,39.57|hiphop|1985–||||
-baroquepop|Pop baroque|US|États-Unis|-96.38,38.61|art|1965–||||
-dreampop|Dream pop|US|États-Unis|-99.5,42.11|pop|1982–||||
-skapunk|Ska punk|US|États-Unis|-100.28,37.89|rock|1977–||||
-screamo|Screamo|US|États-Unis|-95.97,40.61|rock|1995–||||
-acidrock|Acid rock|US|États-Unis|-101.57,40.84|rock|1965–||||
-funkrock|Funk rock|US|États-Unis|-97.62,37.75|soul|1970–||||
-mathrock|Math rock|US|États-Unis|-97.82,42.1|rock|1986–||||
-skiffle|Skiffle|US|États-Unis|-101.52,38.78|roots|1920–||||
-southernrock|Rock sudiste|US|États-Unis|-95.84,39.31|rock|1968–||||
-acidhouse|Acid house|US|États-Unis|-100.52,41.87|electro|1987–||||
-alternativehiphop|Hip-hop alternatif|US|États-Unis|-99.32,37.54|hiphop|1988–||||
-contemporaryfolkmu|Musique folk|US|États-Unis|-96.37,41.37|roots|1920–||||
-hardbop|Hard bop|US|États-Unis|-101.95,40.07|jazz|1955–||||
-horrorpunk|Horror punk|US|États-Unis|-96.66,38.13|rock|1978–||||
-teenpop|Teen pop|US|États-Unis|-98.87,42.32|pop|—||||
-technicaldeathmeta|Death metal technique|US|États-Unis|-100.93,38.07|rock|1988–||||
-deltablues|Delta blues|US|États-Unis|-95.64,40.14|roots|1928–||||
-dronemetal|Drone doom|US|États-Unis|-101.39,41.36|rock|1992–||||
-indiefolk|Indie folk|US|États-Unis|-98.21,37.46|rock|1990–||||
-surfmusic|Surf music|US|États-Unis|-97.12,42|rock|1957–||||
-darkambient|Dark ambient|US|États-Unis|-101.95,39.21|electro|1988–||||
-protopunk|Proto-punk|US|États-Unis|-95.9,38.77|rock|1965–||||
-crunk|Crunk|US|États-Unis|-99.99,42.24|hiphop|1997–||||
-eastcoasthiphop|Rap East Coast|US|États-Unis|-100.03,37.54|hiphop|1978–||||
-mashup|Mashup|US|États-Unis|-95.84,41|pop|1988–||||
-chicagoblues|Chicago blues|US|États-Unis|-102,40.62|roots|1920–||||
-crossoverthrash|Crossover thrash|US|États-Unis|-97.11,37.69|rock|1985–||||
-gfunk|Gangsta funk|US|États-Unis|-98.15,42.41|soul|1989–||||
-tinpanalley|Tin Pan Alley|US|États-Unis|-101.54,38.38|roots|1885–||||
-countryblues|Blues traditionnel|US|États-Unis|-95.47,39.59|roots|1927–||||
-hardcorehiphop|Rap hardcore|US|États-Unis|-101.04,41.86|hiphop|1988–||||
-janglepop|Jangle pop|US|États-Unis|-98.91,37.28|pop|1978–||||
-jazzrap|Jazz rap|US|États-Unis|-96.44,41.77|hiphop|1985–||||
-mathcore|Mathcore|US|États-Unis|-102.24,39.73|rock|1988–||||
-smoothjazz|Smooth jazz|US|États-Unis|-96.14,38.23|jazz|1983–||||
-turntablism|Turntablism|US|États-Unis|-99.33,42.51|hiphop|1990–||||
-avantgardejazz|Avant-garde jazz|US|États-Unis|-100.76,37.68|jazz|1957–||||
-battlerap|Battle|US|États-Unis|-95.43,40.51|hiphop|1980–||||
-dancepunk|Dance-punk|US|États-Unis|-101.88,41.19|rock|1975–||||
-countrypop|Country pop|US|États-Unis|-97.71,37.34|roots|1975–||||
-drill|Drill|US|États-Unis|-97.39,42.36|hiphop|2010–||||
-deathrock|Death rock|US|États-Unis|-102.06,38.81|rock|1978–||||
-horrorcore|Horrorcore|US|États-Unis|-95.46,39|hiphop|1990–||||
-psychobilly|Psychobilly|US|États-Unis|-100.52,42.29|rock|1978–||||
-skatepunk|Skate punk|US|États-Unis|-99.68,37.23|rock|1985–||||
-heartlandrock|Heartland rock|US|États-Unis|-95.83,41.41|rock|1975–||||
-instrumentalrock|Rock instrumental|US|États-Unis|-102.38,40.32|rock|1960–||||
-melodichardcore|Hardcore mélodique|US|États-Unis|-96.57,37.72|rock|1981–||||
-oldschoolhiphop|Hip hop old school|US|États-Unis|-98.57,42.67|hiphop|1978–||||
-nintendocore|Nintendocore|US|États-Unis|-101.46,37.96|rock|2001–||||
-chillwave|Chillwave|US|États-Unis|-95.17,39.94|electro|2008–||||
-emorap|Rap emo|US|États-Unis|-101.57,41.75|hiphop|2013–||||
-electricblues|Blues électrique|US|États-Unis|-98.43,37.08|roots|1945–||||
-glitch|Glitch|US|États-Unis|-96.63,42.17|electro|1990–||||
-poprap|Pop rap|US|États-Unis|-102.45,39.34|hiphop|1980–||||
-jazzfunk|Jazz-funk|US|États-Unis|-95.65,38.41|jazz|1972–||||
-latinrock|Rock latino|US|États-Unis|-99.86,42.64|rock|1957–||||
-postdisco|Post-disco|US|États-Unis|-100.48,37.32|soul|1978–||||
-westernswing|Western Swing|US|États-Unis|-95.32,40.93|jazz|1928–||||
-alternativecountry|Country alternative|US|États-Unis|-102.33,40.94|roots|1984–||||
-chicagohouse2|Chicago house|US|États-Unis|-97.15,37.29|electro|1981–||||
-psychedelicfolk|Folk psychédélique|US|États-Unis|-97.76,42.68|rock|1965–||||
-jumpblues|Jump blues|US|États-Unis|-102.07,38.38|roots|1938–||||
-melodicmetalcore|Metalcore mélodique|US|États-Unis|-95.08,39.32|rock|1996–||||
-neopsychedelia|Neo-psychedelia|US|États-Unis|-101.08,42.26|rock|1978–||||
-noisepop|Noise pop|US|États-Unis|-99.24,36.96|rock|1985–||||
-stridepiano|Piano stride|US|États-Unis|-95.92,41.84|jazz|1920–||||
-artpunk|Art punk|US|États-Unis|-102.68,39.96|rock|1979–||||
-contemporarychrist|Musique chrétienne contemporaine|US|États-Unis|-96.02,37.83|pop|1968–||||
-dancerock|Dance-rock|US|États-Unis|-99.07,42.86|rock|1983–||||
-dronemusic|Drone|US|États-Unis|-101.26,37.56|pop|1958–||||
-hiphouse|Hip house|US|États-Unis|-94.96,40.35|electro|1988–||||
-glampunk|Glam punk|US|États-Unis|-102.08,41.56|rock|1975–||||
-garagepunk|Garage punk|US|États-Unis|-97.88,36.96|electro|1977–||||
-moombahton|Moombahton|US|États-Unis|-96.92,42.54|electro|2010–||||
-texasblues|Texas blues|US|États-Unis|-102.56,38.91|roots|1915–||||
-gypsypunk|Gypsy punk|US|États-Unis|-95.19,38.67|rock|1992–||||
-psychedelicpop|Pop psychédélique|US|États-Unis|-100.43,42.68|rock|1965–||||
-queercore|Queercore|US|États-Unis|-100.1,36.99|pop|1985–||||
-rootsrock|Roots rock|US|États-Unis|-95.31,41.37|rock|1966–||||
-antifolk|Anti-folk|US|États-Unis|-102.72,40.62|roots|1985–||||
-boombap|Boom bap|US|États-Unis|-96.58,37.32|hiphop|1987–||||
-deathgrind|Deathgrind|US|États-Unis|-98.21,42.95|rock|1988–||||
-outlawcountry|Outlaw Country|US|États-Unis|-101.97,37.94|roots|—||||
-piedmontblues|Piedmont blues|US|États-Unis|-94.77,39.69|electro|—||||
-southernhiphop|Southern hip-hop|US|États-Unis|-101.64,42.14|hiphop|1980–||||
-comedyrock|Comedy rock|US|États-Unis|-98.72,36.76|rock|—||||
-undergroundhiphop|Hip-hop underground|US|États-Unis|-96.13,42.26|hiphop|1988–||||
-comedyhiphop|Comedy hip hop|US|États-Unis|-102.9,39.54|hiphop|1988–||||
-cajunmusic|Musique cadienne|US|États-Unis|-95.5,38.03|pop|1790–||||
-cowpunk|Cowpunk|US|États-Unis|-99.64,42.99|rock|1982–||||
-politicalhiphop|Rap politique|US|États-Unis|-100.96,37.17|hiphop|1970–||||
-powerviolence|Powerviolence|US|États-Unis|-94.84,40.79|rock|1987–||||
-psychedelicsoul|Soul psychédélique|US|États-Unis|-102.56,41.29|soul|1967–||||
-punkblues|Punk blues|US|États-Unis|-97.3,36.91|rock|1987–||||
-souljazz|Soul jazz|US|États-Unis|-97.32,42.88|jazz|1950–||||
-boogaloo|Boogaloo|US|États-Unis|-102.57,38.46|soul|1963–||||
-christianpunk|Punk chrétien|US|États-Unis|-94.78,39|rock|1985–||||
-countryrap|Country rap|US|États-Unis|-101.02,42.65|hiphop|1990–||||
-freestylemusic|Freestyle|US|États-Unis|-99.63,36.71|pop|1982–||||
-miamibass|Miami bass|US|États-Unis|-95.41,41.82|hiphop|1985–||||
-oldtimemusic|Old-time music|US|États-Unis|-103.04,40.23|roots|—||||
-operaticpop|Pop opératique|US|États-Unis|-96,37.44|art|1910–||||
-urbancontemporary|Urban|US|États-Unis|-98.74,43.17|pop|1975–||||
-bitpop|Bitpop|US|États-Unis|-101.77,37.51|pop|1990–||||
-classicfemaleblues|Blues féminin|US|États-Unis|-94.54,40.12|roots|1914–||||
-christianhiphop|Hip-hop chrétien|US|États-Unis|-102.19,41.94|hiphop|1985–||||
-ghettotech|Ghettotech|US|États-Unis|-98.14,36.62|electro|1994–||||
-slowcore|Slowcore|US|États-Unis|-96.44,42.66|rock|1993–||||
-sunshinepop|Sunshine pop|US|États-Unis|-103.02,39.08|pop|1965–||||
-tribalhouse|Tribal house|US|États-Unis|-95,38.3|electro|1988–||||
-swamprock|Swamp rock|US|États-Unis|-100.24,43.05|rock|1965–||||
-wizardrock|Wizard rock|US|États-Unis|-100.56,36.82|rock|2002–||||
-geekrock|Geek rock|US|États-Unis|-94.82,41.26|rock|1995–||||
-illbient|Illbient|US|États-Unis|-102.98,40.95|electro|1994–||||
-louisianablues|Louisiana blues|US|États-Unis|-96.68,36.94|roots|1955–||||
-jerseyclub|Jersey club|US|États-Unis|-97.8,43.18|electro|2002–||||
-memphisblues|Memphis blues|US|États-Unis|-102.48,37.99|roots|—||||
-memphisrap|Rap de Memphis|US|États-Unis|-94.44,39.39|hiphop|1980–||||
-pianorock|Piano rock|US|États-Unis|-101.62,42.53|rock|1955–||||
-quietstorm|Quiet storm|US|États-Unis|-99.08,36.48|pop|1976–||||
-swampblues|Swamp blues|US|États-Unis|-95.62,42.27|roots|1957–||||
-soulblues|Soul blues|US|États-Unis|-103.29,39.79|soul|1968–||||
-chicanorap|Chicano rap|US|États-Unis|-95.43,37.64|hiphop|1990–||||
-choppedandscrewed|Chopped and screwed|US|États-Unis|-99.34,43.31|hiphop|—||||
-midwestemo|Midwest emo|US|États-Unis|-101.46,37.09|rock|—||||
-lowercase|Lowercase|US|États-Unis|-94.4,40.59|pop|1997–||||
-paisleyunderground|Paisley Underground|US|États-Unis|-102.7,41.67|rock|1982–||||
-nerdcore|Nerdcore|US|États-Unis|-97.52,36.56|hiphop|1995–||||
-southernsoul|Southern soul|US|États-Unis|-96.84,43.03|soul|1957–||||
-swingrevival|Neo-swing|US|États-Unis|-103.05,38.6|jazz|1994–||||
-bakersfieldsound|Bakersfield sound|US|États-Unis|-94.56,38.65|roots|1957–||||
-christianhardcore|Christcore|US|États-Unis|-100.88,43.02|rock|1992–||||
-conscioushiphop|Conscious hip-hop|US|États-Unis|-100.07,36.51|hiphop|1960–||||
-latinhouse|House latine|US|États-Unis|-94.91,41.74|electro|1987–||||
-neworleansblues|New Orleans blues|US|États-Unis|-103.34,40.55|roots|—||||
-reggaerock|Reggae rock|US|États-Unis|-96.06,37.05|rock|—||||
-divahouse|Diva house|US|États-Unis|-98.36,43.42|electro|1988–||||
-footwork|Footwork|US|États-Unis|-102.28,37.52|electro|1997–||||
-melodicblackmetal|Melodic black metal|US|États-Unis|-94.18,39.84|rock|1992–||||
-palmdesertscene|Palm Desert Scene|US|États-Unis|-102.21,42.33|rock|—||||
-pluggmusic|Plugg music|US|États-Unis|-98.47,36.32|hiphop|2013–||||
-sacredharp|Sacred harp|US|États-Unis|-95.93,42.71|art|1800–||||
-brostep|Brostep|US|États-Unis|-103.44,39.31|electro|2007–||||
-bouncemusic|Bounce music|US|États-Unis|-94.89,37.92|hiphop|1990–||||
-christianalternati|Rock alternatif chrétien|US|États-Unis|-99.98,43.39|rock|1982–||||
-glitchhop|Glitch-hop|US|États-Unis|-101.04,36.7|electro|1998–||||
-pianoblues|Piano blues|US|États-Unis|-94.36,41.09|roots|1948–||||
-emopop|Emo pop|US|États-Unis|-103.17,41.32|rock|1995–||||
-industrialhiphop|Industrial hip-hop|US|États-Unis|-96.87,36.58|hiphop|1985–||||
-honkytonk|Honky tonk|US|États-Unis|-97.34,43.35|roots|—||||
-slackerrock|Slacker rock|US|États-Unis|-102.97,38.1|rock|1985–||||
-newyorkhardcore|New York hardcore|US|États-Unis|-94.18,39.06|rock|1982–||||
-sleazerock|Sleaze rock|US|États-Unis|-101.52,42.92|rock|—||||
-baltimoreclub|Baltimore club|US|États-Unis|-99.5,36.25|electro|1988–||||
-chicagosoul|Chicago soul|US|États-Unis|-95.11,42.23|soul|1962–||||
-jazzpop|Pop-jazz|US|États-Unis|-103.62,40.09|jazz|1975–||||
-minneapolissound|Minneapolis Sound|US|États-Unis|-95.45,37.25|soul|1978–||||
-postblackmetal|Post-black metal|US|États-Unis|-98.98,43.59|rock|1998–||||
-protometal|Proto-metal|US|États-Unis|-101.97,37.07|rock|1966–||||
-trapmetal|Trap metal|US|États-Unis|-94.01,40.34|hiphop|2015–||||
-reddirt|Red Dirt|US|États-Unis|-102.77,42.06|rock|—||||
-southerngospel|Southern gospel|US|États-Unis|-97.81,36.24|soul|1890–||||
-experimentalhiphop|Hip-hop expérimental|US|États-Unis|-96.34,43.11|hiphop|—||||
-gospelblues|Gospel blues|US|États-Unis|-103.49,38.8|soul|1890–||||
-outsiderhouse|Outsider house|US|États-Unis|-94.4,38.27|electro|2010–||||
-progressivepsytran|Progressive psytrance|US|États-Unis|-100.65,43.38|electro|1998–||||
-detroitrock|Scène rock de Détroit|US|États-Unis|-100.54,36.36|rock|—||||
-easycore|Easycore|US|États-Unis|-94.43,41.6|rock|2004–||||
-floridadeathmetal|Florida death metal|US|États-Unis|-103.57,40.9|rock|1984–||||
-latinhiphop|Hip-hop latino|US|États-Unis|-96.2,36.68|hiphop|1990–||||
-riddim|Riddim|US|États-Unis|-97.92,43.62|electro|2010–||||
-smoothsoul|Smooth soul|US|États-Unis|-102.78,37.6|soul|1975–||||
-bedroompop|Bedroom pop|US|États-Unis|-93.87,39.53|pop|—||||
-bostonhardcore|Boston hardcore|US|États-Unis|-102.15,42.73|rock|—||||
-chicagohardcore|Scène hardcore de Chicago|US|États-Unis|-98.86,36.06|rock|1981–||||
-digicore|Digicore|US|États-Unis|-95.42,42.7|electro|2018–||||
-houstonhiphop|Scène hip-hop de Houston|US|États-Unis|-103.81,39.59|hiphop|—||||
-nativeamericanhiph|Native American hip hop|US|États-Unis|-94.86,37.52|hiphop|2000–||||
-traditionalbluegra|Bluegrass traditionnel|US|États-Unis|-99.66,43.69|roots|1948–||||
-vocaljazz|Jazz vocal|US|États-Unis|-101.56,36.65|jazz|1930–||||
-atlantahiphop|Scène hip-hop d'Atlanta|US|États-Unis|-93.94,40.86|hiphop|1980–||||
-brooklyndrill|Brooklyn drill|US|États-Unis|-103.28,41.7|hiphop|—||||
-chicanopunk|Chicano punk|US|États-Unis|-97.12,36.23|rock|—||||
-chicagohiphop|Chicago hip-hop|US|États-Unis|-96.85,43.47|hiphop|—||||
-dmvhiphop|DMV|US|États-Unis|-103.44,38.27|hiphop|—||||
-livetronica|Livetronica|US|États-Unis|-93.98,38.69|electro|1997–||||
-newmexicomusic|Musique du Nouveau-Mexique|US|États-Unis|-101.34,43.29|latin|1300–||||
-pluggnb|Pluggnb|US|États-Unis|-99.96,36.07|hiphop|2017–||||
-sass|Sass|US|États-Unis|-94.61,42.12|rock|1990–||||
-beachmusic|Beach music|US|États-Unis|-103.9,40.43|soul|1948–||||
-chicagodrill|Chicago drill|US|États-Unis|-95.54,36.86|hiphop|2010–||||
-collegiateacappell|Collegiate a cappella|US|États-Unis|-98.57,43.83|pop|—||||
-crackrocksteady|Crack rock steady|US|États-Unis|-102.48,37.11|rock|1993–||||
-christianrb|Christian R&B|US|États-Unis|-93.66,40.04|soul|—||||
-nerdfolk|Nerd-folk|US|États-Unis|-102.76,42.46|roots|2005–||||
-neonpoppunk|Neon pop-punk|US|États-Unis|-98.17,35.95|rock|2005–||||
-oldtimefiddle|Old time fiddle|US|États-Unis|-95.82,43.14|roots|—||||
-neworleanssoul|New Orleans soul|US|États-Unis|-103.9,39.05|soul|1963–||||
-scamrap|Scam rap|US|États-Unis|-94.33,37.88|hiphop|—||||
-uruguayanrock|Rock uruguayen|UY|Uruguay|-56.33,-32.56|rock|—||||
-gaitazuliana|Gaita zuliana|VE|Venezuela|-66.1,6.23|roots|—||||
-venezuelanrock|Venezuelan rock|VE|Venezuela|-65.53,7.96|rock|—||||
-vinahouse|Vinahouse|VN|Viêt Nam|106.43,15.66|electro|1990–||||
-vietnameserock|Rock vietnamien|VN|Viêt Nam|107.02,17.38|rock|—||||
-vietnamesehiphop|Hip-hop vietnamien|VN|Viêt Nam|105.13,16.34|hiphop|—||||
-maskandi|Maskandi|ZA|Afrique du Sud|24.84,-27.83|roots|—||||
-zimdancehall|Zimdancehall|ZW|Zimbabwe|29.51,-18.7|hiphop|1988–||||
-zimbabweanhiphop|Zimbabwean hip hop|ZW|Zimbabwe|29.9,-19.56|hiphop|—||||
+tallava|Tallava|AL|Albanie|20.05,41.13|roots|—||||
+albanianhiphop|Hip-hop albanais|AL|Albanie|20.54,41.42|hiphop|—||||
+zamba|Zamba|AR|Argentine|-60.95,-34.58|roots|—||||
+cuarteto|Cuarteto|AR|Córdoba|-64,-32|pop|1940–||||
+argentineheavymeta|Heavy metal argentin|AR|Argentine|-58.92,-35|rock|—||||
+argentinepunk|Punk argentin|AR|Argentine|-64.35,-33.12|rock|—||||
+austrianhiphop|Hip-hop autrichien|AT|Autriche|14.11,47.59|hiphop|—||||
+unblackmetal|Unblack metal|AU|Australie|144.24,-37.6|rock|1992–||||
+plunderphonics|Plunderphonics|AU|Australie|151.22,-33.4|pop|—||||
+australianhiphop|Rap australien|AU|Australie|150.42,-34.36|hiphop|1982–||||
+melbournebounce|Melbourne bounce|AU|Melbourne|145.01,-37.35|hiphop|2011–||||
+deepfunk|Deep funk|AU|Australie|116.26,-32.27|soul|—||||
+australianjazz|Australian jazz|AU|Australie|145.43,-37.03|jazz|—||||
+australianhardcore|Australian hardcore|AU|Australie|153.36,-29.44|rock|—||||
+australianindieroc|Australian indie rock|AU|Australie|138.6,-34.93|rock|—||||
+australianska|Australian ska|AU|Australie|150.72,-33.64|roots|—||||
+australianthrashme|Australian thrash metal|AU|Australie|150.19,-33.53|rock|—||||
+balkanfolkmusic|Musique traditionnelle des Balkans|BA|Bosnie-Herzégovine|17.77,43.83|roots|—||||
+bosnianrootmusic|Bosnian root music|BA|Bosnie-Herzégovine|17.85,44.31|roots|—||||
+bangladeshihiphop|Hip-hop au Bangladesh|BD|Bangladesh|90.23,23.89|hiphop|—||||
+belgianjazz|Jazz belge|BE|Belgique|5.31,50.49|jazz|—||||
+belgianrock|Rock belge|BE|Belgique|5.31,50.02|rock|—||||
+acidcore|Acidcore|BE|Belgique|5.29,51.09|electro|1991–||||
+belgianhardcoretec|Techno hardcore belge|BE|Belgique|5.97,50.31|electro|1990–||||
+bulgarianhiphop|Hip-hop bulgare|BG|Bulgarie|25.21,42.77|hiphop|—||||
+frevo|Frevo|BR|Brésil|-56,-28.66|pop|—||||
+baiao|Baion|BR|Brésil|-46.1,-22.83|pop|—||||
+maracatu|Maracatu|BR|Brésil|-35.24,-7.75|roots|—||||
+brega|Brega|BR|Brésil|-60.02,-3.12|pop|—||||
+carimbo|Carimbo|BR|Brésil|-47.4,-22.87|pop|—||||
+sambareggae|Samba-reggae|BR|Bahia|-41.69,-12.52|latin|1987–||||
+sambarock|Samba rock|BR|São Paulo|-46.9,-23.16|rock|1967–||||
+sambass|Sambass|BR|Brésil|-55.96,-28.2|latin|2001–||||
+funkmelody|Funk melody|BR|Rio de Janeiro|-43.34,-22.42|soul|1991–||||
+funkostentacao|Funk ostentação|BR|São Paulo|-47.16,-23.6|soul|2008–||||
+braziliangauchomus|Gaúcho (musique)|BR|Brésil|-51.23,-30.03|pop|—||||
+sambajazz|Samba jazz|BR|Brésil|-42.94,-21.12|jazz|—||||
+arrocha|Arrocha|BR|Brésil|-52.34,-31.77|pop|—||||
+brazilianpunkrock|Punk brésilien|BR|Brésil|-59.9,-3.57|rock|—||||
+pagodebaiano|Pagode baiano|BR|Salvador|-38.99,-13.05|latin|1995–||||
+sambaenredo|Samba do enredo|BR|Brésil|-44,-22.44|latin|—||||
+sambaderoda|Samba de roda|BR|Brésil|-35.33,-8.2|latin|—||||
+arrochadeira|Arrochadeira|BR|Brésil|-52.82,-31.54|pop|2010–||||
+brazilianbass|Brazilian bass|BR|Brésil|-43.26,-20.76|electro|2012–||||
+bregafunk|Brega funk|BR|Brésil|-51.01,-29.61|soul|2011–||||
+brazilianhiphop|Hip-hop au Brésil|BR|Brésil|-35.64,-7.43|hiphop|—||||
+brazilianthrashmet|Brazilian thrash metal|BR|Brésil|-49.74,-16.61|rock|—||||
+bregapop|Brega pop|BR|Belém|-48.76,-1.84|pop|1990–||||
+coco|Coco|BR|Brésil|-52.04,-31.38|pop|—||||
+jovemguarda|Jovem Guarda|BR|Brésil|-59.51,-3.35|rock|—||||
+rodadesamba|Roda de samba|BR|Brésil|-43.06,-21.91|latin|—||||
+sertanejouniversit|Sertanejo universitário|BR|Brésil|-43.74,-21.06|latin|—||||
+forropedeserra|Forró pé de serra|BR|Brésil|-52.31,-30.98|latin|—||||
+brazilianrapgeek|Brazilian rap geek|BR|Brésil|-49.47,-16.24|hiphop|—||||
+gauchorock|Rock gaúcho|BR|Brésil|-50.2,-16.73|rock|—||||
+canadianhiphop|Hip-hop canadien|CA|Toronto|-79.95,43.89|hiphop|—||||
+canadianrock|Rock canadien|CA|Canada|-123.11,49.26|rock|—||||
+canadianblues|Canadian blues|CA|Canada|-79.33,44.41|roots|—||||
+swisshiphop|Hip-hop suisse|CH|Suisse|8.21,46.8|hiphop|—||||
+himenetarava|Himene tarava|CK|Îles Cook|-159.79,-21.22|roots|—||||
+cumbiaboliviana|Cumbia bolivienne|CL|Chili|-70.82,-33.88|latin|—||||
+chileancumbia|Cumbia chilienne|CL|Chili|-71.55,-33.02|latin|—||||
+chineseopera|Opéra chinois|CN|Chine|104.06,30.66|art|—||||
+cpop|C-pop|CN|Chine|115.97,40.26|pop|—||||
+chinesehiphop|Hip-hop chinois|CN|Chine|103.54,30.76|hiphop|1995–||||
+jazzinchina|Jazz in China|CN|Chine|120.93,31.17|jazz|—||||
+porro|Porro (musique)|CO|Colombie|-73.08,3.9|pop|1950–||||
+colombianrock|Rock colombien|CO|Colombie|-72.85,4.3|rock|—||||
+musicapopularcolom|Musique populaire colombienne|CO|Colombie|-72.47,3.87|pop|—||||
+colombianhiphop|Colombian hip-hop|CO|Colombie|-72.59,3.34|hiphop|—||||
+trova2|Trova|CU|Cuba|-75.73,20.48|pop|1900–||||
+czechhiphop|Czech hip hop|CZ|Tchéquie|15.32,49.74|hiphop|—||||
+czechrock|Rock tchèque|CZ|Tchéquie|16.02,49.86|rock|—||||
+trance|Trance|DE|Allemagne|11.57,48.14|electro|1988–||||
+folkmetal|Folk metal|DE|Allemagne|12.36,51.82|rock|1991–||||
+neuedeutscheharte|Neue Deutsche Härte|DE|Allemagne|11.08,49.45|rock|1990–||||
+hardcore|Hardcore techno|DE|Francfort-sur-le-Main|8.39,50.54|electro|1989–||||
+minnesang|Minnesang|DE|Allemagne|13.51,52.04|art|—||||
+breakcore|Breakcore|DE|Allemagne|10.39,49.58|electro|1994–||||
+minimaltechno|Techno minimale|DE|Allemagne|14.03,51.51|electro|1991–||||
+hardtrance|Hard trance|DE|Allemagne|7.64,51.12|electro|1992–||||
+electroindustrial|Électro-indus|DE|Allemagne|11,49.92|electro|1985–||||
+pornogrind|Pornogrind|DE|Allemagne|9.43,53.23|rock|1988–||||
+digitalhardcore|Digital hardcore|DE|Allemagne|10.11,52.98|rock|1992–||||
+aggrotech|Aggrotech|DE|Allemagne|7.43,52.16|electro|1993–||||
+handsup|Handsup|DE|Allemagne|8.44,49.48|electro|2001–||||
+berlinschoolofelec|Berlin School|DE|Berlin|12.7,52.66|electro|1974–||||
+germanopera|Opéra allemand|DE|Allemagne|11.81,48.58|art|—||||
+germanrock|Rock allemand|DE|Allemagne|10.09,50.04|rock|1970–||||
+dubtechno|Dub techno|DE|Berlin|12.76,52.21|electro|1993–||||
+teutonicthrashmeta|Thrash metal allemand|DE|Allemagne|10.85,53.12|rock|—||||
+medievalfolkrock|Medieval rock|DE|Allemagne|11.08,50.63|rock|1972–||||
+powernoise|Power noise|DE|Allemagne|9.13,49.58|rock|1981–||||
+guggenmusik|Guggenmusik|DE|Allemagne|10.92,48.29|pop|—||||
+neuedeutschetodesk|Neue Deutsche Todeskunst|DE|Allemagne|7.66,50.64|rock|—||||
+germanjazz|Jazz en Allemagne|DE|Allemagne|8.28,51.32|jazz|—||||
+germanpunk|Punk allemand|DE|Allemagne|9.53,49.19|rock|1975–||||
+hardtechno|Hardtechno|DE|Francfort-sur-le-Main|9.4,50.16|electro|—||||
+volkstumlichemusik|Volkstümliche Musik|DE|Allemagne|11.52,49|pop|1975–||||
+darkrock|Dark rock|DE|Allemagne|11.64,50.1|rock|—||||
+bubblegumdance|Bubblegum dance|DK|Danemark|9.35,56.23|pop|1995–||||
+danishrock|Rock danois|DK|Danemark|10,56.52|rock|—||||
+bouyon|Bouyon|DM|Roseau|-61.38,15.3|pop|1988–||||
+dominicanrock|Rock dominicain|DO|République dominicaine|-70.51,18.9|rock|—||||
+algerianhiphop|Hip-hop algérien|DZ|Algérie|8.12,35.4|hiphop|1988–||||
+estonianrock|Rock estonien|EE|Estonie|25.84,58.68|rock|—||||
+egyptianhiphop|Egyptian hip-hop|EG|Égypte|29.88,26.46|hiphop|—||||
+techhouse|Tech house|ES|Ibiza|1.43,38.98|electro|1993–||||
+sevillanas|Sevillanas|ES|Espagne|1.7,41.71|roots|—||||
+balearicbeat|Balearic beat|ES|Ibiza|0.92,39.22|electro|1987–||||
+copla|Copla|ES|Espagne|1.84,41|roots|—||||
+makina|Makina|ES|Valence|-0.38,39.47|electro|1995–||||
+novacanco|Nova Cançó|ES|Espagne|1.27,41.32|pop|—||||
+catalanrock|Catalan rock|ES|Espagne|-0.48,38.35|rock|—||||
+spanishhiphop|Hip-hop espagnol|ES|Espagne|0.77,41.59|hiphop|—||||
+flamencorock|Rock andalou|ES|Andalousie|-6.25,37.79|rock|—||||
+spanishjazz|Jazz espagnol|ES|Espagne|2.65,39.57|jazz|—||||
+spanishrock|Rock espagnol|ES|Espagne|2.54,40.02|rock|—||||
+cancionmelodica|Chanson mélodique|ES|Espagne|1.91,40.55|pop|1930–||||
+basquerock|Rock basque|ES|Espagne|2.05,39.49|rock|—||||
+spanishprogressive|Rock progressif en Espagne|ES|Espagne|1.19,40.87|rock|—||||
+humppa|Humppa|FI|Finlande|25.17,60.62|pop|—||||
+rautalanka|Rautalanka|FI|Finlande|24.15,60.42|rock|—||||
+finnishhiphop|Hip-hop finlandais|FI|Finlande|26.09,60.7|hiphop|—||||
+finnishjazz|Finnish jazz|FI|Finlande|26.69,60.35|jazz|—||||
+blackgaze|Blackgaze|FR|France|1.82,48.49|rock|2003–||||
+frenchopera|Opéra français|FR|France|1.58,48.06|art|—||||
+frenchcore|Frenchcore|FR|France|0.98,48.36|electro|1997–||||
+zeuhl|Zeuhl|FR|France|-0.58,44.84|pop|1970–||||
+nouvellechanson|Nouvelle scène française|FR|France|-0.68,45.3|latin|—||||
+frenchrock|Rock français|FR|France|4.83,45.77|rock|1955–||||
+frenchjazz|Jazz français|FR|France|3.1,47.78|jazz|—||||
+rockidentitairefra|Rock identitaire français|FR|France|3.41,48.31|rock|—||||
+popurbaine|Pop urbaine|FR|France|3.84,47.85|pop|—||||
+frenchpunk|Punk français|FR|France|1.44,43.6|rock|—||||
+kaneka|Kaneka|FR|France|2.04,47.3|pop|1984–||||
+azonto|Azonto|GH|Ghana|-1.22,7.95|pop|2000–||||
+greekrock|Rock grec|GR|Grèce|21.41,38.63|rock|—||||
+greekhiphop|Hip-hop grec|GR|Grèce|23.16,38.27|hiphop|—||||
+neokyma|Neo kyma|GR|Grèce|23.18,38.72|pop|1965–||||
+greekpunk|Greek punk|GR|Grèce|24.08,38.53|rock|—||||
+nisiotika|Nisiotika|GR|Grèce|23.47,39.11|roots|—||||
+guatemalanrock|Rock guatémaltèque|GT|Guatemala|-90.37,15.69|rock|—||||
+hongkonghiphop|Hip-hop de Hong-Kong|HK|R.A.S. chinoise de Hong Kong|114.67,22.3|hiphop|1990–||||
+puntarock|Punta rock|HN|Honduras|-88.03,15.51|rock|1978–||||
+croatianrock|Rock croate|HR|Croatie|16.42,45.16|rock|—||||
+croatianhiphop|Croatian hip hop|HR|Croatie|16.98,44.92|hiphop|—||||
+twoubadou|Twoubadou|HT|Haïti|-72.69,19.45|pop|—||||
+haitianhiphop|Hip-hop haïtien|HT|Haïti|-72.45,19|hiphop|—||||
+haitiangospel|Haitian Gospel|HT|Haïti|-73.37,18.47|soul|—||||
+budapestindiemusic|Budapest indie music scene|HU|Hongrie|20.01,47.07|rock|—||||
+hungarianhiphop|Hungarian hip hop|HU|Hongrie|19.88,47.67|hiphop|—||||
+hungarianmetal|Hungarian metal|HU|Hongrie|20.39,46.64|rock|—||||
+hungarianpop|Hungarian pop|HU|Hongrie|20.56,47.5|pop|—||||
+campursari|Campursari|ID|Indonésie|106.74,-5.72|pop|—||||
+funkot|Funkot|ID|Indonésie|106.24,-6.33|soul|1999–||||
+popkreatif|Pop kreatif|ID|Indonésie|106.03,-5.83|pop|—||||
+koplo|Koplo|ID|Java oriental|112.5,-7.7|pop|—||||
+indonesianrock|Indonesian rock|ID|Indonésie|106.87,-5.2|rock|—||||
+indonesianhiphop|Hip-hop indonésien|ID|Indonésie|110.43,-7.3|hiphop|—||||
+celticmetal|Metal celtique|IE|Irlande|-8.24,55.05|rock|1994–||||
+seannossinging|Chant sean-nós|IE|Irlande|-10.22,51.95|roots|—||||
+irishrebelsong|Musique rebelle irlandaise|IE|Irlande|-7.67,54.72|roots|—||||
+countryandirish|Country and Irish|IE|Irlande|-8.84,53.73|roots|1964–||||
+irishfiddle|Irish fiddle|IE|Irlande|-8.22,53.09|pop|—||||
+irishhiphop|Irish hip hop|IE|Irlande|-8.79,52.73|hiphop|—||||
+psychedelictrance|Trance psychédélique|IL|Israël|34.57,31.61|electro|1992–||||
+nitzhonot|Nitzhonot|IL|Israël|35.17,31.1|electro|1998–||||
+israelihiphop|Israeli hip hop|IL|Israël|35.28,30.64|hiphop|—||||
+bhajan|Bhajan|IN|Inde|73.2,22.3|pop|—||||
+khyal|Khyal|IN|Inde|81.85,25.45|art|—||||
+christiancountrymu|Musique country chrétienne|IN|Inde|88.04,22.22|soul|—||||
+desihiphop|Desi hip hop|IN|Sous-continent indien|76.97,22.21|hiphop|2002–||||
+indianrock|Indian rock|IN|Inde|78.47,17.36|rock|1965–||||
+iraqihiphop|Hip-hop irakien|IQ|Irak|43.77,33.01|hiphop|—||||
+iranianpop|Iranian pop|IR|Iran|51.9,35.48|pop|—||||
+iranianrock|Iranian rock|IR|Iran|48.68,31.32|rock|—||||
+icelandicrockmusic|Rock islandais|IS|Islande|-18.58,65|rock|—||||
+icelandichiphop|Hip-hop islandais|IS|Islande|-17.48,64.96|hiphop|—||||
+oratorio|Oratorio|IT|Italie|9.43,45.03|art|1700–||||
+eurobeat|Eurobeat|IT|Italie|11.25,43.77|electro|1988–||||
+dreamtrance|Dream house|IT|Italie|9.86,44.61|electro|1994–||||
+italianopera|Opéra italien|IT|Italie|8.9,43.8|art|—||||
+italianjazz|Jazz italien|IT|Italie|11.66,44.14|jazz|—||||
+trallalero|Trallalero|IT|Italie|10.48,45.09|roots|—||||
+italianhardcorepun|Punk hardcore italien|IT|Italie|10.8,45.74|rock|—||||
+italianoccultpsych|Italian occult psychedelia|IT|Italie|11.09,45.24|rock|—||||
+rootsreggae|Roots reggae|JM|Jamaïque|-77.15,18.35|roots|1968–||||
+reggaefusion|Reggae fusion|JM|Jamaïque|-77.25,17.81|roots|1985–||||
+dubpoetry|Poésie dub|JM|Jamaïque|-77.59,18.16|roots|1975–||||
+earlyreggae|Early reggae|JM|Jamaïque|-78.07,18.15|roots|1965–||||
+gospelreggae|Reggae gospel|JM|Jamaïque|-77.54,18.63|soul|1968–||||
+chiptune|Chiptune|JP|Japon|139.25,35.3|electro|1978–||||
+kawaiimetal|Kawaii metal|JP|Japon|141.35,43.06|rock|2010–||||
+kayokyoku|Kayōkyoku|JP|Japon|139.67,36.33|pop|1950–||||
+denpasong|Denpa|JP|Tokyo|139.26,36.02|pop|1992–||||
+jcore|J-core|JP|Japon|135.21,35.25|electro|—||||
+osharekei|Oshare kei|JP|Japon|137.38,34.83|rock|2001–||||
+ryukoka|Ryūkōka|JP|Japon|138.77,36.31|pop|—||||
+japanesereggae|Japanese reggae|JP|Japon|136.91,35.18|roots|—||||
+japanesemetal|Japanese metal|JP|Japon|138.57,35.66|rock|—||||
+japanesehardcore|Punk hardcore japonais|JP|Japon|137.97,36.24|rock|—||||
+japaneseska|Japanese ska|JP|Japon|139.47,36.95|roots|—||||
+japanesepunkrock|J-punk|JP|Japon|138.02,35.53|rock|—||||
+kenyanhiphop|Hip-hop kényan|KE|Nairobi|36.57,-0.89|hiphop|1990–||||
+cambodianrock|Cambodian rock|KH|Phnom Penh|104.9,12.01|rock|—||||
+koreanrock|Korean rock|KR|Corée du Sud|126.6,37.16|rock|—||||
+modernrock|Modern rock|KR|Corée du Sud|127.57,37.52|rock|—||||
+laopop|L-pop|LA|Laos|103.78,18.49|pop|—||||
+slaphouse|Slap House|LT|Lituanie|23.9,55.32|electro|2017–||||
+lithuanianrock|Rock lituanien|LT|Lituanie|24.72,55.3|rock|—||||
+latvianrock|Latvian rock|LV|Lettonie|24.92,56.86|rock|—||||
+macedonianhiphop|Macedonian hip hop|MK|Macédoine du Nord|22.04,41.95|hiphop|—||||
+burmesehiphop|Burmese hip hop|MM|Myanmar (Birmanie)|96.49,21.15|hiphop|—||||
+mongolianhiphop|Rap mongol|MN|Mongolie|103.12,46.96|hiphop|—||||
+ranchera|Ranchera|MX|Mexique|-105.22,20.64|latin|1930–||||
+corrido|Corrido|MX|Mexique|-116.03,32.69|roots|—||||
+huapango|Huapango|MX|Mexique|-109,25.79|pop|—||||
+grupera|Grupera|MX|Mexique|-100.93,21.16|pop|1970–||||
+duranguense|Pasito duranguense|MX|Durango|-104.91,24.93|pop|—||||
+quebradita|Quebradita|MX|Mexique|-104.76,20.48|latin|—||||
+nortenosax|Norteño-sax|MX|Mexique|-101.43,21.12|latin|—||||
+mexicanhiphop|Hip-hop mexicain|MX|Mexique|-116.81,31.78|hiphop|—||||
+mexicanpop|Mexican pop|MX|Mexique|-101.25,21.68|pop|—||||
+sierrena|Musique sierreña mexicaine|MX|Mexique|-108.62,26.42|latin|—||||
+technobanda|Technobanda|MX|Mexique|-108.22,26.71|electro|—||||
+tamborazo|Músique de tambora|MX|Mexique|-100.73,21.73|roots|—||||
+nasheed|Nachîd|MY|Malaisie|102.16,2.76|pop|—||||
+rockkapak|Rock kapak|MY|Malaisie|102.59,3.38|rock|1987–||||
+malaysianhiphop|Malaysian hip hop|MY|Kuala Lumpur|102.15,3.26|hiphop|—||||
+upliftingtrance|Uplifting trance|NL|Pays-Bas|5.63,52.28|electro|1996–||||
+dutchjazz|Jazz néerlandais|NL|Pays-Bas|6.2,51.97|jazz|—||||
+levenslied|Levenslied|NL|Pays-Bas|6.49,52.58|electro|1908–||||
+dutchhiphop|Hip hop néerlandais|NL|Pays-Bas|6.41,53.06|hiphop|—||||
+dutchrock|Rock néerlandais|NL|Pays-Bas|6.2,51.51|rock|—||||
+dutchpunk|Punk néerlandais|NL|Pays-Bas|7.24,52.61|rock|—||||
+blackmetal2|Black metal|NO|Norvège|11.18,60.34|rock|1985–||||
+joik|Joik|NO|Norvège|12.01,60.54|pop|—||||
+symphonicblackmeta|Black metal symphonique|NO|Norvège|10.52,60.66|rock|1990–||||
+nightcore|Nightcore|NO|Norvège|5.2,60.85|electro|2002–||||
+cybermetal|Cyber Metal|NO|Norvège|10.4,63.44|rock|1995–||||
+norwegianrock|Rock norvégien|NO|Norvège|11.44,63.48|rock|—||||
+russmusic|Russemusikk|NO|Norvège méridionale|9,61|electro|—||||
+tromstechnoscene|Tromsø techno scene|NO|Norvège|6.55,60.38|electro|—||||
+dohori|Dohori|NP|Népal|83.95,28.26|roots|—||||
+kapahaka|Kapa haka|NZ|Nouvelle-Zélande|170.61,-43.95|pop|—||||
+newzealandrockmusi|Rock néo-zélandais|NZ|Nouvelle-Zélande|171.1,-44.25|rock|—||||
+huayno|Huayno|PE|Pérou|-77.1,-11.6|roots|—||||
+marinera|Marinera|PE|Pérou|-76.97,-6.03|pop|—||||
+musicacriolla|Música criolla|PE|Pérou|-76.61,-11.86|pop|—||||
+peruviancumbia|Cumbia péruvienne|PE|Pérou|-77.87,-6.23|latin|1968–||||
+peruvianrock|Rock péruvien|PE|Pérou|-79.87,-6.88|rock|—||||
+manilasound|Manila sound|PH|Manille|120.82,15.04|rock|1975–||||
+pinoyrock|Pinoy rock|PH|Grand Manille|121.47,14.66|rock|—||||
+kundiman|Kundiman|PH|Philippines|121,13.83|roots|—||||
+bangladeshirock|Bangladeshi rock|PK|Pakistan|69.17,29.88|rock|—||||
+pakistanirock|Pakistani rock|PK|Pakistan|69.53,29.53|rock|—||||
+pakistanihiphop|Pakistani hip hop|PK|Pakistan|69.74,30.44|hiphop|—||||
+seashanty|Chant de marins|PL|Pologne|17.02,52.09|pop|—||||
+sungpoetry|Poésie chantée|PL|Pologne|16.01,53.53|pop|—||||
+polishhiphop|Hip-hop polonais|PL|Pologne|22.7,51.23|hiphop|—||||
+polishrockmusic|Polish rock music|PL|Pologne|19.47,51.75|rock|—||||
+polishreggae|Polish reggae|PL|Pologne|22.42,51.67|roots|—||||
+cantealentejano|Cante alentejano|PT|Portugal|-9.43,39.27|roots|—||||
+portugueserock|Rock portugais|PT|Portugal|-8.23,39.01|rock|—||||
+hiphoptuga|Hip hop Tuga|PT|Almada|-8.57,38.63|hiphop|1992–||||
+coimbrafado|Fado de Coimbra|PT|Portugal|-9.11,39.89|roots|1925–||||
+paraguayanpolka|Polka paraguayenne|PY|Paraguay|-58.44,-23.21|roots|—||||
+manele|Manele|RO|Roumanie|26.02,44.94|roots|1995–||||
+romanianfolkmusic|Romanian folk music|RO|Transylvanie|23.58,46.77|roots|—||||
+popcornmusic|Popcorn music|RO|Roumanie|23.33,45.38|electro|2007–||||
+romanianhiphop|Rap et hip-hop roumain|RO|Roumanie|25.38,44.85|hiphop|—||||
+romanianrock|Muzică rock românească|RO|Roumanie|25.57,45.31|rock|—||||
+balkanbrass|Balkan brass|RS|Serbie|21.73,43.01|roots|—||||
+hardbass|Hardbass|RU|Saint-Pétersbourg|30.57,60.4|electro|2001–||||
+russianromance|Russian romance|RU|Russie|39.71,47.22|pop|1900–||||
+russianjazz|Russian jazz|RU|Russie|39.63,47.69|jazz|—||||
+vikingmetal|Viking metal|SE|Suède|18.82,59.63|rock|1980–||||
+martialindustrial|Martial industrial|SE|Suède|11.93,58.17|electro|1980–||||
+swedishdeathmetal|Swedish death metal|SE|Suède|17.31,60.14|rock|—||||
+skweee|Skweee|SE|Suède|13.21,56.01|electro|2005–||||
+progg|Progg|SE|Suède|17.5,59.69|rock|1968–||||
+epadunk|Epadunk|SE|Suède|18.05,60.4|electro|—||||
+swedishhiphop|Hip-hop suédois|SE|Suède|16.38,60.1|hiphop|—||||
+swedishpunk|Punk suédois|SE|Suède|13.26,57.99|rock|—||||
+slovenianhiphop|Hip-hop slovène|SI|Slovénie|14.99,45.7|hiphop|—||||
+slovakhiphop|Slovak hip hop|SK|Slovaquie|19.47,48.71|hiphop|—||||
+kaseko|Kaseko|SR|Paramaribo|-55.17,5.87|pop|—||||
+baithakgana|Baithak gana|SR|Suriname|-55.44,5.49|pop|1965–||||
+cumbiasalvadorena|Cumbia salvadorienne|SV|Salvador|-88.87,13.74|latin|—||||
+thaipop|Musique string|TH|Thaïlande|100.52,13.75|pop|1960–||||
+thairock|Rock thaïlandais|TH|Thaïlande|100.41,14.2|rock|—||||
+thaihiphop|Thai hip hop|TH|Thaïlande|101.08,14.02|hiphop|—||||
+ottomanclassicalmu|Ottoman classical music|TR|Turquie|29.17,40.57|art|—||||
+turkishhiphop|Hip-hop turc|TR|Turquie|35.33,36.99|hiphop|—||||
+bozlak|Bozlak|TR|Turquie|32.84,39.94|pop|—||||
+taiwaneserock|Taiwanese rock|TW|Taïwan|120.96,23.75|rock|—||||
+tanzanianhiphop|Tanzanian hip hop|TZ|Tanzanie|34.79,-6.27|hiphop|—||||
+ukrainianrock|Rock ukrainien|UA|Ukraine|31.32,49.2|rock|—||||
+ukrainianhiphop|Ukrainian hip hop|UA|Ukraine|31.83,49.52|hiphop|—||||
+ukrainianpop|Ukrainian pop|UA|Ukraine|31.61,48.77|pop|—||||
+ukrainianmetal|Heavy metal ukrainien|UA|Ukraine|32.31,48.62|rock|—||||
+popmusic|Pop|UK|Royaume-Uni|-4.39,55.4|pop|1950–||||
+progressiverock|Rock progressif|UK|Royaume-Uni|-2.37,54.05|rock|1967–||||
+newwave|New wave|UK|Royaume-Uni|-3.2,50.99|rock|1976–||||
+bluesrock|Blues rock|UK|Royaume-Uni|-0.21,53.13|rock|1960–||||
+doommetal|Doom metal|UK|Royaume-Uni|-2.22,54.51|rock|1980–||||
+gothicmetal|Metal gothique|UK|Royaume-Uni|-3.63,53.65|rock|1990–||||
+ambientmusic|Ambient|UK|Royaume-Uni|-3.59,54.1|electro|1967–||||
+glamrock|Glam rock|UK|Royaume-Uni|-2.71,52.39|rock|1969–||||
+gothicrock|Rock gothique|UK|Royaume-Uni|-0.86,54.4|rock|1979–||||
+synthpop|Synth-pop|UK|Royaume-Uni|-0.7,52.43|electro|1972–||||
+artrock|Art rock|UK|Royaume-Uni|-2.99,54.59|rock|1968–||||
+grindcore|Grindcore|UK|Royaume-Uni|-3.22,52.81|rock|1985–||||
+speedmetal|Speed metal|UK|Royaume-Uni|-1.61,54.98|rock|1978–||||
+britishinvasion|British Invasion|UK|Royaume-Uni|-3.77,54.88|pop|—||||
+industrialmusic|Musique industrielle|UK|Royaume-Uni|-4.7,54.88|electro|1975–||||
+electronicrock|Rock électronique|UK|Royaume-Uni|-3.82,51.24|electro|1965–||||
+oi|Oi!|UK|East London|-0.59,51.98|pop|1977–||||
+electropop|Electropop|UK|Royaume-Uni|0.98,52.34|electro|1978–||||
+breakbeat|Breakbeat|UK|Royaume-Uni|-4.18,53.29|electro|1987–||||
+newromantic|Nouveaux Romantiques|UK|Royaume-Uni|-0.65,53.58|art|1979–||||
+spacerock|Space rock|UK|Royaume-Uni|-2.77,55.05|rock|1968–||||
+anarchopunk|Anarcho-punk|UK|Royaume-Uni|1.57,52.66|rock|1976–||||
+djent|Djent|UK|Royaume-Uni|-2.26,55.4|rock|1995–||||
+industrialrock|Rock industriel|UK|Royaume-Uni|-4.02,52.8|electro|1976–||||
+jungle|Jungle|UK|Royaume-Uni|-4.82,53.01|electro|1987–||||
+synthwave|Synthwave|UK|Royaume-Uni|-4.41,53.92|electro|2005–||||
+deathdoom|Death-doom|UK|Royaume-Uni|-3.57,55.43|rock|1992–||||
+canterburyscene|École de Canterbury|UK|Canterbury|1.08,51.28|rock|1968–||||
+folkpunk|Punk folk|UK|Royaume-Uni|-2.89,51.95|rock|1985–||||
+happyhardcore|Happy hardcore|UK|Royaume-Uni|-1.94,51.95|rock|1992–||||
+celticpunk|Punk celtique|UK|Londres|0.16,51.98|rock|1984–||||
+hinrg|Hi-NRG|UK|Royaume-Uni|0.13,53.82|soul|1978–||||
+musichall|Music-hall|UK|Royaume-Uni|-3.8,51.72|pop|—||||
+progressivehouse|House progressive|UK|Royaume-Uni|0.43,53.4|electro|1990–||||
+pubrock|Pub rock|UK|Londres|-1.81,51.46|rock|1972–||||
+bigbeat|Big beat|UK|Londres|-0.06,52.69|electro|1992–||||
+folktronica|Folktronica|UK|Royaume-Uni|1.2,53.45|roots|1993–||||
+goregrind|Goregrind|UK|Royaume-Uni|-5.05,53.65|rock|1988–||||
+alternativedance|Indie dance|UK|Royaume-Uni|-5.56,51.6|rock|1985–||||
+dbeat|D-beat|UK|Royaume-Uni|-0.11,54.29|rock|1980–||||
+loungemusic|Lounge|UK|Royaume-Uni|-1.14,55.39|pop|1950–||||
+electronicore|Electronicore|UK|Royaume-Uni|-5.59,53.04|electro|2000–||||
+ragarock|Raga rock|UK|Royaume-Uni|-4.44,54.43|rock|1965–||||
+sophistipop|Sophisti-pop|UK|Royaume-Uni|-5.2,55.42|pop|1985–||||
+artpop|Art pop|UK|Royaume-Uni|-2.45,52.81|pop|1955–||||
+britishblues|British blues boom|UK|Royaume-Uni|-5.73,54.06|roots|1958–||||
+etherealwave|Heavenly voices|UK|Royaume-Uni|-5.32,54.52|rock|1982–||||
+liquiddrumandbass|Drum and bass liquide|UK|Royaume-Uni|-2.89,55.71|soul|1998–||||
+ambienthouse|Ambient house|UK|Royaume-Uni|1.72,53.12|electro|1988–||||
+boogierock|Boogie rock|UK|Royaume-Uni|-1.79,55.93|rock|1968–||||
+funkyhouse|Funky house|UK|Royaume-Uni|-5.93,52.62|soul|1993–||||
+streetpunk|Street punk|UK|Royaume-Uni|-0.34,54.76|rock|1982–||||
+futurehouse|Future house|UK|Royaume-Uni|1.22,54.55|electro|2013–||||
+hardhouse|Hard house|UK|Royaume-Uni|-4.81,52.51|electro|1992–||||
+newrave|New rave|UK|Royaume-Uni|-5.1,52.01|rock|2003–||||
+powerelectronics|Power electronics|UK|Royaume-Uni|-5.89,52.17|electro|1980–||||
+tweepop|Twee pop|UK|Royaume-Uni|-5.49,54.98|pop|1985–||||
+darkstep|Darkstep|UK|Royaume-Uni|-0.29,55.25|electro|1997–||||
+bassline|Bassline|UK|Birmingham|-1.34,52.85|electro|1999–||||
+speedgarage|Speed garage|UK|Royaume-Uni|1.66,53.93|electro|1994–||||
+modrevival|Mod revival|UK|Royaume-Uni|-6.57,52.86|rock|1977–||||
+raggajungle|Ragga Jungle|UK|Royaume-Uni|1.98,54.39|electro|1989–||||
+alternativepop|Pop alternative|UK|Royaume-Uni|-6.47,54.25|pop|1985–||||
+brokenbeat|Broken beat|UK|Londres|0.94,52.9|electro|1993–||||
+freakbeat|Freakbeat|UK|Royaume-Uni|-6.27,54.9|electro|1965–||||
+nuskoolbreaks|Nu skool breaks|UK|Royaume-Uni|0.5,55.1|electro|1995–||||
+ukrap|Hip hop britannique|UK|Royaume-Uni|-5.01,51.17|hiphop|1985–||||
+freeformhardcore|Freeform hardcore|UK|Royaume-Uni|0.64,54.18|rock|1995–||||
+futuregarage|Future garage|UK|Royaume-Uni|2.03,52.3|electro|2005–||||
+industrialtechno|Techno industrielle|UK|Royaume-Uni|-7.27,52.63|electro|1990–||||
+jazzstep|Jazzstep|UK|Royaume-Uni|2.3,53.62|jazz|1994–||||
+ukfunky|UK funky|UK|Royaume-Uni|-7.21,53.24|soul|2006–||||
+britishjazz|Jazz britannique|UK|Royaume-Uni|-4.32,56.38|jazz|—||||
+ukbass|Musique BASS|UK|Royaume-Uni|-0.83,56.22|electro|2006–||||
+puirtabeul|Puirt à beul|UK|Royaume-Uni|-1.26,51.75|pop|—||||
+bleeptechno|Bleep techno|UK|Yorkshire|-1.08,53.96|electro|1988–||||
+britishdanceband|British dance band|UK|Royaume-Uni|1.28,55.46|jazz|1921–||||
+bothyballad|Bothy ballad|UK|Royaume-Uni|1.36,55.01|pop|—||||
+punknroll|Punk 'n' roll|UK|Royaume-Uni|2.71,54.03|rock|1987–||||
+scottishhiphop|Scottish hip-hop|UK|Royaume-Uni|1.09,51.84|hiphop|—||||
+scottishfolkmusic|Scottish folk music|UK|Royaume-Uni|-1.61,54.98|roots|—||||
+welshhiphop|Welsh hip hop|UK|Pays de Galles|-3.63,52.35|hiphop|—||||
+britishsoul|British soul|UK|Royaume-Uni|-1.61,54.98|soul|—||||
+rockandroll|Rock 'n' roll|US|États-Unis|-121.74,47.37|rock|1949–||||
+rhythmandblues|Rhythm and blues|US|États-Unis|-75.45,42.76|soul|1938–||||
+hardrock|Hard rock|US|États-Unis|-121.71,47.82|rock|1967–||||
+alternativerock|Rock alternatif|US|États-Unis|-77.87,38.25|rock|1978–||||
+numetal|Nu metal|US|États-Unis|-89.68,31.21|rock|1995–||||
+housemusic|House|US|Chicago|-87.9,41.44|electro|1982–||||
+deathmetal|Death metal|US|Floride|-81.63,28.13|rock|1985–||||
+hardcorepunk|Punk hardcore|US|Knoxville|-83.92,35.96|rock|1978–||||
+techno|Techno|US|Détroit|-83.39,41.94|electro|1984–||||
+poprock|Pop rock|US|États-Unis|-71.68,42.32|rock|1965–||||
+ragtime|Ragtime|US|Midwest|-90,41|jazz|1890–||||
+folkrock|Folk rock|US|États-Unis|-87.76,40.17|rock|1964–||||
+progressivemetal|Metal progressif|US|États-Unis|-74.86,42.58|rock|1984–||||
+alternativemetal|Metal alternatif|US|États-Unis|-84.44,42.78|rock|1985–||||
+industrialmetal|Metal industriel|US|États-Unis|-78.29,38.81|electro|1988–||||
+swing|Swing|US|États-Unis|-77.54,37.87|jazz|1930–||||
+metalcore|Metalcore|US|États-Unis|-91.5,29.63|rock|1988–||||
+glammetal|Glam metal|US|New York|-74.62,40.75|rock|1979–||||
+garagerock|Garage rock|US|États-Unis|-71.33,41.79|electro|1960–||||
+newagemusic|New age|US|États-Unis|-121.23,47.08|pop|1960–||||
+groovemetal|Groove metal|US|La Nouvelle-Orléans|-90.26,30.39|rock|1990–||||
+poppunk|Pop-punk|US|États-Unis|-85.53,33.52|rock|1977–||||
+countryrock|Country rock|US|Sud des États-Unis|-89.5,33.9|rock|1965–||||
+spirituals|Negro spiritual|US|États-Unis|-78.54,39.23|afro|1790–||||
+trapmusic|Trap|US|Atlanta|-84.95,33.73|hiphop|1990–||||
+dancepop|Dance-pop|US|États-Unis|-121.07,47.97|pop|1980–||||
+deathcore|Deathcore|US|États-Unis|-89.54,42.2|rock|1986–||||
+noiserock|Noise rock|US|New York|-74.3,41.19|rock|1977–||||
+posthardcore|Post-hardcore|US|États-Unis|-84.77,43.17|rock|1980–||||
+raprock|Rap rock|US|États-Unis|-121.03,46.64|hiphop|1982–||||
+softrock|Soft rock|US|Californie du Sud|-117,34|rock|1960–||||
+experimentalrock|Rock expérimental|US|États-Unis|-88.95,41.27|rock|1966–||||
+funkmetal|Funk metal|US|Californie|-120,37|soul|1985–||||
+postgrunge|Post-grunge|US|États-Unis|-76.17,39.66|rock|1994–||||
+stonerrock|Stoner rock|US|États-Unis|-83.9,41.36|rock|1988–||||
+vaporwave|Vaporwave|US|États-Unis|-122.19,47.04|electro|2009–||||
+boogiewoogie|Boogie-woogie|US|Piney Woods|-94,32|roots|1900–||||
+christianmetal|Metal chrétien|US|États-Unis|-91.48,30.08|rock|1985–||||
+riotgrrrl|Riot grrrl|US|Olympia|-122.89,47.04|pop|1990–||||
+christianrock|Rock chrétien|US|États-Unis|-71.91,41.65|rock|1968–||||
+cooljazz|Cool jazz|US|États-Unis|-83.28,41.16|jazz|1948–||||
+easylistening|Easy listening|US|États-Unis|-76.68,41.32|pop|1948–||||
+gangstarap|Gangsta rap|US|Oakland|-121.69,37.76|hiphop|1985–||||
+experimentalmusic|Musique expérimentale|US|États-Unis|-91.16,35.03|pop|1960–||||
+sludgemetal|Sludge metal|US|Californie|-119.54,37.29|rock|1992–||||
+crustpunk|Crust punk|US|États-Unis|-85.17,34.14|rock|1986–||||
+neoclassicalmetal|Metal néo-classique|US|États-Unis|-77.31,40.96|rock|1978–||||
+postmetal|Post-metal|US|États-Unis|-77.94,39.44|rock|1996–||||
+powerpop|Power pop|US|États-Unis|-88.89,40.79|pop|1960–||||
+bubblegummusic|Bubblegum pop|US|États-Unis|-116.54,32.18|pop|1960–||||
+nowave|No wave|US|New York|-74.5,41.62|rock|1977–||||
+rapmetal|Rap metal|US|États-Unis|-78.35,39.77|hiphop|1985–||||
+baroquepop|Pop baroque|US|États-Unis|-84.82,41.93|art|1965–||||
+dreampop|Dream pop|US|États-Unis|-83.87,43.43|pop|1982–||||
+skapunk|Ska punk|US|États-Unis|-120.65,48.66|rock|1977–||||
+screamo|Screamo|US|San Diego|-117.16,32.72|rock|1995–||||
+acidrock|Acid rock|US|États-Unis|-90.43,31.23|rock|1965–||||
+funkrock|Funk rock|US|États-Unis|-84.19,42.35|soul|1970–||||
+mathrock|Math rock|US|États-Unis|-89.27,30.9|rock|1986–||||
+skiffle|Skiffle|US|Sud des États-Unis|-89.95,34.18|roots|1920–||||
+southernrock|Rock sudiste|US|Sud des États-Unis|-89.61,34.56|rock|1968–||||
+acidhouse|Acid house|US|Chicago|-88.27,41.97|electro|1987–||||
+alternativehiphop|Hip-hop alternatif|US|États-Unis|-122.16,46.43|hiphop|1988–||||
+contemporaryfolkmu|Musique folk|US|États-Unis|-119.96,48.37|roots|1920–||||
+hardbop|Hard bop|US|New York|-74.5,40.07|jazz|1955–||||
+horrorpunk|Horror punk|US|New Jersey|-75.47,39.55|rock|1978–||||
+teenpop|Teen pop|US|États-Unis|-91.26,30.88|pop|—||||
+technicaldeathmeta|Death metal technique|US|États-Unis|-85.31,42.22|rock|1988–||||
+deltablues|Delta blues|US|Mississippi|-90,33|roots|1928–||||
+dronemetal|Drone doom|US|Washington|-120.5,47.5|rock|1992–||||
+indiefolk|Indie folk|US|États-Unis|-84.21,43.99|rock|1990–||||
+surfmusic|Surf music|US|États-Unis|-122.03,38.22|rock|1957–||||
+darkambient|Dark ambient|US|États-Unis|-117.24,33.22|electro|1988–||||
+protopunk|Proto-punk|US|États-Unis|-76.58,40.42|rock|1965–||||
+crunk|Crunk|US|Memphis|-90.6,35.01|hiphop|1997–||||
+eastcoasthiphop|Rap East Coast|US|Bronx|-75.41,41.11|hiphop|1978–||||
+mashup|Mashup|US|États-Unis|-76.41,38.87|pop|1988–||||
+chicagoblues|Chicago blues|US|Chicago|-88.88,42.02|roots|1920–||||
+crossoverthrash|Crossover thrash|US|New York|-75.52,41.75|rock|1985–||||
+gfunk|Gangsta funk|US|Grand Los Angeles|-117.76,34.39|soul|1989–||||
+tinpanalley|Tin Pan Alley|US|États-Unis|-71.81,42.86|roots|1885–||||
+countryblues|Blues traditionnel|US|Sud des États-Unis|-90.22,33.79|roots|1927–||||
+hardcorehiphop|Rap hardcore|US|New York|-75.4,40.62|hiphop|1988–||||
+janglepop|Jangle pop|US|États-Unis|-77.77,37.45|pop|1978–||||
+jazzrap|Jazz rap|US|Grand New York|-75.95,41.4|hiphop|1985–||||
+mathcore|Mathcore|US|États-Unis|-72.37,42.48|rock|1988–||||
+smoothjazz|Smooth jazz|US|États-Unis|-120.34,47.95|jazz|1983–||||
+turntablism|Turntablism|US|États-Unis|-78.82,38.04|hiphop|1990–||||
+avantgardejazz|Avant-garde jazz|US|États-Unis|-89.83,35.87|jazz|1957–||||
+battlerap|Battle|US|États-Unis|-116.74,33.4|hiphop|1980–||||
+dancepunk|Dance-punk|US|New York|-74.98,39.29|rock|1975–||||
+countrypop|Country pop|US|Nashville|-87.34,36.24|roots|1975–||||
+drill|Drill|US|Chicago|-88.11,42.43|hiphop|2010–||||
+deathrock|Death rock|US|États-Unis|-85.26,33.1|rock|1978–||||
+horrorcore|Horrorcore|US|États-Unis|-120.57,46.97|hiphop|1990–||||
+psychobilly|Psychobilly|US|États-Unis|-76.11,42.47|rock|1978–||||
+skatepunk|Skate punk|US|États-Unis|-72.53,41.64|rock|1985–||||
+heartlandrock|Heartland rock|US|Midwest|-90.61,41.08|rock|1975–||||
+instrumentalrock|Rock instrumental|US|États-Unis|-75.36,38.48|rock|1960–||||
+melodichardcore|Hardcore mélodique|US|Washington|-77.25,39.33|rock|1981–||||
+oldschoolhiphop|Hip hop old school|US|Bronx|-74.26,39.59|hiphop|1978–||||
+nintendocore|Nintendocore|US|États-Unis|-120.95,37.58|rock|2001–||||
+chillwave|Chillwave|US|États-Unis|-122.09,37.36|electro|2008–||||
+emorap|Rap emo|US|États-Unis|-116.25,33.58|hiphop|2013–||||
+electricblues|Blues électrique|US|États-Unis|-90.54,31.72|roots|1945–||||
+glitch|Glitch|US|États-Unis|-76.63,42.06|electro|1990–||||
+poprap|Pop rap|US|États-Unis|-120.91,38.04|hiphop|1980–||||
+jazzfunk|Jazz-funk|US|États-Unis|-116.01,31.89|jazz|1972–||||
+latinrock|Rock latino|US|Californie du Sud|-116.44,34.06|rock|1957–||||
+postdisco|Post-disco|US|États-Unis|-76.03,42|soul|1978–||||
+westernswing|Western Swing|US|Sud-Ouest des États-Unis|-111.2,37|jazz|1928–||||
+alternativecountry|Country alternative|US|États-Unis|-84.72,43.67|roots|1984–||||
+psychedelicfolk|Folk psychédélique|US|États-Unis|-120.97,46.18|rock|1965–||||
+jumpblues|Jump blues|US|États-Unis|-71.4,41.21|roots|1938–||||
+melodicmetalcore|Metalcore mélodique|US|États-Unis|-74.75,38.3|rock|1996–||||
+neopsychedelia|Neo-psychedelia|US|États-Unis|-89.52,42.72|rock|1978–||||
+noisepop|Noise pop|US|États-Unis|-78.16,40.27|rock|1985–||||
+stridepiano|Piano stride|US|États-Unis|-88.91,31.36|jazz|1920–||||
+artpunk|Art punk|US|États-Unis|-90.95,34.6|rock|1979–||||
+contemporarychrist|Musique chrétienne contemporaine|US|États-Unis|-84.26,34.7|pop|1968–||||
+dancerock|Dance-rock|US|États-Unis|-79.1,39|rock|1983–||||
+dronemusic|Drone|US|États-Unis|-104.98,39.74|pop|1958–||||
+hiphouse|Hip house|US|Chicago|-87.81,40.81|electro|1988–||||
+glampunk|Glam punk|US|États-Unis|-85.73,34.15|rock|1975–||||
+garagepunk|Garage punk|US|États-Unis|-77.17,41.58|electro|1977–||||
+moombahton|Moombahton|US|Washington|-77.5,38.6|electro|2010–||||
+texasblues|Texas blues|US|Texas|-100,31|roots|1915–||||
+gypsypunk|Gypsy punk|US|États-Unis|-92.33,29.84|rock|1992–||||
+psychedelicpop|Pop psychédélique|US|États-Unis|-117.65,35.01|rock|1965–||||
+queercore|Queercore|US|Portland|-122.68,45.52|pop|1985–||||
+rootsrock|Roots rock|US|États-Unis|-84.38,35.15|rock|1966–||||
+antifolk|Anti-folk|US|États-Unis|-74.75,38.85|roots|1985–||||
+boombap|Boom bap|US|États-Unis|-76.71,42.56|hiphop|1987–||||
+deathgrind|Deathgrind|US|États-Unis|-78.96,38.49|rock|1988–||||
+outlawcountry|Outlaw Country|US|Bakersfield|-119.02,35.37|roots|—||||
+piedmontblues|Piedmont blues|US|Côte Est des États-Unis|-77.37,37.02|electro|—||||
+southernhiphop|Southern hip-hop|US|Sud des États-Unis|-90.87,33.58|hiphop|1980–||||
+comedyrock|Comedy rock|US|États-Unis|-117.35,35.4|rock|—||||
+undergroundhiphop|Hip-hop underground|US|États-Unis|-77.28,40.21|hiphop|1988–||||
+comedyhiphop|Comedy hip hop|US|États-Unis|-75.91,38.62|hiphop|1988–||||
+cowpunk|Cowpunk|US|États-Unis|-75.44,43.3|rock|1982–||||
+politicalhiphop|Rap politique|US|États-Unis|-76.41,37.84|hiphop|1970–||||
+powerviolence|Powerviolence|US|États-Unis|-77.47,39.77|rock|1987–||||
+psychedelicsoul|Soul psychédélique|US|États-Unis|-85.66,32.79|soul|1967–||||
+punkblues|Punk blues|US|États-Unis|-85.41,34.55|rock|1987–||||
+souljazz|Soul jazz|US|États-Unis|-89.66,31.89|jazz|1950–||||
+boogaloo|Boogaloo|US|États-Unis|-121.41,36.9|soul|1963–||||
+christianpunk|Punk chrétien|US|États-Unis|-90.11,36.27|rock|1985–||||
+countryrap|Country rap|US|Sud des États-Unis|-90.37,34.48|hiphop|1990–||||
+freestylemusic|Freestyle|US|Miami|-80.19,25.77|pop|1982–||||
+miamibass|Miami bass|US|Miami|-80.28,26.23|hiphop|1985–||||
+oldtimemusic|Old-time music|US|États-Unis|-91.09,35.83|roots|—||||
+operaticpop|Pop opératique|US|États-Unis|-84.83,41.37|art|1910–||||
+urbancontemporary|Urban|US|États-Unis|-86.23,33|pop|1975–||||
+bitpop|Bitpop|US|États-Unis|-76.51,43.28|pop|1990–||||
+classicfemaleblues|Blues féminin|US|Sud des États-Unis|-90.76,34.16|roots|1914–||||
+christianhiphop|Hip-hop chrétien|US|États-Unis|-90.16,32.05|hiphop|1985–||||
+ghettotech|Ghettotech|US|Détroit|-83.61,42.55|electro|1994–||||
+slowcore|Slowcore|US|États-Unis|-89.1,31.8|rock|1993–||||
+sunshinepop|Sunshine pop|US|Californie|-119.72,37.72|pop|1965–||||
+tribalhouse|Tribal house|US|États-Unis|-72.79,42.84|electro|1988–||||
+swamprock|Swamp rock|US|Louisiane|-92,31|rock|1965–||||
+wizardrock|Wizard rock|US|États-Unis|-78.15,40.86|rock|2002–||||
+geekrock|Geek rock|US|États-Unis|-75.42,43.92|rock|1995–||||
+illbient|Illbient|US|New York|-76.04,40.73|electro|1994–||||
+louisianablues|Louisiana blues|US|La Nouvelle-Orléans|-89.81,30.64|roots|1955–||||
+jerseyclub|Jersey club|US|Newark|-75.84,39.2|electro|2002–||||
+memphisblues|Memphis blues|US|Memphis|-90.61,35.55|roots|—||||
+memphisrap|Rap de Memphis|US|Memphis|-90.59,36.02|hiphop|1980–||||
+pianorock|Piano rock|US|États-Unis|-72.22,41.25|rock|1955–||||
+quietstorm|Quiet storm|US|États-Unis|-91.71,35.32|pop|1976–||||
+swampblues|Swamp blues|US|Louisiane|-92.53,30.92|roots|1957–||||
+soulblues|Soul blues|US|États-Unis|-89.8,36.68|soul|1968–||||
+chicanorap|Chicano rap|US|États-Unis|-115.91,33.15|hiphop|1990–||||
+choppedandscrewed|Chopped and screwed|US|Houston|-95.38,29.76|hiphop|—||||
+midwestemo|Midwest emo|US|Midwest|-90.4,40.32|rock|—||||
+lowercase|Lowercase|US|Los Angeles|-118.31,34.83|pop|1997–||||
+paisleyunderground|Paisley Underground|US|Sacramento|-121.49,38.58|rock|1982–||||
+nerdcore|Nerdcore|US|États-Unis|-115.29,32.31|hiphop|1995–||||
+southernsoul|Southern soul|US|Sud des États-Unis|-89.17,34.83|soul|1957–||||
+swingrevival|Neo-swing|US|États-Unis|-78.63,40.57|jazz|1994–||||
+bakersfieldsound|Bakersfield sound|US|Bakersfield|-118.34,35.63|roots|1957–||||
+christianhardcore|Christcore|US|États-Unis|-83.99,40.77|rock|1992–||||
+conscioushiphop|Conscious hip-hop|US|États-Unis|-77.37,42.01|hiphop|1960–||||
+latinhouse|House latine|US|New York|-74.96,41.96|electro|1987–||||
+neworleansblues|New Orleans blues|US|La Nouvelle-Orléans|-90.95,30.4|roots|—||||
+reggaerock|Reggae rock|US|États-Unis|-72.53,43.25|rock|—||||
+divahouse|Diva house|US|États-Unis|-122.21,38.74|electro|1988–||||
+footwork|Footwork|US|Chicago|-88.34,40.6|electro|1997–||||
+melodicblackmetal|Melodic black metal|US|États-Unis|-91.04,31.9|rock|1992–||||
+palmdesertscene|Palm Desert Scene|US|Palm Desert|-115.74,34.03|rock|—||||
+pluggmusic|Plugg music|US|États-Unis|-90.64,32.3|hiphop|2013–||||
+sacredharp|Sacred harp|US|États-Unis|-84.79,34.8|art|1800–||||
+brostep|Brostep|US|États-Unis|-121.94,39.18|electro|2007–||||
+bouncemusic|Bounce music|US|La Nouvelle-Orléans|-90.76,29.85|hiphop|1990–||||
+christianalternati|Rock alternatif chrétien|US|États-Unis|-89.02,43|rock|1982–||||
+glitchhop|Glitch-hop|US|États-Unis|-90.38,36.67|electro|1998–||||
+pianoblues|Piano blues|US|États-Unis|-121.35,39.06|roots|1948–||||
+emopop|Emo pop|US|États-Unis|-88.74,32.13|rock|1995–||||
+industrialhiphop|Industrial hip-hop|US|États-Unis|-78.2,36.84|hiphop|1985–||||
+honkytonk|Honky tonk|US|États-Unis|-119.63,47.95|roots|—||||
+slackerrock|Slacker rock|US|États-Unis|-91.52,34.49|rock|1985–||||
+newyorkhardcore|New York hardcore|US|York|-76.73,39.96|rock|1982–||||
+sleazerock|Sleaze rock|US|États-Unis|-117.46,33.77|rock|—||||
+baltimoreclub|Baltimore club|US|Baltimore|-76.61,39.29|electro|1988–||||
+chicagosoul|Chicago soul|US|Chicago|-88.32,41.12|soul|1962–||||
+jazzpop|Pop-jazz|US|États-Unis|-90.04,31.56|jazz|1975–||||
+minneapolissound|Minneapolis Sound|US|Minneapolis|-93.27,44.98|soul|1978–||||
+postblackmetal|Post-black metal|US|États-Unis|-85.28,42.78|rock|1998–||||
+protometal|Proto-metal|US|États-Unis|-119.26,48.34|rock|1966–||||
+trapmetal|Trap metal|US|États-Unis|-86.07,33.61|hiphop|2015–||||
+reddirt|Red Dirt|US|Oklahoma|-98,35.5|rock|—||||
+southerngospel|Southern gospel|US|Sud-Est des États-Unis|-85.3,35|soul|1890–||||
+experimentalhiphop|Hip-hop expérimental|US|États-Unis|-75.09,37.91|hiphop|—||||
+gospelblues|Gospel blues|US|États-Unis|-122.75,46.04|soul|1890–||||
+outsiderhouse|Outsider house|US|États-Unis|-115.36,33.64|electro|2010–||||
+progressivepsytran|Progressive psytrance|US|États-Unis|-121.68,46.74|electro|1998–||||
+detroitrock|Scène rock de Détroit|US|Détroit|-83.8,42.98|rock|—||||
+easycore|Easycore|US|États-Unis|-86.11,34.69|rock|2004–||||
+floridadeathmetal|Florida death metal|US|États-Unis|-120.9,38.65|rock|1984–||||
+latinhiphop|Hip-hop latino|US|Bronx|-75.36,42.31|hiphop|1990–||||
+riddim|Riddim|US|États-Unis|-121.23,45.72|electro|2010–||||
+smoothsoul|Smooth soul|US|États-Unis|-76.66,38.4|soul|1975–||||
+bedroompop|Bedroom pop|US|États-Unis|-85.42,43.34|pop|—||||
+bostonhardcore|Boston hardcore|US|Boston|-71.06,42.36|rock|—||||
+chicagohardcore|Scène hardcore de Chicago|US|Chicago|-88.98,42.5|rock|1981–||||
+digicore|Digicore|US|États-Unis|-84.59,40.78|electro|2018–||||
+houstonhiphop|Scène hip-hop de Houston|US|Houston|-95,30.09|hiphop|—||||
+nativeamericanhiph|Native American hip hop|US|États-Unis|-86.28,34.1|hiphop|2000–||||
+traditionalbluegra|Bluegrass traditionnel|US|États-Unis|-72.21,42.04|roots|1948–||||
+vocaljazz|Jazz vocal|US|États-Unis|-119.79,46.53|jazz|1930–||||
+atlantahiphop|Scène hip-hop d'Atlanta|US|Atlanta|-84.62,34.33|hiphop|1980–||||
+brooklyndrill|Brooklyn drill|US|New York|-75.81,40.03|hiphop|—||||
+chicanopunk|Chicano punk|US|États-Unis|-86.04,43.38|rock|—||||
+chicagohiphop|Chicago hip-hop|US|Chicago|-88.43,42.83|hiphop|—||||
+dmvhiphop|DMV|US|Région métropolitaine de Washington|-77.75,39.01|hiphop|—||||
+livetronica|Livetronica|US|États-Unis|-120.85,36.78|electro|1997–||||
+newmexicomusic|Musique du Nouveau-Mexique|US|Santa Fe de Nuevo México|-105.97,35.67|latin|1300–||||
+pluggnb|Pluggnb|US|États-Unis|-88.82,40.34|hiphop|2017–||||
+sass|Sass|US|San Diego|-116.64,32.86|rock|1990–||||
+beachmusic|Beach music|US|Les Carolines|-79.68,34.8|soul|1948–||||
+chicagodrill|Chicago drill|US|Chicago|-89.46,41.74|hiphop|2010–||||
+collegiateacappell|Collegiate a cappella|US|Nord-Est des États-Unis|-73,42|pop|—||||
+crackrocksteady|Crack rock steady|US|États-Unis|-89.54,43.26|rock|1993–||||
+christianrb|Christian R&B|US|États-Unis|-83.23,40.47|soul|—||||
+nerdfolk|Nerd-folk|US|États-Unis|-86.3,35.13|roots|2005–||||
+neonpoppunk|Neon pop-punk|US|États-Unis|-86.34,32.45|rock|2005–||||
+oldtimefiddle|Old time fiddle|US|États-Unis|-86.74,32.8|roots|—||||
+neworleanssoul|New Orleans soul|US|La Nouvelle-Orléans|-90.54,30.78|soul|1963–||||
+scamrap|Scam rap|US|Détroit|-84.19,41.84|hiphop|—||||
+uruguayanrock|Rock uruguayen|UY|Uruguay|-56.03,-32.79|rock|—||||
+gaitazuliana|Gaita zuliana|VE|Venezuela|-71.63,10.63|roots|—||||
+venezuelanrock|Venezuelan rock|VE|Venezuela|-71.17,10.75|rock|—||||
+vinahouse|Vinahouse|VN|Viêt Nam|106.35,16.55|electro|1990–||||
+vietnameserock|Rock vietnamien|VN|Viêt Nam|106.8,16.72|rock|—||||
+vietnamesehiphop|Hip-hop vietnamien|VN|Viêt Nam|106.58,17.13|hiphop|—||||
+maskandi|Maskandi|ZA|KwaZulu-Natal|31,-29|roots|—||||
+zimdancehall|Zimdancehall|ZW|Zimbabwe|31.67,-21.08|hiphop|1988–||||
+zimbabweanhiphop|Zimbabwean hip hop|ZW|Zimbabwe|31.55,-20.63|hiphop|—||||
 `;

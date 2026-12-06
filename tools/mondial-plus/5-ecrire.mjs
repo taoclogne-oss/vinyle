@@ -70,15 +70,18 @@ for (const [c, list] of Object.entries(byC)) {
     g.ll = [+(lon + r * Math.cos(a) / Math.max(0.35, Math.cos(lat * Math.PI / 180))).toFixed(2), +(lat + r * Math.sin(a)).toFixed(2)];
   });
 }
+/* lieux précis (6-lieux.mjs) : ville de naissance (Wikipédia), sinon ville des artistes, sinon ville de musique du pays, points écartés */
+const LIEUX = J(path.join(HERE, "lieux.json"), {});
+for (const g of out) { const L = LIEUX[g.id]; if (L && g.pays) { g.ll = L.ll; g.ville = L.how === "wiki" ? L.ville : null; } }
 out.sort((a, b) => (a.pays || "~").localeCompare(b.pays || "~") || b.sl - a.sl);
 
 /* 1) src/data/mondial-plus.ts */
-const lines = out.map(g => [g.id, clean(g.n.fr || g.n.en), g.pays, g.pays ? C[g.pays].name : "", g.ll.join(","), g.fam, g.inc ? g.inc + "–" : "—", "", "", "", ""].join("|"));
+const lines = out.map(g => [g.id, clean(g.n.fr || g.n.en), g.pays, g.ville ? clean(g.ville.fr || g.ville.en) : g.pays ? C[g.pays].name : "", g.ll.join(","), g.fam, g.inc ? g.inc + "–" : "—", "", "", "", ""].join("|"));
 fs.writeFileSync(path.join(ROOT, "src/data/mondial-plus.ts"), `/* =====================================================================
    ATLAS « PLUS » — genres ajoutés le 06/12/2026 (liste Every Noise at Once de Tao, genres reconnus par Wikidata).
    Fichier généré par tools/mondial-plus/5-ecrire.mjs : ne pas éditer à la main.
    Même format que mondial.ts ; pas d'ADN, de fondateurs ni d'histoire écrits à la main : la fiche montre
-   l'article Wikipédia du genre (tools/mondial/liens.json). « Ville » = le pays (lieu exact inconnu).
+   l'article Wikipédia du genre (tools/mondial/liens.json). « Ville » = ville de naissance d'après Wikipédia, sinon le pays.
    Pays : Wikidata (pays d'origine), sinon écrit dans le nom, sinon celui de la majorité des artistes vérifiés.
    ===================================================================== */
 export const RAW_PLUS = \`
@@ -87,7 +90,7 @@ ${lines.join("\n")}
 `);
 /* 2) noms et pays traduits */
 for (const l of LANGS) {
-  const tl = out.map(g => [g.id, clean(g.n[l] || g.n.en || g.n.fr), g.pays ? clean(cname(g.pays, l)) : "", "", ""].join("|"));
+  const tl = out.map(g => [g.id, clean(g.n[l] || g.n.en || g.n.fr), g.ville ? clean(g.ville[l] || g.ville.en || g.ville.fr) : g.pays ? clean(cname(g.pays, l)) : "", "", ""].join("|"));
   fs.writeFileSync(path.join(ROOT, `src/i18n/content/${l}/g5.ts`), `/* Genres ajoutés (Atlas « plus ») — ${l}. id|nom|pays|| (généré par tools/mondial-plus/5-ecrire.mjs) */\nexport default \`\n${tl.join("\n")}\n\`;\n`);
 }
 /* 3) liens Wikipédia exacts + 4) candidats artistes, dans la chaîne de l'Atlas */

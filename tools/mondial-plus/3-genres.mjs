@@ -33,6 +33,8 @@ const atlasNames = new Set(atlas.map(p => norm(p[1])));
 const atlasParts = new Set(atlas.flatMap(p => p[1].split(/&| et | and |\/| · /).map(norm)).filter(x => x.length > 2));
 /* pas des genres : pratique religieuse, étiquette régionale trop large (06/12) */
 const NOT_GENRE = new Set(["mantra", "latin music"]);
+/* doublons d'un genre de l'Atlas sous un autre nom (vus dans le Bac le 06/12 : « Chicago house » = « House de Chicago ») */
+const DUP_Q = new Set(["Q106508649", "Q1026089", "Q1071961", "Q3437823", "Q65943851", "Q7855391"]);
 
 /* pays écrits dans le nom anglais (adjectifs et villes les plus courants) */
 const DEMO = {american: "US", usa: "US", boston: "US", chicago: "US", detroit: "US", texas: "US", california: "US", "new york": "US", "new orleans": "US", memphis: "US", atlanta: "US", houston: "US", miami: "US", "los angeles": "US", seattle: "US", louisiana: "US", appalachian: "US",
@@ -81,6 +83,7 @@ for (const [q, i] of Object.entries(infos)) {
   if (!i.tfr && !i.ten) { dropped.push({q, n: fr, why: "sans article Wikipédia (fr/en)"}); continue; }
   if (atlasNames.has(norm(fr)) || sceneParts.has(norm(fr)) || sceneParts.has(norm(en))) { dropped.push({q, n: fr, why: "déjà dans l'Atlas (scène signée)"}); continue; }
   if (atlasParts.has(norm(fr)) || atlasParts.has(norm(en))) { dropped.push({q, n: fr, why: "déjà dans l'Atlas (partie d'un nom)"}); continue; }
+  if (DUP_Q.has(q)) { dropped.push({q, n: fr, why: "déjà dans l'Atlas (autre nom)"}); continue; }
   if (NOT_GENRE.has(norm(en))) { dropped.push({q, n: fr, why: "pas un genre musical"}); continue; }
   const c = countryOf(q);
   if (c && !C[c.pays]) { dropped.push({q, n: fr, why: "pays inconnu de la carte (" + c.pays + ")"}); continue; }

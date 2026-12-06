@@ -1464,26 +1464,6 @@
   "sl": 2
  },
  {
-  "q": "Q106508649",
-  "id": "brazilianjazz",
-  "n": {
-   "fr": "",
-   "en": "Brazilian jazz",
-   "es": "jazz brasileño",
-   "de": "",
-   "it": "Jazz brasiliano",
-   "ja": ""
-  },
-  "pays": "BR",
-  "isos": [],
-  "how": "nom",
-  "fam": "jazz",
-  "inc": null,
-  "tfr": "",
-  "ten": "Brazilian jazz",
-  "sl": 4
- },
- {
   "q": "Q106522080",
   "id": "bleeptechno",
   "n": {
@@ -3001,28 +2981,6 @@
   "sl": 34
  },
  {
-  "q": "Q1026089",
-  "id": "cajunmusic",
-  "n": {
-   "fr": "musique cadienne",
-   "en": "Cajun music",
-   "es": "Música cajún",
-   "de": "Cajun-Musik",
-   "it": "cajun",
-   "ja": "ケイジャン (音楽)"
-  },
-  "pays": "US",
-  "isos": [
-   "US"
-  ],
-  "how": "wikidata",
-  "fam": "pop",
-  "inc": 1790,
-  "tfr": "Musique cadienne",
-  "ten": "Cajun music",
-  "sl": 15
- },
- {
   "q": "Q1036183",
   "id": "carimbo",
   "n": {
@@ -3065,28 +3023,6 @@
   "tfr": "Chicago blues",
   "ten": "Chicago blues",
   "sl": 27
- },
- {
-  "q": "Q1071961",
-  "id": "chicagohouse2",
-  "n": {
-   "fr": "Chicago house",
-   "en": "Chicago house",
-   "es": "Chicago house",
-   "de": "Chicago House",
-   "it": "Chicago house",
-   "ja": "シカゴ・ハウス"
-  },
-  "pays": "US",
-  "isos": [
-   "US"
-  ],
-  "how": "wikidata",
-  "fam": "electro",
-  "inc": 1981,
-  "tfr": "Chicago house",
-  "ten": "Chicago house",
-  "sl": 20
  },
  {
   "q": "Q1192110",
@@ -3535,28 +3471,6 @@
   "tfr": "Rock canadien",
   "ten": "Rock music of Canada",
   "sl": 4
- },
- {
-  "q": "Q3437823",
-  "id": "chileanrock",
-  "n": {
-   "fr": "rock chilien",
-   "en": "Chilean rock",
-   "es": "Rock de Chile",
-   "de": "",
-   "it": "Musica rock cilena",
-   "ja": ""
-  },
-  "pays": "CL",
-  "isos": [
-   "CL"
-  ],
-  "how": "wikidata",
-  "fam": "rock",
-  "inc": 1958,
-  "tfr": "Rock chilien",
-  "ten": "Chilean rock",
-  "sl": 6
  },
  {
   "q": "Q3476584",
@@ -17720,26 +17634,6 @@
   "sl": 1
  },
  {
-  "q": "Q65943851",
-  "id": "ukdrill2",
-  "n": {
-   "fr": "UK drill",
-   "en": "UK drill",
-   "es": "drill británico",
-   "de": "",
-   "it": "UK drill",
-   "ja": "UKドリル"
-  },
-  "pays": null,
-  "isos": [],
-  "how": "artistes",
-  "fam": "hiphop",
-  "inc": 2015,
-  "tfr": "UK drill",
-  "ten": "UK drill",
-  "sl": 5
- },
- {
   "q": "Q107197766",
   "id": "texmex",
   "n": {
@@ -18695,28 +18589,6 @@
   "tfr": "",
   "ten": "Truck-driving country",
   "sl": 2
- },
- {
-  "q": "Q7855391",
-  "id": "turkishpop",
-  "n": {
-   "fr": "",
-   "en": "Turkish pop",
-   "es": "",
-   "de": "Turkish pop music",
-   "it": "",
-   "ja": ""
-  },
-  "pays": "TR",
-  "isos": [
-   "TR"
-  ],
-  "how": "wikidata",
-  "fam": "pop",
-  "inc": null,
-  "tfr": "",
-  "ten": "Turkish pop music",
-  "sl": 5
  },
  {
   "q": "Q9364028",

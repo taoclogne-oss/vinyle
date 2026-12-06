@@ -108,6 +108,7 @@ export const GENERAL: Dict = {
   "Changer de scène ou d'époque · {0}": ["Change scene or era · {0}", "Cambiar de escena o de época · {0}", "Szene oder Epoche wechseln · {0}", "Cambia scena o epoca · {0}", "シーンや時代を変える · {0}"],
   "Écarter ce disque": ["Skip this record", "Descartar este disco", "Diese Platte überspringen", "Scarta questo disco", "このレコードを外す"],
   "Bac {0}": ["Crate {0}", "Cajón {0}", "Kiste {0}", "Cassa {0}", "レコード箱 {0}"],
+  "Tous les genres du monde · {n}": ["All the world's genres · {n}", "Todos los géneros del mundo · {n}", "Alle Genres der Welt · {n}", "Tutti i generi del mondo · {n}", "世界のすべてのジャンル · {n}"],
   "Quel genre, quelle époque ?": ["Which genre, which era?", "¿Qué género, qué época?", "Welches Genre, welche Epoche?", "Quale genere, quale epoca?", "どのジャンル、どの時代？"],
   "Découverte libre · toutes les scènes mélangées": ["Free discovery · all scenes mixed", "Descubrimiento libre · todas las escenas mezcladas", "Freies Entdecken · alle Szenen gemischt", "Scoperta libera · tutte le scene mescolate", "自由に発見 · 全シーンをミックス"],
   "Plus rien d'inédit en {0} · le bac continue sur toutes les époques ({1})": ["Nothing new left in the {0} · the crate carries on across all eras ({1})", "No queda nada nuevo en los {0} · el cajón sigue con todas las épocas ({1})", "Nichts Neues mehr in den {0} · die Kiste geht mit allen Epochen weiter ({1})", "Niente di nuovo per i {0} · la cassa continua su tutte le epoche ({1})", "{0}には新しいものがありません · 全時代で続けます（{1}）"],

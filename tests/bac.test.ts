@@ -375,3 +375,29 @@ describe("couleur de tranche", () => {
     expect(fallbackTint({a: "Fela Kuti", t: "Zombie"})).toBe(fallbackTint({a: "Fela Kuti", t: "Zombie"}));
   });
 });
+
+describe("Remplir le bac : tous les genres du monde (06/12)", () => {
+  it("liste les genres de l'Atlas qui ont des disques vérifiés, cherche par nom, ville ou artiste, filtre par famille", async () => {
+    document.body.innerHTML = SHELL;
+    const {bacGenres} = await import("../src/features/bac/ui-bac");
+    const {WORLD_ARTISTS} = await import("../src/data/mondial-artistes");
+    const all = bacGenres("", null);
+    expect(all.length).toBeGreaterThan(800);
+    expect(all.every(g => (WORLD_ARTISTS.get(g.id) || []).length > 0)).toBe(true);
+    expect(bacGenres("chicago blues", null)[0].id).toBe("chicagoblues");
+    expect(bacGenres("", "jazz").every(g => g.fam === "jazz")).toBe(true);
+    expect(bacGenres("zzzqqq", null)).toEqual([]);
+  });
+  it("le sélecteur montre la liste ; toucher un genre puis « Remplir le bac » le met dans le bac", async () => {
+    const {bac} = await freshBac();
+    (document.querySelector(".bac-title") as HTMLElement).click();
+    const rows = document.querySelectorAll<HTMLElement>(".bac-pick .gs-row");
+    expect(rows.length).toBeGreaterThan(800);
+    const row = [...rows].find(r => r.dataset.id === "chicagoblues")!;
+    row.click();
+    expect(row.classList.contains("on")).toBe(true);
+    (document.querySelector(".bac-pick-go") as HTMLElement).click();
+    expect(bac.bacState.sc?.id).toBe("chicagoblues");
+    expect(bac.bacState.all).toBe(false);
+  });
+});

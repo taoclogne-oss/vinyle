@@ -22,7 +22,11 @@ import type {Album} from "../../core/types";
 import type {Scene, CurItem} from "../discovery/types";
 import {metrics, pose, settle, resist, springStep, DRAG_PX_PER_RECORD, MAX_VELOCITY, type CrateMetrics} from "./crate3d";
 import {knownTint, readTint, fallbackTint, textOn} from "./tint";
-import {t as T, tk, lbl} from "../../i18n/i18n";
+import {t as T, tk, lbl, countryName} from "../../i18n/i18n";
+import {WORLD, FAMILIES, familyOf} from "../../data/mondial";
+import {WORLD_ARTISTS} from "../../data/mondial-artistes";
+import {COUNTRIES as COUNTRIES_JS} from "../../data/countries";
+import {ukey} from "../../core/util";
 
 const SCENES10 = CUR.SCENES10 as unknown as Scene[];
 const itemsFor = CUR.itemsFor as unknown as (sc: Scene, dec: number | null) => CurItem[];
@@ -124,11 +128,11 @@ const playCtx = () => ({ctx: {kind: "bac", ...lbl(tk("Bac {0}"), {0: label() + (
 
 /* ---------- « Changer » : quelle scène (ou tous les genres), quelle époque ---------- */
 function chooser() {
-  const root = el("div", "sh-pad");
+  const root = el("div", "sh-pad bac-pick");
   root.append(el("div", "kick", T("Remplir le bac")), el("h2", "sh-h", T("Quel genre, quelle époque ?")));
   const g = el("div", "scgrid"); root.appendChild(g);
   /* sc = null → « Tous les genres » */
-  let sc: Scene | null = B.all ? null : scene(), dec = B.dec;
+  let sc: Scene | null = B.all ? null : scene(), dec = B.dec, fam: string | null = null;
   const allBtn = el("div"); root.insertBefore(allBtn, g);
   const decs = el("div", "sc-decs"); root.appendChild(decs);
   const decsOf = (s: Scene | null) => s ? s.decs : allDecs();
@@ -143,10 +147,54 @@ function chooser() {
     });
     decs.textContent = "";
     [null, ...decsOf(sc)].forEach(d => decs.appendChild(btn("dchip" + (dec === d ? " on" : ""), d ? decLabel(d) : T("Toutes"), () => { dec = d; draw(); })));
+    list.querySelectorAll<HTMLElement>(".gs-row").forEach(r => r.classList.toggle("on", !!sc && r.dataset.id === sc.id));
   };
-  draw();
-  root.appendChild(btn("big cop", T("Remplir le bac"), () => { closeSheet(); B.all = sc === null; if (sc) B.sc = sc; B.dec = dec; restart(); }));
+  /* tous les genres du monde qui ont des disques vérifiés (Atlas) : recherche + familles, toucher = choisir */
+  const n = bacGenres("", null).length;
+  root.append(el("div", "kick bac-pick-h", T("Tous les genres du monde · {n}", {n})));
+  const inp = el("input", "gs-in"); inp.type = "search"; inp.placeholder = T("Genre, ville, pays, artiste…"); inp.enterKeyHint = "search"; inp.autocapitalize = "none"; inp.autocomplete = "off"; inp.spellcheck = false; inp.setAttribute("aria-label", T("Chercher un genre"));
+  const fams = el("div", "sc-decs gs-fams"), list = el("div", "gs-res");
+  root.append(inp, fams, list);
+  const drawFams = () => {
+    fams.textContent = "";
+    [null, ...FAMILIES.map(f => f[0])].forEach(id => {
+      const f = id ? familyOf(id) : null, b = btn("dchip" + (fam === id ? " on" : ""), f ? f[1] : T("Toutes familles"), () => { fam = id; drawFams(); drawList(); });
+      if (f) b.style.setProperty("--f", f[2]); fams.appendChild(b);
+    });
+  };
+  const drawList = () => {
+    list.textContent = "";
+    const hits = bacGenres(inp.value, fam);
+    if (!hits.length) { list.appendChild(el("p", "empty sm", T("Aucun genre trouvé."))); return; }
+    const frag = document.createDocumentFragment();
+    hits.forEach(h => {
+      const r = btn("gs-row" + (sc && sc.id === h.id ? " on" : ""), null, () => { const w = sceneById(h.id); if (!w) return; sc = w; dec = null; draw(); });
+      r.dataset.id = h.id; r.style.setProperty("--a", h.acc);
+      const d = el("div"); d.append(el("b", "", h.nom), el("span", "", h.sub)); r.append(el("i", "gs-dot"), d); frag.appendChild(r);
+    });
+    list.appendChild(frag);
+  };
+  inp.addEventListener("input", drawList);
+  drawFams(); drawList(); draw();
+  const go = btn("big cop bac-pick-go", T("Remplir le bac"), () => { closeSheet(); B.all = sc === null; if (sc) B.sc = sc; B.dec = dec; restart(); });
+  root.appendChild(go);
   openSheet(root, {tall: true, closeButton: true});
+}
+
+/* ---------- genres de l'Atlas qui ont des disques vérifiés (pour le choix du bac ; pur : testé) ---------- */
+export interface BacGenre { id: string; nom: string; sub: string; acc: string; fam: string }
+const COUNTRY_FR: Record<string, string> = Object.fromEntries((COUNTRIES_JS as unknown as {c: string; name: string}[]).map(c => [c.c, c.name]));
+/** cherche par nom, ville, pays ou artiste (sans accents ni majuscules) ; triés par nom */
+export function bacGenres(q: string, fam: string | null): BacGenre[] {
+  const k = ukey(q), out: (BacGenre & {s: number})[] = [];
+  for (const g of WORLD) {
+    if (fam && g.fam !== fam) continue;
+    const arts = WORLD_ARTISTS.get(g.id); if (!arts || !arts.length) continue;
+    const c = countryName(g.pays, COUNTRY_FR[g.pays] || g.pays), n = ukey(g.nom);
+    const s = !k ? 1 : n.startsWith(k) ? 3 : n.includes(k) ? 2 : [g.ville, c, COUNTRY_FR[g.pays] || "", ...arts.map(a => a.n)].some(x => ukey(x).includes(k)) ? 1 : 0;
+    if (s) out.push({id: g.id, nom: g.nom, sub: (g.ville && g.ville !== c ? g.ville + " · " + c : c) + " · " + g.annees, acc: g.acc, fam: g.fam, s});
+  }
+  return out.sort((a, b) => b.s - a.s || a.nom.localeCompare(b.nom)).map(({s: _s, ...h}) => h);
 }
 
 /* ---------- remplir le bac : flux anti-boucle, puis élargissement automatique ---------- */

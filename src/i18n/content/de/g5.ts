@@ -3,14 +3,14 @@ export default `
 tallava|Tallava|Albanien||
 albanianhiphop|Albanian hip hop|Albanien||
 zamba|Zamba|Argentinien||
-cuarteto|Cuarteto|Argentinien||
+cuarteto|Cuarteto|Provinz Córdoba||
 argentineheavymeta|Argentine heavy metal|Argentinien||
 argentinepunk|Argentine punk|Argentinien||
 austrianhiphop|Österreichischer Hip-Hop|Österreich||
 unblackmetal|Unblack Metal|Australien||
 plunderphonics|Plunderphonics|Australien||
 australianhiphop|Australischer Hip-Hop|Australien||
-melbournebounce|Melbourne bounce|Australien||
+melbournebounce|Melbourne bounce|Melbourne||
 deepfunk|Deep Funk|Australien||
 australianjazz|Australian jazz|Australien||
 australianhardcore|Australian hardcore|Australien||
@@ -30,25 +30,24 @@ baiao|Baion|Brasilien||
 maracatu|Maracatu|Brasilien||
 brega|Brega|Brasilien||
 carimbo|Carimbo|Brasilien||
-sambareggae|Sambareggae|Brasilien||
-sambarock|Samba rock|Brasilien||
+sambareggae|Sambareggae|Bahia||
+sambarock|Samba rock|São Paulo||
 sambass|Sambass|Brasilien||
-funkmelody|Funk melody|Brasilien||
-funkostentacao|Funk ostentação|Brasilien||
+funkmelody|Funk melody|Rio de Janeiro||
+funkostentacao|Funk ostentação|São Paulo||
 braziliangauchomus|Música Gaúcha|Brasilien||
 sambajazz|Samba-jazz|Brasilien||
 arrocha|Arrocha|Brasilien||
 brazilianpunkrock|Punk in Brasilien|Brasilien||
-pagodebaiano|Pagode baiano|Brasilien||
+pagodebaiano|Pagode baiano|Salvador||
 sambaenredo|Samba-enredo|Brasilien||
 sambaderoda|Samba de Roda|Brasilien||
 arrochadeira|Arrochadeira|Brasilien||
 brazilianbass|Brazilian bass|Brasilien||
 bregafunk|Brega funk|Brasilien||
-brazilianjazz|Brazilian jazz|Brasilien||
 brazilianhiphop|Brazilian hip-hop|Brasilien||
 brazilianthrashmet|Brazilian thrash metal|Brasilien||
-bregapop|Brega pop|Brasilien||
+bregapop|Brega pop|Belém||
 coco|Coco|Brasilien||
 jovemguarda|Jovem Guarda|Brasilien||
 rodadesamba|Roda de samba|Brasilien||
@@ -56,12 +55,11 @@ sertanejouniversit|Sertanejo universitário|Brasilien||
 forropedeserra|Forró pé de serra|Brasilien||
 brazilianrapgeek|Brazilian rap geek|Brasilien||
 gauchorock|Gaúcho rock|Brasilien||
-canadianhiphop|Kanadischer Hip-Hop|Kanada||
+canadianhiphop|Kanadischer Hip-Hop|Toronto||
 canadianrock|Canadian rock|Kanada||
 canadianblues|Canadian blues|Kanada||
 swisshiphop|Schweizer Hip-Hop|Schweiz||
 himenetarava|Himene tarava|Cookinseln||
-chileanrock|Chilean rock|Chile||
 cumbiaboliviana|Cumbia boliviana|Chile||
 chileancumbia|Chilean cumbia|Chile||
 chineseopera|Chinesische Oper|China||
@@ -78,7 +76,7 @@ czechrock|Czech rock|Tschechien||
 trance|Trance|Deutschland||
 folkmetal|Folk Metal|Deutschland||
 neuedeutscheharte|Neue Deutsche Härte|Deutschland||
-hardcore|Hardcore Techno|Deutschland||
+hardcore|Hardcore Techno|Frankfurt am Main||
 minnesang|Minnesang|Deutschland||
 breakcore|Breakcore|Deutschland||
 minimaltechno|Minimal Techno|Deutschland||
@@ -88,10 +86,10 @@ pornogrind|Porngrind|Deutschland||
 digitalhardcore|Digital Hardcore|Deutschland||
 aggrotech|Aggrotech|Deutschland||
 handsup|Hands up|Deutschland||
-berlinschoolofelec|Berliner Schule|Deutschland||
+berlinschoolofelec|Berliner Schule|Berlin||
 germanopera|German opera|Deutschland||
 germanrock|Deutschrock|Deutschland||
-dubtechno|Dub-Techno|Deutschland||
+dubtechno|Dub-Techno|Berlin||
 teutonicthrashmeta|Teutonic thrash metal|Deutschland||
 medievalfolkrock|Mittelalter-Rock|Deutschland||
 powernoise|Rhythm ’n’ Noise|Deutschland||
@@ -99,25 +97,25 @@ guggenmusik|Guggenmusik|Deutschland||
 neuedeutschetodesk|Neue Deutsche Todeskunst|Deutschland||
 germanjazz|Jazz in Deutschland|Deutschland||
 germanpunk|Deutschpunk|Deutschland||
-hardtechno|Hardtechno|Deutschland||
+hardtechno|Hardtechno|Frankfurt am Main||
 volkstumlichemusik|Volkstümliche Musik|Deutschland||
 darkrock|Dark Rock|Deutschland||
 bubblegumdance|Bubblegum dance|Dänemark||
 danishrock|Danish rock|Dänemark||
-bouyon|Bouyon|Dominica||
+bouyon|Bouyon|Roseau||
 dominicanrock|Dominican rock|Dominikanische Republik||
 algerianhiphop|Algerian hip hop|Algerien||
 estonianrock|Estonian rock|Estland||
 egyptianhiphop|Egyptian hip-hop|Ägypten||
-techhouse|Tech House|Spanien||
+techhouse|Tech House|Ibiza||
 sevillanas|Sevillanas|Spanien||
-balearicbeat|Ibiza House|Spanien||
+balearicbeat|Ibiza House|Ibiza||
 copla|Copla andaluza|Spanien||
-makina|Mákina|Spanien||
+makina|Mákina|Valencia||
 novacanco|Nova Cançó|Spanien||
 catalanrock|Rock català|Spanien||
 spanishhiphop|Spanish hip-hop|Spanien||
-flamencorock|Flamenco-Rock|Spanien||
+flamencorock|Flamenco-Rock|Andalusien||
 spanishjazz|Spanischer Jazz|Spanien||
 spanishrock|Spanish rock|Spanien||
 cancionmelodica|Canción melódica|Spanien||
@@ -159,7 +157,7 @@ hungarianpop|Hungarian pop|Ungarn||
 campursari|Campursari|Indonesien||
 funkot|Funkot|Indonesien||
 popkreatif|Pop kreatif|Indonesien||
-koplo|Koplo|Indonesien||
+koplo|Koplo|Jawa Timur||
 indonesianrock|Indonesian rock|Indonesien||
 indonesianhiphop|Indonesian hip hop|Indonesien||
 celticmetal|Celtic metal|Irland||
@@ -174,7 +172,7 @@ israelihiphop|Israeli hip hop|Israel||
 bhajan|Bhajan|Indien||
 khyal|Khyal|Indien||
 christiancountrymu|Christian country music|Indien||
-desihiphop|Desi hip hop|Indien||
+desihiphop|Desi hip hop|Indischer Subkontinent||
 indianrock|Indian rock|Indien||
 iraqihiphop|Iraqi hip hop|Irak||
 iranianpop|Iranian pop|Iran||
@@ -197,7 +195,7 @@ gospelreggae|Gospel reggae|Jamaika||
 chiptune|Chiptune|Japan||
 kawaiimetal|Kawaii Metal|Japan||
 kayokyoku|Kayōkyoku|Japan||
-denpasong|Denpa Song|Japan||
+denpasong|Denpa Song|Tokio||
 jcore|J-core|Japan||
 osharekei|Oshare Kei|Japan||
 ryukoka|Ryūkōka|Japan||
@@ -206,8 +204,8 @@ japanesemetal|Japanese metal|Japan||
 japanesehardcore|Japanese hardcore|Japan||
 japaneseska|J-Ska|Japan||
 japanesepunkrock|Japanese punk rock|Japan||
-kenyanhiphop|Kenyan hip hop|Kenia||
-cambodianrock|Cambodian rock|Kambodscha||
+kenyanhiphop|Kenyan hip hop|Nairobi||
+cambodianrock|Cambodian rock|Phnom Penh||
 koreanrock|Korean rock|Südkorea||
 modernrock|Modern rock|Südkorea||
 laopop|Lao pop|Laos||
@@ -221,7 +219,7 @@ ranchera|Ranchera|Mexiko||
 corrido|Corrido|Mexiko||
 huapango|Huapango|Mexiko||
 grupera|Grupera|Mexiko||
-duranguense|Duranguense|Mexiko||
+duranguense|Duranguense|Durango||
 quebradita|Quebradita|Mexiko||
 nortenosax|Norteño-sax|Mexiko||
 mexicanhiphop|Mexican hip-hop|Mexiko||
@@ -231,7 +229,7 @@ technobanda|Technobanda|Mexiko||
 tamborazo|Tamborazo|Mexiko||
 nasheed|Naschid|Malaysia||
 rockkapak|Rock kapak|Malaysia||
-malaysianhiphop|Malaysian hip hop|Malaysia||
+malaysianhiphop|Malaysian hip hop|Kuala Lumpur||
 upliftingtrance|Uplifting Trance|Niederlande||
 dutchjazz|Dutch jazz|Niederlande||
 levenslied|Levenslied|Niederlande||
@@ -244,7 +242,7 @@ symphonicblackmeta|Symphonic black metal|Norwegen||
 nightcore|Nightcore|Norwegen||
 cybermetal|Cyber metal|Norwegen||
 norwegianrock|Norwegian rock|Norwegen||
-russmusic|Russemusikk|Norwegen||
+russmusic|Russemusikk|Sør-Norge||
 tromstechnoscene|Tromsø techno scene|Norwegen||
 dohori|Dohori|Nepal||
 kapahaka|Kapa Haka|Neuseeland||
@@ -254,8 +252,8 @@ marinera|Marinera|Peru||
 musicacriolla|Música Criolla|Peru||
 peruviancumbia|Peruvian cumbia|Peru||
 peruvianrock|Peruvian rock|Peru||
-manilasound|Manila sound|Philippinen||
-pinoyrock|Pinoy rock|Philippinen||
+manilasound|Manila sound|Manila||
+pinoyrock|Pinoy rock|Metro Manila||
 kundiman|Kundiman|Philippinen||
 bangladeshirock|Bangladeshi rock|Pakistan||
 pakistanirock|Pakistani rock|Pakistan||
@@ -267,16 +265,16 @@ polishrockmusic|Polish rock music|Polen||
 polishreggae|Polish reggae|Polen||
 cantealentejano|Cante Alentejano|Portugal||
 portugueserock|Portuguese rock|Portugal||
-hiphoptuga|Portugiesischer Hip-Hop|Portugal||
+hiphoptuga|Portugiesischer Hip-Hop|Almada||
 coimbrafado|Coimbra fado|Portugal||
 paraguayanpolka|Paraguayan polka|Paraguay||
 manele|Manele|Rumänien||
-romanianfolkmusic|Romanian folk music|Rumänien||
+romanianfolkmusic|Romanian folk music|Siebenbürgen||
 popcornmusic|Popcorn music|Rumänien||
 romanianhiphop|Romanian hip hop|Rumänien||
 romanianrock|Romanian rock|Rumänien||
 balkanbrass|Serbische Brass-Musik|Serbien||
-hardbass|Hardbass|Russland||
+hardbass|Hardbass|Sankt Petersburg||
 russianromance|Russische Romanze|Russland||
 russianjazz|Russian jazz|Russland||
 vikingmetal|Viking Metal|Schweden||
@@ -289,7 +287,7 @@ swedishhiphop|Schwedischer Hip-Hop|Schweden||
 swedishpunk|Schwedischer Punk|Schweden||
 slovenianhiphop|Slovenian hip hop|Slowenien||
 slovakhiphop|Slovak hip hop|Slowakei||
-kaseko|Kaseko|Suriname||
+kaseko|Kaseko|Paramaribo||
 baithakgana|Baithak gana|Suriname||
 cumbiasalvadorena|Cumbia salvadoreña|El Salvador||
 thaipop|Thai pop|Thailand||
@@ -297,7 +295,6 @@ thairock|Thai rock|Thailand||
 thaihiphop|Thai hip hop|Thailand||
 ottomanclassicalmu|Türkische Kunstmusik|Türkei||
 turkishhiphop|Türkischer Hip-Hop|Türkei||
-turkishpop|Turkish pop music|Türkei||
 bozlak|Bozlak|Türkei||
 taiwaneserock|Taiwanese rock|Taiwan||
 tanzanianhiphop|Tanzanian hip hop|Tansania||
@@ -321,7 +318,7 @@ speedmetal|Speed Metal|Vereinigtes Königreich||
 britishinvasion|British Invasion|Vereinigtes Königreich||
 industrialmusic|Industrial|Vereinigtes Königreich||
 electronicrock|Electro-Rock|Vereinigtes Königreich||
-oi|Oi!|Vereinigtes Königreich||
+oi|Oi!|East London||
 electropop|Elektropop|Vereinigtes Königreich||
 breakbeat|Breakbeat|Vereinigtes Königreich||
 newromantic|New Romantic|Vereinigtes Königreich||
@@ -332,15 +329,15 @@ industrialrock|Industrial Rock|Vereinigtes Königreich||
 jungle|Jungle|Vereinigtes Königreich||
 synthwave|Retrowave|Vereinigtes Königreich||
 deathdoom|Death Doom|Vereinigtes Königreich||
-canterburyscene|Canterbury Sound|Vereinigtes Königreich||
+canterburyscene|Canterbury Sound|Canterbury||
 folkpunk|Folk-Punk|Vereinigtes Königreich||
 happyhardcore|Happy Hardcore|Vereinigtes Königreich||
-celticpunk|Celtic Punk|Vereinigtes Königreich||
+celticpunk|Celtic Punk|London||
 hinrg|Hi-NRG|Vereinigtes Königreich||
 musichall|Music Hall|Vereinigtes Königreich||
 progressivehouse|Progressive House|Vereinigtes Königreich||
-pubrock|Pub Rock|Vereinigtes Königreich||
-bigbeat|Big Beat|Vereinigtes Königreich||
+pubrock|Pub Rock|London||
+bigbeat|Big Beat|London||
 folktronica|Folktronica|Vereinigtes Königreich||
 goregrind|Goregrind|Vereinigtes Königreich||
 alternativedance|Alternative dance|Vereinigtes Königreich||
@@ -363,12 +360,12 @@ newrave|New rave|Vereinigtes Königreich||
 powerelectronics|Power Electronics|Vereinigtes Königreich||
 tweepop|Twee-Pop|Vereinigtes Königreich||
 darkstep|Darkstep|Vereinigtes Königreich||
-bassline|Bassline|Vereinigtes Königreich||
+bassline|Bassline|Birmingham||
 speedgarage|Speed Garage|Vereinigtes Königreich||
 modrevival|Mod revival|Vereinigtes Königreich||
 raggajungle|Ragga jungle|Vereinigtes Königreich||
 alternativepop|Alternative pop|Vereinigtes Königreich||
-brokenbeat|Broken beat|Vereinigtes Königreich||
+brokenbeat|Broken beat|London||
 freakbeat|Freakbeat|Vereinigtes Königreich||
 nuskoolbreaks|Nu-Skool Breaks|Vereinigtes Königreich||
 ukrap|Britischer Hip-Hop|Vereinigtes Königreich||
@@ -378,118 +375,117 @@ industrialtechno|Industrial techno|Vereinigtes Königreich||
 jazzstep|Jazzstep|Vereinigtes Königreich||
 ukfunky|UK funky|Vereinigtes Königreich||
 britishjazz|British jazz|Vereinigtes Königreich||
-ukdrill2|UK drill|Vereinigtes Königreich||
 ukbass|UK bass|Vereinigtes Königreich||
 puirtabeul|Puirt a beul|Vereinigtes Königreich||
-bleeptechno|Bleep techno|Vereinigtes Königreich||
+bleeptechno|Bleep techno|Yorkshire||
 britishdanceband|British dance band|Vereinigtes Königreich||
 bothyballad|Bothy ballad|Vereinigtes Königreich||
 punknroll|Punk ’n’ Roll|Vereinigtes Königreich||
 scottishhiphop|Scottish hip-hop|Vereinigtes Königreich||
 scottishfolkmusic|Scottish folk music|Vereinigtes Königreich||
-welshhiphop|Welsh hip hop|Vereinigtes Königreich||
+welshhiphop|Welsh hip hop|Wales||
 britishsoul|British soul|Vereinigtes Königreich||
 rockandroll|Rock 'n' Roll|Vereinigte Staaten||
 rhythmandblues|Rhythm and Blues|Vereinigte Staaten||
 hardrock|Hard Rock|Vereinigte Staaten||
 alternativerock|Alternative Rock|Vereinigte Staaten||
 numetal|Nu Metal|Vereinigte Staaten||
-housemusic|House-Musik|Vereinigte Staaten||
-deathmetal|Death Metal|Vereinigte Staaten||
-hardcorepunk|Hardcore Punk|Vereinigte Staaten||
-techno|Techno|Vereinigte Staaten||
+housemusic|House-Musik|Chicago||
+deathmetal|Death Metal|Florida||
+hardcorepunk|Hardcore Punk|Knoxville||
+techno|Techno|Detroit||
 poprock|Pop-Rock|Vereinigte Staaten||
-ragtime|Ragtime|Vereinigte Staaten||
+ragtime|Ragtime|Mittlerer Westen||
 folkrock|Folk-Rock|Vereinigte Staaten||
 progressivemetal|Progressive Metal|Vereinigte Staaten||
 alternativemetal|Alternative Metal|Vereinigte Staaten||
 industrialmetal|Industrial Metal|Vereinigte Staaten||
 swing|Swing|Vereinigte Staaten||
 metalcore|Metalcore|Vereinigte Staaten||
-glammetal|Glam Metal|Vereinigte Staaten||
+glammetal|Glam Metal|New York City||
 garagerock|Garage Rock|Vereinigte Staaten||
 newagemusic|New Age|Vereinigte Staaten||
-groovemetal|Groove Metal|Vereinigte Staaten||
+groovemetal|Groove Metal|New Orleans||
 poppunk|Pop-Punk|Vereinigte Staaten||
-countryrock|Country-Rock|Vereinigte Staaten||
+countryrock|Country-Rock|Südstaaten||
 spirituals|Negro Spiritual|Vereinigte Staaten||
-trapmusic|Trap|Vereinigte Staaten||
+trapmusic|Trap|Atlanta||
 dancepop|Dance-Pop|Vereinigte Staaten||
 deathcore|Deathcore|Vereinigte Staaten||
-noiserock|Noise-Rock|Vereinigte Staaten||
+noiserock|Noise-Rock|New York City||
 posthardcore|Post-Hardcore|Vereinigte Staaten||
 raprock|Rap Rock|Vereinigte Staaten||
-softrock|Softrock|Vereinigte Staaten||
+softrock|Softrock|Südkalifornien||
 experimentalrock|Experimental rock|Vereinigte Staaten||
-funkmetal|Funk Metal|Vereinigte Staaten||
+funkmetal|Funk Metal|Kalifornien||
 postgrunge|Post-Grunge|Vereinigte Staaten||
 stonerrock|Stoner Rock|Vereinigte Staaten||
 vaporwave|Vaporwave|Vereinigte Staaten||
-boogiewoogie|Boogie-Woogie|Vereinigte Staaten||
+boogiewoogie|Boogie-Woogie|Piney Woods||
 christianmetal|Christlicher Metal|Vereinigte Staaten||
-riotgrrrl|Riot Grrrl|Vereinigte Staaten||
+riotgrrrl|Riot Grrrl|Olympia||
 christianrock|Christliche Rockmusik|Vereinigte Staaten||
 cooljazz|Cool Jazz|Vereinigte Staaten||
 easylistening|Easy Listening|Vereinigte Staaten||
-gangstarap|Gangsta-Rap|Vereinigte Staaten||
+gangstarap|Gangsta-Rap|Oakland||
 experimentalmusic|Experimentalmusik|Vereinigte Staaten||
-sludgemetal|Sludge Metal|Vereinigte Staaten||
+sludgemetal|Sludge Metal|Kalifornien||
 crustpunk|Crust Punk|Vereinigte Staaten||
 neoclassicalmetal|Neoklassischer Metal|Vereinigte Staaten||
 postmetal|Post-Metal|Vereinigte Staaten||
 powerpop|Power Pop|Vereinigte Staaten||
 bubblegummusic|Bubblegum|Vereinigte Staaten||
-nowave|No Wave|Vereinigte Staaten||
+nowave|No Wave|New York City||
 rapmetal|Rap Metal|Vereinigte Staaten||
 baroquepop|Barock Pop|Vereinigte Staaten||
 dreampop|Dream Pop|Vereinigte Staaten||
 skapunk|Ska-Punk|Vereinigte Staaten||
-screamo|Screamo|Vereinigte Staaten||
+screamo|Screamo|San Diego||
 acidrock|Acid Rock|Vereinigte Staaten||
 funkrock|Funkrock|Vereinigte Staaten||
 mathrock|Math-Rock|Vereinigte Staaten||
-skiffle|Skiffle|Vereinigte Staaten||
-southernrock|Southern Rock|Vereinigte Staaten||
-acidhouse|Acid House|Vereinigte Staaten||
+skiffle|Skiffle|Südstaaten||
+southernrock|Southern Rock|Südstaaten||
+acidhouse|Acid House|Chicago||
 alternativehiphop|Alternative Hip-Hop|Vereinigte Staaten||
 contemporaryfolkmu|Contemporary Folk|Vereinigte Staaten||
-hardbop|Hard Bop|Vereinigte Staaten||
-horrorpunk|Horrorpunk|Vereinigte Staaten||
+hardbop|Hard Bop|New York City||
+horrorpunk|Horrorpunk|New Jersey||
 teenpop|Teen Pop|Vereinigte Staaten||
 technicaldeathmeta|Technical Death Metal|Vereinigte Staaten||
-deltablues|Delta Blues|Vereinigte Staaten||
-dronemetal|Drone Doom|Vereinigte Staaten||
+deltablues|Delta Blues|Mississippi||
+dronemetal|Drone Doom|Washington||
 indiefolk|Indie Folk|Vereinigte Staaten||
 surfmusic|Surfmusik|Vereinigte Staaten||
 darkambient|Dark Ambient|Vereinigte Staaten||
 protopunk|Protopunk|Vereinigte Staaten||
-crunk|Crunk|Vereinigte Staaten||
-eastcoasthiphop|Eastcoast-Hip-Hop|Vereinigte Staaten||
+crunk|Crunk|Memphis||
+eastcoasthiphop|Eastcoast-Hip-Hop|Bronx||
 mashup|Mashup|Vereinigte Staaten||
-chicagoblues|Chicago Blues|Vereinigte Staaten||
-crossoverthrash|Crossover thrash|Vereinigte Staaten||
-gfunk|G-Funk|Vereinigte Staaten||
+chicagoblues|Chicago Blues|Chicago||
+crossoverthrash|Crossover thrash|New York City||
+gfunk|G-Funk|Greater Los Angeles Area||
 tinpanalley|Tin Pan Alley|Vereinigte Staaten||
-countryblues|Country Blues|Vereinigte Staaten||
-hardcorehiphop|Hardcore-Rap|Vereinigte Staaten||
+countryblues|Country Blues|Südstaaten||
+hardcorehiphop|Hardcore-Rap|New York City||
 janglepop|Jangle Pop|Vereinigte Staaten||
-jazzrap|Jazz-Rap|Vereinigte Staaten||
+jazzrap|Jazz-Rap|Metropolregion New York||
 mathcore|Mathcore|Vereinigte Staaten||
 smoothjazz|Smooth Jazz|Vereinigte Staaten||
 turntablism|Turntablism|Vereinigte Staaten||
 avantgardejazz|Avantgarde-Jazz|Vereinigte Staaten||
 battlerap|Battle-Rap|Vereinigte Staaten||
-dancepunk|Dance-punk|Vereinigte Staaten||
-countrypop|Countrypop|Vereinigte Staaten||
-drill|Drill|Vereinigte Staaten||
+dancepunk|Dance-punk|New York City||
+countrypop|Countrypop|Nashville||
+drill|Drill|Chicago||
 deathrock|Deathrock|Vereinigte Staaten||
 horrorcore|Horrorcore|Vereinigte Staaten||
 psychobilly|Psychobilly|Vereinigte Staaten||
 skatepunk|Skatepunk|Vereinigte Staaten||
-heartlandrock|Heartland Rock|Vereinigte Staaten||
+heartlandrock|Heartland Rock|Mittlerer Westen||
 instrumentalrock|Instrumental rock|Vereinigte Staaten||
-melodichardcore|Melodic Hardcore|Vereinigte Staaten||
-oldschoolhiphop|Old School Hip Hop|Vereinigte Staaten||
+melodichardcore|Melodic Hardcore|Washington, D.C.||
+oldschoolhiphop|Old School Hip Hop|Bronx||
 nintendocore|Nintendocore|Vereinigte Staaten||
 chillwave|Chillwave|Vereinigte Staaten||
 emorap|Emo rap|Vereinigte Staaten||
@@ -497,11 +493,10 @@ electricblues|Electric Blues (Musikrichtung)|Vereinigte Staaten||
 glitch|Glitch|Vereinigte Staaten||
 poprap|Pop-Rap|Vereinigte Staaten||
 jazzfunk|Jazzfunk|Vereinigte Staaten||
-latinrock|Latin Rock|Vereinigte Staaten||
+latinrock|Latin Rock|Südkalifornien||
 postdisco|Post-Disco|Vereinigte Staaten||
-westernswing|Western Swing|Vereinigte Staaten||
+westernswing|Western Swing|Südwesten der Vereinigten Staaten||
 alternativecountry|Alternative Country|Vereinigte Staaten||
-chicagohouse2|Chicago House|Vereinigte Staaten||
 psychedelicfolk|Psychedelic Folk|Vereinigte Staaten||
 jumpblues|Jump Blues|Vereinigte Staaten||
 melodicmetalcore|Melodic Metalcore|Vereinigte Staaten||
@@ -512,25 +507,24 @@ artpunk|Art-Punk|Vereinigte Staaten||
 contemporarychrist|Christliche Popmusik|Vereinigte Staaten||
 dancerock|Dance-rock|Vereinigte Staaten||
 dronemusic|Drone|Vereinigte Staaten||
-hiphouse|Hip House|Vereinigte Staaten||
+hiphouse|Hip House|Chicago||
 glampunk|Glam Punk|Vereinigte Staaten||
 garagepunk|Garage Punk|Vereinigte Staaten||
-moombahton|Moombahton|Vereinigte Staaten||
-texasblues|Texas Blues|Vereinigte Staaten||
+moombahton|Moombahton|Washington, D.C.||
+texasblues|Texas Blues|Texas||
 gypsypunk|Gipsy Punk|Vereinigte Staaten||
 psychedelicpop|Psychedelic Pop|Vereinigte Staaten||
-queercore|Queercore|Vereinigte Staaten||
+queercore|Queercore|Portland||
 rootsrock|Roots Rock|Vereinigte Staaten||
 antifolk|Anti-Folk|Vereinigte Staaten||
 boombap|Boom bap|Vereinigte Staaten||
 deathgrind|Deathgrind|Vereinigte Staaten||
-outlawcountry|Outlaw-Bewegung|Vereinigte Staaten||
-piedmontblues|Piedmont Blues|Vereinigte Staaten||
-southernhiphop|Down South|Vereinigte Staaten||
+outlawcountry|Outlaw-Bewegung|Bakersfield||
+piedmontblues|Piedmont Blues|Ostküste der Vereinigten Staaten||
+southernhiphop|Down South|Südstaaten||
 comedyrock|Comedy-Rock|Vereinigte Staaten||
 undergroundhiphop|Untergrund Hip-Hop|Vereinigte Staaten||
 comedyhiphop|Comedy Hip-Hop|Vereinigte Staaten||
-cajunmusic|Cajun-Musik|Vereinigte Staaten||
 cowpunk|Cow-Punk|Vereinigte Staaten||
 politicalhiphop|Political hip-hop|Vereinigte Staaten||
 powerviolence|Powerviolence|Vereinigte Staaten||
@@ -539,53 +533,53 @@ punkblues|Punk blues|Vereinigte Staaten||
 souljazz|Soul-Jazz|Vereinigte Staaten||
 boogaloo|Boogaloo|Vereinigte Staaten||
 christianpunk|Christ-Punk|Vereinigte Staaten||
-countryrap|Country rap|Vereinigte Staaten||
-freestylemusic|Freestyle|Vereinigte Staaten||
-miamibass|Miami Bass|Vereinigte Staaten||
+countryrap|Country rap|Südstaaten||
+freestylemusic|Freestyle|Miami||
+miamibass|Miami Bass|Miami||
 oldtimemusic|Old-Time Music|Vereinigte Staaten||
 operaticpop|Operatic Pop|Vereinigte Staaten||
 urbancontemporary|Urban contemporary|Vereinigte Staaten||
 bitpop|Bitpop|Vereinigte Staaten||
-classicfemaleblues|Vaudeville-Blues|Vereinigte Staaten||
+classicfemaleblues|Vaudeville-Blues|Südstaaten||
 christianhiphop|Christlicher Hip-Hop|Vereinigte Staaten||
-ghettotech|Ghetto Tech|Vereinigte Staaten||
+ghettotech|Ghetto Tech|Detroit||
 slowcore|Slowcore|Vereinigte Staaten||
-sunshinepop|Sunshine pop|Vereinigte Staaten||
+sunshinepop|Sunshine pop|Kalifornien||
 tribalhouse|Tribal House|Vereinigte Staaten||
-swamprock|Swamp Rock|Vereinigte Staaten||
+swamprock|Swamp Rock|Louisiana||
 wizardrock|Wizard Rock|Vereinigte Staaten||
 geekrock|Geek-Rock|Vereinigte Staaten||
-illbient|Illbient|Vereinigte Staaten||
-louisianablues|Louisiana Blues|Vereinigte Staaten||
-jerseyclub|Jersey club|Vereinigte Staaten||
-memphisblues|Memphis Blues|Vereinigte Staaten||
-memphisrap|Memphis rap|Vereinigte Staaten||
+illbient|Illbient|New York City||
+louisianablues|Louisiana Blues|New Orleans||
+jerseyclub|Jersey club|Newark||
+memphisblues|Memphis Blues|Memphis||
+memphisrap|Memphis rap|Memphis||
 pianorock|Piano rock|Vereinigte Staaten||
 quietstorm|Quiet storm|Vereinigte Staaten||
-swampblues|Swamp Blues|Vereinigte Staaten||
+swampblues|Swamp Blues|Louisiana||
 soulblues|Soul blues|Vereinigte Staaten||
 chicanorap|Chicano rap|Vereinigte Staaten||
-choppedandscrewed|Screw|Vereinigte Staaten||
-midwestemo|Midwest emo|Vereinigte Staaten||
-lowercase|Lowercase|Vereinigte Staaten||
-paisleyunderground|Paisley Underground|Vereinigte Staaten||
+choppedandscrewed|Screw|Houston||
+midwestemo|Midwest emo|Mittlerer Westen||
+lowercase|Lowercase|Los Angeles||
+paisleyunderground|Paisley Underground|Sacramento||
 nerdcore|Nerdcore|Vereinigte Staaten||
-southernsoul|Southern Soul|Vereinigte Staaten||
+southernsoul|Southern Soul|Südstaaten||
 swingrevival|Neoswing|Vereinigte Staaten||
-bakersfieldsound|Bakersfield Sound|Vereinigte Staaten||
+bakersfieldsound|Bakersfield Sound|Bakersfield||
 christianhardcore|Christian hardcore|Vereinigte Staaten||
 conscioushiphop|Conscious Rap|Vereinigte Staaten||
-latinhouse|Latin house|Vereinigte Staaten||
-neworleansblues|New Orleans blues|Vereinigte Staaten||
+latinhouse|Latin house|New York City||
+neworleansblues|New Orleans blues|New Orleans||
 reggaerock|Reggae rock|Vereinigte Staaten||
 divahouse|Diva house|Vereinigte Staaten||
-footwork|Footwork|Vereinigte Staaten||
+footwork|Footwork|Chicago||
 melodicblackmetal|Melodic Black Metal|Vereinigte Staaten||
-palmdesertscene|Palm Desert Scene|Vereinigte Staaten||
+palmdesertscene|Palm Desert Scene|Palm Desert||
 pluggmusic|Plugg music|Vereinigte Staaten||
 sacredharp|Sacred Harp|Vereinigte Staaten||
 brostep|Brostep|Vereinigte Staaten||
-bouncemusic|Bounce music|Vereinigte Staaten||
+bouncemusic|Bounce music|New Orleans||
 christianalternati|Christian alternative rock|Vereinigte Staaten||
 glitchhop|Glitch Hop|Vereinigte Staaten||
 pianoblues|Piano blues|Vereinigte Staaten||
@@ -593,61 +587,61 @@ emopop|Emo-Pop|Vereinigte Staaten||
 industrialhiphop|Industrial hip-hop|Vereinigte Staaten||
 honkytonk|Honky Tonk|Vereinigte Staaten||
 slackerrock|Slacker rock|Vereinigte Staaten||
-newyorkhardcore|New York Hardcore|Vereinigte Staaten||
+newyorkhardcore|New York Hardcore|York||
 sleazerock|Sleaze Rock|Vereinigte Staaten||
-baltimoreclub|Baltimore club|Vereinigte Staaten||
-chicagosoul|Chicago soul|Vereinigte Staaten||
+baltimoreclub|Baltimore club|Baltimore||
+chicagosoul|Chicago soul|Chicago||
 jazzpop|Pop-Jazz|Vereinigte Staaten||
-minneapolissound|Minneapolis sound|Vereinigte Staaten||
+minneapolissound|Minneapolis sound|Minneapolis||
 postblackmetal|Post-Black-Metal|Vereinigte Staaten||
 protometal|Proto-metal|Vereinigte Staaten||
 trapmetal|Trap Metal|Vereinigte Staaten||
-reddirt|Red Dirt|Vereinigte Staaten||
-southerngospel|Southern gospel|Vereinigte Staaten||
+reddirt|Red Dirt|Oklahoma||
+southerngospel|Southern gospel|Southeastern United States||
 experimentalhiphop|Experimental hip-hop|Vereinigte Staaten||
 gospelblues|Gospel Blues|Vereinigte Staaten||
 outsiderhouse|Outsider House|Vereinigte Staaten||
 progressivepsytran|Progressive psytrance|Vereinigte Staaten||
-detroitrock|Detroit Rock|Vereinigte Staaten||
+detroitrock|Detroit Rock|Detroit||
 easycore|Easycore|Vereinigte Staaten||
 floridadeathmetal|Florida Death Metal|Vereinigte Staaten||
-latinhiphop|Latin hip-hop|Vereinigte Staaten||
+latinhiphop|Latin hip-hop|Bronx||
 riddim|Riddim|Vereinigte Staaten||
 smoothsoul|Smooth soul|Vereinigte Staaten||
 bedroompop|Bedroom pop|Vereinigte Staaten||
-bostonhardcore|Boston Hardcore|Vereinigte Staaten||
-chicagohardcore|Chicago hardcore|Vereinigte Staaten||
+bostonhardcore|Boston Hardcore|Boston||
+chicagohardcore|Chicago hardcore|Chicago||
 digicore|Digicore|Vereinigte Staaten||
-houstonhiphop|Houston hip-hop|Vereinigte Staaten||
+houstonhiphop|Houston hip-hop|Houston||
 nativeamericanhiph|Native American hip hop|Vereinigte Staaten||
 traditionalbluegra|Traditional bluegrass|Vereinigte Staaten||
 vocaljazz|Jazzgesang|Vereinigte Staaten||
-atlantahiphop|Atlanta hip-hop|Vereinigte Staaten||
-brooklyndrill|Brooklyn drill|Vereinigte Staaten||
+atlantahiphop|Atlanta hip-hop|Atlanta||
+brooklyndrill|Brooklyn drill|New York City||
 chicanopunk|Chicano punk|Vereinigte Staaten||
-chicagohiphop|Chicago hip-hop|Vereinigte Staaten||
-dmvhiphop|DMV hip-hop|Vereinigte Staaten||
+chicagohiphop|Chicago hip-hop|Chicago||
+dmvhiphop|DMV hip-hop|Metropolregion Washington||
 livetronica|Livetronica|Vereinigte Staaten||
-newmexicomusic|New Mexico music|Vereinigte Staaten||
+newmexicomusic|New Mexico music|Santa Fe de Nuevo México||
 pluggnb|Pluggnb|Vereinigte Staaten||
-sass|Sass|Vereinigte Staaten||
-beachmusic|Beach music|Vereinigte Staaten||
-chicagodrill|Chicago drill|Vereinigte Staaten||
-collegiateacappell|Collegiate a cappella|Vereinigte Staaten||
+sass|Sass|San Diego||
+beachmusic|Beach music|The Carolinas||
+chicagodrill|Chicago drill|Chicago||
+collegiateacappell|Collegiate a cappella|Nordosten der Vereinigten Staaten||
 crackrocksteady|Crack rock steady|Vereinigte Staaten||
 christianrb|Christian R&B|Vereinigte Staaten||
 nerdfolk|Nerd-folk|Vereinigte Staaten||
 neonpoppunk|Neon pop-punk|Vereinigte Staaten||
 oldtimefiddle|Old time fiddle|Vereinigte Staaten||
-neworleanssoul|New Orleans soul|Vereinigte Staaten||
-scamrap|Scam rap|Vereinigte Staaten||
+neworleanssoul|New Orleans soul|New Orleans||
+scamrap|Scam rap|Detroit||
 uruguayanrock|Uruguayan rock|Uruguay||
 gaitazuliana|Gaita zuliana|Venezuela||
 venezuelanrock|Venezuelan rock|Venezuela||
 vinahouse|Vinahouse|Vietnam||
 vietnameserock|Vietnamese rock|Vietnam||
 vietnamesehiphop|Vietnamese hip hop|Vietnam||
-maskandi|Maskandi|Südafrika||
+maskandi|Maskandi|KwaZulu-Natal||
 zimdancehall|Zimdancehall|Simbabwe||
 zimbabweanhiphop|Zimbabwean hip hop|Simbabwe||
 `;

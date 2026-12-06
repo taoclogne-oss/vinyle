@@ -84,3 +84,10 @@ body.hasmini #v-bac{padding-bottom:68px}
 @media (max-height:720px){
   .bac-head h1{font-size:var(--fs-xl)}
 }
+
+/* ---------- « Remplir le bac » : tous les genres du monde (06/12) ---------- */
+.bac-pick-h{margin-top:22px}
+.bac-pick .gs-row.on{background:var(--card2);box-shadow:inset 3px 0 0 var(--cop)}
+.bac-pick .gs-row{padding-left:10px}
+/* bouton toujours visible en bas de la fiche, même au milieu de la liste */
+.bac-pick-go{position:sticky;bottom:calc(10px + env(safe-area-inset-bottom, 0px));z-index:2;margin-top:16px}
