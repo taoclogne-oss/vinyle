@@ -240,12 +240,31 @@ describe("l'appli passe par le relais", () => {
     expect(localStorage.getItem("ph17auth:discogs")).toMatch(/PASS/);
     expect(Object.keys(localStorage).filter(k => k.startsWith("ph17:")).join(" ")).not.toMatch(/discogs|dgs/);   // jamais dans la sauvegarde
     const p = u.dgsSync(); await settle(); const r = await p;
-    expect(r).toEqual({own: 1, want: 1, seen: 4});
+    expect(r).toEqual({own: 1, want: 1, seen: 4, sentC: 0, sentW: 0});                  // rien à envoyer : pas d'édition côté Tuneaway
     const own = st.owned(), want = st.wanted();
     expect(own.map(x => x.a + " — " + x.t).sort()).toEqual(["Mariya Takeuchi — Variety", "Tatsuro Yamashita — For You"]);
     expect(st.editionOf(own.find(x => x.t === "For You"))).toMatchObject({id: 1, label: "Moon", catno: "MOON-1", fmt: "Vinyl, LP, Album"});
     expect(want.map(x => x.t)).toEqual(["Timely!!"]);                                       // possédé → plus dans la wishlist
     expect(calls.filter(c => c.includes("users/")).every(c => c.endsWith("+pass"))).toBe(true);
+    /* synchro automatique (06/12) : ajouts Tuneaway avec édition → Discogs ; un disque retiré ne revient pas */
+    expect(u.dgsDue()).toBe(false);
+    expect(u.dgsDue(Date.now() + 7 * 3600e3)).toBe(true);
+    const ed = (id: number) => ({id, y: 1983, c: "JP", label: "Moon", catno: "M-" + id, fmt: "LP"});
+    st.setOwnedEdition({id: "z", a: "Taeko Ohnuki", t: "Sunshower"} as never, ed(20));
+    st.setWantedEdition({id: "w", a: "Junko Yagami", t: "Communication"} as never, ed(21));
+    const pn = u.dgsPushNew(); await settle(); expect(await pn).toEqual({c: 1, w: 1});
+    expect(calls).toContain("POST users/Tao/collection/folders/1/releases/20 +pass");
+    expect(calls).toContain("PUT users/Tao/wants/21 +pass");
+    const pn2 = u.dgsPushNew(); await settle(); expect(await pn2).toEqual({c: 0, w: 0});   // jamais deux fois
+    st.toggleOwned({id: "v", a: "Mariya Takeuchi", t: "Variety"} as never);                // retiré dans Tuneaway
+    const p2 = u.dgsSync(); await settle(); const r2 = await p2;
+    expect(r2).toMatchObject({own: 0, want: 0, sentC: 0, sentW: 0});
+    expect(st.owned().some(x => x.t === "Variety")).toBe(false);                           // pas ré-importé
+    u.setDgsAuto(false); expect(u.dgsAuto()).toBe(false);
+    st.setOwnedEdition({id: "q", a: "Miki Matsubara", t: "Pocket Park"} as never, ed(22));
+    const pn3 = u.dgsPushNew(); await settle(); expect(await pn3).toEqual({c: 0, w: 0});   // envoi coupé
+    u.setDgsAuto(true);
+    expect(u.toPush([], [{a: "A", t: "B", ed: ed(30)} as never, {a: "C", t: "D", ed: ed(22)} as never], {c: [], w: []}, {c: [22], w: []})).toEqual({c: [], w: [30]});
     /* envoyer une édition */
     const a1 = u.dgsAdd("coll", 9); await settle(); expect(await a1).toBe("already");
     const a2 = u.dgsAdd("coll", 10); await settle(); expect(await a2).toBe("added");
@@ -254,7 +273,8 @@ describe("l'appli passe par le relais", () => {
     expect(calls).toContain("PUT users/Tao/wants/11 +pass");
     u.dgsUnlink();
     expect(u.dgsLink()).toBeNull();
-    expect(st.owned()).toHaveLength(2);                                                   // délier ne retire rien
+    expect(st.owned()).toHaveLength(3);                                                   // délier ne retire rien
+    expect(localStorage.getItem("ph17auth:dgsk")).toBeNull();
   });
 
   it("une erreur venue du relais (limite atteinte) est dite, sans repasser en direct", async () => {

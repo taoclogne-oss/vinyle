@@ -29,5 +29,9 @@ export const DISCOGS: Dict = {
   "+ Ma wantlist Discogs": ["+ My Discogs wantlist", "+ Mi wantlist de Discogs", "+ Meine Discogs-Wantlist", "+ La mia wantlist Discogs", "+ Discogsのウォントリスト"],
   "Ajouté à ta collection Discogs": ["Added to your Discogs collection", "Añadido a tu colección de Discogs", "Zu deiner Discogs-Sammlung hinzugefügt", "Aggiunto alla tua collezione Discogs", "Discogsのコレクションに追加しました"],
   "Déjà dans ta collection Discogs": ["Already in your Discogs collection", "Ya está en tu colección de Discogs", "Schon in deiner Discogs-Sammlung", "Già nella tua collezione Discogs", "すでにDiscogsのコレクションにあります"],
-  "Ajouté à ta wantlist Discogs": ["Added to your Discogs wantlist", "Añadido a tu wantlist de Discogs", "Zu deiner Discogs-Wantlist hinzugefügt", "Aggiunto alla tua wantlist Discogs", "Discogsのウォントリストに追加しました"]
+  "Ajouté à ta wantlist Discogs": ["Added to your Discogs wantlist", "Añadido a tu wantlist de Discogs", "Zu deiner Discogs-Wantlist hinzugefügt", "Aggiunto alla tua wantlist Discogs", "Discogsのウォントリストに追加しました"],
+  "Envoyés vers Discogs : {0}": ["Sent to Discogs: {0}","Enviados a Discogs: {0}","An Discogs gesendet: {0}","Inviati a Discogs: {0}","Discogsに送信：{0}"],
+  "Envoyer mes ajouts vers Discogs": ["Send my additions to Discogs","Enviar mis añadidos a Discogs","Meine Ergänzungen an Discogs senden","Invia le mie aggiunte a Discogs","追加したものをDiscogsに送る"],
+  "Un vinyle ou une wishlist ajoutés ici avec leur édition vont aussi sur Discogs. Rien n'est jamais retiré.": ["A record or wishlist item added here with its edition also goes to Discogs. Nothing is ever removed.","Un vinilo o un deseo añadido aquí con su edición también va a Discogs. Nunca se quita nada.","Eine Platte oder ein Wunsch, hier mit Ausgabe hinzugefügt, landet auch auf Discogs. Es wird nie etwas entfernt.","Un vinile o un desiderio aggiunto qui con la sua edizione va anche su Discogs. Non viene mai tolto nulla.","ここでエディション付きで追加したレコードやウィッシュリストはDiscogsにも送られます。削除されることはありません。"],
+  "automatique toutes les 6 h": ["automatic every 6 h","automática cada 6 h","automatisch alle 6 Std.","automatica ogni 6 h","6時間ごとに自動"]
 };
