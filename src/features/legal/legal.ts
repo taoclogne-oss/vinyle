@@ -12,7 +12,7 @@ import {t as T, tk, nb} from "../../i18n/i18n";
 import {anyAffiliate, supportUrl} from "../money/money";
 
 /** version des textes acceptés à l'inscription (gardée dans le compte) */
-export const LEGAL_VERSION = "2026-12-05";
+export const LEGAL_VERSION = "2026-12-06";
 /** adresse de contact publique du projet (jamais l'adresse personnelle de l'éditeur) */
 export const CONTACT = "";
 
@@ -29,13 +29,14 @@ const PAGES: Record<LegalPage, Block[]> = {
     [tk("Musique, pochettes et marques"), tk("Les extraits, pochettes, noms d'artistes et marques appartiennent à leurs titulaires. Les extraits de 30 s sont fournis par Apple Music et Deezer. Les sources de chaque information sont détaillées dans Réglages › Sources & mentions.")],
   ],
   privacy: [
-    [tk("En bref"), tk("Pas de publicité, pas de pistage, pas de revente de données. Sans compte, rien ne quitte ton téléphone.")],
+    [tk("En bref"), tk("Pas de publicité, pas de pistage, pas de revente de données. Sans compte, tes données ne quittent pas ton téléphone.")],
     [tk("Sans compte"), tk("Ta collection, tes bacs, tes coups de cœur, ton passeport et tes réglages restent dans la mémoire de ton téléphone. Tuneaway n'en reçoit aucune copie.")],
     [tk("Avec un compte"), tk("On garde ton e-mail, ton mot de passe (chiffré, jamais lisible) et une copie de tes données pour les retrouver sur tous tes appareils. C'est nécessaire au service que tu demandes en créant un compte.")],
     [tk("Communauté"), tk("Ton pseudo, ta photo et les avis que tu publies sont visibles par tout le monde. Un signalement est anonyme pour la personne signalée ; la modération le voit.")],
     [tk("Discogs"), tk("Si tu lies ton compte Discogs, un accès est gardé pour importer ta collection et ta wantlist. Tu peux délier à tout moment : l'accès est oublié.")],
     [tk("Services utilisés depuis ton téléphone"), tk("Pour les extraits, les pochettes, les histoires et les prix, ton téléphone contacte Apple, Deezer, MusicBrainz, Wikipédia, Wikidata et Discogs. Comme pour tout site, ils voient ton adresse IP. GitHub, qui sert les pages du site, aussi.")],
-    [tk("Cookies et stockage"), tk("Aucun cookie publicitaire ni de mesure d'audience. Seul le stockage nécessaire au fonctionnement est utilisé (tes données, ta langue, ta connexion) : c'est pourquoi il n'y a pas de bandeau à accepter.")],
+    [tk("Cookies et stockage"), tk("Aucun cookie, ni publicitaire ni de mesure d'audience. Seul le stockage nécessaire au fonctionnement est utilisé (tes données, ta langue, ta connexion) : c'est pourquoi il n'y a pas de bandeau à accepter.")],
+    [tk("Compter les visites"), tk("Pour savoir combien de personnes utilisent Tuneaway, ton téléphone envoie une fois par jour un simple « +1 visite aujourd'hui » à Supabase. Rien d'autre : ni identifiant, ni cookie, ni ce que tu fais dans l'appli. Seul le total de chaque jour est gardé.")],
     [tk("Durée"), tk("Tes données en ligne sont gardées tant que ton compte existe. Supprimer ton compte (Réglages › Compte) les efface.")],
     [tk("Tes droits"), tk("Tu peux accéder à tes données, les corriger, les effacer, les récupérer (Réglages › Exporter mes données) ou t'opposer à leur utilisation. Tu peux aussi saisir la CNIL (cnil.fr).")],
     [tk("Âge minimum"), tk("Il faut avoir 15 ans ou plus pour créer un compte.")],
@@ -71,7 +72,7 @@ export function openLegal(page: LegalPage = "mentions") {
     if (cur === "terms" && anyAffiliate()) add(T("Liens affiliés"), nb(T("Certains liens (Apple Music, enseignes de disques) sont des liens affiliés : si tu achètes ou t'abonnes après les avoir touchés, Tuneaway peut recevoir une petite commission, sans aucun surcoût pour toi.")));
     if (cur === "terms" && supportUrl()) add(T("Dons"), nb(T("Les dons sont libres et ne débloquent aucune fonction. Ils passent par un service externe, qui applique ses propres conditions.")));
     add(T("Contact"), CONTACT || nb(T(NO_CONTACT)));          // l'adresse du projet, ou en attendant ce qui existe déjà dans l'app
-    body.appendChild(el("p", "legal-date", T("Mise à jour : {0}", {0: "05/12/2026"})));
+    body.appendChild(el("p", "legal-date", T("Mise à jour : {0}", {0: "06/12/2026"})));
   };
   TABS.forEach(([id, name]) => { const b = btn(null, T(name), () => { cur = id; draw(); body.scrollIntoView({block: "nearest"}); }); b.dataset.p = id; b.setAttribute("role", "tab"); seg.appendChild(b); });
   root.append(seg, body);

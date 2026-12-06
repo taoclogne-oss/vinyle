@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (342 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (345 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -110,3 +110,9 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Suite prévue
 Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, logo de l'Atlas), lot 2 (langues) et lot 3 (accueil, installation, visite guidée) faits → lot 4 compte Supabase : **en ligne sur le site principal le 04/12** (avec le correctif de l'écran blanc et le réveil Supabase) → suite : liste de la prochaine séance (traductions partout y compris les pays du globe, Discogs, Communauté publique, prix des enseignes, lancement public). Liaison Discogs : plus tard (choix de Tao). Ensuite : filtres de précision → MusicKit / Capacitor.
+
+### Compteur de visites anonyme (point 11, 06/12)
+- `src/features/stats/visit.ts` : une fois par jour et par téléphone, POST `/rest/v1/rpc/count_visit` (clé publique seule, corps "{}"), seulement sur *.github.io, 4 s après le démarrage (app.js).
+- Jour du dernier envoi dans `localStorage["tuneaway-visit"]`, volontairement HORS ph17: (ni export ni copie du compte).
+- SQL : `tools/supabase/visites.sql` (table visits jour→n, RLS sans règle, fonction security definer) + requête « tableau de bord » en commentaire (visites, comptes, profils, avis) que Tao garde dans l'Éditeur SQL.
+- Page Confidentialité : section « Compter les visites » ; LEGAL_VERSION 2026-12-06.
