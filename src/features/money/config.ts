@@ -8,3 +8,11 @@
 export const APPLE_AFFILIATE = "";
 /** page de dons (Ko-fi, Buy Me a Coffee…) : adresse https complète */
 export const SUPPORT_URL = "";
+
+/* point 6 : liens affiliés vers les enseignes (06/12/2026) — vides = liens de recherche inchangés */
+/** Awin (réseau d'affiliation de la Fnac, Cultura, E.Leclerc…) : ton identifiant d'affilié (« awinaffid », chiffres) */
+export const AWIN_AFFID = "";
+/** identifiant Awin de chaque enseigne (« awinmid », chiffres), donné par Awin une fois ta candidature acceptée */
+export const AWIN_MERCHANTS: Record<string, string> = {"Fnac": "", "Cultura": "", "E.Leclerc": ""};
+/** Amazon Partenaires : ton identifiant (ex. « tuneaway-21 ») ; vide = Amazon n'apparaît pas dans la liste */
+export const AMAZON_TAG = "";

@@ -258,5 +258,5 @@ export const SHOPS: [string, (t: string) => string][] = [
 ];
 /** type d'enseigne, pour le filtre Neuf / Occasion / Disquaire */
 export type ShopKind = "neuf" | "occasion" | "local";
-export const SHOP_KIND: Record<string, ShopKind> = {"Discogs": "occasion", "Fnac": "neuf", "Cultura": "neuf", "E.Leclerc": "neuf", "leboncoin": "occasion", "Vinted": "occasion", "iMusic": "neuf", "Disquaires proches": "local"};
+export const SHOP_KIND: Record<string, ShopKind> = {"Discogs": "occasion", "Fnac": "neuf", "Cultura": "neuf", "E.Leclerc": "neuf", "leboncoin": "occasion", "Vinted": "occasion", "iMusic": "neuf", "Amazon": "neuf", "Disquaires proches": "local"};
 export const SHOP_SUB: Record<string, string> = {"Discogs": tk("neuf & occasion · toutes les annonces"), "leboncoin": tk("occasion · annonces"), "Vinted": tk("occasion · annonces"), "Disquaires proches": tk("carte autour de toi")};

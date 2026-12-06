@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (340 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (342 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -77,6 +77,12 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 ## Dons + affiliation (point 7) — 05/12/2026
 - Choix de Tao : dons + affiliation (pas de pub, pas de version payante). `src/features/money/config.ts` : `APPLE_AFFILIATE` (paramètre « at » des liens Apple Music) et `SUPPORT_URL` (page de dons https) **vides = tout éteint** (liens inchangés, aucun bouton, aucune mention). `money.ts` : `appleAff(url)` appliqué aux liens Apple (« Écouter en entier », fiche du disque, source sur la platine) ; ligne « Soutenir Tuneaway » dans les Réglages ; paragraphes « Liens affiliés » / « Dons » dans Conditions quand allumés. Tests : `tests/money.test.ts`.
 - À allumer seulement à l'ouverture au public : statut de Tao (micro-entreprise → l'éditeur n'est plus anonyme, mentions légales à revoir), comptes créés par Tao, question Deezer réglée (non commercial sans accord écrit).
+
+### Enseignes affiliées (point 6, 06/12, ÉTEINT)
+- `money/config.ts` : `AWIN_AFFID`, `AWIN_MERCHANTS` (Fnac, Cultura, E.Leclerc : « awinmid »), `AMAZON_TAG` (ex. tuneaway-21). Vides = rien ne change.
+- `shopAff(nom, url)` (money.ts) → lien Awin cread.php si l'enseigne est configurée, sinon l'URL telle quelle ; appliqué dans drawRetail (ui-shop.ts).
+- Amazon n'apparaît dans la liste que si `AMAZON_TAG` est valable. Mention « Liens affiliés » des conditions via `anyAffiliate()`.
+- Jamais de prix inventés : ce sont des liens de recherche, aucun prix affiché pour ces enseignes.
 
 ## Sécurité (audit du 04/12/2026)
 - Vérifié : aucun secret dans le code ni l'historique Git (clé publique seulement) ; Supabase testé en vrai avec la clé publique : lecture, écriture, `delete_my_account` et liste des tables refusées sans connexion ; `npm audit` 0 faille ; robots GitHub aux droits minimaux ; aucun `innerHTML` avec des données venues de l'extérieur (tout passe par `textContent`) ; liens #avis= / #bac= vérifiés et tronqués.

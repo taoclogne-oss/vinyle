@@ -12,6 +12,7 @@
 import "./shop.css";
 import {el, btn, svgBtn, link, ICON, cover, toast, eur, sec, openSheet, closeSheet, infoNote, emptyState} from "../../core/dom";
 import {searchAlbumsAny} from "../../services/data";
+import {amazonTag, amazonUrl, shopAff} from "../money/money";
 import {mbAlbum} from "../../services/liner";
 import {versions, price, priceCached, release, classify, byBarcode, searchEditions, sellUrl, CAT, SHOPS, SHOP_KIND, SHOP_SUB, type ClassedEdition, type Cat, type ShopKind, type Price, type BarcodeHit} from "../../services/discogs";
 import {eanOk, digits, startCamera, type CameraScan, type CamError} from "./scanner";
@@ -576,8 +577,10 @@ function drawRetail(view: HTMLElement, term: string): RetailSync {
     chips.textContent = "";
     KINDS.forEach(([k, name]) => chips.appendChild(btn("dchip" + (kind === k ? " on" : ""), T(name), () => { kind = k; draw(); })));
     tbl.textContent = "";
-    SHOPS.filter(([n]) => !kind || SHOP_KIND[n] === kind).forEach(([n, f]) => {
-      let href = f(term), sub = SHOP_SUB[n] ? T(SHOP_SUB[n]) : T("neuf · prix sur leur site"), cls = "rt", badge = "";
+    /* Amazon seulement avec un identifiant Partenaires (money/config.ts) ; liens affiliés quand ils sont configurés, sinon inchangés */
+    const tag = amazonTag(), list: [string, (t: string) => string][] = tag ? [...SHOPS.slice(0, -1), ["Amazon", (s: string) => amazonUrl(s, tag)], SHOPS[SHOPS.length - 1]] : SHOPS;
+    list.filter(([n]) => !kind || SHOP_KIND[n] === kind).forEach(([n, f]) => {
+      let href = shopAff(n, f(term)), sub = SHOP_SUB[n] ? T(SHOP_SUB[n]) : T("neuf · prix sur leur site"), cls = "rt", badge = "";
       if (n === "Discogs" && ed) {
         const has = !!pr && pr.low != null && pr.n > 0;
         if (has) { href = sellUrl(ed.id); cls += " here"; badge = T("Dispo ici"); sub = tn(pr!.n, "{n} exemplaire dès {0} (+ port) · édition {1}", "{n} exemplaires dès {0} (+ port) · édition {1}", {0: eur(pr!.low!), 1: editionLine(ed)}) + " · " + T("Data provided by Discogs"); }   // la ligne entière est un lien vers la page Discogs
