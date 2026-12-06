@@ -75,7 +75,7 @@ describe("relais Discogs (fonction Supabase)", () => {
         const r = rows.get(n); return new Response(JSON.stringify(r && (!u.includes("blob=not.is.null") || r.blob) ? [r] : []), {status: 200});
       }
       if (u.endsWith("oauth/request_token")) return new Response("oauth_token=RT&oauth_token_secret=RTS&oauth_callback_confirmed=true");
-      if (u.endsWith("oauth/access_token")) return new Response("oauth_token=AT&oauth_token_secret=ATS");
+      if (u.endsWith("oauth/access_token")) return new Response("oauth_token=JetonAccesClair&oauth_token_secret=SecretAccesClair");
       if (u.endsWith("oauth/identity")) return new Response('{"username":"Tao"}');
       return new Response('{"wants":[]}', {status: 200});
     });
@@ -97,7 +97,7 @@ describe("relais Discogs (fonction Supabase)", () => {
     expect(s2.headers.get("location")).toBe("https://taoclogne-oss.github.io/vinyle/next/?dgs=ok");
     expect(await verify(signed.find(x => x.u.includes("access_token"))!, "RTS")).toBe(true);
     expect(await verify(signed.find(x => x.u.includes("access_token"))!, "faux")).toBe(false);
-    expect(String(rows.get(N)!.blob)).not.toMatch(/AT|ATS/);
+    expect(String(rows.get(N)!.blob)).not.toMatch(/JetonAccesClair|SecretAccesClair/);   // chiffré : jamais en clair (des jetons longs, car un texte chiffré au hasard peut contenir « AT »)
     /* 3) l'appli récupère le pass (depuis le site seulement), une seule fois */
     expect((await handle(at("/oauth/claim?n=" + N), E2, ff)).status).toBe(403);
     const c = await handle(at("/oauth/claim?n=" + N, "https://taoclogne-oss.github.io"), E2, ff);
@@ -108,8 +108,8 @@ describe("relais Discogs (fonction Supabase)", () => {
     const O = "https://taoclogne-oss.github.io";
     const u = (p: string, m = "GET") => handle(at("?p=" + encodeURIComponent(p), O, m, {"x-dgs": j.pass}), E2, ff);
     expect((await u("users/tao/wants?per_page=100")).status).toBe(200);
-    expect(signed[signed.length - 1].h).toMatch(/oauth_token="AT"/);
-    expect(await verify(signed[signed.length - 1], "ATS")).toBe(true);
+    expect(signed[signed.length - 1].h).toMatch(/oauth_token="JetonAccesClair"/);
+    expect(await verify(signed[signed.length - 1], "SecretAccesClair")).toBe(true);
     expect((await u("users/tao/collection/folders/1/releases/9", "POST")).status).toBe(200);
     expect((await u("users/tao/wants/9", "PUT")).status).toBe(200);
     expect((await u("users/quelquun/wants")).status).toBe(400);
