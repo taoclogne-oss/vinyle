@@ -27,3 +27,7 @@
 /* accueil : le formulaire suit les marges de l'écran */
 .w-acc{margin:10px 20px 0}
 @media (prefers-reduced-motion:reduce){.acc-opt{transition:none}}
+
+/* vérification anti-robot (Turnstile) : n'occupe de place que si elle demande un geste */
+.acc-cap{margin:6px 0 2px}
+.acc-cap:empty{display:none}

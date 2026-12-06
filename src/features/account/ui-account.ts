@@ -6,6 +6,7 @@ import "./account.css";
 import {el, btn, openSheet, closeSheet, toast, sec} from "../../core/dom";
 import {t as T, tn, nb, locale} from "../../i18n/i18n";
 import {openLegal, LEGAL_VERSION} from "../legal/legal";
+import {mountCaptcha} from "./captcha";
 import {accountReady, accountUser, accountState, signUp, signIn, signOut, deleteAccount, settle, refresh, bindAccountUI,
   type AuthResult, type Meta, type Summary, type Status} from "./account";
 
@@ -36,6 +37,9 @@ export function authForm(mode: Mode, o: {onDone: (r: Extract<AuthResult, {ok: tr
       btn("acc-read", T("Conditions d'utilisation"), () => openLegal("terms")), " · ", btn("acc-read", T("Confidentialité"), () => openLegal("privacy")));
     terms.append(chk, p); f.appendChild(terms);
   }
+  /* vérification anti-robot (Cloudflare Turnstile) : invisible la plupart du temps */
+  const capBox = el("div", "acc-cap"); f.appendChild(capBox);
+  const cap = mountCaptcha(capBox);
   const err = el("p", "acc-err"); err.setAttribute("role", "alert"); f.appendChild(err);
   const label = mode === "signup" ? T("Créer mon compte") : T("Me connecter");
   const go = el("button", "big cop", label); go.type = "submit"; f.appendChild(go);
@@ -50,7 +54,9 @@ export function authForm(mode: Mode, o: {onDone: (r: Extract<AuthResult, {ok: tr
     if (mode === "signup" ? pass.length < 8 : !pass) { err.textContent = mode === "signup" ? T("Mot de passe trop court : au moins 8 caractères.") : T("Écris ton mot de passe."); pw.focus(); return; }
     if (!agreed) { err.textContent = T("Coche la case pour créer ton compte."); chk.focus(); return; }
     sending = true; go.disabled = true; go.textContent = T("Un instant…"); f.classList.add("busy");
-    const r = mode === "signup" ? await signUp(email, pass, {terms: LEGAL_VERSION, terms_at: new Date().toISOString()}) : await signIn(email, pass);
+    const tok = await cap.token();
+    const r = mode === "signup" ? await signUp(email, pass, {terms: LEGAL_VERSION, terms_at: new Date().toISOString()}, tok) : await signIn(email, pass, tok);
+    cap.reset();                                        // un jeton ne sert qu'une fois
     sending = false; go.disabled = false; go.textContent = label; f.classList.remove("busy");
     if (!r.ok) { err.textContent = r.why; return; }
     o.onDone(r);

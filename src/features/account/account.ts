@@ -86,6 +86,7 @@ export function why(e: Err): string {
   if (c === "email_address_invalid" || /email.*invalid|invalid.*email/.test(m)) return T("Cet e-mail ne semble pas valide.");
   if (c === "email_not_confirmed") return T("Confirme ton compte avec l'e-mail reçu, puis connecte-toi.");
   if (c === "signup_disabled" || c === "email_provider_disabled") return T("Les inscriptions sont fermées pour l'instant.");
+  if (c === "captcha_failed" || /captcha/.test(m)) return T("La vérification anti-robot n'a pas abouti. Réessaie.");
   if (/rate_limit/.test(c) || s === 429) return T("Trop d'essais : réessaie dans quelques minutes.");
   if (isOffline(e)) return T("Le compte ne répond pas pour l'instant. Tes données restent sur ce téléphone.");
   return T("Ça n'a pas marché. Réessaie.");
@@ -289,21 +290,21 @@ async function begin(u: {id: string; email?: string | null}, fresh: boolean): Pr
   return seen;
 }
 /** meta : version des conditions acceptées et date (gardées dans le compte, preuve de l'acceptation) */
-export async function signUp(email: string, password: string, meta?: Record<string, string>): Promise<AuthResult> {
+export async function signUp(email: string, password: string, meta?: Record<string, string>, captchaToken?: string | null): Promise<AuthResult> {
   try {
     wire();
     const c = await sb();
-    const {data, error} = await c.auth.signUp({email: email.trim(), password, ...(meta ? {options: {data: meta}} : {})});
+    const {data, error} = await c.auth.signUp({email: email.trim(), password, options: {...(meta ? {data: meta} : {}), ...(captchaToken ? {captchaToken} : {})}});
     if (error) return {ok: false, why: why(error)};
     if (!data.session || !data.user) return {ok: false, why: T("Confirme ton compte avec l'e-mail reçu, puis connecte-toi.")};
     return {ok: true, fresh: true, tutorialSeen: await begin(data.user, true)};
   } catch (e) { return {ok: false, why: why(e as Err)}; }
 }
-export async function signIn(email: string, password: string): Promise<AuthResult> {
+export async function signIn(email: string, password: string, captchaToken?: string | null): Promise<AuthResult> {
   try {
     wire();
     const c = await sb();
-    const {data, error} = await c.auth.signInWithPassword({email: email.trim(), password});
+    const {data, error} = await c.auth.signInWithPassword({email: email.trim(), password, ...(captchaToken ? {options: {captchaToken}} : {})});
     if (error) return {ok: false, why: why(error)};
     if (!data.session || !data.user) return {ok: false, why: why(null)};
     return {ok: true, fresh: false, tutorialSeen: await begin(data.user, false)};

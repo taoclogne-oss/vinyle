@@ -10,7 +10,7 @@ Répondre **en français, en notes courtes**, sans jargon. Être franc quand une
 
 ## Commandes
 - PowerShell : commencer par `$env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')` (sinon `git`/`npm` introuvables).
-- `npm run check` = tsc + Vitest (345 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
+- `npm run check` = tsc + Vitest (347 tests) + build. `npx vite preview --port 4173` pour tester `dist`.
 - Avant un test dans le navigateur : désinscrire le service worker et vider `caches` (sinon l'ancienne version est servie).
 
 ## Branches et publication — LE SITE EN LIGNE NE DOIT JAMAIS CASSER
@@ -122,3 +122,9 @@ Prompt « 5 évolutions » (03/12/2026) : lot 1 (Écouter en entier, pressages, 
 - Tuneaway → Discogs : disques avec une édition Discogs (`editionOf`), 5 s après l'ajout (`dgsPushNew`) ou pendant la synchro complète ; 20 au plus par passage ; collection vérifiée avant POST (pas de doublon).
 - « Déjà vus » `ph17auth:dgsk` {c, w} : un disque retiré d'un côté n'est jamais remis par la synchro. Effacé en déliant.
 - Interrupteur Réglages › Discogs « Envoyer mes ajouts vers Discogs » (`link.auto`, oui par défaut).
+
+### Captcha Turnstile + mot de passe 8 (06/12)
+- Mot de passe : 8 minimum dans l'appli ET dans Supabase (réglé par Tao).
+- `src/features/account/captcha.ts` : Cloudflare Turnstile, clé du site publique `TURNSTILE_KEY` (0x4AAAAAAGijUUklsevKJi53, nom d'hôte taoclogne-oss.github.io) ; clé de test 1x00000000000000000000AA hors github.io ; script chargé seulement à l'ouverture du formulaire ; « interaction-only ».
+- Jeton passé à `signUp(…, captchaToken)` / `signIn(…, captchaToken)` ; erreur captcha_failed → message clair. La clé SECRÈTE est seulement dans Supabase (Authentification › Protection contre les attaques), jamais dans le code.
+- Ordre impératif : code publié sur le site principal AVANT d'allumer le captcha dans Supabase.
