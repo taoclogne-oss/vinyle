@@ -33,7 +33,7 @@ export function authForm(mode: Mode, o: {onDone: (r: Extract<AuthResult, {ok: tr
     const terms = el("div", "acc-terms"), p = el("p");
     const id = "acc-terms-" + Math.random().toString(36).slice(2, 8); p.id = id; chk.setAttribute("aria-labelledby", id);
     p.append(nb(T("J'ai 15 ans ou plus et j'accepte les conditions d'utilisation et la politique de confidentialité.")) + " ",
-      btn("acc-read", T("Les lire"), () => openLegal("terms")));
+      btn("acc-read", T("Conditions d'utilisation"), () => openLegal("terms")), " · ", btn("acc-read", T("Confidentialité"), () => openLegal("privacy")));
     terms.append(chk, p); f.appendChild(terms);
   }
   const err = el("p", "acc-err"); err.setAttribute("role", "alert"); f.appendChild(err);

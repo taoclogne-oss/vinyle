@@ -4,7 +4,6 @@ import type {Dict} from "../i18n";
 export const LEGAL: Dict = {
   /* inscription */
   "J'ai 15 ans ou plus et j'accepte les conditions d'utilisation et la politique de confidentialité.": ["I'm 15 or older and I accept the terms of use and the privacy policy.", "Tengo 15 años o más y acepto las condiciones de uso y la política de privacidad.", "Ich bin mindestens 15 Jahre alt und akzeptiere die Nutzungsbedingungen und die Datenschutzerklärung.", "Ho almeno 15 anni e accetto le condizioni d'uso e l'informativa sulla privacy.", "15歳以上であり、利用規約とプライバシーポリシーに同意します。"],
-  "Les lire": ["Read them", "Leerlas", "Lesen", "Leggile", "読む"],
   "Coche la case pour créer ton compte.": ["Tick the box to create your account.", "Marca la casilla para crear tu cuenta.", "Setze das Häkchen, um dein Konto zu erstellen.", "Spunta la casella per creare il tuo account.", "アカウントを作成するにはチェックを入れてください。"],
   "Contester": ["Appeal", "Recurrir", "Widersprechen", "Contesta", "異議を申し立てる"],
 
