@@ -45,7 +45,7 @@ export function showWelcome(o: {onClose?: () => void} = {}) {
     head(T("Bienvenue"), "Tuneaway");
     w.appendChild(el("div", "w-lab", T("Langue")));
     w.appendChild(langPicker(() => draw()));            // la langue d'abord : tout l'écran se traduit aussitôt
-    const hero = el("div", "w-hero"), im = new Image(); im.src = "favicon.svg?v=8"; im.alt = ""; im.width = im.height = 84; im.decoding = "async";
+    const hero = el("div", "w-hero"), im = new Image(); im.src = "favicon.svg?v=9"; im.alt = ""; im.width = im.height = 84; im.decoding = "async";
     hero.append(im, el("p", "w-tag", T("La musique du monde, lieu par lieu, époque par époque, disque par disque.")));
     w.appendChild(hero);
     const ol = el("ol", "w-list");
