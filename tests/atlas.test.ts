@@ -115,7 +115,7 @@ describe("écran Atlas", () => {
     const CUR = await import("../src/features/discovery/curation");
     cb.onPick((CUR.SC as Map<string, never>).get("reggae")!, 0, 0);
     [...sheet().querySelectorAll<HTMLButtonElement>(".sc-acts .big")].find(b => b.textContent === "Sortir un disque")!.click();
-    for (let i = 0; i < 100 && !calls.play.length; i++) await vi.advanceTimersByTimeAsync(20);   // machine lente (CI) : on attend sans délai fixe
+    for (let i = 0; i < 400 && !calls.play.length; i++) await vi.advanceTimersByTimeAsync(20);   // machine lente (CI) : on attend sans délai fixe
     expect(calls.play.length).toBe(1);
     expect(calls.play[0].al.why).toBe("Sélection Reggae & dub");
   });
@@ -123,7 +123,7 @@ describe("écran Atlas", () => {
   it("« Ailleurs » saute vers une scène lointaine et propose un disque", async () => {
     const {V} = await freshAtlas();
     (V.querySelector(".dbtn") as HTMLButtonElement).click();
-    for (let i = 0; i < 100 && !sheet()?.querySelector(".farban"); i++) await vi.advanceTimersByTimeAsync(20);
+    for (let i = 0; i < 400 && !sheet()?.querySelector(".farban"); i++) await vi.advanceTimersByTimeAsync(20);
     expect(mockGlobe.calls.some(c => c[0] === "focusScene")).toBe(true);
     expect(sheet().querySelector(".farban")).not.toBeNull();
     expect(text(sheet(), ".farban .kick")).toMatch(/^Ailleurs · /);
@@ -132,7 +132,7 @@ describe("écran Atlas", () => {
   it("« Avion » : trois escales (ville + année), puis embarquement en file d'attente", async () => {
     const {V, calls} = await freshAtlas();
     [...V.querySelectorAll<HTMLButtonElement>(".dbtn")][1].click();
-    for (let i = 0; i < 100 && sheet().querySelectorAll(".ticket .stop").length < 3; i++) await vi.advanceTimersByTimeAsync(20);
+    for (let i = 0; i < 400 && sheet().querySelectorAll(".ticket .stop").length < 3; i++) await vi.advanceTimersByTimeAsync(20);
     const s = sheet();
     expect(s.querySelector(".sheet-x")).not.toBeNull();
     expect(s.querySelectorAll(".ticket .stop").length).toBe(3);
