@@ -2,65 +2,41 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#09090B">
-<title>Tuneaway · Atlas musical</title>
-<meta name="description" content="Découvrir la musique du monde, lieu par lieu, époque par époque, disque par disque.">
-<link rel="manifest" href="./manifest.webmanifest?v=10">
-<link rel="apple-touch-icon" href="./apple-touch-icon.png?v=10">
-<link rel="icon" type="image/svg+xml" href="./favicon.svg?v=10">
-<link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png?v=10">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Tuneaway">
-<!-- fond noir dès la première image : Tuneaway n'est jamais blanc, même pendant le chargement ou un redémarrage -->
-<style>html,body{--lightningcss-light: ;--lightningcss-dark:initial;color-scheme:dark;background:#09090b}#rescue{z-index:99;color:#f4f4f5;text-align:center;background:#09090b;flex-direction:column;justify-content:center;align-items:center;gap:18px;padding:24px;font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif;display:flex;position:fixed;top:0;bottom:0;left:0;right:0}#rescue button{color:#09090b;background:#ff6b1f;border:0;border-radius:0;min-height:48px;padding:14px 22px;font:600 16px system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Noto Sans,Ubuntu,Cantarell,Helvetica Neue,sans-serif}</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuneaway a déménagé</title>
+<link rel="canonical" href="https://tuneaway.github.io/">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121110;color:#eee;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}a{color:#FF6B1F}</style>
+</head>
+<body>
+<p>Tuneaway a déménagé&nbsp;:<br><a id="go" href="https://tuneaway.github.io/">tuneaway.github.io</a></p>
 <script>
-/* FILET DE SÉCURITÉ (sans dépendance, marche même si le reste de l'app n'a pas pu se charger) :
-   si Tuneaway n'a pas démarré au bout de 10 s, on affiche « Relancer » au lieu d'un écran vide.
-   L'app retire ce message dès qu'elle est prête (src/app/rescue.ts). Textes dans la langue choisie (ph17:lang). */
-(function(){
-  var W={fr:["Tuneaway n'a pas pu s'ouvrir.","Relancer Tuneaway"],en:["Tuneaway couldn't open.","Restart Tuneaway"],es:["Tuneaway no ha podido abrirse.","Reiniciar Tuneaway"],de:["Tuneaway konnte nicht geöffnet werden.","Tuneaway neu starten"],it:["Non è stato possibile aprire Tuneaway.","Riavvia Tuneaway"],ja:["Tuneawayを開けませんでした。","Tuneawayを再起動"]};
-  window.__phonoRescue=function(){
-    if(window.__phonoOK||document.getElementById("rescue")||!document.body)return;
-    var l="fr";try{l=JSON.parse(localStorage.getItem("ph17:lang")||"null")||(navigator.language||"fr").slice(0,2)}catch(e){}
-    var w=W[l]||W.fr,d=document.createElement("div"),p=document.createElement("p"),b=document.createElement("button");
-    d.id="rescue";p.textContent=w[0];b.type="button";b.textContent=w[1];b.onclick=function(){location.reload()};
-    d.appendChild(p);d.appendChild(b);document.body.appendChild(d);
-  };
-  setTimeout(window.__phonoRescue,10000);
+/* Ancienne adresse (taoclogne-oss.github.io/vinyle/) → tuneaway.github.io (09/12/2026).
+   Emporte les données de ce téléphone (clés « ph17: » seulement, jamais la session) dans le lien ;
+   la nouvelle adresse les range si elle n'a encore aucun de tes disques (src/app/move-in.ts).
+   Garde un lien partagé (#bac=… / #avis=…). */
+(async function () {
+  var dest = "https://tuneaway.github.io" + (/\/next\//.test(location.pathname) ? "/next/" : "/");
+  var hash = location.hash || "";
+  var go = function (h) { location.replace(dest + h); };
+  document.getElementById("go").href = dest + hash;
+  try {
+    var d = {}, n = 0;
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("ph17:") === 0) { d[k] = localStorage.getItem(k); n++; } }
+    if (n) {
+      var bytes = new TextEncoder().encode(JSON.stringify(d)), kind = "j";
+      if (typeof CompressionStream === "function") { bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); kind = "z"; }
+      var s = ""; for (var j = 0; j < bytes.length; j += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(j, j + 0x8000));
+      var b = btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      if (b.length < 1500000) {
+        setTimeout(function () { go(hash); }, 8000);   // lien trop long pour ce navigateur : on part sans les données (le compte les garde)
+        go((hash ? hash + "&" : "#") + "ph17move=" + kind + b);
+        return;
+      }
+    }
+  } catch (e) { /* rien à emporter */ }
+  go(hash);
 })();
 </script>
-<link rel="preload" href="./tex/earth-night.jpg" as="image">
-  <script type="module" crossorigin src="./assets/index-DUgP0KlL.js"></script>
-  <link rel="stylesheet" crossorigin href="./assets/index-BiFgQXl-.css">
-</head>
-<body data-view="atlas">
-<div id="app">
-  <main id="views">
-    <section class="view on" id="v-atlas" aria-label="Atlas"></section>
-    <section class="view" id="v-bac" aria-label="Bac"></section>
-    <section class="view" id="v-deck" aria-label="Platine"></section>
-    <section class="view" id="v-shop" aria-label="Shop"></section>
-    <section class="view" id="v-comm" aria-label="Communauté"></section>
-    <section class="view" id="v-coll" aria-label="Collection"></section>
-  </main>
-
-  <div id="mini" role="button" tabindex="0" hidden aria-label="Ouvrir la platine"></div>
-
-  <nav id="tabs">
-    <button data-v="atlas" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="3.8" ry="9"/><path class="ac" d="M3 12h18"/></svg><span>Atlas</span></button>
-    <button data-v="bac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11h18v9H3z"/><path d="M6 11V5.5h3.5V11M16 11V7h3v4"/><path class="ac" d="M11 11V4h3.5v7"/></svg><span>Bac</span></button>
-    <button data-v="deck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v16H3z"/><circle cx="10.5" cy="12" r="5"/><circle cx="10.5" cy="12" r=".9" fill="currentColor" stroke="none"/><path class="ac" d="M18 6.5v7.5l-3 2.5"/></svg><span>Platine</span></button>
-    <button data-v="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5h7.5l9.5 9.5-7.5 7.5-9.5-9.5z"/><circle class="ac-f" cx="8" cy="7" r="2"/></svg><span>Shop</span></button>
-    <button data-v="comm"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 4h17v12h-9l-5 4v-4h-3z"/><path class="ac" d="M7.5 8.5h9M7.5 11.5h5.5"/></svg><span>Communauté</span></button>
-    <button data-v="coll"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4v16M8 4v16M12 4v16"/><path class="ac" d="M15.5 4.6l4.4 15"/><path d="M2.5 20.5h19"/></svg><span>Collection</span></button>
-  </nav>
-
-  <div id="scrim"></div>
-  <div id="sheet" aria-hidden="true"><div id="sheetin"></div></div>
-  <div id="toast" role="status" aria-live="polite"></div>
-</div>
 </body>
 </html>

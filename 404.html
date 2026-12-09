@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tuneaway a déménagé</title>
+<link rel="canonical" href="https://tuneaway.github.io/">
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#121110;color:#eee;font:16px/1.5 system-ui,sans-serif;text-align:center;padding:24px;box-sizing:border-box}a{color:#FF6B1F}</style>
+</head>
+<body>
+<p>Tuneaway a déménagé&nbsp;:<br><a id="go" href="https://tuneaway.github.io/">tuneaway.github.io</a></p>
+<script>
+/* Ancienne adresse (taoclogne-oss.github.io/vinyle/) → tuneaway.github.io (09/12/2026).
+   Emporte les données de ce téléphone (clés « ph17: » seulement, jamais la session) dans le lien ;
+   la nouvelle adresse les range si elle n'a encore aucun de tes disques (src/app/move-in.ts).
+   Garde un lien partagé (#bac=… / #avis=…). */
+(async function () {
+  var dest = "https://tuneaway.github.io" + (/\/next\//.test(location.pathname) ? "/next/" : "/");
+  var hash = location.hash || "";
+  var go = function (h) { location.replace(dest + h); };
+  document.getElementById("go").href = dest + hash;
+  try {
+    var d = {}, n = 0;
+    for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("ph17:") === 0) { d[k] = localStorage.getItem(k); n++; } }
+    if (n) {
+      var bytes = new TextEncoder().encode(JSON.stringify(d)), kind = "j";
+      if (typeof CompressionStream === "function") { bytes = new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new CompressionStream("gzip"))).arrayBuffer()); kind = "z"; }
+      var s = ""; for (var j = 0; j < bytes.length; j += 0x8000) s += String.fromCharCode.apply(null, bytes.subarray(j, j + 0x8000));
+      var b = btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+      if (b.length < 1500000) {
+        setTimeout(function () { go(hash); }, 8000);   // lien trop long pour ce navigateur : on part sans les données (le compte les garde)
+        go((hash ? hash + "&" : "#") + "ph17move=" + kind + b);
+        return;
+      }
+    }
+  } catch (e) { /* rien à emporter */ }
+  go(hash);
+})();
+</script>
+</body>
+</html>
