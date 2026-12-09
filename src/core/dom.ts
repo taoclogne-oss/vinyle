@@ -68,7 +68,7 @@ export function emptyState(o: {icon?: string; title?: string; text: string; acti
    + le mot Tuneaway dans la typo des titres de l'app. Même logo que l'écran d'accueil du téléphone. ---------- */
 export function phono(cls?: string) {
   const s = el("span", "phono" + (cls ? " " + cls : "")); s.setAttribute("role", "img"); s.setAttribute("aria-label", "Tuneaway");
-  const im = new Image(); im.src = "favicon.svg?v=9"; im.alt = ""; im.width = im.height = 30; im.decoding = "async"; im.draggable = false;
+  const im = new Image(); im.src = "favicon.svg?v=10"; im.alt = ""; im.width = im.height = 30; im.decoding = "async"; im.draggable = false;
   s.append(im, el("b", "", "Tuneaway"));
   return s;
 }
