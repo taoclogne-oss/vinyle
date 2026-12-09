@@ -103,6 +103,7 @@ export function mountAtlas(view: HTMLElement) {
     onAimWorld: g => { if (g) aimAtWorld(g, aim, ret); },
     onPickWorld: g => openWorld(g.id),
     onTouch: () => { stopPreview(); },
+    canIdle: () => !sheetIsOpen(),
     onFocus: code => { fchip.textContent = ""; fchip.classList.toggle("on", !!code); if (code) { const x = svgBtn("", ICON.x, T("Revenir au monde"), () => G?.reset()); fchip.append(el("span", "", code), x); } }
   }, WORLD);
   G.setDim(sc => !!SET.dec && !itemsFor(sc, SET.dec).length);

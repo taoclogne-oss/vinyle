@@ -39,6 +39,8 @@ export interface GlobeCallbacks {
   onTouch?(): void;
   onFocus?(code: string | null): void;
   onReady?(): void;
+  /** le globe peut-il revenir tout seul dans l'axe ? (non tant qu'une fiche est ouverte) */
+  canIdle?(): boolean;
 }
 export interface FocusOpts { k?: number; ms?: number; dy?: number; done?: () => void }
 export interface Globe {
@@ -67,6 +69,10 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   let R = 150, raf = 0, last = 0, dirty = true, lastStars = 0;
   let tween: {t0: number; ms: number; a: {lon: number; lat: number; k: number}; b: {lat: number; k: number}; dl: number; done?: () => void; arc: number} | null = null;
   let inertia: {vx: number; vy: number} | null = null;
+  /* retour tout seul (demande de Tao, 09/12) : 20 s sans toucher le globe → il revient doucement dans l'axe du départ
+     (droit, vu de face, sans zoom) puis se remet à tourner, en reprenant sa vitesse peu à peu */
+  const IDLE_MS = 20000, SPIN = .0042;
+  let lastAct = performance.now(), homing = false, spinV = SPIN;
   const geo: {lo: Geo | null; hi: Geo | null} = {lo: null, hi: null}; let loadingHi = false;
   const LABELS = COUNTRIES.filter(c => c.k < 30).sort((a, b) => a.k - b.k).map(c => ({c, name: "", ext: 90 / c.k}));
   /* noms des pays dans la langue choisie (seul le texte change : dessin, position et taille des étiquettes identiques) */
@@ -262,7 +268,7 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
       const dc = Math.hypot(p[0] - cx, p[1] - cY); if (!dim && dc < nd) { nd = dc; near = sc; }
     }
     /* viseur : une scène signée en priorité, sinon (au zoom) un genre mondial */
-    const can = !st.spin || st.k > 1.3;
+    const can = !homing && (!st.spin || st.k > 1.3);
     const aimS = can && near && nd < RET ? near : null, aimW = !aimS && can && nearW && ndW < RET ? nearW : null;
     const target = aimS || aimW;
     if (target !== st.aim) { st.aim = target; if (aimW) { cb.onAim?.(null); cb.onAimWorld?.(aimW); } else { cb.onAimWorld?.(null); cb.onAim?.(aimS); } }
@@ -282,7 +288,9 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
     } else if (inertia) {
       st.lon += inertia.vx * dt; st.lat = clampLat(st.lat + inertia.vy * dt); inertia.vx *= .94; inertia.vy *= .94; moving = true;
       if (Math.abs(inertia.vx) + Math.abs(inertia.vy) < .0008) inertia = null;
-    } else if (st.spin && st.k < 1.4) { st.lon += dt * .0042; moving = true; }
+    } else if (st.spin && st.k < 1.4) { spinV = Math.min(SPIN, spinV + dt * SPIN / 1800); st.lon += dt * spinV; moving = true; }
+    if (tween || inertia || ptrs.size || (cb.canIdle && !cb.canIdle())) lastAct = now;
+    else if (!st.spin && now - lastAct > IDLE_MS) goHome();
     if (moving || dirty || ptrs.size) { drawGL(); dirty = false; }
     if (now - lastStars > 33) { lastStars = now; drawStars(sx, layers, {w: st.w, h: st.h, dpr: st.dpr, t: (now - st.t0) / 1000, lon: st.lon, lat: st.lat}); drawVec(now); }
     else if (moving) drawVec(now);
@@ -291,7 +299,13 @@ export function createGlobe(host: HTMLElement, scenesIn: Scene[], cb: GlobeCallb
   /* ---------- gestes : glisser (avec élan), pincer pour zoomer, toucher une scène ou un pays ---------- */
   const ptrs = new Map<number, {x: number; y: number}>();
   let down: {x: number; y: number; t: number; moved: number} | null = null, pinch: {d: number; k: number} | null = null, vel = {x: 0, y: 0, t: 0};
-  const stopAnim = () => { tween = null; inertia = null; st.spin = false; };
+  const stopAnim = () => { tween = null; inertia = null; st.spin = false; homing = false; lastAct = performance.now(); };
+  function goHome() {
+    st.focus = null; st.active = null; st.activeWorld = null; cb.onFocus?.(null);
+    const far = Math.abs(st.lat - 18) / 90 + Math.abs(Math.log(st.k)) / 2;
+    flyTo(st.lon, 18, 1, Math.round(1800 + Math.min(1, far) * 1400), () => { homing = false; spinV = 0; st.spin = true; });
+    homing = true;
+  }
   host.addEventListener("pointerdown", e => {
     if (e.target !== cv && e.target !== host) return;
     ptrs.set(e.pointerId, {x: e.clientX, y: e.clientY}); try { host.setPointerCapture(e.pointerId); } catch (x) { /* */ }
